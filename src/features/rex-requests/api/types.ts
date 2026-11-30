@@ -25,6 +25,7 @@ export type RexRequestRow = {
   note: string | null;
   need_by: NeedBy;
   is_public: boolean;
+  circle_ids?: string[] | null;
   status: 'open' | 'resolved';
   created_at: string;
   response_count: number;

@@ -1,4 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { useMyCircles } from '~/features/circles/hooks/data/useMyCircles';
+import { broaderNetworkCircleId } from '~/features/circles/lib/display';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 
 function keepKnownCircleIds(ids: Set<string>, known: ReadonlySet<string>): Set<string> {
@@ -6,8 +8,9 @@ function keepKnownCircleIds(ids: Set<string>, known: ReadonlySet<string>): Set<s
 }
 
 export function useCirclesRingSelection() {
+  const { data: myCircles } = useMyCircles(true);
+  const outerCircleId = useMemo(() => broaderNetworkCircleId(myCircles ?? []), [myCircles]);
   const [selectedCircleIds, setSelectedCircleIds] = useState<Set<string>>(() => new Set());
-  const [outerCircleId, setOuterCircleId] = useState<string | null>(null);
 
   const toggleCircleId = useCallback(
     (id: string) => {
@@ -25,20 +28,28 @@ export function useCirclesRingSelection() {
     [outerCircleId],
   );
 
-  const ensureDefaultCircleSelectionFromApiOrder = useCallback((rows: CircleDisplayRow[]) => {
-    if (!rows.length) return;
-    const outerId = rows[rows.length - 1]!.id;
-    const knownIds = new Set(rows.map((r) => r.id));
-    setOuterCircleId(outerId);
-    setSelectedCircleIds((prev) => {
-      const kept = keepKnownCircleIds(prev, knownIds);
-      return kept.size === 0 ? new Set([outerId]) : kept;
-    });
-  }, []);
+  const ensureDefaultCircleSelectionFromApiOrder = useCallback(
+    (rows: CircleDisplayRow[]) => {
+      if (!rows.length) return;
+      const defaultId = outerCircleId ?? rows[rows.length - 1]!.id;
+      const knownIds = new Set(rows.map((r) => r.id));
+      setSelectedCircleIds((prev) => {
+        const kept = keepKnownCircleIds(prev, knownIds);
+        return kept.size === 0 ? new Set([defaultId]) : kept;
+      });
+    },
+    [outerCircleId],
+  );
+
+  const prefillFromSharing = useCallback(
+    ({ isPublic, circleIds }: { isPublic: boolean; circleIds: string[] | null | undefined }) => {
+      setSelectedCircleIds(new Set(isPublic ? [] : (circleIds ?? [])));
+    },
+    [],
+  );
 
   const reset = useCallback(() => {
     setSelectedCircleIds(new Set());
-    setOuterCircleId(null);
   }, []);
 
   return {
@@ -46,6 +57,7 @@ export function useCirclesRingSelection() {
     outerCircleId,
     toggleCircleId,
     ensureDefaultCircleSelectionFromApiOrder,
+    prefillFromSharing,
     reset,
   };
 }

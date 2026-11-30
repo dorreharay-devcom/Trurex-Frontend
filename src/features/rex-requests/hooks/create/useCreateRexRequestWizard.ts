@@ -56,6 +56,7 @@ export function useCreateRexRequestWizard(editRequestId?: string | null) {
   const [note, setNote] = useState('');
 
   const ringSelection = useCirclesRingSelection();
+  const { prefillFromSharing } = ringSelection;
   const isPublic =
     ringSelection.outerCircleId != null &&
     ringSelection.selectedCircleIds.has(ringSelection.outerCircleId);
@@ -83,6 +84,7 @@ export function useCreateRexRequestWizard(editRequestId?: string | null) {
         setSelectedCategoryCodes(row.categories.map((c) => c.code));
         setNeedBy(row.need_by);
         setNote(row.note ?? '');
+        prefillFromSharing({ isPublic: row.is_public, circleIds: row.circle_ids });
       })
       .catch(() => {
         if (!cancelled) setInitialLoadError(true);
@@ -93,7 +95,7 @@ export function useCreateRexRequestWizard(editRequestId?: string | null) {
     return () => {
       cancelled = true;
     };
-  }, [editRequestId]);
+  }, [editRequestId, prefillFromSharing]);
 
   const canProceed = useMemo(() => {
     switch (stepId) {
