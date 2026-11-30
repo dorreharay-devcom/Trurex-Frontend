@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  broaderNetworkCircleId,
   circleIconKind,
   defaultCircleSubtitle,
   isUserCreatedCircle,
@@ -67,5 +68,17 @@ describe('circle display', () => {
     expect(display[0]?.iconKind).toBe('lock');
     expect(display.find((d) => d.id === 'u')?.title).toBe('Custom');
     expect(display.find((d) => d.id === 'u')?.accent).toBe('#14b8a6');
+  });
+
+  it('finds the broader network circle by system kind, not position', () => {
+    expect(
+      broaderNetworkCircleId([
+        row({ id: 'b', system_kind: CIRCLE_SYSTEM_KIND.broaderNetwork }),
+        row({ id: 'i', system_kind: CIRCLE_SYSTEM_KIND.innerCircle }),
+        row({ id: 'u', system_kind: null }),
+      ]),
+    ).toBe('b');
+    expect(broaderNetworkCircleId([row({ id: 'u', system_kind: null })])).toBeNull();
+    expect(broaderNetworkCircleId([])).toBeNull();
   });
 });
