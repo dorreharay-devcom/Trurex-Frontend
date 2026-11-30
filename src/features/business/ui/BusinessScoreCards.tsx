@@ -15,6 +15,7 @@ function BusinessScoreCards({ summary }: { summary: PlaceSummaryRow }) {
         score={summary.global_score}
         label="TruRex score"
         caption={`Based on ${summary.scored_rex_count} Rex`}
+        stretch={showNetworkScore}
       />
       {showNetworkScore ? (
         <ScoreCard
@@ -22,6 +23,7 @@ function BusinessScoreCards({ summary }: { summary: PlaceSummaryRow }) {
           score={summary.network_score as number}
           label="Your network"
           caption={`From ${summary.network_rex_count} in your Circles`}
+          stretch
         />
       ) : null}
     </View>

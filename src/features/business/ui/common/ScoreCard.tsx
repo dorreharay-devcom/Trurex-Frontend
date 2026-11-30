@@ -2,19 +2,23 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { Star, Users } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { cn } from '~/shared/lib/ui/styles';
 
 type Props = {
   icon: 'score' | 'network';
   score: number;
   label: string;
   caption: string;
+  stretch: boolean;
 };
 
-function ScoreCard({ icon, score, label, caption }: Props) {
+function ScoreCard({ icon, score, label, caption, stretch }: Props) {
   const Icon = icon === 'network' ? Users : Star;
 
   return (
-    <View className="flex-1 gap-1 rounded-xl border border-border bg-card p-3">
+    <View
+      className={cn('gap-1 rounded-xl border border-border bg-card px-5 py-3', stretch && 'flex-1')}
+    >
       <View className="flex-row items-center gap-1.5">
         <Icon
           size={16}
