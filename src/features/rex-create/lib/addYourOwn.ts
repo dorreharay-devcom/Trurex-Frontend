@@ -10,6 +10,7 @@ export type AddYourOwnRecSource = {
   questionAnswers?: Record<string, string>;
   brandName?: string | null;
   productName?: string | null;
+  photoPaths?: string[];
   linkedPlaceId: string | null;
   isOnlinePlace: boolean;
   placeWebsiteUrl: string | null;

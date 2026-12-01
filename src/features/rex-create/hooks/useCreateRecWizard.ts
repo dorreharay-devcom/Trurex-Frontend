@@ -181,6 +181,7 @@ export function useCreateRecWizard() {
         brand_name: source.brandName ?? null,
         product_name: source.productName ?? null,
       });
+      setPhotoStoragePaths(source.photoPaths ?? []);
       categoryCodePrefillRef.current = source.categoryCode;
       pendingSubcategoryPrefillRef.current =
         source.subcategoryCode || source.questionAnswers

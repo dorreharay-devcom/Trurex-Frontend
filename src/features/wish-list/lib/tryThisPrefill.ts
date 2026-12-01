@@ -16,6 +16,7 @@ export function buildAddYourOwnRecSourceFromWishListItem(
     questionAnswers: item.product_name ? { [PRODUCT_NAME_QUESTION_CODE]: item.product_name } : {},
     brandName: item.brand_name,
     productName: item.product_name,
+    photoPaths: item.photo_path ? [item.photo_path] : [],
     linkedPlaceId: null,
     isOnlinePlace: false,
     placeWebsiteUrl: null,

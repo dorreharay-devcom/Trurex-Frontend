@@ -35,7 +35,11 @@ export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
   const [colour, setColour] = useState(prefill?.kind === 'edit' ? (prefill.item.colour ?? '') : '');
   const [note, setNote] = useState(prefill?.kind === 'edit' ? (prefill.item.note ?? '') : '');
   const [photoPath, setPhotoPath] = useState<string | null>(
-    prefill?.kind === 'edit' ? prefill.item.photo_path : null,
+    prefill?.kind === 'edit'
+      ? prefill.item.photo_path
+      : prefill?.kind === 'fromRex'
+        ? prefill.photoPath
+        : null,
   );
 
   const tags = useSelectionSet();
