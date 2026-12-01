@@ -21,7 +21,7 @@ type Props = {
 
 function AccountModeOptions({ mode, onSelect }: Props) {
   return (
-    <View className="mb-2 gap-0.5 border-b border-border pb-2">
+    <View className="gap-0.5 border-b border-border pb-3">
       <Text
         className="px-3 pb-3 font-display text-base font-medium text-foreground"
         accessibilityRole="header"
@@ -34,7 +34,7 @@ function AccountModeOptions({ mode, onSelect }: Props) {
           <SelectableSheetRow
             key={option.id}
             thumbnail={
-              <View className="h-10 w-10 items-center justify-center rounded-full bg-accent">
+              <View className="h-10 w-10 items-center justify-center rounded-xl bg-accent">
                 <Icon size={18} color={Theme.colors.accentForeground} />
               </View>
             }

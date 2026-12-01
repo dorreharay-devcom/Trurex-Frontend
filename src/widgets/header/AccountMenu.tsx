@@ -32,7 +32,7 @@ function AccountMenu({ children }: Props) {
         </View>
       </TouchableOpacity>
       <BottomSheet open={menu.open} onClose={menu.hide}>
-        <View className={cn('gap-0.5 px-3', isWeb ? 'pb-1 pt-3' : 'pb-6')}>
+        <View className={cn('gap-0.5 px-3 pb-6', isWeb && 'pt-4')}>
           {menu.activeProfile ? <AccountMenuIdentity profile={menu.activeProfile} /> : null}
           {menu.canSwitch ? (
             <AccountModeOptions mode={menu.mode} onSelect={menu.selectMode} />
