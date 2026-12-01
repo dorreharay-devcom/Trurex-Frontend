@@ -9,7 +9,6 @@ import HeaderActions from '~/widgets/header/HeaderActions';
 import HeaderLogo from '~/widgets/header/HeaderLogo';
 
 type Props = {
-  onProfilePress: () => void;
   onAddPress?: () => void;
   onUserPress?: (userId: string) => void;
   onRexPress?: (rexId: string, options?: RecommendationOpenOptions) => void;
@@ -23,7 +22,6 @@ const headerTopPadding = (safeTop: number) => (isWeb ? 12 : safeTop + 6);
 const COMPACT_MAX_WIDTH = 640;
 
 const Header = ({
-  onProfilePress,
   onAddPress,
   onUserPress,
   onRexPress,
@@ -62,7 +60,6 @@ const Header = ({
           profileName={activeProfile?.displayName || 'You'}
           avatarPath={activeProfile?.avatarUrl ?? null}
           onAddPress={onAddPress}
-          onProfilePress={onProfilePress}
           onUserPress={onUserPress}
           onRexPress={onRexPress}
           onRexRequestPress={onRexRequestPress}

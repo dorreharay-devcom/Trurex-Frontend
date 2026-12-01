@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Header from '~/widgets/Header';
 import TabBar from '~/widgets/TabBar';
-import { TAB, type Tab } from '~/shared/config/mainTabs';
+import type { Tab } from '~/shared/config/mainTabs';
 import { useOpenMyBusinessPage } from '~/features/business-account/hooks/useOpenMyBusinessPage';
 import { Routes, toUserRoute } from '~/shared/config/routes';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
@@ -22,7 +22,6 @@ const DeepLinkShell = ({ currentTab, onTabChange, onRexPress, children }: Props)
   return (
     <View className="flex-1 bg-background">
       <Header
-        onProfilePress={() => onTabChange(TAB.profile)}
         onUserPress={(userId) => router.replace(toUserRoute(userId))}
         onRexPress={onRexPress}
         onReferralsPress={() => router.push(Routes.Referrals)}

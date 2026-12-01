@@ -3,7 +3,7 @@ import { View, TouchableOpacity, Image } from 'react-native';
 import { PlusCircle } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import NotificationBell from '~/widgets/NotificationBell';
-import AccountModeSwitcher from '~/features/business-account/ui/AccountModeSwitcher';
+import AccountMenu from '~/widgets/header/AccountMenu';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { cn } from '~/shared/lib/ui/styles';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
@@ -16,7 +16,6 @@ type Props = {
   profileName: string;
   avatarPath: string | null;
   onAddPress?: () => void;
-  onProfilePress: () => void;
   onUserPress?: (userId: string) => void;
   onRexPress?: (rexId: string, options?: RecommendationOpenOptions) => void;
   onRexRequestPress?: (requestId: string) => void;
@@ -30,7 +29,6 @@ const HeaderActions = ({
   profileName,
   avatarPath,
   onAddPress,
-  onProfilePress,
   onUserPress,
   onRexPress,
   onRexRequestPress,
@@ -68,13 +66,13 @@ const HeaderActions = ({
       onMyBusinessPagePress={onMyBusinessPagePress}
     />
 
-    <AccountModeSwitcher onProfilePress={onProfilePress}>
+    <AccountMenu>
       <SignedUserAvatar
         name={profileName}
         avatar={avatarPath}
         className={profileActive ? 'border-primary' : undefined}
       />
-    </AccountModeSwitcher>
+    </AccountMenu>
   </View>
 );
 

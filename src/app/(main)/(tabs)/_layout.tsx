@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import { Tabs, usePathname, useRouter } from 'expo-router';
 import { useOpenMyBusinessPage } from '~/features/business-account/hooks/useOpenMyBusinessPage';
-import { TAB, tabFromPathname } from '~/shared/config/mainTabs';
+import { tabFromPathname } from '~/shared/config/mainTabs';
 import { Routes, toUserRoute } from '~/shared/config/routes';
 import { openCreateRex, openRex } from '~/shared/lib/navigation/createRex';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
@@ -70,7 +70,6 @@ function MainTabsChrome() {
         topChrome={
           <>
             <Header
-              onProfilePress={() => changeTab(TAB.profile)}
               onAddPress={onAddPress}
               onUserPress={onUserPress}
               onRexPress={onRexPress}
