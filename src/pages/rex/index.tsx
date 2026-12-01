@@ -38,6 +38,7 @@ function RexPage() {
         sourceRexId: rec.id,
         brandName: placeDisplayTitle(rec.title),
         productName: rec.productName ?? null,
+        photoPath: rec.photoPaths?.[0] ?? rec.photoPath ?? null,
       });
     },
     [nav.router],

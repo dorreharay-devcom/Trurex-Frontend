@@ -75,6 +75,7 @@ function GemsPage({
           sourceRexId: row.id,
           brandName: row.brand_name,
           productName: row.product_name,
+          photoPath: row.photo_paths[0] ?? null,
         }),
       onOpenExploreRex: (row: ProductBrandRexRow) => onOpenRexId?.(row.id),
     }),
