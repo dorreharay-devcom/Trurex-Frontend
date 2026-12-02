@@ -13,6 +13,7 @@ export const Routes = {
   Login: '/login',
   Signup: '/signup',
   BusinessSignup: '/business-signup',
+  Onboarding: '/onboarding',
   ForgotPassword: '/forgot-password',
   ResetPassword: '/reset-password',
   Mfa: '/mfa',

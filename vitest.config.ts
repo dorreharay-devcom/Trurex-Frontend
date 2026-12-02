@@ -50,6 +50,8 @@ const pureInclude = [
   'src/features/business-account/lib/claimTarget.ts',
   'src/features/business-account/lib/profileFace.ts',
   'src/features/profile/lib/profileFace.ts',
+  'src/features/onboarding/lib/progress.ts',
+  'src/features/onboarding/lib/freshAccount.ts',
   'src/shared/lib/notification/refresh.ts',
   'src/shared/lib/query/invalidateBusinessAccount.ts',
 ];

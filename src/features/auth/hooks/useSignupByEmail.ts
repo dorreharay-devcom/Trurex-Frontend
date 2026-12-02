@@ -18,6 +18,7 @@ import { persistTermsAcceptance } from '~/features/auth/lib/terms';
 import type { OAuthProvider } from '~/features/auth/lib/oauth';
 import { useOAuthSignIn } from '~/features/auth/hooks/useOAuthSignIn';
 import { writeStoredBusinessSignupIntent } from '~/features/auth/lib/businessSignupIntentStorage';
+import { writeOnboardingPending } from '~/features/onboarding/lib/onboardingPendingStore';
 import {
   SIGNUP_ACCOUNT_TYPE,
   SIGNUP_ACCOUNT_TYPE_CONFIG,
@@ -88,6 +89,7 @@ export function useSignupByEmail() {
         setErrors({ email: EMAIL_ALREADY_USED_MESSAGE });
         return;
       }
+      await writeOnboardingPending(Boolean(result.session));
       router.replace(Routes.Login);
     } catch (error: unknown) {
       mapAuthError(error, setErrors);
@@ -99,6 +101,7 @@ export function useSignupByEmail() {
   function handleOAuthSignup(provider: OAuthProvider) {
     if (!invite.validate()) return;
     void persistTermsAcceptance();
+    void writeOnboardingPending(true);
     signInWithOAuth(provider, { businessSignup: isBusinessAccount });
   }
 
