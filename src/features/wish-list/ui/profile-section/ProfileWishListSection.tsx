@@ -29,7 +29,7 @@ function ProfileWishListSection({ profile, isOwnProfile, onOpenWishList }: Props
         onPress={onOpenWishList}
         activeOpacity={0.7}
         accessibilityRole="button"
-        accessibilityLabel="Wish List"
+        accessibilityLabel="Wishlist"
         className="flex-row items-center gap-3 rounded-xl border border-border bg-background px-4 py-3.5"
       >
         <Text className="text-2xl">🎁</Text>

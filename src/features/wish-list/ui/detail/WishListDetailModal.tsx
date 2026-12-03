@@ -17,7 +17,7 @@ import type { useTriedThis } from '~/features/wish-list/hooks/detail/useTriedThi
 import TriedThisConfirmDialog from '~/features/wish-list/ui/detail/TriedThisConfirmDialog';
 import WishListDetailTags from '~/features/wish-list/ui/detail/WishListDetailTags';
 
-const DELETE_WISH_LIST_ITEM_MESSAGE = "This removes it from your Wish List. This can't be undone.";
+const DELETE_WISH_LIST_ITEM_MESSAGE = "This removes it from your Wishlist. This can't be undone.";
 
 type Props = {
   visible: boolean;

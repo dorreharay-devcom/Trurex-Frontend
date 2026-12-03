@@ -34,7 +34,7 @@ const WishListWizardScreen = ({ onClose, prefill }: Props) => {
     if (!succeeded) return;
     toastSuccessAfterDismiss(
       handleClose,
-      flow.isEditMode ? 'Wish List item updated!' : 'Added to Wish List!',
+      flow.isEditMode ? 'Wishlist item updated!' : 'Added to Wishlist!',
     );
   };
 

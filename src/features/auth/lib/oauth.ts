@@ -37,7 +37,8 @@ export async function completeOAuthSessionFromUrl(url: string): Promise<void> {
   }
 
   const { params, errorCode } = QueryParams.getQueryParams(url);
-  if (errorCode) throw new Error(errorCode);
+  const callbackError = errorCode ?? params.error_description ?? params.error;
+  if (callbackError) throw new Error(callbackError);
 
   const accessToken = params.access_token;
   const refreshToken = params.refresh_token;

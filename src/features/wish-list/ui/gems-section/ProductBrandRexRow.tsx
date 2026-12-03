@@ -65,7 +65,7 @@ function ProductBrandRexRow({ item, onPress, onAddToWishList }: Props) {
         activeOpacity={0.7}
         className="shrink-0 rounded-lg border border-border px-2.5 py-1.5"
       >
-        <Text className="text-[11px] font-medium text-foreground">Add to Wish List</Text>
+        <Text className="text-[11px] font-medium text-foreground">Add to Wishlist</Text>
       </TouchableOpacity>
     </Pressable>
   );

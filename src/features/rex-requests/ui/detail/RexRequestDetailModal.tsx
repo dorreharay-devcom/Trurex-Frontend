@@ -126,7 +126,7 @@ function RexRequestDetailModal({
               ) : null}
               {responses.responses.length === 0 ? (
                 <Text className="py-2 text-center text-sm text-muted-foreground">
-                  No recommended Rex&apos;s yet.
+                  No recommended Rex yet.
                 </Text>
               ) : (
                 <View className="gap-2">

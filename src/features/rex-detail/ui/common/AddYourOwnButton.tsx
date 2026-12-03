@@ -4,7 +4,7 @@ import PrimaryActionButton from '~/shared/ui/primitives/PrimaryActionButton';
 
 function AddYourOwnButton({ onPress }: { onPress: () => void }) {
   return (
-    <PrimaryActionButton icon={Plus} label="Add your own rec for this place" onPress={onPress} />
+    <PrimaryActionButton icon={Plus} label="Add your own rex for this place" onPress={onPress} />
   );
 }
 

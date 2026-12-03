@@ -11,13 +11,13 @@ type Props = {
 
 function WishListEmpty({ isError, onRetry }: Props) {
   if (isError) {
-    return <QueryErrorState compact title="Couldn't load your Wish List" onRetry={onRetry} />;
+    return <QueryErrorState compact title="Couldn't load your Wishlist" onRetry={onRetry} />;
   }
 
   return (
     <View className="items-center py-10 gap-2">
       <Heart size={28} color={Theme.colors.muted} />
-      <Text className="text-sm text-muted-foreground">No wish list items yet</Text>
+      <Text className="text-sm text-muted-foreground">No wishlist items yet</Text>
     </View>
   );
 }

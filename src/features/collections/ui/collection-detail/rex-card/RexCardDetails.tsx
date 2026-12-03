@@ -18,7 +18,7 @@ function RexCardDetails({ item }: { item: CollectionRexEntry }) {
       {!!item.recommender_name && (
         <View className="mt-0.5 min-w-0 flex-row items-center gap-1">
           <Text className="shrink text-[10px] font-medium text-muted-foreground">
-            Rec'd by {item.recommender_name}
+            Recommended by {item.recommender_name}
           </Text>
         </View>
       )}

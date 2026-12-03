@@ -21,6 +21,6 @@ export async function pickSingleLibraryImage(
 ): Promise<PickedLibraryImage | null> {
   if (!(await ensureLibraryPermission(permissionMessage))) return null;
 
-  const assets = await pickLibraryImages(1);
-  return assets[0] ?? null;
+  const { images } = await pickLibraryImages(1);
+  return images[0] ?? null;
 }

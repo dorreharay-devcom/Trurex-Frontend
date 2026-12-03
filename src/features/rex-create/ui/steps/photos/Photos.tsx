@@ -25,7 +25,7 @@ function Photos({ photoPaths, onPhotoPathsChange }: Props) {
           </Text>
         </View>
 
-        <PhotoUploadGrid photos={photoPaths} onChange={onPhotoPathsChange} maxPhotos={5} />
+        <PhotoUploadGrid photos={photoPaths} onChange={onPhotoPathsChange} />
       </View>
     </ScrollView>
   );

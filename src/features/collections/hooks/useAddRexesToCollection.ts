@@ -63,7 +63,7 @@ export function useAddRexesToCollection({ open, collectionId, onClose }: Params)
         return;
       }
       showToastAfterClose(() =>
-        toastError('Failed to add rexes', unknownErrorMessage(e, 'Try again.')),
+        toastError('Failed to add rex', unknownErrorMessage(e, 'Try again.')),
       );
     }
   }, [selection, collectionId, onClose, addRex, queryClient, showToastAfterClose]);

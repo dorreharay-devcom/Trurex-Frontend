@@ -16,7 +16,7 @@ export type WishListSectionProps = {
   onOpenExploreRex: (row: ProductBrandRexRow) => void;
 };
 
-// Renders the user's own Wish List first, then the "inspired by others" discovery
+// Renders the user's own Wishlist first, then the "inspired by others" discovery
 // feed below it. This ordering is a deliberate product requirement.
 function WishListSection({
   ownList,

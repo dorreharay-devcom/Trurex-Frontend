@@ -45,7 +45,7 @@ export function clusterMapMarkers(
       id: `cluster:${key}`,
       latitude: lat / n,
       longitude: lng / n,
-      title: `${n} Rexes`,
+      title: `${n} Rex`,
       pinType: group[0]!.pinType,
       glyph: String(n > 99 ? '99+' : n),
       pinColor: group[0]!.pinColor,

@@ -30,7 +30,7 @@ function ExploreProductsSection({ explore, onAddToWishList, onOpenRex }: Props) 
         Explore Products & Brands inspired by others
       </Text>
       <Text className="text-xs text-muted-foreground mb-4">
-        See what other members are loving and add it to your own Wish List
+        See what other members are loving and add it to your own Wishlist
       </Text>
 
       <ClearableSearchInput

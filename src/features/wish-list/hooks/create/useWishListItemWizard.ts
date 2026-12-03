@@ -101,7 +101,7 @@ export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
       return true;
     } catch (e) {
       toastError(
-        isEditMode ? "Couldn't save changes" : "Couldn't add to Wish List",
+        isEditMode ? "Couldn't save changes" : "Couldn't add to Wishlist",
         unknownErrorMessage(e, 'Try again.'),
       );
       return false;
