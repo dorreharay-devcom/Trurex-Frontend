@@ -32,6 +32,7 @@ const pureInclude = [
   'src/features/rex-create/lib/steps.ts',
   'src/features/rex-create/lib/sharing.ts',
   'src/features/rex-create/lib/parseCreatedRexId.ts',
+  'src/features/rex-create/lib/photoGrid.ts',
   'src/features/rex-detail/lib/rexCommentTree.ts',
   'src/features/auth/config/signupAccountType.ts',
   'src/features/auth/lib/businessSignup.ts',
