@@ -14,6 +14,7 @@ import { mapDirectionsUrl } from '~/features/map/lib/directions';
 import { toastError } from '~/shared/lib/appToast';
 import { usePlaceSummary } from '~/features/business/hooks/usePlaceSummary';
 import { rexPlaceRef } from '~/features/business/lib/placeRef';
+import { rexHeroViewerPhotos } from '~/features/rex-detail/lib/photoViewer';
 
 function normalizeGalleryPath(raw: string): string | null {
   const trimmed = raw.trim();
@@ -97,6 +98,10 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
     [recommendation],
   );
   const hasCoverImage = Boolean(coverPath || coverHttp);
+  const viewerPhotos = useMemo(
+    () => rexHeroViewerPhotos({ galleryPaths, coverPath, coverHttp }),
+    [galleryPaths, coverPath, coverHttp],
+  );
   const showHeroLoading =
     Boolean(visible && recommendation) &&
     detailLoading &&
@@ -116,6 +121,7 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
     coverPath,
     coverHttp,
     hasCoverImage,
+    viewerPhotos,
     showHeroLoading,
     businessPage,
   };

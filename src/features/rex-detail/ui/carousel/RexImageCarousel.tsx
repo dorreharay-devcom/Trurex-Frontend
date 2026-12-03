@@ -8,6 +8,7 @@ import { useInfiniteHorizontalCarousel } from '~/features/rex-detail/hooks/useIn
 import { cn } from '~/shared/lib/ui/styles';
 import CarouselArrows from './common/CarouselArrows';
 import CarouselDots from './common/CarouselDots';
+import PhotoTapTarget from './common/PhotoTapTarget';
 
 const ASPECT = 16 / 9;
 const HERO_H_PAD = 40;
@@ -22,9 +23,15 @@ type Props = {
   paths: string[];
   className?: string;
   accessibilityLabelBase?: string;
+  onPhotoPress?: (index: number) => void;
 };
 
-function RexImageCarousel({ paths, className, accessibilityLabelBase = 'Photo' }: Props) {
+function RexImageCarousel({
+  paths,
+  className,
+  accessibilityLabelBase = 'Photo',
+  onPhotoPress,
+}: Props) {
   const { width: winW } = useWindowDimensions();
   const [measuredW, setMeasuredW] = useState(0);
   const itemWidth = useMemo(() => {
@@ -62,7 +69,10 @@ function RexImageCarousel({ paths, className, accessibilityLabelBase = 'Photo' }
 
   if (resolvedPaths.length === 1) {
     return (
-      <View
+      <PhotoTapTarget
+        index={0}
+        onPress={onPhotoPress}
+        accessibilityLabel={accessibilityLabelBase}
         className={cn('w-full overflow-hidden rounded-xl', className)}
         style={{ aspectRatio: ASPECT }}
       >
@@ -74,7 +84,7 @@ function RexImageCarousel({ paths, className, accessibilityLabelBase = 'Photo' }
           skeletonUntilLoaded
           accessibilityLabel={accessibilityLabelBase}
         />
-      </View>
+      </PhotoTapTarget>
     );
   }
 
@@ -106,18 +116,25 @@ function RexImageCarousel({ paths, className, accessibilityLabelBase = 'Photo' }
           scrollEventThrottle={16}
           onMomentumScrollEnd={onMomentumScrollEnd}
           renderItem={({ item, index }) => {
-            const photoNumber = (isInfinite ? listIndexToReal(index) : index) + 1;
+            const photoIndex = isInfinite ? listIndexToReal(index) : index;
+            const label = `${accessibilityLabelBase} ${photoIndex + 1} of ${count}`;
             return (
-              <View style={{ width: itemWidth, height: itemH }} className="overflow-hidden">
+              <PhotoTapTarget
+                index={photoIndex}
+                onPress={onPhotoPress}
+                accessibilityLabel={label}
+                style={{ width: itemWidth, height: itemH }}
+                className="overflow-hidden"
+              >
                 <SignedStorageImage
                   bucket={REX_IMAGES_BUCKET}
                   storagePath={item}
                   className="h-full w-full"
                   contentFit="cover"
                   skeletonUntilLoaded
-                  accessibilityLabel={`${accessibilityLabelBase} ${photoNumber} of ${count}`}
+                  accessibilityLabel={label}
                 />
-              </View>
+              </PhotoTapTarget>
             );
           }}
         />

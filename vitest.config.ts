@@ -34,6 +34,7 @@ const pureInclude = [
   'src/features/rex-create/lib/parseCreatedRexId.ts',
   'src/features/rex-create/lib/photoGrid.ts',
   'src/features/rex-detail/lib/rexCommentTree.ts',
+  'src/features/rex-detail/lib/photoViewer.ts',
   'src/features/auth/config/signupAccountType.ts',
   'src/features/auth/lib/businessSignup.ts',
   'src/features/business/lib/placeRef.ts',
