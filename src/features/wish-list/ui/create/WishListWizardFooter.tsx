@@ -28,7 +28,7 @@ const WishListWizardFooter = ({ isLastStep, isEditMode, disabled, submitting, on
           disabled={disabled && !isWeb}
           accessibilityRole="button"
           accessibilityLabel={
-            isLastStep ? (isEditMode ? 'Save changes' : 'Add to Wish List') : 'Continue'
+            isLastStep ? (isEditMode ? 'Save changes' : 'Add to Wishlist') : 'Continue'
           }
           accessibilityState={{ disabled }}
           className={cn(
@@ -49,7 +49,7 @@ const WishListWizardFooter = ({ isLastStep, isEditMode, disabled, submitting, on
                   disabled && !isWeb && 'text-accent-foreground',
                 )}
               >
-                {isLastStep ? (isEditMode ? 'Save Changes' : 'Add to Wish List') : 'Continue'}
+                {isLastStep ? (isEditMode ? 'Save Changes' : 'Add to Wishlist') : 'Continue'}
               </Text>
               {isLastStep ? (
                 <Image

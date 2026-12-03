@@ -38,7 +38,7 @@ function WishListOwnList({ state, onOpenItem, onTriedThis, onAddProduct }: Props
   return (
     <View className="mb-6">
       <View className="flex-row items-center justify-between mb-3">
-        <Text className="text-base font-display font-medium text-foreground">Wish list</Text>
+        <Text className="text-base font-display font-medium text-foreground">Wishlist</Text>
         <TouchableOpacity
           onPress={onAddProduct}
           activeOpacity={0.7}

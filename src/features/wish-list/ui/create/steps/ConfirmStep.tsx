@@ -19,10 +19,10 @@ function ConfirmStep({ flow }: Props) {
       <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
         <View className="items-center gap-2">
           <CreateStepTitle>
-            {flow.isEditMode ? 'Save your changes?' : 'Add this to your Wish List?'}
+            {flow.isEditMode ? 'Save your changes?' : 'Add this to your Wishlist?'}
           </CreateStepTitle>
           <Text className="text-center text-sm text-muted-foreground">
-            Here&apos;s a preview of your Wish List item.
+            Here&apos;s a preview of your Wishlist item.
           </Text>
         </View>
 

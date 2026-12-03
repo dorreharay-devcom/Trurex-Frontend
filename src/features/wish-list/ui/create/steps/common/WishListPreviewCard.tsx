@@ -27,7 +27,7 @@ function HeroMedia({ photoPath }: { photoPath: string | null }) {
         colors={PLACEHOLDER_COLORS}
         style={StyleSheet.absoluteFillObject}
         emojiSize={52}
-        accessibilityLabel="Wish list item placeholder"
+        accessibilityLabel="Wishlist item placeholder"
       />
     );
   }
@@ -70,7 +70,7 @@ function Hero({
 
       <View className="absolute left-4 top-4 flex-row items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1">
         <Sparkles size={12} color={Theme.colors.white} />
-        <Text className="text-[11px] font-semibold text-white">Wish List</Text>
+        <Text className="text-[11px] font-semibold text-white">Wishlist</Text>
       </View>
 
       <View className="absolute inset-x-0 bottom-0 gap-0.5 p-4">

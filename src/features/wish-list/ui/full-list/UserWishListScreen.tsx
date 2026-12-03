@@ -48,7 +48,7 @@ function UserWishListScreen({
           <ArrowLeft size={20} color={Theme.colors.foreground} />
         </TouchableOpacity>
         <Text className="text-lg font-bold text-foreground" numberOfLines={1}>
-          Wish List
+          Wishlist
         </Text>
       </View>
 

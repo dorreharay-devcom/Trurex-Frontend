@@ -38,7 +38,7 @@ function buildItems({
     items.push({
       key: 'wish-list',
       icon: Gift,
-      label: 'Add to my Wish List',
+      label: 'Add to my Wishlist',
       onPress: onAddToWishList,
     });
   }

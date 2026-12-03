@@ -37,7 +37,7 @@ const WishListWizardHeader = ({
           </Pressable>
         </View>
         <Text className="min-w-0 flex-1 text-center text-lg font-display font-semibold text-foreground">
-          {isEditMode ? 'Edit Wish List Item' : 'Add to Wish List'}
+          {isEditMode ? 'Edit Wishlist Item' : 'Add to Wishlist'}
         </Text>
         <View className="w-[72px] items-end justify-center">
           {!isFirstStep ? (

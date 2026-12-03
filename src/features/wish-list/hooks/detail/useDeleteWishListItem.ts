@@ -26,7 +26,7 @@ export function useDeleteWishListItem({ itemId, visible, onDeleted }: Args) {
     mutationFn,
     onSuccess: () => {
       setConfirmOpen(false);
-      toastSuccess('Removed from Wish List');
+      toastSuccess('Removed from Wishlist');
       void queryClient.invalidateQueries({ queryKey: WISH_LIST_QUERY_KEYS.mine });
       void queryClient.invalidateQueries({ queryKey: WISH_LIST_QUERY_KEYS.profilePreviewBase });
       onDeleted();
