@@ -62,7 +62,7 @@ function RexRequestDetailTabs({ active, onChange, responseCount, commentCount }:
   return (
     <View className="flex-row gap-6 border-b border-border">
       <TabItem
-        label="Recommended Rex's"
+        label="Recommended Rex"
         count={responseCount}
         active={active === 'responses'}
         onPress={() => onChange('responses')}

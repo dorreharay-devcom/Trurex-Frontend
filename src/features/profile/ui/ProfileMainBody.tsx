@@ -37,13 +37,13 @@ const NEAR_END_PX = 320;
 const GRID_PAD = 16;
 
 function emptyLabel(activeTab: ProfileTab): string {
-  if (activeTab === PROFILE_TAB.recs) return 'No rexes yet';
+  if (activeTab === PROFILE_TAB.recs) return 'No rex yet';
   if (activeTab === PROFILE_TAB.collections) return 'No collections yet';
   return 'No rex requests yet';
 }
 
 function errorTitle(activeTab: ProfileTab): string {
-  if (activeTab === PROFILE_TAB.recs) return "Couldn't load rexes";
+  if (activeTab === PROFILE_TAB.recs) return "Couldn't load rex";
   if (activeTab === PROFILE_TAB.collections) return "Couldn't load collections";
   return "Couldn't load requests";
 }

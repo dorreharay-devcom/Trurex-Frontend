@@ -14,7 +14,7 @@ const FROZEN_TOAST_MARK = '__rexAccountFrozenMutationToastShown';
 
 const READ_ONLY_TITLE = 'Account restricted';
 const READ_ONLY_MESSAGE =
-  'Your account is frozen. You can browse and share links, but you cannot post Rexes, comment, edit your profile, or change collections and circles until the restriction is lifted.';
+  'Your account is frozen. You can browse and share links, but you cannot post Rex, comment, edit your profile, or change collections and circles until the restriction is lifted.';
 
 type SessionTerminationHandler = () => Promise<void> | void;
 

@@ -1,5 +1,5 @@
 export function rexCountLabel(count: number): string {
-  return `${count} rex${count !== 1 ? 'es' : ''}`;
+  return `${count} rex`;
 }
 
 export function itemCountLabel(count: number): string {

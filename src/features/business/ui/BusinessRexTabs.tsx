@@ -11,7 +11,7 @@ type Props = {
 
 function BusinessRexTabs({ networkOnly, onChange, networkCount, totalCount }: Props) {
   const tabs = [
-    { networkOnly: false, label: `All Rex's · ${totalCount}` },
+    { networkOnly: false, label: `All Rex · ${totalCount}` },
     { networkOnly: true, label: `Network · ${networkCount}` },
   ];
 
