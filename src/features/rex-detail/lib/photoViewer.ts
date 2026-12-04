@@ -66,6 +66,10 @@ export function isOutsidePhoto(
   );
 }
 
+export function viewerPhotosFromPaths(paths: readonly string[]): ViewerPhoto[] {
+  return paths.map((storagePath) => ({ storagePath }));
+}
+
 export function rexHeroViewerPhotos({
   galleryPaths,
   coverPath,
@@ -75,7 +79,7 @@ export function rexHeroViewerPhotos({
   coverPath: string | null;
   coverHttp: string | null;
 }): ViewerPhoto[] {
-  if (galleryPaths.length > 0) return galleryPaths.map((storagePath) => ({ storagePath }));
+  if (galleryPaths.length > 0) return viewerPhotosFromPaths(galleryPaths);
   if (coverPath || coverHttp) return [{ storagePath: coverPath, remoteUri: coverHttp }];
   return [];
 }

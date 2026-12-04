@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal, StatusBar, StyleSheet } from 'react-native';
 import { GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
+import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { OVERLAY_MODAL_PLATFORM_PROPS } from '~/shared/config/overlaySheet';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { Theme } from '~/shared/theme/Theme';
@@ -18,10 +19,17 @@ type Props = {
   photos: readonly ViewerPhoto[];
   initialIndex: number;
   accessibilityLabelBase: string;
+  bucket?: string;
   onClose: () => void;
 };
 
-function RexPhotoViewer({ photos, initialIndex, accessibilityLabelBase, onClose }: Props) {
+function RexPhotoViewer({
+  photos,
+  initialIndex,
+  accessibilityLabelBase,
+  bucket = REX_IMAGES_BUCKET,
+  onClose,
+}: Props) {
   const count = photos.length;
   const viewer = usePhotoViewer({ count, initialIndex, onClose });
   usePhotoViewerKeyboard(viewer.goBy);
@@ -58,6 +66,7 @@ function RexPhotoViewer({ photos, initialIndex, accessibilityLabelBase, onClose 
               {photos.map((photo, i) => (
                 <ViewerPage
                   key={i}
+                  bucket={bucket}
                   photo={photo}
                   width={viewer.width}
                   height={viewer.height}

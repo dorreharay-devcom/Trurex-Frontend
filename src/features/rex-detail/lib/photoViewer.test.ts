@@ -6,6 +6,7 @@ import {
   resistOverscroll,
   rexHeroViewerPhotos,
   swipeTargetIndex,
+  viewerPhotosFromPaths,
 } from './photoViewer';
 
 const SCREEN = { width: 400, height: 800 };
@@ -88,6 +89,19 @@ describe('isOutsidePhoto', () => {
     expect(isOutsidePhoto({ x: 0, y: 0 }, SCREEN, Number.NaN)).toBe(false);
     expect(isOutsidePhoto({ x: 0, y: 0 }, SCREEN, 0)).toBe(false);
     expect(isOutsidePhoto({ x: 0, y: 0 }, { width: 0, height: 0 }, 2)).toBe(false);
+  });
+});
+
+describe('viewerPhotosFromPaths', () => {
+  it('maps each storage path to a viewer photo in order', () => {
+    expect(viewerPhotosFromPaths(['a.jpg', 'b.jpg'])).toEqual([
+      { storagePath: 'a.jpg' },
+      { storagePath: 'b.jpg' },
+    ]);
+  });
+
+  it('is empty without paths', () => {
+    expect(viewerPhotosFromPaths([])).toEqual([]);
   });
 });
 
