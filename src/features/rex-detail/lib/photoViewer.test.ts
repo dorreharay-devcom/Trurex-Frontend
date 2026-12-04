@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
+  clampOffset,
   clampPhotoIndex,
   containedPhotoFrame,
+  doubleTapZoom,
   isOutsidePhoto,
+  isZoomedScale,
+  pinchOffset,
+  resistZoom,
+  settledPinchZoom,
+  zoomPanBounds,
   resistOverscroll,
   rexHeroViewerPhotos,
   swipeTargetIndex,
@@ -104,6 +111,112 @@ describe('isOutsidePhoto', () => {
     expect(isOutsidePhoto({ x: 0, y: 0 }, SCREEN, Number.NaN)).toBe(false);
     expect(isOutsidePhoto({ x: 0, y: 0 }, SCREEN, 0)).toBe(false);
     expect(isOutsidePhoto({ x: 0, y: 0 }, { width: 0, height: 0 }, 2)).toBe(false);
+  });
+});
+
+describe('isZoomedScale', () => {
+  it('ignores scales that round back to the fitted size', () => {
+    expect(isZoomedScale(1)).toBe(false);
+    expect(isZoomedScale(1.005)).toBe(false);
+  });
+
+  it('detects a zoomed photo', () => {
+    expect(isZoomedScale(1.5)).toBe(true);
+  });
+});
+
+describe('resistZoom', () => {
+  it('passes scales inside the zoom range through', () => {
+    expect(resistZoom(2)).toBe(2);
+  });
+
+  it('damps pinching past either limit', () => {
+    expect(resistZoom(0.5)).toBeCloseTo(0.85);
+    expect(resistZoom(6)).toBeCloseTo(4.6);
+  });
+});
+
+describe('clampOffset', () => {
+  it('keeps the offset within the bound in both directions', () => {
+    expect(clampOffset(50, 30)).toBe(30);
+    expect(clampOffset(-50, 30)).toBe(-30);
+    expect(clampOffset(10, 30)).toBe(10);
+  });
+});
+
+describe('zoomPanBounds', () => {
+  it('lets a zoomed landscape photo pan sideways only', () => {
+    expect(zoomPanBounds(SCREEN, 2, 2)).toEqual({ x: 200, y: 0 });
+  });
+
+  it('uses the whole area before the photo size is known', () => {
+    expect(zoomPanBounds(SCREEN, undefined, 2)).toEqual({ x: 200, y: 400 });
+  });
+
+  it('does not pan at the fitted size', () => {
+    expect(zoomPanBounds(SCREEN, 0.5, 1)).toEqual({ x: 0, y: 0 });
+  });
+});
+
+describe('pinchOffset', () => {
+  it('keeps the pinched point under the fingers', () => {
+    expect(
+      pinchOffset({ focal: 100, startFocal: 100, startOffset: 0, startScale: 1, scale: 2 }),
+    ).toBe(-100);
+  });
+
+  it('follows the fingers when they move while pinching', () => {
+    expect(
+      pinchOffset({ focal: 150, startFocal: 100, startOffset: 0, startScale: 1, scale: 2 }),
+    ).toBe(-50);
+  });
+});
+
+describe('settledPinchZoom', () => {
+  it('springs back to the fitted photo after pinching in', () => {
+    expect(settledPinchZoom({ scale: 0.8, x: 10, y: 5 }, SCREEN, 2)).toEqual({
+      scale: 1,
+      x: 0,
+      y: 0,
+    });
+  });
+
+  it('settles at the maximum zoom and keeps the same centre', () => {
+    expect(settledPinchZoom({ scale: 5, x: 100, y: 0 }, SCREEN, 2)).toEqual({
+      scale: 4,
+      x: 80,
+      y: 0,
+    });
+  });
+
+  it('pulls the photo back inside its edges', () => {
+    expect(settledPinchZoom({ scale: 2, x: 500, y: 300 }, SCREEN, 2)).toEqual({
+      scale: 2,
+      x: 200,
+      y: 0,
+    });
+  });
+});
+
+describe('doubleTapZoom', () => {
+  it('zooms in on the tapped point', () => {
+    expect(doubleTapZoom(1, { x: 100, y: 50 }, SCREEN, undefined)).toEqual({
+      scale: 2.5,
+      x: -150,
+      y: -75,
+    });
+  });
+
+  it('keeps the zoomed photo inside its edges', () => {
+    expect(doubleTapZoom(1, { x: 200, y: -100 }, SCREEN, 2)).toEqual({
+      scale: 2.5,
+      x: -300,
+      y: 0,
+    });
+  });
+
+  it('zooms back out when already zoomed', () => {
+    expect(doubleTapZoom(2, { x: 100, y: 50 }, SCREEN, 2)).toEqual({ scale: 1, x: 0, y: 0 });
   });
 });
 

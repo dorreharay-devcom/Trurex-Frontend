@@ -3,7 +3,6 @@ import { useWindowDimensions, type AccessibilityActionEvent } from 'react-native
 import { Gesture } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
-  Easing,
   Extrapolation,
   interpolate,
   runOnJS,
@@ -11,6 +10,8 @@ import {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import { VIEWER_SETTLE_TIMING } from '~/features/rex-detail/config/photoViewerMotion';
+import { isWeb } from '~/shared/lib/ui/platform';
 import {
   clampPhotoIndex,
   isOutsidePhoto,
@@ -19,6 +20,7 @@ import {
   viewerPhotoArea,
 } from '~/features/rex-detail/lib/photoViewer';
 import type { PhotoStep } from '~/features/rex-detail/types/photoViewer';
+import { usePhotoZoom } from './usePhotoZoom';
 
 const PAN_ACTIVATION_PX = 12;
 const DISMISS_DISTANCE = 120;
@@ -26,7 +28,7 @@ const DISMISS_VELOCITY = 900;
 const CHROME_FADE_DISTANCE = 80;
 const BACKDROP_FADE_DISTANCE = 320;
 const BACKDROP_MIN_OPACITY = 0.3;
-const SETTLE_TIMING = { duration: 260, easing: Easing.out(Easing.cubic) };
+const ZOOM_ENABLED = !isWeb;
 
 type Params = {
   count: number;
@@ -44,14 +46,21 @@ export function usePhotoViewer({ count, initialIndex, onClose }: Params) {
   const swipeStart = useSharedValue(index);
   const dragY = useSharedValue(0);
   const maxIndex = count - 1;
+  const { isZoomed, pinch, pan, doubleTap, zoomStyle, resetZoom } = usePhotoZoom({
+    width,
+    photoTop: photoArea.top,
+    photoHeight: photoArea.height,
+    aspectRatio: aspectRatios[index],
+  });
 
   const goTo = useCallback(
     (target: number) => {
       const next = clampPhotoIndex(target, count);
-      progress.value = withTiming(next, SETTLE_TIMING);
+      resetZoom();
+      progress.value = withTiming(next, VIEWER_SETTLE_TIMING);
       setIndex(next);
     },
-    [count, progress],
+    [count, progress, resetZoom],
   );
 
   const goBy = useCallback((step: PhotoStep) => goTo(index + step), [goTo, index]);
@@ -84,6 +93,8 @@ export function usePhotoViewer({ count, initialIndex, onClose }: Params) {
   );
 
   const swipe = Gesture.Pan()
+    .enabled(!isZoomed)
+    .maxPointers(1)
     .activeOffsetX([-PAN_ACTIVATION_PX, PAN_ACTIVATION_PX])
     .failOffsetY([-PAN_ACTIVATION_PX, PAN_ACTIVATION_PX])
     .onStart(() => {
@@ -97,6 +108,8 @@ export function usePhotoViewer({ count, initialIndex, onClose }: Params) {
     });
 
   const dismiss = Gesture.Pan()
+    .enabled(!isZoomed)
+    .maxPointers(1)
     .activeOffsetY(PAN_ACTIVATION_PX)
     .failOffsetX([-PAN_ACTIVATION_PX, PAN_ACTIVATION_PX])
     .onUpdate((e) => {
@@ -107,10 +120,11 @@ export function usePhotoViewer({ count, initialIndex, onClose }: Params) {
         runOnJS(onClose)();
         return;
       }
-      dragY.value = withTiming(0, SETTLE_TIMING);
+      dragY.value = withTiming(0, VIEWER_SETTLE_TIMING);
     });
 
   const tap = Gesture.Tap()
+    .enabled(!isZoomed)
     .maxDistance(PAN_ACTIVATION_PX)
     .onEnd((e, success) => {
       if (success) runOnJS(closeOnOutsideTap)(e.x, e.y);
@@ -139,7 +153,10 @@ export function usePhotoViewer({ count, initialIndex, onClose }: Params) {
     height,
     photoTop: photoArea.top,
     photoHeight: photoArea.height,
-    gesture: Gesture.Race(swipe, dismiss, tap),
+    gesture: ZOOM_ENABLED
+      ? Gesture.Race(pinch, pan, swipe, dismiss, Gesture.Exclusive(doubleTap, tap))
+      : Gesture.Race(swipe, dismiss, tap),
+    zoomStyle,
     trackStyle,
     backdropStyle,
     chromeStyle,

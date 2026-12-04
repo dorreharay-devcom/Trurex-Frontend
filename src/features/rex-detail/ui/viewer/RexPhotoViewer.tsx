@@ -71,6 +71,7 @@ function RexPhotoViewer({
                   width={viewer.width}
                   top={viewer.photoTop}
                   height={viewer.photoHeight}
+                  zoomStyle={i === viewer.index ? viewer.zoomStyle : undefined}
                   accessibilityLabel={`${accessibilityLabelBase} ${i + 1} of ${count}`}
                   onAspectRatio={(ratio) => viewer.recordAspectRatio(i, ratio)}
                 />
