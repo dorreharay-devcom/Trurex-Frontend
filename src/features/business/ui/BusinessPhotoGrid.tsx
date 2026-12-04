@@ -5,6 +5,7 @@ import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { gridCoverImageTransform } from '~/shared/lib/media/imageTransform';
 import { useIsNarrowWeb } from '~/shared/hooks/useIsNarrowWeb';
+import { fillsHeaderPhotoGrid, headerPhotoGridRows } from '~/features/business/lib/placePhotos';
 import { viewerPhotosFromPaths } from '~/features/rex-detail/lib/photoViewer';
 import RexImageCarousel from '~/features/rex-detail/ui/carousel/RexImageCarousel';
 import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
@@ -51,7 +52,7 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
     );
   }
 
-  if (isNarrowWeb) {
+  if (isNarrowWeb || !fillsHeaderPhotoGrid(photoPaths.length)) {
     return (
       <RexImageCarousel
         paths={photoPaths}
@@ -64,24 +65,27 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
   const transform = gridCoverImageTransform(200);
 
   return (
-    <View className="flex-row flex-wrap gap-1 overflow-hidden rounded-xl">
-      {photoPaths.map((path, index) => (
-        <PhotoTapTarget
-          key={path}
-          index={index}
-          onPress={onPhotoPress}
-          accessibilityLabel={`${name} ${index + 1} of ${photoPaths.length}`}
-          className="aspect-square"
-          style={{ width: '49.5%' }}
-        >
-          <SignedStorageImage
-            bucket={REX_IMAGES_BUCKET}
-            storagePath={path}
-            className="h-full w-full"
-            contentFit="cover"
-            imageTransform={transform}
-          />
-        </PhotoTapTarget>
+    <View className="gap-1 overflow-hidden rounded-xl">
+      {headerPhotoGridRows(photoPaths).map((row, rowIndex) => (
+        <View key={rowIndex} className="flex-row gap-1">
+          {row.map(({ path, index }) => (
+            <PhotoTapTarget
+              key={path}
+              index={index}
+              onPress={onPhotoPress}
+              accessibilityLabel={`${name} ${index + 1} of ${photoPaths.length}`}
+              className="aspect-square flex-1"
+            >
+              <SignedStorageImage
+                bucket={REX_IMAGES_BUCKET}
+                storagePath={path}
+                className="h-full w-full"
+                contentFit="cover"
+                imageTransform={transform}
+              />
+            </PhotoTapTarget>
+          ))}
+        </View>
       ))}
     </View>
   );

@@ -38,6 +38,7 @@ const pureInclude = [
   'src/features/auth/config/signupAccountType.ts',
   'src/features/auth/lib/businessSignup.ts',
   'src/features/business/lib/placeRef.ts',
+  'src/features/business/lib/placePhotos.ts',
   'src/features/business-account/config/accountKind.ts',
   'src/features/business-account/config/accountMode.ts',
   'src/features/business-account/config/businessProfileView.ts',
