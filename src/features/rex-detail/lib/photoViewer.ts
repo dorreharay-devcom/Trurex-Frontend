@@ -1,7 +1,13 @@
+import {
+  VIEWER_BAR_HEIGHT,
+  VIEWER_BAR_TOP_GAP,
+  VIEWER_PHOTO_TOP_GAP,
+} from '~/features/rex-detail/config/photoViewer';
 import type { ViewerPhoto } from '~/features/rex-detail/types/photoViewer';
 
 type Size = { width: number; height: number };
 type Point = { x: number; y: number };
+type VerticalInsets = { top: number; bottom: number };
 
 const SWIPE_DISTANCE_RATIO = 0.25;
 const SWIPE_VELOCITY = 500;
@@ -48,6 +54,11 @@ export function containedPhotoFrame(container: Size, aspectRatio: number) {
     width,
     height,
   };
+}
+
+export function viewerPhotoArea(screen: Size, insets: VerticalInsets) {
+  const top = insets.top + VIEWER_BAR_TOP_GAP + VIEWER_BAR_HEIGHT + VIEWER_PHOTO_TOP_GAP;
+  return { top, height: Math.max(0, screen.height - top - insets.bottom) };
 }
 
 export function isOutsidePhoto(

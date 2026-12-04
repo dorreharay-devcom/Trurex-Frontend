@@ -6,6 +6,7 @@ import {
   resistOverscroll,
   rexHeroViewerPhotos,
   swipeTargetIndex,
+  viewerPhotoArea,
   viewerPhotosFromPaths,
 } from './photoViewer';
 
@@ -70,6 +71,20 @@ describe('containedPhotoFrame', () => {
 
   it('pillarboxes a tall photo left and right', () => {
     expect(containedPhotoFrame(SCREEN, 0.25)).toEqual({ x: 100, y: 0, width: 200, height: 800 });
+  });
+});
+
+describe('viewerPhotoArea', () => {
+  it('starts the photo below the top bar and ends it above the bottom inset', () => {
+    expect(viewerPhotoArea(SCREEN, { top: 47, bottom: 34 })).toEqual({ top: 103, height: 663 });
+  });
+
+  it('keeps clear of the top bar without safe-area insets', () => {
+    expect(viewerPhotoArea(SCREEN, { top: 0, bottom: 0 })).toEqual({ top: 56, height: 744 });
+  });
+
+  it('never returns a negative height', () => {
+    expect(viewerPhotoArea({ width: 400, height: 40 }, { top: 47, bottom: 34 }).height).toBe(0);
   });
 });
 
