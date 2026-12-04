@@ -3,7 +3,7 @@ import {
   VIEWER_BAR_TOP_GAP,
   VIEWER_PHOTO_TOP_GAP,
 } from '~/features/rex-detail/config/photoViewer';
-import type { ViewerPhoto } from '~/features/rex-detail/types/photoViewer';
+import type { ViewerPhoto, ZoomState } from '~/features/rex-detail/types/photoViewer';
 
 type Size = { width: number; height: number };
 type Point = { x: number; y: number };
@@ -12,6 +12,10 @@ type VerticalInsets = { top: number; bottom: number };
 const SWIPE_DISTANCE_RATIO = 0.25;
 const SWIPE_VELOCITY = 500;
 const EDGE_RESISTANCE = 0.25;
+const MAX_ZOOM = 4;
+const DOUBLE_TAP_ZOOM = 2.5;
+const ZOOM_RESISTANCE = 0.3;
+const ZOOMED_THRESHOLD = 1.01;
 
 export function clampPhotoIndex(index: number, count: number): number {
   return Math.min(Math.max(index, 0), Math.max(count - 1, 0));
@@ -44,7 +48,13 @@ export function resistOverscroll(position: number, maxIndex: number): number {
   return position;
 }
 
+function hasKnownAspectRatio(aspectRatio: number | undefined): aspectRatio is number {
+  'worklet';
+  return aspectRatio != null && Number.isFinite(aspectRatio) && aspectRatio > 0;
+}
+
 export function containedPhotoFrame(container: Size, aspectRatio: number) {
+  'worklet';
   const fitsWidth = aspectRatio >= container.width / container.height;
   const width = fitsWidth ? container.width : container.height * aspectRatio;
   const height = fitsWidth ? container.width / aspectRatio : container.height;
@@ -66,7 +76,7 @@ export function isOutsidePhoto(
   container: Size,
   aspectRatio: number | undefined,
 ): boolean {
-  if (aspectRatio == null || !Number.isFinite(aspectRatio) || aspectRatio <= 0) return false;
+  if (!hasKnownAspectRatio(aspectRatio)) return false;
   if (container.width <= 0 || container.height <= 0) return false;
   const frame = containedPhotoFrame(container, aspectRatio);
   return (
@@ -75,6 +85,82 @@ export function isOutsidePhoto(
     point.y < frame.y ||
     point.y > frame.y + frame.height
   );
+}
+
+export function isZoomedScale(scale: number): boolean {
+  'worklet';
+  return scale > ZOOMED_THRESHOLD;
+}
+
+export function resistZoom(scale: number): number {
+  'worklet';
+  if (scale < 1) return 1 - (1 - scale) * ZOOM_RESISTANCE;
+  if (scale > MAX_ZOOM) return MAX_ZOOM + (scale - MAX_ZOOM) * ZOOM_RESISTANCE;
+  return scale;
+}
+
+export function clampOffset(offset: number, bound: number): number {
+  'worklet';
+  return Math.min(Math.max(offset, -bound), bound);
+}
+
+export function zoomPanBounds(area: Size, aspectRatio: number | undefined, scale: number) {
+  'worklet';
+  const content = hasKnownAspectRatio(aspectRatio) ? containedPhotoFrame(area, aspectRatio) : area;
+  return {
+    x: Math.max(0, (content.width * scale - area.width) / 2),
+    y: Math.max(0, (content.height * scale - area.height) / 2),
+  };
+}
+
+export function pinchOffset({
+  focal,
+  startFocal,
+  startOffset,
+  startScale,
+  scale,
+}: {
+  focal: number;
+  startFocal: number;
+  startOffset: number;
+  startScale: number;
+  scale: number;
+}): number {
+  'worklet';
+  return focal - (scale * (startFocal - startOffset)) / startScale;
+}
+
+export function settledPinchZoom(
+  zoom: ZoomState,
+  area: Size,
+  aspectRatio: number | undefined,
+): ZoomState {
+  'worklet';
+  const scale = Math.min(Math.max(zoom.scale, 1), MAX_ZOOM);
+  if (!isZoomedScale(scale)) return { scale: 1, x: 0, y: 0 };
+  const bounds = zoomPanBounds(area, aspectRatio, scale);
+  const ratio = scale / zoom.scale;
+  return {
+    scale,
+    x: clampOffset(zoom.x * ratio, bounds.x),
+    y: clampOffset(zoom.y * ratio, bounds.y),
+  };
+}
+
+export function doubleTapZoom(
+  currentScale: number,
+  focal: Point,
+  area: Size,
+  aspectRatio: number | undefined,
+): ZoomState {
+  'worklet';
+  if (isZoomedScale(currentScale)) return { scale: 1, x: 0, y: 0 };
+  const bounds = zoomPanBounds(area, aspectRatio, DOUBLE_TAP_ZOOM);
+  return {
+    scale: DOUBLE_TAP_ZOOM,
+    x: clampOffset(focal.x * (1 - DOUBLE_TAP_ZOOM), bounds.x),
+    y: clampOffset(focal.y * (1 - DOUBLE_TAP_ZOOM), bounds.y),
+  };
 }
 
 export function viewerPhotosFromPaths(paths: readonly string[]): ViewerPhoto[] {
