@@ -10,7 +10,7 @@ type Props = {
 
 function TagPillPicker({ selected, onToggle }: Props) {
   return (
-    <View className="space-y-3">
+    <View className="gap-3">
       <Text className="text-xs font-semibold uppercase tracking-wider text-foreground">
         Set the mood
       </Text>
