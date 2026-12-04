@@ -1,18 +1,26 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { gridCoverImageTransform } from '~/shared/lib/media/imageTransform';
 import { useIsNarrowWeb } from '~/shared/hooks/useIsNarrowWeb';
+import { viewerPhotosFromPaths } from '~/features/rex-detail/lib/photoViewer';
 import RexImageCarousel from '~/features/rex-detail/ui/carousel/RexImageCarousel';
+import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
+import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
 
 type Props = {
   photoPaths: string[];
+  name: string;
   categoryIcon?: string | null;
 };
 
-function BusinessPhotoGrid({ photoPaths, categoryIcon }: Props) {
+type PhotoGridMediaProps = Props & {
+  onPhotoPress: (index: number) => void;
+};
+
+function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoGridMediaProps) {
   const isNarrowWeb = useIsNarrowWeb();
 
   if (photoPaths.length === 0) {
@@ -27,27 +35,45 @@ function BusinessPhotoGrid({ photoPaths, categoryIcon }: Props) {
 
   if (photoPaths.length === 1) {
     return (
-      <View className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted">
+      <PhotoTapTarget
+        index={0}
+        onPress={onPhotoPress}
+        accessibilityLabel={name}
+        className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted"
+      >
         <SignedStorageImage
           bucket={REX_IMAGES_BUCKET}
           storagePath={photoPaths[0]}
           className="h-full w-full"
           contentFit="cover"
         />
-      </View>
+      </PhotoTapTarget>
     );
   }
 
   if (isNarrowWeb) {
-    return <RexImageCarousel paths={photoPaths} />;
+    return (
+      <RexImageCarousel
+        paths={photoPaths}
+        accessibilityLabelBase={name}
+        onPhotoPress={onPhotoPress}
+      />
+    );
   }
 
   const transform = gridCoverImageTransform(200);
 
   return (
     <View className="flex-row flex-wrap gap-1 overflow-hidden rounded-xl">
-      {photoPaths.map((path) => (
-        <View key={path} className="aspect-square" style={{ width: '49.5%' }}>
+      {photoPaths.map((path, index) => (
+        <PhotoTapTarget
+          key={path}
+          index={index}
+          onPress={onPhotoPress}
+          accessibilityLabel={`${name} ${index + 1} of ${photoPaths.length}`}
+          className="aspect-square"
+          style={{ width: '49.5%' }}
+        >
           <SignedStorageImage
             bucket={REX_IMAGES_BUCKET}
             storagePath={path}
@@ -55,9 +81,33 @@ function BusinessPhotoGrid({ photoPaths, categoryIcon }: Props) {
             contentFit="cover"
             imageTransform={transform}
           />
-        </View>
+        </PhotoTapTarget>
       ))}
     </View>
+  );
+}
+
+function BusinessPhotoGrid({ photoPaths, name, categoryIcon }: Props) {
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const viewerPhotos = useMemo(() => viewerPhotosFromPaths(photoPaths), [photoPaths]);
+
+  return (
+    <>
+      <PhotoGridMedia
+        photoPaths={photoPaths}
+        name={name}
+        categoryIcon={categoryIcon}
+        onPhotoPress={setViewerIndex}
+      />
+      {viewerIndex == null ? null : (
+        <RexPhotoViewer
+          photos={viewerPhotos}
+          initialIndex={viewerIndex}
+          accessibilityLabelBase={name}
+          onClose={() => setViewerIndex(null)}
+        />
+      )}
+    </>
   );
 }
 

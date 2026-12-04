@@ -5,16 +5,12 @@ import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPrese
 import { Button } from '~/shared/ui/primitives/Button';
 import DetailHeader from '~/features/rex-detail/ui/common/DetailHeader';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
-import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
-import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
-import { REX_IMAGES_BUCKET } from '~/shared/config/app';
-import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
-import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBridge';
 import type { WishListItemRow } from '~/features/wish-list/api/types';
 import type { useDeleteWishListItem } from '~/features/wish-list/hooks/detail/useDeleteWishListItem';
 import type { useTriedThis } from '~/features/wish-list/hooks/detail/useTriedThis';
 import TriedThisConfirmDialog from '~/features/wish-list/ui/detail/TriedThisConfirmDialog';
+import WishListDetailHero from '~/features/wish-list/ui/detail/WishListDetailHero';
 import WishListDetailTags from '~/features/wish-list/ui/detail/WishListDetailTags';
 
 const DELETE_WISH_LIST_ITEM_MESSAGE = "This removes it from your Wishlist. This can't be undone.";
@@ -45,7 +41,6 @@ function WishListDetailModal({
   triedThis,
 }: Props) {
   const { height: windowHeight } = useWindowDimensions();
-  const categoryIcon = useCategoryIcon(PRODUCT_BRAND_CATEGORY_CODE);
   const { sheetTranslateY, handleClose } = useOverlaySheetPresentation({
     visible,
     windowHeight,
@@ -75,25 +70,7 @@ function WishListDetailModal({
             contentContainerClassName="items-center pb-8"
           >
             <View className={`${CREATE_REC_STEP_INNER} gap-5`}>
-              {item.photo_path ? (
-                <View className="aspect-[16/9] w-full overflow-hidden rounded-xl">
-                  <SignedStorageImage
-                    bucket={REX_IMAGES_BUCKET}
-                    storagePath={item.photo_path}
-                    className="h-full w-full"
-                    contentFit="cover"
-                    skeletonUntilLoaded
-                    accessibilityLabel={item.brand_name}
-                  />
-                </View>
-              ) : (
-                <RexPhotoPlaceholder
-                  categoryIcon={categoryIcon}
-                  className="aspect-[16/9] w-full rounded-xl"
-                  emojiSize={54}
-                  accessibilityLabel={item.brand_name}
-                />
-              )}
+              <WishListDetailHero photoPath={item.photo_path} name={item.brand_name} />
 
               <View>
                 <Text className="font-display text-2xl font-bold text-foreground">
