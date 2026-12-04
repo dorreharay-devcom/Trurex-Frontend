@@ -4,8 +4,7 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
-
-const BAR_TOP_GAP = 8;
+import { VIEWER_BAR_HEIGHT, VIEWER_BAR_TOP_GAP } from '~/features/rex-detail/config/photoViewer';
 
 type Props = {
   position: number;
@@ -18,11 +17,14 @@ function ViewerTopBar({ position, count, style, onClose }: Props) {
   const insets = useSafeAreaInsets();
 
   return (
-    <Animated.View pointerEvents="box-none" style={[styles.bar, style]}>
+    <Animated.View
+      pointerEvents="box-none"
+      style={[styles.bar, { paddingTop: insets.top + VIEWER_BAR_TOP_GAP }, style]}
+    >
       <View
         pointerEvents="box-none"
         className="flex-row items-center justify-between px-4"
-        style={{ paddingTop: insets.top + BAR_TOP_GAP }}
+        style={{ height: VIEWER_BAR_HEIGHT }}
       >
         <View className="h-10 w-10" />
         <Text

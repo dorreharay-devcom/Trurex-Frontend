@@ -7,14 +7,23 @@ type Props = {
   bucket: string;
   photo: ViewerPhoto;
   width: number;
+  top: number;
   height: number;
   accessibilityLabel: string;
   onAspectRatio: (ratio: number) => void;
 };
 
-function ViewerPage({ bucket, photo, width, height, accessibilityLabel, onAspectRatio }: Props) {
+function ViewerPage({
+  bucket,
+  photo,
+  width,
+  top,
+  height,
+  accessibilityLabel,
+  onAspectRatio,
+}: Props) {
   return (
-    <View style={{ width, height }}>
+    <View style={{ width, height, marginTop: top }}>
       <SignedStorageImage
         bucket={bucket}
         storagePath={photo.storagePath}

@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useWindowDimensions, type AccessibilityActionEvent } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Easing,
   Extrapolation,
@@ -15,6 +16,7 @@ import {
   isOutsidePhoto,
   resistOverscroll,
   swipeTargetIndex,
+  viewerPhotoArea,
 } from '~/features/rex-detail/lib/photoViewer';
 import type { PhotoStep } from '~/features/rex-detail/types/photoViewer';
 
@@ -34,6 +36,8 @@ type Params = {
 
 export function usePhotoViewer({ count, initialIndex, onClose }: Params) {
   const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const photoArea = viewerPhotoArea({ width, height }, insets);
   const [index, setIndex] = useState(() => clampPhotoIndex(initialIndex, count));
   const [aspectRatios, setAspectRatios] = useState<Record<number, number>>({});
   const progress = useSharedValue(index);
@@ -61,9 +65,11 @@ export function usePhotoViewer({ count, initialIndex, onClose }: Params) {
 
   const closeOnOutsideTap = useCallback(
     (x: number, y: number) => {
-      if (isOutsidePhoto({ x, y }, { width, height }, aspectRatios[index])) onClose();
+      const point = { x, y: y - photoArea.top };
+      const area = { width, height: photoArea.height };
+      if (isOutsidePhoto(point, area, aspectRatios[index])) onClose();
     },
-    [aspectRatios, index, width, height, onClose],
+    [aspectRatios, index, width, photoArea.top, photoArea.height, onClose],
   );
 
   const recordAspectRatio = useCallback((photoIndex: number, ratio: number) => {
@@ -131,6 +137,8 @@ export function usePhotoViewer({ count, initialIndex, onClose }: Params) {
     index,
     width,
     height,
+    photoTop: photoArea.top,
+    photoHeight: photoArea.height,
     gesture: Gesture.Race(swipe, dismiss, tap),
     trackStyle,
     backdropStyle,
