@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, {
   Easing,
   runOnJS,
@@ -49,6 +50,7 @@ const BottomSheet = ({
   children,
 }: Props) => {
   const { height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   const [visible, setVisible] = useState(false);
   const wasOpen = useRef(false);
   const translateY = useSharedValue(height);
@@ -122,15 +124,18 @@ const BottomSheet = ({
         <Pressable style={StyleSheet.absoluteFill} onPress={requestClose} />
       </Animated.View>
 
-      <View style={styles.outer} pointerEvents="box-none">
+      <View
+        style={[styles.outer, isWeb ? null : { paddingTop: insets.top }]}
+        pointerEvents="box-none"
+      >
         <KeyboardAvoidingView
           behavior={KEYBOARD_BEHAVIOR_NATIVE_PADDING}
           pointerEvents="box-none"
-          style={styles.full}
+          style={[styles.full, styles.shrink]}
         >
-          <Animated.View style={[styles.full, sheetAnimStyle]}>
+          <Animated.View style={[styles.full, styles.shrink, sheetAnimStyle]}>
             <View
-              style={sheetStyle}
+              style={[styles.shrink, sheetStyle]}
               className={cn(
                 'w-full bg-card',
                 isWeb
@@ -188,6 +193,7 @@ const styles = StyleSheet.create({
     paddingVertical: isWeb ? 24 : 0,
   },
   full: { width: '100%', maxWidth: WEB_MAX_WIDTH, alignSelf: 'center' },
+  shrink: { flexShrink: isWeb ? 0 : 1 },
   embeddedRoot: { ...StyleSheet.absoluteFillObject, zIndex: 2000, elevation: 2000 },
 });
 
