@@ -11,6 +11,7 @@ import { toastError, toastSuccess } from '~/shared/lib/appToast';
 import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
 import { isOfflineMutationBlocked, withOnlineMutation } from '~/shared/lib/network/assertOnline';
 import { invalidateBusinessAccount } from '~/shared/lib/query/invalidateBusinessAccount';
+import { PLACE_SUMMARY_QUERY_KEY_ROOT } from '~/shared/config/queryKeys';
 
 type Params = {
   initial: BusinessProfile;
@@ -28,8 +29,9 @@ export function useEditBusinessProfileForm({ initial, onClose }: Params) {
       const input = toUpdateBusinessProfileInput(changes);
       if (input) await BusinessAccountApi.updateProfile(input);
     }),
-    onSuccess: () => {
+    onSuccess: async () => {
       invalidateBusinessAccount(queryClient);
+      await queryClient.invalidateQueries({ queryKey: PLACE_SUMMARY_QUERY_KEY_ROOT });
       toastSuccess('Business profile updated');
       onClose();
     },
