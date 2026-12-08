@@ -53,9 +53,7 @@ function DiscoverCollectionCard({ collection, onPress }: Props) {
       <View className="flex-1 justify-between p-4">
         <View className="flex-row items-start justify-between gap-2">
           <View className="rounded-full bg-black/40 px-2.5 py-1">
-            <Text className="text-[11px] font-semibold uppercase tracking-[1.5px] text-white">
-              Collection · {collection.rex_count} rex
-            </Text>
+            <Text className="text-[11px] font-semibold text-white">{collection.rex_count} rex</Text>
           </View>
           {collection.is_saved ? (
             <View className="rounded-full bg-white/90 px-2.5 py-1">
@@ -64,24 +62,21 @@ function DiscoverCollectionCard({ collection, onPress }: Props) {
           ) : null}
         </View>
 
-        <View className="flex-row items-end gap-3">
-          <View className="min-w-0 flex-1">
-            <Text
-              className="text-[11px] font-semibold uppercase tracking-[1.5px] text-white/75"
-              numberOfLines={1}
-            >
-              Curated by {owner}
-            </Text>
-            <Text className="mt-1 font-display text-2xl leading-tight text-white" numberOfLines={2}>
-              {collection.display_name}
+        <View>
+          <Text className="text-lg font-bold leading-tight text-white" numberOfLines={2}>
+            {collection.display_name}
+          </Text>
+          <View className="mt-1.5 flex-row items-center gap-1.5">
+            <SignedUserAvatar
+              name={owner}
+              avatar={collection.owner_avatar_url}
+              className="h-5 w-5"
+              sizePt={20}
+            />
+            <Text className="min-w-0 flex-1 text-xs text-white/85" numberOfLines={1}>
+              {owner}
             </Text>
           </View>
-          <SignedUserAvatar
-            name={owner}
-            avatar={collection.owner_avatar_url}
-            className="h-9 w-9 border-2 border-white"
-            sizePt={36}
-          />
         </View>
       </View>
     </TouchableOpacity>
