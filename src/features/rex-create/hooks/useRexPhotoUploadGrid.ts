@@ -1,10 +1,19 @@
 import { useCallback, useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
-import { pickLibraryImages } from '~/shared/lib/media/photos/imagePickerLaunch';
+import {
+  pickLibraryImages,
+  type PickedLibraryImage,
+} from '~/shared/lib/media/photos/imagePickerLaunch';
 import { uploadLocalPickerImage } from '~/shared/lib/media/photos/storageUpload';
-import { toastError } from '~/shared/lib/appToast';
+import { toastError, toastInfo } from '~/shared/lib/appToast';
 import { assertOnlineForMutation } from '~/shared/lib/network/assertOnline';
+import {
+  movePhoto,
+  photoLimitMessage,
+  replacePhoto,
+  type PhotoMoveOffset,
+} from '~/features/rex-create/lib/photoGrid';
 
 export type UseRexPhotoUploadGridParams = {
   bucket: string;
@@ -22,50 +31,96 @@ export function useRexPhotoUploadGrid({
   onChange,
 }: UseRexPhotoUploadGridParams) {
   const [uploading, setUploading] = useState(0);
+  const [replacingPath, setReplacingPath] = useState<string | null>(null);
+  const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const busy = uploading > 0 || replacingPath != null;
+  const selectedIndex = selectedPath == null ? -1 : photos.indexOf(selectedPath);
 
   const clearError = useCallback(() => setError(null), []);
 
-  const pickAndUpload = useCallback(async () => {
-    if (!userId) return;
-    if (!assertOnlineForMutation('Uploading photos')) return;
+  const pickImages = useCallback(async (limit: number) => {
+    if (!assertOnlineForMutation('Uploading photos')) return null;
     setError(null);
-
-    const remaining = maxPhotos - photos.length;
-    if (remaining <= 0) return;
 
     if (Platform.OS !== 'web') {
       const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!perm.granted) {
         toastError('Photos', 'Please allow photo library access to add images.');
-        return;
+        return null;
       }
     }
 
-    const assets = await pickLibraryImages(remaining);
+    return pickLibraryImages(limit);
+  }, []);
 
-    if (!assets.length) return;
-    setUploading(assets.length);
-    const newPaths: string[] = [];
-
-    for (const asset of assets) {
+  const uploadImage = useCallback(
+    async (asset: PickedLibraryImage, uploaderId: string) => {
       try {
         const name = asset.fileName ?? `photo-${Date.now()}.jpg`;
-        const path = await uploadLocalPickerImage(bucket, userId, asset.uri, name, asset.mimeType);
-        newPaths.push(path);
+        return await uploadLocalPickerImage(bucket, uploaderId, asset.uri, name, asset.mimeType);
       } catch (e) {
         const err = e as Error;
         setError(err.message || 'Upload failed');
+        return null;
       } finally {
         asset.dispose?.();
-        setUploading((n) => Math.max(0, n - 1));
       }
+    },
+    [bucket],
+  );
+
+  const pickAndUpload = useCallback(async () => {
+    const remaining = maxPhotos - photos.length;
+    if (!userId || remaining <= 0) return;
+
+    const selection = await pickImages(remaining);
+    if (!selection?.images.length) return;
+    if (selection.exceededLimit) {
+      toastInfo('Photo limit reached', photoLimitMessage(maxPhotos));
+    }
+
+    setUploading(selection.images.length);
+    const newPaths: string[] = [];
+
+    for (const asset of selection.images) {
+      const path = await uploadImage(asset, userId);
+      if (path) newPaths.push(path);
+      setUploading((n) => Math.max(0, n - 1));
     }
 
     if (newPaths.length > 0) {
       onChange([...photos, ...newPaths]);
     }
-  }, [userId, maxPhotos, photos, onChange, bucket]);
+  }, [userId, maxPhotos, photos, onChange, pickImages, uploadImage]);
+
+  const replaceSelected = useCallback(async () => {
+    if (!userId || selectedPath == null || selectedIndex < 0) return;
+
+    const selection = await pickImages(1);
+    const asset = selection?.images[0];
+    if (!asset) return;
+
+    setReplacingPath(selectedPath);
+    const path = await uploadImage(asset, userId);
+    setReplacingPath(null);
+    if (!path) return;
+
+    onChange(replacePhoto(photos, selectedIndex, path));
+    setSelectedPath(path);
+  }, [userId, selectedPath, selectedIndex, photos, onChange, pickImages, uploadImage]);
+
+  const moveSelected = useCallback(
+    (offset: PhotoMoveOffset) => {
+      onChange(movePhoto(photos, selectedIndex, offset));
+    },
+    [photos, selectedIndex, onChange],
+  );
+
+  const toggleSelected = useCallback((path: string) => {
+    setSelectedPath((current) => (current === path ? null : path));
+  }, []);
 
   const removeAt = useCallback(
     (index: number) => {
@@ -74,14 +129,20 @@ export function useRexPhotoUploadGrid({
     [photos, onChange],
   );
 
-  const canAdd = photos.length < maxPhotos && uploading === 0;
+  const canAdd = photos.length < maxPhotos && !busy;
 
   return {
     pickAndUpload,
     uploading,
+    replacingPath,
+    busy,
     error,
     clearError,
     removeAt,
     canAdd,
+    selectedIndex,
+    toggleSelected,
+    moveSelected,
+    replaceSelected,
   };
 }

@@ -18,6 +18,8 @@ type Props = {
   onEditProfile?: () => void;
   onOpenCollection?: (collectionId: string) => void;
   onOpenRexRequest?: (requestId: string) => void;
+  onOpenReferrals?: () => void;
+  onOpenWishList?: (userId: string) => void;
 };
 
 const ProfileView = ({
@@ -30,6 +32,8 @@ const ProfileView = ({
   onEditProfile,
   onOpenCollection,
   onOpenRexRequest,
+  onOpenReferrals,
+  onOpenWishList,
 }: Props) => {
   const { width: windowWidth } = useWindowDimensions();
   const flow = useProfileScreen({
@@ -41,6 +45,8 @@ const ProfileView = ({
     onEditProfile,
     onOpenCollection,
     onOpenRexRequest,
+    onOpenReferrals,
+    onOpenWishList,
   });
   const { social } = flow;
 

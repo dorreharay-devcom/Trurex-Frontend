@@ -1,12 +1,19 @@
-import { useCallback, useState } from 'react';
-import { keepKnownCircleIds, PUBLIC_CIRCLE_KEY } from '~/features/rex-create/lib/sharing';
-import { REX_VISIBILITY } from '~/features/rex-create/lib/sharing';
+import { useCallback, useMemo, useState } from 'react';
+import { useMyCircles } from '~/features/circles/hooks/data/useMyCircles';
+import { broaderNetworkCircleId } from '~/features/circles/lib/display';
+import {
+  circleSelectionFromEditRow,
+  keepKnownCircleIds,
+  PUBLIC_CIRCLE_KEY,
+  REX_VISIBILITY,
+} from '~/features/rex-create/lib/sharing';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
 
 export function useShareCircles() {
+  const { data: myCircles } = useMyCircles(true);
+  const publicCircleId = useMemo(() => broaderNetworkCircleId(myCircles ?? []), [myCircles]);
   const [selectedCircleIds, setSelectedCircleIds] = useState<Set<string>>(() => new Set());
-  const [publicCircleId, setPublicCircleId] = useState<string | null>(null);
   const [privateRex, setPrivateRexState] = useState(false);
 
   const toggleCircleId = useCallback(
@@ -31,32 +38,36 @@ export function useShareCircles() {
     if (selected) setSelectedCircleIds(new Set());
   }, []);
 
-  const ensureDefaultCircleSelectionFromApiOrder = useCallback((rows: CircleDisplayRow[]) => {
-    if (!rows.length) return;
-    const outerId = rows[rows.length - 1]!.id;
-    const knownIds = new Set(rows.map((r) => r.id));
-    setPublicCircleId(outerId);
-    setSelectedCircleIds((prev) => {
-      const kept = keepKnownCircleIds(prev, knownIds);
-      if (kept.has(PUBLIC_CIRCLE_KEY)) {
-        const next = new Set(kept);
-        next.delete(PUBLIC_CIRCLE_KEY);
-        next.add(outerId);
-        return next;
-      }
-      if (kept.size === 0) return new Set([outerId]);
-      return kept;
-    });
-  }, []);
+  const ensureDefaultCircleSelectionFromApiOrder = useCallback(
+    (rows: CircleDisplayRow[]) => {
+      if (!rows.length) return;
+      const defaultId = publicCircleId ?? rows[rows.length - 1]!.id;
+      const knownIds = new Set(rows.map((r) => r.id));
+      setSelectedCircleIds((prev) => {
+        const kept = keepKnownCircleIds(prev, knownIds);
+        if (kept.has(PUBLIC_CIRCLE_KEY)) {
+          const next = new Set(kept);
+          next.delete(PUBLIC_CIRCLE_KEY);
+          next.add(defaultId);
+          return next;
+        }
+        if (kept.size === 0) return new Set([defaultId]);
+        return kept;
+      });
+    },
+    [publicCircleId],
+  );
 
-  const prefillFromEditRow = useCallback((row: RexForEditRow) => {
-    setSelectedCircleIds(new Set(row.visibility === REX_VISIBILITY.circles ? row.circle_ids : []));
-    setPrivateRexState(row.visibility === REX_VISIBILITY.private);
-  }, []);
+  const prefillFromEditRow = useCallback(
+    (row: RexForEditRow) => {
+      setSelectedCircleIds(circleSelectionFromEditRow(row, publicCircleId));
+      setPrivateRexState(row.visibility === REX_VISIBILITY.private);
+    },
+    [publicCircleId],
+  );
 
   const reset = useCallback(() => {
     setSelectedCircleIds(new Set());
-    setPublicCircleId(null);
     setPrivateRexState(false);
   }, []);
 

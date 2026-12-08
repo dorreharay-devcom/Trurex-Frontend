@@ -9,6 +9,7 @@ export type RecommendationAuthor = {
   name: string;
   handle: string;
   avatar: string;
+  verified: boolean;
 };
 
 export type Recommendation = {
@@ -23,6 +24,8 @@ export type Recommendation = {
   categoryId: string;
   category: string;
   categoryIcon?: string | null;
+  subcategoryCode?: string | null;
+  productName?: string | null;
   authorId?: string;
   authorRelationshipStatus?: RelationshipStatus | null;
   location?: string;

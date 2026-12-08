@@ -3,6 +3,7 @@ import { View, TouchableOpacity, Image } from 'react-native';
 import { PlusCircle } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import NotificationBell from '~/widgets/NotificationBell';
+import AccountMenu from '~/widgets/header/AccountMenu';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { cn } from '~/shared/lib/ui/styles';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
@@ -15,10 +16,11 @@ type Props = {
   profileName: string;
   avatarPath: string | null;
   onAddPress?: () => void;
-  onProfilePress: () => void;
   onUserPress?: (userId: string) => void;
   onRexPress?: (rexId: string, options?: RecommendationOpenOptions) => void;
   onRexRequestPress?: (requestId: string) => void;
+  onReferralsPress?: () => void;
+  onMyBusinessPagePress?: () => void;
 };
 
 const HeaderActions = ({
@@ -27,10 +29,11 @@ const HeaderActions = ({
   profileName,
   avatarPath,
   onAddPress,
-  onProfilePress,
   onUserPress,
   onRexPress,
   onRexRequestPress,
+  onReferralsPress,
+  onMyBusinessPagePress,
 }: Props) => (
   <View
     className={cn(
@@ -59,20 +62,17 @@ const HeaderActions = ({
       onUserPress={onUserPress}
       onRexPress={onRexPress}
       onRexRequestPress={onRexRequestPress}
+      onReferralsPress={onReferralsPress}
+      onMyBusinessPagePress={onMyBusinessPagePress}
     />
 
-    <TouchableOpacity
-      onPress={onProfilePress}
-      accessibilityRole="button"
-      accessibilityLabel="Profile"
-      className="items-center justify-center"
-    >
+    <AccountMenu>
       <SignedUserAvatar
         name={profileName}
         avatar={avatarPath}
         className={profileActive ? 'border-primary' : undefined}
       />
-    </TouchableOpacity>
+    </AccountMenu>
   </View>
 );
 

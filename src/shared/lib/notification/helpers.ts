@@ -11,17 +11,20 @@ const REX_TYPES = new Set<string>([
   NOTIFICATION_TYPE.thank,
   NOTIFICATION_TYPE.first_thank,
   NOTIFICATION_TYPE.milestone_thank,
+  NOTIFICATION_TYPE.comment_mention,
 ]);
 
 const REX_REQUEST_TYPES = new Set<string>([
   NOTIFICATION_TYPE.rex_request,
   NOTIFICATION_TYPE.rex_request_response,
+  NOTIFICATION_TYPE.comment_mention,
 ]);
 
 const COMMENT_TYPES = new Set<string>([
   NOTIFICATION_TYPE.comment,
   NOTIFICATION_TYPE.comment_reply,
   NOTIFICATION_TYPE.reply,
+  NOTIFICATION_TYPE.comment_mention,
 ]);
 
 const FOLLOWABLE_TYPES = new Set<string>([
@@ -37,13 +40,21 @@ const PROFILE_TYPES = new Set<string>([
   NOTIFICATION_TYPE.trusted,
 ]);
 
+export const REFERRAL_TYPES = new Set<string>([
+  NOTIFICATION_TYPE.referral_signup,
+  NOTIFICATION_TYPE.referral_activation,
+]);
+
 const DEFAULT_VERB = 'interacted with your Rex';
+
+const BUSINESS_CLAIM_APPROVED_TITLE = 'Your business has been verified';
 
 const VERB_BY_TYPE: Record<string, string> = {
   [NOTIFICATION_TYPE.reaction]: 'hearted your Rex',
   [NOTIFICATION_TYPE.comment]: 'commented on your Rex',
   [NOTIFICATION_TYPE.comment_reply]: 'replied to your comment',
   [NOTIFICATION_TYPE.reply]: 'replied to your comment',
+  [NOTIFICATION_TYPE.comment_mention]: 'tagged you in a comment',
   [NOTIFICATION_TYPE.save]: 'saved your Rex',
   [NOTIFICATION_TYPE.follow]: 'started following you',
   [NOTIFICATION_TYPE.following]: 'started following you',
@@ -58,6 +69,8 @@ const VERB_BY_TYPE: Record<string, string> = {
   [NOTIFICATION_TYPE.milestone_thank]: 'thanked your Rex',
   [NOTIFICATION_TYPE.rex_request]: 'posted a Rex Request to your circle',
   [NOTIFICATION_TYPE.rex_request_response]: 'responded to your Rex Request',
+  [NOTIFICATION_TYPE.referral_signup]: 'joined TruRex using your referral code',
+  [NOTIFICATION_TYPE.referral_activation]: 'posted their first Rex',
 };
 
 export type NotificationRexLink = {
@@ -68,7 +81,9 @@ export type NotificationRexLink = {
 export type NotificationOpenTarget =
   | ({ kind: 'rex' } & NotificationRexLink)
   | { kind: 'user'; userId: string }
-  | { kind: 'rexRequest'; requestId: string };
+  | { kind: 'rexRequest'; requestId: string }
+  | { kind: 'referrals' }
+  | { kind: 'myBusinessPage' };
 
 function trimOrEmpty(value: string | null | undefined): string {
   return value?.trim() ?? '';
@@ -108,6 +123,10 @@ export function notificationOpenTarget(n: AppNotification): NotificationOpenTarg
   const rex = notificationRexDeepLink(n);
   if (rex) return { kind: 'rex', ...rex };
 
+  if (REFERRAL_TYPES.has(n.type)) return { kind: 'referrals' };
+
+  if (n.type === NOTIFICATION_TYPE.business_claim_approved) return { kind: 'myBusinessPage' };
+
   const userId = trimOrEmpty(n.actor_id);
   if (PROFILE_TYPES.has(n.type) && userId) return { kind: 'user', userId };
 
@@ -137,6 +156,7 @@ export function notificationActorLabel(n: AppNotification): string {
 
 export function notificationDescription(n: AppNotification): string {
   if (n.title) return n.title;
+  if (n.type === NOTIFICATION_TYPE.business_claim_approved) return BUSINESS_CLAIM_APPROVED_TITLE;
 
   const actor = notificationActorLabel(n);
   if (n.type === NOTIFICATION_TYPE.trusted) return `${actor} is now Trusted`;

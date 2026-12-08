@@ -1,12 +1,10 @@
 import { useCallback, useState } from 'react';
 import { Alert } from 'react-native';
-import { useRouter } from 'expo-router';
 import { signInWithOAuthProvider, type OAuthProvider } from '~/features/auth/lib/oauth';
-import { TAB } from '~/shared/config/mainTabs';
-import { openMainTab } from '~/shared/lib/mainTab';
-import { navigateAfterAuthenticatedSession } from '~/features/auth/lib/mfa';
+import { writeStoredBusinessSignupIntent } from '~/features/auth/lib/businessSignupIntentStorage';
 import { useAuth } from '~/features/auth/providers/AuthProvider';
-import { Routes } from '~/shared/config/routes';
+import { useEnterApp } from '~/features/auth/hooks/useEnterApp';
+import type { OAuthSignInOptions } from '~/features/auth/types/oauth';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
 import { AuthApi } from '~/shared/api/authApi';
@@ -16,49 +14,50 @@ const providerLabel: Record<OAuthProvider, string> = {
   apple: 'Apple',
 };
 
+const DEFAULT_OAUTH_SIGN_IN_OPTIONS: OAuthSignInOptions = { businessSignup: false };
+
+function alertSignInFailed(provider: OAuthProvider, error: unknown) {
+  Alert.alert(
+    `${providerLabel[provider]} sign-in failed`,
+    unknownErrorMessage(error, 'Something went wrong. Please try again.'),
+  );
+}
+
 export function useOAuthSignIn() {
-  const router = useRouter();
-  const { setMfaPending, setMfaChecking } = useAuth();
+  const { setMfaChecking } = useAuth();
+  const { enterApp, resetAuthGate } = useEnterApp();
   const [oauthPending, setOauthPending] = useState(false);
 
   const signInWithOAuth = useCallback(
-    async (provider: OAuthProvider) => {
-      setOauthPending(true);
-      let signedIn = false;
-      try {
-        setMfaChecking(true);
-        await signInWithOAuthProvider(provider);
-        if (!isWeb) {
+    async (
+      provider: OAuthProvider,
+      options: OAuthSignInOptions = DEFAULT_OAUTH_SIGN_IN_OPTIONS,
+    ) => {
+      const signIn = async (): Promise<boolean> => {
+        try {
+          setMfaChecking(true);
+          await writeStoredBusinessSignupIntent(options.businessSignup);
+          await signInWithOAuthProvider(provider);
+          if (isWeb) return false;
           const session = await AuthApi.getSession();
-          if (session) {
-            signedIn = true;
-            await navigateAfterAuthenticatedSession({
-              setMfaPending,
-              setMfaChecking,
-              onRequireMfa: () => router.replace(Routes.Mfa),
-              onReady: () => openMainTab(router, TAB.discover),
-            });
-          } else {
-            await setMfaPending(false);
-            setMfaChecking(false);
-          }
+          if (!session) await resetAuthGate();
+          return Boolean(session);
+        } catch (error: unknown) {
+          await resetAuthGate();
+          alertSignInFailed(provider, error);
+          return false;
         }
-      } catch (error: unknown) {
-        await setMfaPending(false);
-        setMfaChecking(false);
-        if (signedIn) {
-          await AuthApi.signOut().catch(() => {});
-        }
-        const label = providerLabel[provider];
-        Alert.alert(
-          `${label} sign-in failed`,
-          unknownErrorMessage(error, 'Something went wrong. Please try again.'),
-        );
+      };
+
+      setOauthPending(true);
+      try {
+        const signedIn = await signIn();
+        if (signedIn) await enterApp().catch((error) => alertSignInFailed(provider, error));
       } finally {
         setOauthPending(false);
       }
     },
-    [router, setMfaChecking, setMfaPending],
+    [enterApp, resetAuthGate, setMfaChecking],
   );
 
   return { signInWithOAuth, oauthPending };

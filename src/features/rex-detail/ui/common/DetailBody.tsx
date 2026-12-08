@@ -15,6 +15,7 @@ import { isIos, isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import AddYourOwnButton from './AddYourOwnButton';
 import DetailAuthorCard from './DetailAuthorCard';
+import DetailBrandProduct from './DetailBrandProduct';
 import DetailHero from './DetailHero';
 import DetailQuote from './DetailQuote';
 import DetailRatings from './DetailRatings';
@@ -35,6 +36,7 @@ type Props = {
   scrollToCommentId?: string;
   onUserPress?: (userId: string) => void;
   onReportComment: (commentId: string) => void;
+  onOpenBusinessPage?: (rexId: string) => void;
 };
 
 function DetailBody({
@@ -51,6 +53,7 @@ function DetailBody({
   scrollToCommentId,
   onUserPress,
   onReportComment,
+  onOpenBusinessPage,
 }: Props) {
   const authorName = authorDisplayName(recommendation.user);
   return (
@@ -71,16 +74,22 @@ function DetailBody({
           detail={detail}
           isSaved={save.isSaved}
           onSavePress={save.openSave}
+          onOpenBusinessPage={onOpenBusinessPage}
         />
         <DetailAuthorCard
           name={authorName}
           avatar={recommendation.user?.avatar ?? ''}
           authorId={effectiveAuthorId}
           authorTierIcon={detail.rexDetail?.author_tier_icon}
+          verified={detail.rexDetail?.author_verified}
           onPress={onAuthorPress}
           rexId={recommendation.id}
           isThanked={detail.rexDetail?.is_thanked ?? false}
           showThankButton={!isOwner}
+        />
+        <DetailBrandProduct
+          brandName={detail.rexDetail?.brand_name}
+          productName={detail.rexDetail?.product_name}
         />
         <DetailQuote text={recommendation.description} />
         <DetailRatings ratings={detail.detailRatings} />

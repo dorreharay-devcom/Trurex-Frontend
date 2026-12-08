@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useAuth } from '~/features/auth/providers';
+import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useMyCollections } from '~/features/collections/hooks/data/useCollectionQueries';
 import {
   isProfileTab,
@@ -11,6 +12,7 @@ import { useMyRexes } from '~/features/profile/hooks/data/useMyRexes';
 import { useMyRexRequests } from '~/features/rex-requests/hooks/useMyRexRequests';
 import { useProfileData } from '~/features/profile/hooks/data/useProfileData';
 import { useProfileAvatarUpload } from '~/features/profile/hooks/useProfileAvatarUpload';
+import { useProfileBusinessView } from '~/features/profile/hooks/useProfileBusinessView';
 import { useProfileSocial } from '~/features/profile/hooks/useProfileSocial';
 import { firstRouteParam } from '~/shared/lib/navigation/routeIds';
 import type { Recommendation } from '~/shared/types/recommendation';
@@ -24,6 +26,8 @@ type Params = {
   onEditProfile?: () => void;
   onOpenCollection?: (collectionId: string) => void;
   onOpenRexRequest?: (requestId: string) => void;
+  onOpenReferrals?: () => void;
+  onOpenWishList?: (userId: string) => void;
 };
 
 export function useProfileScreen({
@@ -35,10 +39,13 @@ export function useProfileScreen({
   onEditProfile,
   onOpenCollection,
   onOpenRexRequest,
+  onOpenReferrals,
+  onOpenWishList,
 }: Params) {
   const router = useRouter();
   const rawParams = useLocalSearchParams<{ tab?: string | string[] }>();
   const { user: authUser, signOut } = useAuth();
+  const { activeProfileId } = useAccountMode();
 
   const activeTab = useMemo(
     () => parseProfileTabParam(firstRouteParam(rawParams.tab)),
@@ -56,12 +63,14 @@ export function useProfileScreen({
   const profileData = useProfileData({
     propUserId,
     propHandle,
-    authUserId: authUser?.id,
+    viewerId: activeProfileId,
   });
 
-  const rexes = useMyRexes(profileData.profileContentUserId);
-  const collections = useMyCollections(profileData.profileContentUserId);
-  const rexRequests = useMyRexRequests(profileData.profileContentUserId, profileData.isOwnProfile);
+  const business = useProfileBusinessView(profileData.isOwnProfile);
+  const contentUserId = profileData.profileContentUserId;
+  const rexes = useMyRexes(contentUserId);
+  const collections = useMyCollections(contentUserId);
+  const rexRequests = useMyRexRequests(contentUserId, profileData.isOwnProfile);
   const {
     fetchNextPage: fetchNextRexesPage,
     data: rexesData,
@@ -98,7 +107,7 @@ export function useProfileScreen({
     onAvatarUpdated,
   });
   const social = useProfileSocial({
-    viewerId: authUser?.id,
+    viewerId: activeProfileId,
     targetUserId: profileData.followTargetId,
     onRefresh: fetchProfile,
     onBlocked: onBack,
@@ -120,6 +129,15 @@ export function useProfileScreen({
     onEditProfile?.();
   }, [onEditProfile]);
 
+  const openReferrals = useCallback(() => {
+    onOpenReferrals?.();
+  }, [onOpenReferrals]);
+
+  const openWishList = useCallback(() => {
+    if (!profileData.profileContentUserId) return;
+    onOpenWishList?.(profileData.profileContentUserId);
+  }, [onOpenWishList, profileData.profileContentUserId]);
+
   const openCollection = useCallback(
     (collectionId: string) => {
       onOpenCollection?.(collectionId);
@@ -136,6 +154,8 @@ export function useProfileScreen({
 
   return {
     openEdit,
+    openReferrals,
+    openWishList,
     profile: profileData.profile,
     loading: profileData.loading,
     notFound: profileData.notFound,
@@ -181,5 +201,6 @@ export function useProfileScreen({
       retryRexRequests: () => void refetchRexRequests(),
     },
     social,
+    business,
   };
 }

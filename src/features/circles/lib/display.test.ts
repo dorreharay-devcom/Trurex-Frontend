@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  broaderNetworkCircleId,
   circleIconKind,
   defaultCircleSubtitle,
   isUserCreatedCircle,
@@ -60,12 +61,24 @@ describe('circle display', () => {
     expect(ordered).toContain('orphan');
     expect(ordered.at(-1)).toBe('b');
     expect(isUserCreatedCircle(row({ system_kind: null }))).toBe(true);
-    expect(defaultCircleSubtitle(row({ system_kind: null }))).toBe('Private circle');
+    expect(defaultCircleSubtitle(row({ system_kind: null }))).toBe('Your custom circle');
     expect(defaultCircleSubtitle(row({ description: 'Desc' }))).toBe('Desc');
 
     const display = mapApiCirclesToDisplayRows(sortCirclesForRingStack(rows));
     expect(display[0]?.iconKind).toBe('lock');
     expect(display.find((d) => d.id === 'u')?.title).toBe('Custom');
     expect(display.find((d) => d.id === 'u')?.accent).toBe('#14b8a6');
+  });
+
+  it('finds the broader network circle by system kind, not position', () => {
+    expect(
+      broaderNetworkCircleId([
+        row({ id: 'b', system_kind: CIRCLE_SYSTEM_KIND.broaderNetwork }),
+        row({ id: 'i', system_kind: CIRCLE_SYSTEM_KIND.innerCircle }),
+        row({ id: 'u', system_kind: null }),
+      ]),
+    ).toBe('b');
+    expect(broaderNetworkCircleId([row({ id: 'u', system_kind: null })])).toBeNull();
+    expect(broaderNetworkCircleId([])).toBeNull();
   });
 });

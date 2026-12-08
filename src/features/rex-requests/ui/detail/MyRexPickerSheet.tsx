@@ -52,7 +52,7 @@ function MyRexPickerSheet({ open, requestId, onClose, excludeRexIds }: Props) {
         {!list.isLoading && list.data.length === 0 ? (
           <Text className="py-6 text-center text-sm text-muted-foreground">
             {excludeRexIds?.size
-              ? "You've already tagged all your Rex's here"
+              ? "You've already tagged all your Rex here"
               : "You haven't posted any Rex yet"}
           </Text>
         ) : (

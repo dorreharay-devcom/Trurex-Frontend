@@ -54,7 +54,10 @@ export const CollectionsApi = {
 
   userCollections: async (
     userId: string,
-    params: { result_limit?: number; result_offset?: number } = {},
+    params: {
+      result_limit?: number;
+      result_offset?: number;
+    } = {},
   ): Promise<UserCollection[]> => {
     return unwrap(
       await Backend.rpc('user_collections', {

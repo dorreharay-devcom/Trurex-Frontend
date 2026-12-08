@@ -1,8 +1,9 @@
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import { Tabs, usePathname, useRouter } from 'expo-router';
-import { TAB, tabFromPathname } from '~/shared/config/mainTabs';
-import { toUserRoute } from '~/shared/config/routes';
+import { useOpenMyBusinessPage } from '~/features/business-account/hooks/useOpenMyBusinessPage';
+import { tabFromPathname } from '~/shared/config/mainTabs';
+import { Routes, toUserRoute } from '~/shared/config/routes';
 import { openCreateRex, openRex } from '~/shared/lib/navigation/createRex';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
 import { openMainTab } from '~/shared/lib/mainTab';
@@ -54,17 +55,27 @@ function MainTabsChrome() {
     openCreateRex(router);
   }, [router]);
 
+  const onReferralsPress = useCallback(() => {
+    router.push(Routes.Referrals);
+  }, [router]);
+
+  const openMyBusinessPage = useOpenMyBusinessPage();
+  const onMyBusinessPagePress = useCallback(() => {
+    void openMyBusinessPage();
+  }, [openMyBusinessPage]);
+
   return (
     <View className="min-h-0 flex-1 bg-background">
       <StickyTopChromeLayout
         topChrome={
           <>
             <Header
-              onProfilePress={() => changeTab(TAB.profile)}
               onAddPress={onAddPress}
               onUserPress={onUserPress}
               onRexPress={onRexPress}
               onRexRequestPress={onRexRequestPress}
+              onReferralsPress={onReferralsPress}
+              onMyBusinessPagePress={onMyBusinessPagePress}
             />
             <TabBar currentTab={currentTab} onTabChange={changeTab} />
             <OfflineBanner />

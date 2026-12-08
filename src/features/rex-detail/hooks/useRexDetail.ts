@@ -10,7 +10,11 @@ import {
   rexCoverStoragePathFromRecommendation,
   rexPhotoStoragePathsFromRecommendation,
 } from '~/shared/lib/media/rexImages';
+import { mapDirectionsUrl } from '~/features/map/lib/directions';
 import { toastError } from '~/shared/lib/appToast';
+import { usePlaceSummary } from '~/features/business/hooks/usePlaceSummary';
+import { rexPlaceRef } from '~/features/business/lib/placeRef';
+import { rexHeroViewerPhotos } from '~/features/rex-detail/lib/photoViewer';
 
 function normalizeGalleryPath(raw: string): string | null {
   const trimmed = raw.trim();
@@ -32,6 +36,13 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
     staleTime: 60_000,
     refetchOnMount: true,
   });
+
+  const { data: placeSummary } = usePlaceSummary(visible ? rexPlaceRef(recommendation?.id) : null);
+
+  const businessPage = useMemo(() => {
+    if (!recommendation || !placeSummary?.is_visible_business_page) return null;
+    return { rexId: recommendation.id, totalRexCount: placeSummary.total_rex_count };
+  }, [recommendation, placeSummary]);
 
   const detailRatings = useMemo(() => {
     if (!rexDetail) return { overall: null, dimensions: [] };
@@ -70,6 +81,14 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
     });
   }, [websiteHref]);
 
+  const mapsQuery = placeLocationLine || recommendation?.title || '';
+  const openMaps = useCallback(() => {
+    if (!mapsQuery) return;
+    void Linking.openURL(mapDirectionsUrl(mapsQuery)).catch(() => {
+      toastError('Could not open maps', 'Try again.');
+    });
+  }, [mapsQuery]);
+
   const coverPath = useMemo(
     () => (recommendation ? rexCoverStoragePathFromRecommendation(recommendation) : null),
     [recommendation],
@@ -79,6 +98,10 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
     [recommendation],
   );
   const hasCoverImage = Boolean(coverPath || coverHttp);
+  const viewerPhotos = useMemo(
+    () => rexHeroViewerPhotos({ galleryPaths, coverPath, coverHttp }),
+    [galleryPaths, coverPath, coverHttp],
+  );
   const showHeroLoading =
     Boolean(visible && recommendation) &&
     detailLoading &&
@@ -94,10 +117,13 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
     placeLocationLine,
     onlineLocationText,
     website: { text: websiteText, href: websiteHref, open: openWebsite },
+    openMaps,
     coverPath,
     coverHttp,
     hasCoverImage,
+    viewerPhotos,
     showHeroLoading,
+    businessPage,
   };
 }
 

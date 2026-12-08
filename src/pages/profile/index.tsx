@@ -7,6 +7,7 @@ import { TAB } from '~/shared/config/mainTabs';
 import { Routes } from '~/shared/config/routes';
 import { COLLECTION_FROM, openCollection } from '~/shared/lib/navigation/openCollection';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
+import { openUserWishList } from '~/shared/lib/navigation/wishList';
 
 function ProfilePage() {
   const page = useProfilePage();
@@ -27,6 +28,8 @@ function ProfilePage() {
           openCollection(page.router, collectionId, COLLECTION_FROM.share)
         }
         onOpenRexRequest={(requestId) => openRexRequest(page.router, requestId)}
+        onOpenWishList={(userId) => openUserWishList(page.router, userId)}
+        onOpenReferrals={() => page.router.push(Routes.Referrals)}
       />
     </DeepLinkShell>
   );

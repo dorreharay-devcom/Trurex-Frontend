@@ -25,7 +25,7 @@ function SavedRexList({ list, selected, onToggle }: Props) {
     );
   }
   if (savedRexes.length === 0) {
-    return <Text className="text-sm text-muted-foreground text-center py-6">No saved rexes</Text>;
+    return <Text className="text-sm text-muted-foreground text-center py-6">No saved rex</Text>;
   }
   return (
     <>

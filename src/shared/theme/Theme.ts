@@ -17,6 +17,7 @@ export const Brand = {
   colorLight: '#E4EBEE',
   colorOnBrand: '#1A2830',
   colorMuted: '#5A7280',
+  colorVerified: '#0095F6',
 } as const;
 
 export const Colors = {
@@ -37,6 +38,7 @@ export const Colors = {
   searchFieldBackground: 'hsl(0, 0%, 86%)',
 
   destructive: '#DB2424',
+  warning: '#F59B0A',
 
   sand: '#E4DBCD',
   sandDark: '#3D3529',

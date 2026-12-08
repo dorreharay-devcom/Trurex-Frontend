@@ -4,6 +4,7 @@ import { Tag } from 'lucide-react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import { useAuth } from '~/features/auth/providers';
+import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import DetailHeader from '~/features/rex-detail/ui/common/DetailHeader';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';
@@ -44,6 +45,7 @@ function RexRequestDetailModal({
 }: Props) {
   const { height: windowHeight } = useWindowDimensions();
   const { user: authUser } = useAuth();
+  const { activeProfileId } = useAccountMode();
   const [pickerOpen, setPickerOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<RexRequestDetailTab>('responses');
 
@@ -64,8 +66,9 @@ function RexRequestDetailModal({
     [responses.responses],
   );
 
-  const isOwner = authUser != null && authUser.id === request.requester_id;
-  const showReport = authUser != null && authUser.id !== request.requester_id;
+  const isOwner = activeProfileId === request.requester_id;
+  const showReport = authUser != null && activeProfileId !== request.requester_id;
+  const openRequester = onUserPress ? () => onUserPress(request.requester_id) : undefined;
 
   return (
     <OverlayModal
@@ -95,7 +98,7 @@ function RexRequestDetailModal({
             onSharePress={() =>
               void shareRexRequest({ id: request.id, lookingForText: request.looking_for_text })
             }
-            onRequesterPress={onUserPress ? () => onUserPress(request.requester_id) : undefined}
+            onRequesterPress={openRequester}
             showResolve={isOwner && request.status === 'open'}
             resolving={resolve.pending}
             onResolvePress={() => resolve.resolve()}
@@ -123,7 +126,7 @@ function RexRequestDetailModal({
               ) : null}
               {responses.responses.length === 0 ? (
                 <Text className="py-2 text-center text-sm text-muted-foreground">
-                  No recommended Rex&apos;s yet.
+                  No recommended Rex yet.
                 </Text>
               ) : (
                 <View className="gap-2">
@@ -132,7 +135,7 @@ function RexRequestDetailModal({
                       key={r.response_id}
                       response={r}
                       onPress={() => onOpenRex?.(r.rex_id)}
-                      canUntag={authUser != null && authUser.id === r.responder_id}
+                      canUntag={activeProfileId === r.responder_id}
                       untagging={untagRex.isPending(r.rex_id)}
                       onUntag={() => untagRex.untag(r.rex_id)}
                     />

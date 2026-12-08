@@ -1,4 +1,5 @@
 import type { CreateRexRpcParams } from '~/features/rex-create/types/categoryCreateConfig';
+import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
 import { isStrictUuid } from '~/shared/lib/data/guards';
 
 export const REX_VISIBILITY = {
@@ -35,6 +36,17 @@ export function resolveCreateRexVisibility(
     return REX_VISIBILITY.public;
   }
   return REX_VISIBILITY.circles;
+}
+
+export function circleSelectionFromEditRow(
+  row: Pick<RexForEditRow, 'visibility' | 'circle_ids'>,
+  publicCircleId?: string | null,
+): Set<string> {
+  const publicSelection = new Set([publicCircleId ?? PUBLIC_CIRCLE_KEY]);
+  if (row.visibility === REX_VISIBILITY.public) return publicSelection;
+  if (row.visibility !== REX_VISIBILITY.circles) return new Set();
+  if (publicCircleId != null && row.circle_ids.includes(publicCircleId)) return publicSelection;
+  return new Set(row.circle_ids);
 }
 
 export function keepKnownCircleIds(

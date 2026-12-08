@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Backend } from '~/shared/api/client';
-import { useAuth } from '~/features/auth/providers';
+import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import {
   addRexComment,
   deleteRexComment,
@@ -16,7 +16,9 @@ import {
   updateCommentInTree,
 } from '~/features/rex-detail/lib/rexCommentTree';
 import { patchFeedCommentCount } from '~/features/rex-detail/lib/patchRecommendationCaches';
+import type { MentionRef } from '~/features/mentions/types/mention';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
+import type { MyProfile } from '~/features/business-account/types/myProfile';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
 import { assertOnlineForMutation } from '~/shared/lib/network/assertOnline';
 import { subscribeRealtimeWithResume } from '~/shared/lib/realtime/subscribeWithResume';
@@ -28,15 +30,15 @@ function optimisticComment(params: {
   rexId: string;
   body: string;
   parentCommentId: string | null;
-  authorId: string;
-  displayName: string;
+  author: MyProfile;
+  mentions: MentionRef[];
 }): RexComment {
   const now = new Date().toISOString();
   return {
     id: params.tempId,
     rex_id: params.rexId,
     parent_comment_id: params.parentCommentId,
-    author_id: params.authorId,
+    author_id: params.author.id,
     body: params.body,
     created_at: now,
     updated_at: now,
@@ -44,18 +46,20 @@ function optimisticComment(params: {
     liked_by_me: false,
     reply_count: 0,
     profile: {
-      display_name: params.displayName,
-      avatar_url: null,
-      username: null,
+      display_name: params.author.displayName,
+      avatar_url: params.author.avatarUrl,
+      username: params.author.handle,
       relationship_status: null,
+      verified: params.author.verified,
     },
     replies: [],
+    mentions: params.mentions,
   };
 }
 
 export function useRexComments(rexId: string | undefined) {
   const queryClient = useQueryClient();
-  const { user } = useAuth();
+  const { activeProfile } = useAccountMode();
   const [comments, setComments] = useState<RexComment[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -107,6 +111,7 @@ export function useRexComments(rexId: string | undefined) {
 
     return subscribeRealtimeWithResume({
       enabled: true,
+      topic: `rex-comments-${rexId}`,
       createChannel: () =>
         Backend.channel(`rex-comments-${rexId}`).on(
           'postgres_changes',
@@ -133,8 +138,8 @@ export function useRexComments(rexId: string | undefined) {
   }, [loadComments]);
 
   const addComment = useCallback(
-    async (body: string, parentCommentId?: string | null) => {
-      if (!rexId || !user) return;
+    async (body: string, parentCommentId?: string | null, taggedUsers: MentionRef[] = []) => {
+      if (!rexId || !activeProfile) return;
       if (!assertOnlineForMutation('Comments')) return;
       const parentId = parentCommentId ?? null;
       const tempId = `temp-${Date.now()}`;
@@ -143,12 +148,8 @@ export function useRexComments(rexId: string | undefined) {
         rexId,
         body,
         parentCommentId: parentId,
-        authorId: user.id,
-        displayName:
-          (typeof user.user_metadata?.display_name === 'string' &&
-            user.user_metadata.display_name) ||
-          user.email ||
-          'You',
+        author: activeProfile,
+        mentions: taggedUsers,
       });
 
       setComments((prev) => {
@@ -170,7 +171,7 @@ export function useRexComments(rexId: string | undefined) {
         throw new Error(unknownErrorMessage(e, 'Could not post comment'));
       }
     },
-    [rexId, user, comments, afterLocalWrite, syncFeedCommentCount],
+    [rexId, activeProfile, comments, afterLocalWrite, syncFeedCommentCount],
   );
 
   const deleteComment = useCallback(

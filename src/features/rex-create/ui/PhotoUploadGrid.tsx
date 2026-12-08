@@ -1,9 +1,12 @@
 import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
-import { Plus, X, CircleAlert } from 'lucide-react-native';
+import { Plus, CircleAlert } from 'lucide-react-native';
 import { useAuth } from '~/features/auth/providers';
 import { useRexPhotoUploadGrid } from '~/features/rex-create/hooks/useRexPhotoUploadGrid';
-import { SignedRexThumb } from './SignedRexThumb';
+import { REX_MAX_PHOTOS } from '~/features/rex-create/config/photos';
+import { canMovePhoto } from '~/features/rex-create/lib/photoGrid';
+import PhotoArrangeBar from './photo-grid/PhotoArrangeBar';
+import PhotoUploadThumb from './photo-grid/PhotoUploadThumb';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
@@ -21,12 +24,25 @@ export type PhotoUploadGridProps = {
 
 export function PhotoUploadGrid({
   bucket = REX_IMAGES_DEFAULT_BUCKET,
-  maxPhotos = 5,
+  maxPhotos = REX_MAX_PHOTOS,
   photos,
   onChange,
 }: PhotoUploadGridProps) {
   const { user } = useAuth();
-  const { pickAndUpload, uploading, error, clearError, removeAt, canAdd } = useRexPhotoUploadGrid({
+  const {
+    pickAndUpload,
+    uploading,
+    replacingPath,
+    busy,
+    error,
+    clearError,
+    removeAt,
+    canAdd,
+    selectedIndex,
+    toggleSelected,
+    moveSelected,
+    replaceSelected,
+  } = useRexPhotoUploadGrid({
     bucket,
     userId: user?.id,
     maxPhotos,
@@ -40,20 +56,18 @@ export function PhotoUploadGrid({
     <View className="gap-2">
       <View className="flex-row flex-wrap gap-2">
         {photos.map((path, i) => (
-          <View
+          <PhotoUploadThumb
             key={path}
-            style={{ width: thumb, height: thumb }}
-            className="relative overflow-hidden rounded-xl border border-border bg-muted"
-          >
-            <SignedRexThumb bucket={bucket} path={path} size={thumb} />
-            <Pressable
-              onPress={() => removeAt(i)}
-              className="absolute right-1 top-1 h-5 w-5 items-center justify-center rounded-full bg-foreground/70"
-              accessibilityLabel={`Remove photo ${i + 1}`}
-            >
-              <X size={12} color={Theme.colors.white} />
-            </Pressable>
-          </View>
+            bucket={bucket}
+            path={path}
+            position={i + 1}
+            size={thumb}
+            selected={i === selectedIndex}
+            replacing={path === replacingPath}
+            disabled={busy}
+            onPress={() => toggleSelected(path)}
+            onRemove={() => removeAt(i)}
+          />
         ))}
 
         {uploading > 0 &&
@@ -78,6 +92,18 @@ export function PhotoUploadGrid({
           </Pressable>
         ) : null}
       </View>
+
+      {selectedIndex >= 0 ? (
+        <PhotoArrangeBar
+          showMove={photos.length > 1}
+          canMoveLeft={canMovePhoto(photos.length, selectedIndex, -1)}
+          canMoveRight={canMovePhoto(photos.length, selectedIndex, 1)}
+          disabled={busy}
+          onMoveLeft={() => moveSelected(-1)}
+          onMoveRight={() => moveSelected(1)}
+          onReplace={replaceSelected}
+        />
+      ) : null}
 
       {error ? (
         <View className="flex-row flex-wrap items-center gap-1">

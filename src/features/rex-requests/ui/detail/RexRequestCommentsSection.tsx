@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { useAuth } from '~/features/auth/providers';
+import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useCommentComposer } from '~/features/rex-detail/hooks/comments/useCommentComposer';
 import { runCommentMutation } from '~/features/rex-detail/hooks/comments/useCommentActions';
 import CommentComposer from '~/features/rex-detail/ui/comments/common/CommentComposer';
@@ -8,6 +9,7 @@ import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { Theme } from '~/shared/theme/Theme';
 import { useRexRequestComments } from '~/features/rex-requests/hooks/detail/useRexRequestComments';
 import RexRequestCommentRow from '~/features/rex-requests/ui/detail/RexRequestCommentRow';
+import { useMentionAutocomplete } from '~/features/mentions/hooks/useMentionAutocomplete';
 
 type Props = {
   requestId: string;
@@ -18,13 +20,16 @@ type Props = {
 
 function RexRequestCommentsSection({ requestId, canComment, onUserPress, onReportComment }: Props) {
   const { user } = useAuth();
+  const { activeProfileId } = useAccountMode();
   const { comments, loading, loadError, refetch, addComment, deleteComment } =
     useRexRequestComments(requestId);
+
   const composer = useCommentComposer({
     rexId: requestId,
-    addComment: (body) => addComment(body),
+    addComment,
     autoFocus: false,
   });
+  const mention = useMentionAutocomplete({ text: composer.text, setText: composer.setText });
 
   const handleDelete = useCallback(
     async (commentId: string) => {
@@ -51,7 +56,7 @@ function RexRequestCommentsSection({ requestId, canComment, onUserPress, onRepor
             <RexRequestCommentRow
               key={c.comment_id}
               comment={c}
-              currentUserId={user?.id}
+              currentUserId={activeProfileId}
               onUserPress={onUserPress}
               onReport={onReportComment}
               onDelete={(commentId) => void handleDelete(commentId)}
@@ -60,7 +65,7 @@ function RexRequestCommentsSection({ requestId, canComment, onUserPress, onRepor
         </View>
       )}
 
-      {user && canComment ? <CommentComposer composer={composer} /> : null}
+      {user && canComment ? <CommentComposer composer={composer} mention={mention} /> : null}
     </View>
   );
 }

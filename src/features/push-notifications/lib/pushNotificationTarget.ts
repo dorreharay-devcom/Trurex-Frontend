@@ -1,4 +1,6 @@
 import type { Href } from 'expo-router';
+import type { AccountMode } from '~/features/business-account/config/accountMode';
+import type { MyProfile } from '~/features/business-account/types/myProfile';
 import { NOTIFICATION_TYPE } from '~/shared/config/notificationTypes';
 import { notificationOpenTarget } from '~/shared/lib/notification/helpers';
 import type { AppNotification } from '~/shared/types/appNotification';
@@ -21,7 +23,7 @@ function toAppNotificationShape(data: PushData): AppNotification {
     created_at: '',
     rex_id: stringField(data, 'rex_id'),
     comment_id: stringField(data, 'comment_id'),
-    rex_request_id: stringField(data, 'rex_request_id'),
+    rex_request_id: stringField(data, 'rex_request_id') || stringField(data, 'request_id'),
   };
 }
 
@@ -32,6 +34,8 @@ export function resolvePushNotificationHref(data: PushData): Href | null {
   if (target?.kind === 'rexRequest') return toRexRequestRoute(target.requestId);
   if (target?.kind === 'rex') return toRexRoute(target.rexId, target.options);
   if (target?.kind === 'user') return toUserRoute(target.userId);
+  if (target?.kind === 'referrals') return Routes.Referrals;
+  if (target?.kind === 'myBusinessPage') return Routes.MyBusinessPage;
 
   if (stringField(data, 'type') === NOTIFICATION_TYPE.tier_upgrade) return Routes.Profile;
 
@@ -42,4 +46,12 @@ export function resolvePushNotificationHref(data: PushData): Href | null {
   if (actorId) return toUserRoute(actorId);
 
   return null;
+}
+
+export function resolvePushAccountMode(
+  data: PushData,
+  profiles: readonly MyProfile[],
+): AccountMode | null {
+  const profileId = stringField(data, 'profile_id');
+  return profiles.find((profile) => profile.id === profileId)?.kind ?? null;
 }

@@ -25,6 +25,7 @@ type Props = {
   onBlockPress?: () => void;
   onUnblockPress?: () => void;
   blockLoading?: boolean;
+  avatarEditable?: boolean;
 };
 
 const ProfileHeader = ({
@@ -42,6 +43,7 @@ const ProfileHeader = ({
   onBlockPress,
   onUnblockPress,
   blockLoading = false,
+  avatarEditable = isOwnProfile,
 }: Props) => {
   const onShare = () => void shareProfile(profile, isOwnProfile);
   const { getTier, isTopTier } = useRexScoreTiers();
@@ -54,10 +56,12 @@ const ProfileHeader = ({
           <ProfileHeaderAvatar
             displayName={profile.displayName}
             avatarUrl={profile.avatarUrl}
-            editable={isOwnProfile}
-            disabled={!isOwnProfile || avatarUploading}
+            editable={avatarEditable}
+            disabled={!avatarEditable || avatarUploading}
             avatarRefreshKey={avatarRefreshKey}
             onPress={onAvatarPress}
+            verified={profile.verified}
+            business={profile.isBusiness}
           />
         </View>
 

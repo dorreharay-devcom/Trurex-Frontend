@@ -17,7 +17,7 @@ function nonEmptyStringList(raw: unknown): string[] | null {
   return values.length > 0 ? values : null;
 }
 
-function withHandlePrefix(raw: string | null): string {
+export function withHandlePrefix(raw: string | null): string {
   if (!raw) return '';
   const trimmed = raw.trim();
   if (!trimmed) return '';
@@ -49,7 +49,8 @@ function mapAuthor(row: Record<string, unknown>): RecommendationAuthor | null {
     ) ?? '';
 
   if (!name && !handle && !avatar) return null;
-  return { name, handle, avatar };
+  const verified = optionalBoolean(row, 'author_verified', 'is_author_verified') ?? false;
+  return { name, handle, avatar, verified };
 }
 
 function mapCategory(row: Record<string, unknown>): { categoryId: string; category: string } {
@@ -119,6 +120,8 @@ export function mapApiRowToRecommendation(row: unknown): Recommendation | null {
     categoryId,
     category,
     categoryIcon: firstNonEmptyString(row, 'category_icon'),
+    subcategoryCode: firstNonEmptyString(row, 'subcategory_code') ?? null,
+    productName: firstNonEmptyString(row, 'product_name') ?? null,
     location: firstNonEmptyString(row, 'place_location') ?? undefined,
     locationText: firstNonEmptyString(row, 'location_text', 'locationText') ?? null,
     placeWebsiteUrl: firstNonEmptyString(row, 'place_website_url', 'placeWebsiteUrl') ?? null,

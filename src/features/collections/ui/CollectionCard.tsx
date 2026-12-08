@@ -75,9 +75,7 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
           {collection.display_name}
         </Text>
         {collection.rex_count != null && (
-          <Text className="mt-0.5 text-[11px] text-white/70">
-            {collection.rex_count} {collection.rex_count === 1 ? 'rec' : 'recs'}
-          </Text>
+          <Text className="mt-0.5 text-[11px] text-white/70">{collection.rex_count} rex</Text>
         )}
       </View>
     </TouchableOpacity>

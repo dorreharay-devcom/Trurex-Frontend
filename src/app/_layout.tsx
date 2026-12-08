@@ -18,13 +18,15 @@ import { checkForOtaUpdate } from '~/shared/lib/updates/checkForOtaUpdate';
 import { Theme } from '~/shared/theme/Theme';
 import { setupPushNotifications } from '~/features/push-notifications/lib/setupPushNotifications';
 import PushNotificationRoutingBridge from '~/features/push-notifications/ui/PushNotificationRoutingBridge';
+import ActingProfileBridge from '~/features/business-account/ui/ActingProfileBridge';
+import NotificationsRealtimeBridge from '~/widgets/NotificationsRealtimeBridge';
 import { fetchRexScoreTiers } from '~/features/rex-score/api/rexScoreTiersApi';
 import { REX_SCORE_TIERS_QUERY_KEY } from '~/shared/config/queryKeys';
 import TierUpgradeCelebrationBridge from '~/features/rex-score/ui/TierUpgradeCelebrationBridge';
 import { disableMobileSafariInputZoom } from '~/shared/lib/ui/viewport';
 
 setupQueryNetwork();
-setupPushNotifications();
+void setupPushNotifications();
 setupAuthAutoRefresh();
 disableMobileSafariInputZoom();
 
@@ -83,6 +85,8 @@ export default function RootLayout() {
         <SafeAreaProvider style={{ flex: 1, backgroundColor: Theme.colors.background }}>
           <AuthProvider>
             <BootstrapEffects />
+            <ActingProfileBridge />
+            <NotificationsRealtimeBridge />
             <PushNotificationRoutingBridge />
             <TierUpgradeCelebrationBridge />
             <Stack
@@ -111,6 +115,15 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
+                name="create-wish-list-item"
+                options={{
+                  presentation: 'transparentModal',
+                  animation: 'none',
+                  contentStyle: { flex: 1, backgroundColor: 'transparent' },
+                  gestureEnabled: false,
+                }}
+              />
+              <Stack.Screen
                 name="rex/[rexId]"
                 options={{
                   presentation: 'transparentModal',
@@ -119,7 +132,24 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
+                name="business/[rexId]"
+                options={{
+                  title: 'Business Page',
+                  presentation: 'transparentModal',
+                  animation: 'none',
+                  contentStyle: { flex: 1, backgroundColor: 'transparent' },
+                }}
+              />
+              <Stack.Screen
                 name="rex-request/[id]"
+                options={{
+                  presentation: 'transparentModal',
+                  animation: 'none',
+                  contentStyle: { flex: 1, backgroundColor: 'transparent' },
+                }}
+              />
+              <Stack.Screen
+                name="wish-list-item/[itemId]"
                 options={{
                   presentation: 'transparentModal',
                   animation: 'none',

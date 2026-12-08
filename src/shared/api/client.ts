@@ -1,14 +1,15 @@
 import { AppState } from 'react-native';
-import { processLock } from '@supabase/auth-js';
 import { createClient } from '@supabase/supabase-js';
 import { AuthStorage } from '~/shared/lib/storage/authStorage';
 import { isFatalAuthSessionErrorCode } from '~/shared/lib/errors/authSession';
 import {
+  resetIfBusinessProfileMissingRpcError,
   terminateIfAccountSuspendedRpcError,
   terminateIfUnauthorizedRequestError,
   terminateSessionForUnauthorizedRequest,
   toastIfAccountFrozenMutationError,
 } from '~/shared/lib/errors/restriction';
+import { isActingAsBusiness, withActingProfileHeader } from '~/shared/api/actingProfile';
 import { fetchWithTimeout } from '~/shared/api/fetchWithTimeout';
 import { isWeb } from '~/shared/lib/ui/platform';
 import '~/shared/api/urlPolyfill';
@@ -20,7 +21,7 @@ const BACKEND_KEY =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ||
   '';
 
-const AUTH_API_TIMEOUT_MS = 8000;
+const AUTH_API_TIMEOUT_MS = 4000;
 
 function requestUrl(input: RequestInfo | URL): string {
   if (typeof input === 'string') return input;
@@ -29,8 +30,13 @@ function requestUrl(input: RequestInfo | URL): string {
 }
 
 const supabaseFetch: typeof fetch = async (input, init) => {
-  const timeoutMs = requestUrl(input).includes('/auth/v1/') ? AUTH_API_TIMEOUT_MS : undefined;
-  const response = await fetchWithTimeout(input, init, timeoutMs);
+  const url = requestUrl(input);
+  const timeoutMs = url.includes('/auth/v1/') ? AUTH_API_TIMEOUT_MS : undefined;
+  const response = await fetchWithTimeout(
+    input,
+    withActingProfileHeader(url, init, isActingAsBusiness()),
+    timeoutMs,
+  );
   if (response.status === 401) {
     terminateSessionForUnauthorizedRequest();
   }
@@ -43,7 +49,6 @@ const client = createClient(BACKEND_URL, BACKEND_KEY, {
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: isWeb,
-    lock: processLock,
   },
   global: {
     fetch: supabaseFetch,
@@ -53,13 +58,25 @@ const client = createClient(BACKEND_URL, BACKEND_KEY, {
 export const Auth = client.auth;
 export const Backend = client;
 
+const AUTO_REFRESH_ACTIVE_DEBOUNCE_MS = 500;
+
 let autoRefreshSetup = false;
 
 export function setupAuthAutoRefresh(): void {
   if (isWeb || autoRefreshSetup) return;
   autoRefreshSetup = true;
+  let activeTimer: ReturnType<typeof setTimeout> | undefined;
   AppState.addEventListener('change', (state) => {
-    (state === 'active' ? Auth.startAutoRefresh : Auth.stopAutoRefresh)();
+    clearTimeout(activeTimer);
+    activeTimer = undefined;
+    if (state !== 'active') {
+      Auth.stopAutoRefresh();
+      return;
+    }
+    activeTimer = setTimeout(() => {
+      activeTimer = undefined;
+      Auth.startAutoRefresh();
+    }, AUTO_REFRESH_ACTIVE_DEBOUNCE_MS);
   });
 }
 
@@ -72,6 +89,7 @@ export function unwrap<T>(response: { data: unknown; error: unknown }): T {
     terminateIfUnauthorizedRequestError(response.error);
     terminateIfAccountSuspendedRpcError(response.error);
     toastIfAccountFrozenMutationError(response.error);
+    resetIfBusinessProfileMissingRpcError(response.error);
     throw response.error;
   }
   return response.data as T;

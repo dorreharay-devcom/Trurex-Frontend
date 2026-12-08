@@ -7,6 +7,7 @@ import {
   ReportAction,
 } from '~/features/rex-detail/ui/comments/common/CommentActions';
 import type { RexRequestCommentRow as RexRequestCommentRowType } from '~/features/rex-requests/api/types';
+import CollapsibleMentionText from '~/features/mentions/ui/CollapsibleMentionText';
 
 type Props = {
   comment: RexRequestCommentRowType;
@@ -29,20 +30,28 @@ function RexRequestCommentRow({ comment, currentUserId, onUserPress, onReport, o
         <SignedUserAvatar
           name={name}
           avatar={comment.commenter_avatar_url ?? undefined}
+          verified={comment.commenter_verified}
           className="mt-0.5 h-7 w-7"
           sizePt={28}
         />
       </TouchableOpacity>
       <View className="min-w-0 flex-1">
         <View className="flex-row flex-wrap items-baseline gap-2">
-          <TouchableOpacity onPress={goToProfile} activeOpacity={0.7}>
-            <Text className="text-sm font-semibold text-foreground">{name}</Text>
-          </TouchableOpacity>
+          <View className="min-w-0 flex-row items-center gap-1">
+            <TouchableOpacity onPress={goToProfile} activeOpacity={0.7} className="shrink">
+              <Text className="text-sm font-semibold text-foreground">{name}</Text>
+            </TouchableOpacity>
+          </View>
           <Text className="text-[10px] text-muted-foreground">
             {formatCompactRelativeTime(comment.created_at)}
           </Text>
         </View>
-        <Text className="mt-0.5 text-sm leading-relaxed text-foreground/90">{comment.body}</Text>
+        <CollapsibleMentionText
+          body={comment.body}
+          mentions={comment.mentions}
+          onUserPress={onUserPress}
+          className="mt-0.5 text-sm leading-relaxed text-foreground/90"
+        />
         {canDelete || canReport ? (
           <View className="mt-1.5 flex-row flex-wrap items-center gap-3">
             {canDelete ? <DeleteAction onPress={() => onDelete?.(comment.comment_id)} /> : null}

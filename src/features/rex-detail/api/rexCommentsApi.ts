@@ -19,11 +19,13 @@ function mapRpcCommentFields(node: RexCommentRpc): Omit<RexComment, 'replies'> {
     like_count: node.like_count,
     liked_by_me: node.liked_by_me,
     reply_count: node.reply_count,
+    mentions: node.mentions ?? [],
     profile: {
       display_name: node.author_display_name,
       avatar_url: node.author_profile_picture_url,
       username: node.author_username,
       relationship_status: node.author_relationship_status,
+      verified: node.author_verified ?? false,
     },
   };
 }

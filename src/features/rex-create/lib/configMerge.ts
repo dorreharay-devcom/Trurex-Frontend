@@ -26,13 +26,11 @@ export function resolveSubcategoryForMerge(
   return sorted[0] ?? null;
 }
 
-function sortByOrder<T extends { sort_order: number }>(items: T[]): T[] {
+function sortByOrder<T extends { code: string; sort_order: number }>(items: T[]): T[] {
   return [...items].sort((a, b) => {
     const d = a.sort_order - b.sort_order;
     if (d !== 0) return d;
-    return String(
-      (a as { code?: string }).code ?? (a as { slug?: string }).slug ?? '',
-    ).localeCompare(String((b as { code?: string }).code ?? (b as { slug?: string }).slug ?? ''));
+    return a.code.localeCompare(b.code);
   });
 }
 
@@ -74,7 +72,7 @@ export function mergeTagOptions(
   const combined = [...config.tag_options, ...(sub?.tag_options ?? [])];
   const seen = new Set<string>();
   const out: CategoryTagOption[] = [];
-  for (const t of sortByOrder(combined)) {
+  for (const t of combined) {
     if (seen.has(t.slug)) continue;
     seen.add(t.slug);
     out.push(t);
@@ -95,21 +93,7 @@ export function groupTagOptionsByTagGroup(tags: CategoryTagOption[]): TagOptions
     if (!map.has(g)) map.set(g, []);
     map.get(g)!.push(t);
   }
-  const buckets = [...map.entries()].map(([groupTitle, list]) => ({
-    groupTitle,
-    tags: sortByOrder(list),
-  }));
-  buckets.sort((a, b) => {
-    const aEmpty = a.groupTitle === '';
-    const bEmpty = b.groupTitle === '';
-    if (aEmpty !== bEmpty) return aEmpty ? 1 : -1;
-    const aMin = Math.min(...a.tags.map((x) => x.sort_order));
-    const bMin = Math.min(...b.tags.map((x) => x.sort_order));
-    if (aMin !== bMin) return aMin - bMin;
-    if (aEmpty) return 0;
-    return a.groupTitle.localeCompare(b.groupTitle);
-  });
-  return buckets;
+  return [...map.entries()].map(([groupTitle, list]) => ({ groupTitle, tags: list }));
 }
 
 export function categoryRatingDimensionsOnly(

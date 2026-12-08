@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Pressable } from 'react-native';
 import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { cn } from '~/shared/lib/ui/styles';
 
 type ArrowButtonProps = {
   icon: LucideIcon;
@@ -25,20 +26,27 @@ function ArrowButton({ icon: Icon, accessibilityLabel, onPress }: ArrowButtonPro
 type Props = {
   onPrev: () => void;
   onNext: () => void;
+  hasPrev?: boolean;
+  hasNext?: boolean;
+  className?: string;
 };
 
-function CarouselArrows({ onPrev, onNext }: Props) {
+function CarouselArrows({ onPrev, onNext, hasPrev = true, hasNext = true, className }: Props) {
   return (
     <View
       pointerEvents="box-none"
-      className="absolute inset-0 z-10 flex-row items-center justify-between px-1"
+      className={cn('absolute inset-0 z-10 flex-row items-center justify-between px-1', className)}
       accessibilityRole="none"
     >
       <View>
-        <ArrowButton icon={ChevronLeft} accessibilityLabel="Previous photo" onPress={onPrev} />
+        {hasPrev ? (
+          <ArrowButton icon={ChevronLeft} accessibilityLabel="Previous photo" onPress={onPrev} />
+        ) : null}
       </View>
       <View>
-        <ArrowButton icon={ChevronRight} accessibilityLabel="Next photo" onPress={onNext} />
+        {hasNext ? (
+          <ArrowButton icon={ChevronRight} accessibilityLabel="Next photo" onPress={onNext} />
+        ) : null}
       </View>
     </View>
   );

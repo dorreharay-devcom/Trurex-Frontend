@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
@@ -7,13 +7,19 @@ import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import type { Recommendation } from '~/shared/types/recommendation';
 import RexImageCarousel from '../carousel/RexImageCarousel';
+import PhotoTapTarget from '../carousel/common/PhotoTapTarget';
+import RexPhotoViewer from '../viewer/RexPhotoViewer';
 
 type Props = {
   recommendation: Recommendation;
   detail: RexDetailView;
 };
 
-function DetailHero({ recommendation, detail }: Props) {
+type HeroMediaProps = Props & {
+  onPhotoPress: (index: number) => void;
+};
+
+function HeroMedia({ recommendation, detail, onPhotoPress }: HeroMediaProps) {
   const { showHeroLoading, galleryPaths, hasCoverImage, coverPath, coverHttp } = detail;
 
   if (showHeroLoading) {
@@ -28,12 +34,23 @@ function DetailHero({ recommendation, detail }: Props) {
   }
 
   if (galleryPaths.length > 0) {
-    return <RexImageCarousel paths={galleryPaths} accessibilityLabelBase={recommendation.title} />;
+    return (
+      <RexImageCarousel
+        paths={galleryPaths}
+        accessibilityLabelBase={recommendation.title}
+        onPhotoPress={onPhotoPress}
+      />
+    );
   }
 
   if (hasCoverImage) {
     return (
-      <View className="aspect-[16/9] w-full overflow-hidden rounded-xl">
+      <PhotoTapTarget
+        index={0}
+        onPress={onPhotoPress}
+        accessibilityLabel={recommendation.title}
+        className="aspect-[16/9] w-full overflow-hidden rounded-xl"
+      >
         <SignedStorageImage
           bucket={REX_IMAGES_BUCKET}
           storagePath={coverPath}
@@ -43,7 +60,7 @@ function DetailHero({ recommendation, detail }: Props) {
           skeletonUntilLoaded
           accessibilityLabel={recommendation.title}
         />
-      </View>
+      </PhotoTapTarget>
     );
   }
 
@@ -55,6 +72,24 @@ function DetailHero({ recommendation, detail }: Props) {
       emojiSize={54}
       accessibilityLabel={recommendation.title}
     />
+  );
+}
+
+function DetailHero({ recommendation, detail }: Props) {
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+
+  return (
+    <>
+      <HeroMedia recommendation={recommendation} detail={detail} onPhotoPress={setViewerIndex} />
+      {viewerIndex == null ? null : (
+        <RexPhotoViewer
+          photos={detail.viewerPhotos}
+          initialIndex={viewerIndex}
+          accessibilityLabelBase={recommendation.title}
+          onClose={() => setViewerIndex(null)}
+        />
+      )}
+    </>
   );
 }
 

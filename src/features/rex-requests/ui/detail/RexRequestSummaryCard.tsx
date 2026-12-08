@@ -37,13 +37,16 @@ function RexRequestSummaryCard({
           <SignedUserAvatar
             name={request.requester_display_name ?? 'Member'}
             avatar={request.requester_avatar_url}
+            verified={request.requester_verified}
             sizePt={36}
           />
         </TouchableOpacity>
         <View className="min-w-0 flex-1">
-          <Text className="text-sm font-semibold text-foreground" numberOfLines={1}>
-            {request.requester_display_name ?? 'Member'}
-          </Text>
+          <View className="min-w-0 flex-row items-center gap-1">
+            <Text className="shrink text-sm font-semibold text-foreground" numberOfLines={1}>
+              {request.requester_display_name ?? 'Member'}
+            </Text>
+          </View>
           <Text className="mt-0.5 text-xs text-muted-foreground" numberOfLines={1}>
             {request.requester_handle ? `@${request.requester_handle} · ` : ''}
             {formatCompactRelativeTime(request.created_at)}

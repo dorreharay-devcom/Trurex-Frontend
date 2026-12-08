@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Routes } from '~/shared/config/routes';
 import { useAuth } from '~/features/auth/providers/AuthProvider';
-import { TAB } from '~/shared/config/mainTabs';
-import { openMainTab } from '~/shared/lib/mainTab';
+import { useContinueAfterAuth } from '~/features/auth/hooks/useContinueAfterAuth';
 import {
   MfaErrorCode,
   MfaMessage,
@@ -13,6 +12,7 @@ import {
   verifyMfaCode,
   getDeviceFingerprint,
 } from '~/features/auth/lib/mfa';
+import { writeStoredBusinessSignupIntent } from '~/features/auth/lib/businessSignupIntentStorage';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
 
 const MIN_CODE_LENGTH = 6;
@@ -22,7 +22,8 @@ type Feedback = { tone: 'error' | 'notice'; text: string };
 
 export function useMfaVerification() {
   const router = useRouter();
-  const { session, mfaPending, setMfaPending, setMfaChecking, signOut } = useAuth();
+  const { session, mfaPending, signOut } = useAuth();
+  const enterApp = useContinueAfterAuth();
 
   const [code, setCode] = useState('');
   const [trustDevice, setTrustDevice] = useState(true);
@@ -32,16 +33,14 @@ export function useMfaVerification() {
   const busy = pending !== 'idle';
   const trimmedCode = code.trim();
   const canSubmit = !busy && trimmedCode.length >= MIN_CODE_LENGTH;
-  const redirectTo = !session ? Routes.Login : !mfaPending ? Routes.Main : null;
+  const redirectTo = !session ? Routes.Login : !mfaPending && !busy ? Routes.Main : null;
 
   async function restartMfa(message: string) {
     const deviceFingerprint = await getDeviceFingerprint();
     const result = await initiateMfa(deviceFingerprint);
 
     if (!result.required) {
-      await setMfaPending(false);
-      setMfaChecking(true);
-      openMainTab(router, TAB.discover);
+      await enterApp();
       return;
     }
 
@@ -102,9 +101,7 @@ export function useMfaVerification() {
         throw new Error(MfaMessage.verifyFailed);
       }
 
-      await setMfaPending(false);
-      setMfaChecking(true);
-      openMainTab(router, TAB.discover);
+      await enterApp();
     } catch (err) {
       await handleVerifyFailure(err);
     } finally {
@@ -128,6 +125,7 @@ export function useMfaVerification() {
   }
 
   async function handleBackToLogin() {
+    await writeStoredBusinessSignupIntent(false);
     await signOut().catch(() => {});
     router.replace(Routes.Login);
   }

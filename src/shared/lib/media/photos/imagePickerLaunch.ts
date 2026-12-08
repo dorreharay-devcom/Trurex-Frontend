@@ -10,6 +10,13 @@ export type PickedLibraryImage = {
   dispose?: () => void;
 };
 
+export type LibraryImageSelection = {
+  images: PickedLibraryImage[];
+  exceededLimit: boolean;
+};
+
+const EMPTY_SELECTION: LibraryImageSelection = { images: [], exceededLimit: false };
+
 export function buildLibraryImagePickerOptions(remainingSlots: number): ImagePickerOptions {
   const n = Math.max(1, remainingSlots);
   return {
@@ -31,7 +38,7 @@ function imageMimeFromFile(file: File): string | null {
   return null;
 }
 
-function pickWebLibraryImages(remainingSlots: number): Promise<PickedLibraryImage[]> {
+function pickWebLibraryImages(remainingSlots: number): Promise<LibraryImageSelection> {
   return new Promise((resolve, reject) => {
     const input = document.createElement('input');
     input.type = 'file';
@@ -45,7 +52,8 @@ function pickWebLibraryImages(remainingSlots: number): Promise<PickedLibraryImag
     };
 
     input.onchange = () => {
-      const files = Array.from(input.files ?? []).slice(0, remainingSlots);
+      const picked = Array.from(input.files ?? []);
+      const files = picked.slice(0, remainingSlots);
       if (files.some((file) => file.size === 0)) {
         cleanup();
         reject(new Error(IMAGE_EMPTY_ERROR));
@@ -62,12 +70,12 @@ function pickWebLibraryImages(remainingSlots: number): Promise<PickedLibraryImag
         };
       });
       cleanup();
-      resolve(images);
+      resolve({ images, exceededLimit: picked.length > files.length });
     };
 
     input.oncancel = () => {
       cleanup();
-      resolve([]);
+      resolve(EMPTY_SELECTION);
     };
 
     document.body.appendChild(input);
@@ -75,7 +83,7 @@ function pickWebLibraryImages(remainingSlots: number): Promise<PickedLibraryImag
   });
 }
 
-export async function pickLibraryImages(remainingSlots: number): Promise<PickedLibraryImage[]> {
+export async function pickLibraryImages(remainingSlots: number): Promise<LibraryImageSelection> {
   const n = Math.max(1, remainingSlots);
 
   if (Platform.OS === 'web' && typeof document !== 'undefined') {
@@ -83,11 +91,14 @@ export async function pickLibraryImages(remainingSlots: number): Promise<PickedL
   }
 
   const result = await ImagePicker.launchImageLibraryAsync(buildLibraryImagePickerOptions(n));
-  if (result.canceled || !result.assets?.length) return [];
+  if (result.canceled || !result.assets?.length) return EMPTY_SELECTION;
 
-  return result.assets.slice(0, n).map((asset) => ({
-    uri: asset.uri,
-    fileName: asset.fileName,
-    mimeType: asset.mimeType,
-  }));
+  return {
+    images: result.assets.slice(0, n).map((asset) => ({
+      uri: asset.uri,
+      fileName: asset.fileName,
+      mimeType: asset.mimeType,
+    })),
+    exceededLimit: result.assets.length > n,
+  };
 }

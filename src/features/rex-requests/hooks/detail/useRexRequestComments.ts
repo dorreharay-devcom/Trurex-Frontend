@@ -32,7 +32,7 @@ export function useRexRequestComments(requestId: string) {
   const addComment = useCallback(
     async (body: string) => {
       if (!assertOnlineForMutation('Commenting')) return;
-      await commentOnRexRequest(requestId, body);
+      await commentOnRexRequest({ requestId, body });
       await refetch();
     },
     [requestId, refetch],

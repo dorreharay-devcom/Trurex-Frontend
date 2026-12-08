@@ -22,6 +22,7 @@ export type RexDetailRow = {
   author_relationship_status: RelationshipStatus | null;
   author_tier_code: string | null;
   author_tier_icon: string | null;
+  author_verified: boolean;
   category_code: string;
   category_name: string;
   category_icon: string | null;
@@ -30,6 +31,8 @@ export type RexDetailRow = {
   subcategory_display_name: string;
   place_id: string | null;
   place_name: string;
+  brand_name: string | null;
+  product_name: string | null;
   is_online_place?: boolean | null;
   place_website_url?: string | null;
   location_text?: string | null;
@@ -71,6 +74,8 @@ export type RexForEditRow = {
   subcategory_code: string;
   place_id: string | null;
   place_name: string;
+  brand_name: string | null;
+  product_name: string | null;
   is_online_place: boolean;
   place_website_url: string | null;
   location_text: string | null;

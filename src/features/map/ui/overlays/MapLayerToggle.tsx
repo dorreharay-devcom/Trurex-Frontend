@@ -20,7 +20,7 @@ type LayerKey = keyof Pick<PinVisibility, 'network' | 'rex' | 'saved' | 'beenHer
 
 const layerRows: { key: LayerKey; label: string; color: string }[] = [
   { key: MAP_PIN_TYPE.rex, label: 'Rex', color: MAP_PIN_COLOR[MAP_PIN_TYPE.rex] },
-  { key: MAP_PIN_TYPE.network, label: 'Trusted Recs', color: MAP_PIN_COLOR[MAP_PIN_TYPE.network] },
+  { key: MAP_PIN_TYPE.network, label: 'Trusted Rex', color: MAP_PIN_COLOR[MAP_PIN_TYPE.network] },
   {
     key: MAP_PIN_TYPE.saved,
     label: 'Saved / Want to Go',

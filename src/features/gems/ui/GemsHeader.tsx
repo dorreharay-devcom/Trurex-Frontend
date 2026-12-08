@@ -4,6 +4,9 @@ import { Plus } from 'lucide-react-native';
 import { ClearableSearchInput } from '~/shared/ui/primitives/ClearableSearchInput';
 import CollectionsRail from '~/features/gems/ui/CollectionsRail';
 import type { GemsCollectionsState } from '~/features/gems/hooks/useGemsData';
+import WishListSection, {
+  type WishListSectionProps,
+} from '~/features/wish-list/ui/gems-section/WishListSection';
 import {
   Theme,
   textFieldCaretStyle,
@@ -11,32 +14,22 @@ import {
   textFieldSingleLineStyle,
 } from '~/shared/theme/Theme';
 
-function UncollectedSkeleton() {
-  return (
-    <View className="gap-3 mb-3">
-      {[1, 2].map((i) => (
-        <View key={i} className="h-16 rounded-xl bg-border/40" />
-      ))}
-    </View>
-  );
-}
-
 type Props = {
   searchQuery: string;
   onChangeSearch: (value: string) => void;
   collections: GemsCollectionsState;
-  loadingUncollected: boolean;
   onOpenCollection: (id: string) => void;
   onCreateCollection: () => void;
+  wishList: WishListSectionProps;
 };
 
 function GemsHeader({
   searchQuery,
   onChangeSearch,
   collections,
-  loadingUncollected,
   onOpenCollection,
   onCreateCollection,
+  wishList,
 }: Props) {
   const count = collections.items.length;
 
@@ -82,14 +75,14 @@ function GemsHeader({
         onCreateCollection={onCreateCollection}
       />
 
+      <WishListSection {...wishList} />
+
       <Text className="text-base font-display font-medium text-foreground mb-1">
         Uncollected Rex
       </Text>
       <Text className="text-xs text-muted-foreground mb-4">
         Rex you've saved but haven't added to a collection yet
       </Text>
-
-      {loadingUncollected && <UncollectedSkeleton />}
     </View>
   );
 }

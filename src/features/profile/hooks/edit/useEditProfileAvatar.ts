@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { PendingAvatar } from '~/features/profile/types/profile';
 import { ProfileApi } from '~/features/profile/api/profileApi';
-import { pickAvatarAsset } from '~/features/profile/lib/pickAvatarAsset';
+import { pickSingleLibraryImage } from '~/shared/lib/media/photos/pickSingleLibraryImage';
 import { toastError } from '~/shared/lib/appToast';
 import { photoUploadErrorMessage } from '~/shared/lib/media/photos/storageUpload';
 
@@ -22,7 +22,7 @@ export function useEditProfileAvatar({ userId, setCurrentAvatarUrl }: Params) {
 
     setUploading(true);
     try {
-      const asset = await pickAvatarAsset('Please allow access to your photo library.');
+      const asset = await pickSingleLibraryImage('Please allow access to your photo library.');
       if (!asset) return;
 
       setPendingAvatar((prev) => {
@@ -55,14 +55,14 @@ export function useEditProfileAvatar({ userId, setCurrentAvatarUrl }: Params) {
     if (!userId) return;
 
     if (pendingAvatar) {
-      const publicUrl = await ProfileApi.uploadAvatar(
-        userId,
-        pendingAvatar.uri,
-        pendingAvatar.fileName ?? `avatar-${Date.now()}.jpg`,
-        pendingAvatar.mimeType,
-      );
+      const avatarPath = await ProfileApi.uploadAvatar({
+        loginId: userId,
+        imageUri: pendingAvatar.uri,
+        fileName: pendingAvatar.fileName ?? `avatar-${Date.now()}.jpg`,
+        mimeType: pendingAvatar.mimeType,
+      });
       pendingAvatar.dispose?.();
-      setCurrentAvatarUrl(publicUrl);
+      setCurrentAvatarUrl(avatarPath);
       setPendingAvatar(null);
       setAvatarRemoved(false);
       return;
@@ -70,7 +70,7 @@ export function useEditProfileAvatar({ userId, setCurrentAvatarUrl }: Params) {
 
     if (!avatarRemoved) return;
 
-    await ProfileApi.updateAvatar('');
+    await ProfileApi.updateAvatar(null);
     setCurrentAvatarUrl(null);
     setAvatarRemoved(false);
   }, [userId, pendingAvatar, avatarRemoved, setCurrentAvatarUrl]);

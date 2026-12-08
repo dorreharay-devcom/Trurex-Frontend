@@ -5,6 +5,8 @@ export type SignUpParams = {
   password: string;
   displayName?: string;
   redirectTo?: string;
+  referralCode?: string;
+  isBusinessAccount?: boolean;
 };
 
 export type SignInParams = {

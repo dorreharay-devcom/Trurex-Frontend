@@ -75,7 +75,7 @@ export function limitTagsToRows(
     return { visibleCount: total, hiddenCount: 0 };
   }
 
-  for (let visibleCount = total - 1; visibleCount >= 0; visibleCount -= 1) {
+  for (let visibleCount = total - 1; visibleCount >= 1; visibleCount -= 1) {
     const hiddenCount = total - visibleCount;
     const trailingWidth = overflowWidthForCount(hiddenCount, overflowWidthByDigits);
 
@@ -84,7 +84,8 @@ export function limitTagsToRows(
     }
   }
 
-  return { visibleCount: 0, hiddenCount: total };
+  // Always show at least one tag rather than an overflow badge with no context.
+  return { visibleCount: 1, hiddenCount: total - 1 };
 }
 
 export function splitDiscoverTags(
@@ -102,4 +103,46 @@ export function splitDiscoverTags(
     visibleTags: tags.slice(0, visibleCount),
     hiddenCount,
   };
+}
+
+export const DISCOVER_TAG_OVERFLOW_SAMPLES = [
+  { digits: 1, label: '+9' },
+  { digits: 2, label: '+99' },
+  { digits: 3, label: '+999' },
+] as const;
+
+const tagWidthCache = new Map<string, number>();
+const overflowWidthCache = new Map<number, number>();
+
+export function cachedDiscoverTagMeasurements(
+  tags: readonly string[],
+): DiscoverTagMeasurements | null {
+  const tagWidths = tags.map((tag) => tagWidthCache.get(discoverTagLabel(tag)));
+  const overflowEntries = DISCOVER_TAG_OVERFLOW_SAMPLES.map(
+    ({ digits }) => [digits, overflowWidthCache.get(digits)] as const,
+  );
+
+  const isFullyCached =
+    tagWidths.every((width) => width !== undefined) &&
+    overflowEntries.every(([, width]) => width !== undefined);
+
+  if (!isFullyCached) return null;
+
+  return {
+    tagWidths: tagWidths as number[],
+    overflowWidthByDigits: Object.fromEntries(overflowEntries) as Record<number, number>,
+  };
+}
+
+export function recordDiscoverTagMeasurements(
+  tags: readonly string[],
+  tagWidths: readonly number[],
+  overflowWidthByDigits: Readonly<Record<number, number>>,
+): void {
+  for (const [index, tag] of tags.entries()) {
+    tagWidthCache.set(discoverTagLabel(tag), tagWidths[index]);
+  }
+  for (const { digits } of DISCOVER_TAG_OVERFLOW_SAMPLES) {
+    overflowWidthCache.set(digits, overflowWidthByDigits[digits]);
+  }
 }

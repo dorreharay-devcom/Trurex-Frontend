@@ -80,6 +80,16 @@ function isTrustedKind(row: CircleApiRow): boolean {
   );
 }
 
+function broaderNetworkCircle(rows: CircleApiRow[]): CircleApiRow | undefined {
+  return firstBySortRank(
+    rows.filter((row) => row.system_kind === CIRCLE_SYSTEM_KIND.broaderNetwork),
+  );
+}
+
+export function broaderNetworkCircleId(rows: CircleApiRow[]): string | null {
+  return broaderNetworkCircle(rows)?.id ?? null;
+}
+
 export function sortCirclesForRingStack(rows: CircleApiRow[]): CircleApiRow[] {
   if (!rows.length) return [];
 
@@ -87,9 +97,7 @@ export function sortCirclesForRingStack(rows: CircleApiRow[]): CircleApiRow[] {
     rows.filter((row) => row.system_kind === CIRCLE_SYSTEM_KIND.innerCircle),
   );
   const trusted = firstBySortRank(rows.filter(isTrustedKind));
-  const broader = firstBySortRank(
-    rows.filter((row) => row.system_kind === CIRCLE_SYSTEM_KIND.broaderNetwork),
-  );
+  const broader = broaderNetworkCircle(rows);
   const custom = rows.filter(isUserCreatedCircle).sort(sortByRankThenCreated);
 
   const ordered: CircleApiRow[] = [];

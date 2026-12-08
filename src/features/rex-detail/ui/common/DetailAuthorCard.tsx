@@ -10,6 +10,7 @@ type Props = {
   avatar: string;
   authorId: string | undefined | null;
   authorTierIcon?: string | null;
+  verified?: boolean;
   onPress: () => void;
   rexId: string;
   isThanked: boolean;
@@ -21,6 +22,7 @@ function DetailAuthorCard({
   avatar,
   authorId,
   authorTierIcon,
+  verified,
   onPress,
   rexId,
   isThanked,
@@ -34,11 +36,11 @@ function DetailAuthorCard({
         accessibilityLabel={`View ${name}'s profile`}
         className="flex-1 flex-row items-center gap-3 active:opacity-90"
       >
-        <SignedUserAvatar name={name} avatar={avatar} className="h-10 w-10" />
+        <SignedUserAvatar name={name} avatar={avatar} verified={verified} className="h-10 w-10" />
         <View className="flex-1">
           <Text className="text-sm text-muted-foreground">Recommended by</Text>
-          <View className="flex-row items-center gap-1.5">
-            <Text className="font-semibold text-foreground">{name}</Text>
+          <View className="min-w-0 flex-row items-center gap-1.5">
+            <Text className="shrink font-semibold text-foreground">{name}</Text>
             {authorTierIcon ? <Text className="text-xs">{authorTierIcon}</Text> : null}
           </View>
         </View>

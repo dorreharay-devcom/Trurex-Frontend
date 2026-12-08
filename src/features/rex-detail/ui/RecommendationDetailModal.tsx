@@ -3,6 +3,7 @@ import { View, useWindowDimensions } from 'react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import { useAuth } from '~/features/auth/providers';
+import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useCommentsScroll } from '~/features/rex-detail/hooks/comments/useCommentsScroll';
 import { useDeleteRex } from '~/features/rex-detail/hooks/useDeleteRex';
 import { useReportTarget } from '~/features/rex-detail/hooks/report/useReportTarget';
@@ -11,6 +12,7 @@ import { useSaveRex } from '~/features/rex-detail/hooks/useSaveRex';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { isIos } from '~/shared/lib/ui/platform';
+import { canOfferAddToWishList } from '~/features/wish-list/lib/feedGating';
 import DetailBody from './common/DetailBody';
 import DetailHeader from './common/DetailHeader';
 import DetailOverlays from './common/DetailOverlays';
@@ -22,12 +24,14 @@ type Props = {
   onClose: () => void;
   onDismiss?: () => void;
   onAddYourOwn?: (source: AddYourOwnRecSource) => void;
+  onAddToWishList?: (rec: Recommendation) => void;
   onCommentCountChange?: (total: number) => void;
   scrollToComments?: boolean;
   scrollToCommentId?: string;
   onAuthorPress?: (authorId: string) => void;
   onUserPress?: (userId: string) => void;
   onEditRex?: (rexId: string) => void;
+  onOpenBusinessPage?: (rexId: string) => void;
 };
 
 const RecommendationDetailModal: React.FC<Props> = ({
@@ -37,15 +41,18 @@ const RecommendationDetailModal: React.FC<Props> = ({
   onClose,
   onDismiss,
   onAddYourOwn,
+  onAddToWishList,
   onCommentCountChange,
   scrollToComments,
   scrollToCommentId,
   onAuthorPress,
   onUserPress,
   onEditRex,
+  onOpenBusinessPage,
 }) => {
   const { height: windowHeight } = useWindowDimensions();
   const { user: authUser } = useAuth();
+  const { activeProfileId } = useAccountMode();
   const recommendationId = recommendation?.id;
 
   const { sheetTranslateY, handleClose } = useOverlaySheetPresentation({
@@ -75,15 +82,13 @@ const RecommendationDetailModal: React.FC<Props> = ({
   }
 
   const effectiveAuthorId = recommendation.authorId ?? detail.rexDetail?.author_id;
-  const isOwner =
-    authUser != null && effectiveAuthorId != null && authUser.id === effectiveAuthorId;
+  const isOwner = effectiveAuthorId != null && activeProfileId === effectiveAuthorId;
   const showReport =
     authUser != null &&
-    (recommendation.authorId == null || authUser.id !== recommendation.authorId);
+    (recommendation.authorId == null || activeProfileId !== recommendation.authorId);
 
   const handleAuthorPress = () => {
     if (!effectiveAuthorId || !onAuthorPress) return;
-    onClose();
     onAuthorPress(effectiveAuthorId);
   };
 
@@ -99,10 +104,12 @@ const RecommendationDetailModal: React.FC<Props> = ({
         <DetailHeader
           isOwner={isOwner}
           showReport={showReport}
+          canAddToWishList={canOfferAddToWishList(recommendation)}
           onBack={handleClose}
           onEdit={onEditRex ? () => onEditRex(recommendation.id) : undefined}
           onDelete={del.openConfirm}
           onReport={report.openRexReport}
+          onAddToWishList={onAddToWishList ? () => onAddToWishList(recommendation) : undefined}
         />
         <DetailBody
           recommendation={recommendation}
@@ -118,6 +125,7 @@ const RecommendationDetailModal: React.FC<Props> = ({
           scrollToCommentId={scrollToCommentId}
           onUserPress={onUserPress}
           onReportComment={report.openCommentReport}
+          onOpenBusinessPage={onOpenBusinessPage}
         />
         <DetailOverlays report={report} del={del} save={save} />
       </View>

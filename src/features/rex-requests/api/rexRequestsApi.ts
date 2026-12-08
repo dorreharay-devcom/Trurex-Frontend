@@ -1,9 +1,11 @@
 import { Backend, unwrap } from '~/shared/api/client';
 import { firstRecord } from '~/shared/lib/data/guards';
 import type {
+  CommentOnRexRequestParams,
   CreateRexRequestParams,
   EditRexRequestParams,
   GetRexRequestsFeedParams,
+  GetUserRexRequestsParams,
   RexRequestCommentRow,
   RexRequestResponseRow,
   RexRequestRow,
@@ -52,7 +54,7 @@ export async function myRexRequests(params: GetRexRequestsFeedParams): Promise<R
 
 export async function getUserRexRequests(
   userId: string,
-  params: GetRexRequestsFeedParams,
+  params: GetUserRexRequestsParams,
 ): Promise<RexRequestRow[]> {
   const raw = unwrap(
     await Backend.rpc('get_user_rex_requests', {
@@ -101,9 +103,12 @@ export async function untagRexFromRequest(requestId: string, rexId: string): Pro
   unwrap(await Backend.rpc('untag_rex_from_request', { p_request_id: requestId, p_rex_id: rexId }));
 }
 
-export async function commentOnRexRequest(requestId: string, body: string): Promise<string> {
+export async function commentOnRexRequest(params: CommentOnRexRequestParams): Promise<string> {
   return unwrap(
-    await Backend.rpc('comment_on_rex_request', { p_request_id: requestId, p_body: body }),
+    await Backend.rpc('comment_on_rex_request', {
+      p_request_id: params.requestId,
+      p_body: params.body,
+    }),
   );
 }
 

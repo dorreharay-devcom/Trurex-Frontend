@@ -1,3 +1,5 @@
+import type { PlaceRef } from '~/shared/types/placeRef';
+
 export const REX_QUERY_KEYS = {
   discoverFeed: ['discover-recommendations'],
   discoverCollectionsFeed: ['discover-collections-feed'],
@@ -16,3 +18,36 @@ export const CIRCLE_QUERY_KEYS = {
 export const NOTIFICATIONS_QUERY_KEY = ['notifications'] as const;
 
 export const REX_SCORE_TIERS_QUERY_KEY = ['rexScoreTiers'] as const;
+
+export const REFERRALS_QUERY_KEY = ['myReferralInfo'] as const;
+
+export const PLACE_SUMMARY_QUERY_KEY_ROOT = ['placeSummary'] as const;
+export const PLACE_SUMMARY_QUERY_KEY = (ref: PlaceRef | null) =>
+  [...PLACE_SUMMARY_QUERY_KEY_ROOT, ref?.kind ?? null, ref?.id ?? null] as const;
+
+export const PLACE_REXES_QUERY_KEY_ROOT = ['placeRexes'] as const;
+export const PLACE_REXES_QUERY_KEY = (ref: PlaceRef | null, networkOnly: boolean) =>
+  [...PLACE_REXES_QUERY_KEY_ROOT, ref?.kind ?? null, ref?.id ?? null, networkOnly] as const;
+
+export const USER_CONFIG_QUERY_KEY_ROOT = ['user_config'] as const;
+export const USER_CONFIG_QUERY_KEY = (userId: string | undefined) =>
+  [...USER_CONFIG_QUERY_KEY_ROOT, userId ?? 'no-session'] as const;
+
+export const BUSINESS_PROFILE_QUERY_KEY_ROOT = ['businessProfile'] as const;
+
+export const MY_PROFILES_QUERY_KEY_ROOT = ['myProfiles'] as const;
+
+export const ACCOUNT_MODE_QUERY_KEY_ROOT = ['accountMode'] as const;
+
+export const BUSINESS_ACCOUNT_REFRESH_KEYS = [
+  USER_CONFIG_QUERY_KEY_ROOT,
+  BUSINESS_PROFILE_QUERY_KEY_ROOT,
+  MY_PROFILES_QUERY_KEY_ROOT,
+] as const;
+
+export const LOGIN_SCOPED_QUERY_ROOTS: readonly string[] = [
+  ACCOUNT_MODE_QUERY_KEY_ROOT[0],
+  MY_PROFILES_QUERY_KEY_ROOT[0],
+  BUSINESS_PROFILE_QUERY_KEY_ROOT[0],
+  REX_SCORE_TIERS_QUERY_KEY[0],
+];

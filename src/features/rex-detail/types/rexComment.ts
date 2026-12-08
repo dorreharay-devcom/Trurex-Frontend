@@ -1,3 +1,5 @@
+import type { MentionRef } from '~/features/mentions/types/mention';
+
 export type RexCommentRpc = {
   id: string;
   rex_id: string;
@@ -7,6 +9,7 @@ export type RexCommentRpc = {
   author_username: string | null;
   author_profile_picture_url: string | null;
   author_relationship_status: string | null;
+  author_verified?: boolean;
   body: string;
   created_at: string;
   updated_at: string;
@@ -14,6 +17,7 @@ export type RexCommentRpc = {
   liked_by_me: boolean;
   reply_count: number;
   subcomments: RexCommentRpc[];
+  mentions?: MentionRef[];
 };
 
 export type RexCommentDbRow = {
@@ -37,6 +41,7 @@ export type RexCommentAuthor = {
   avatar_url: string | null;
   username: string | null;
   relationship_status: string | null;
+  verified: boolean;
 };
 
 export type RexComment = {
@@ -52,4 +57,5 @@ export type RexComment = {
   reply_count: number;
   profile: RexCommentAuthor;
   replies: RexComment[];
+  mentions: MentionRef[];
 };

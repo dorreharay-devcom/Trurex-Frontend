@@ -1,4 +1,5 @@
 import type { NeedBy } from '~/features/rex-requests/config/needBy';
+import type { MentionRef } from '~/features/mentions/types/mention';
 
 export type CategoryItem = {
   id: string;
@@ -15,6 +16,7 @@ export type RexRequestRow = {
   requester_display_name?: string;
   requester_handle?: string;
   requester_avatar_url?: string | null;
+  requester_verified?: boolean;
   categories: CategoryItem[];
   looking_for_text: string;
   location_text: string | null;
@@ -23,6 +25,7 @@ export type RexRequestRow = {
   note: string | null;
   need_by: NeedBy;
   is_public: boolean;
+  circle_ids?: string[] | null;
   status: 'open' | 'resolved';
   created_at: string;
   response_count: number;
@@ -51,12 +54,18 @@ export type GetRexRequestsFeedParams = {
   categoryIds?: string[] | null;
 };
 
+export type GetUserRexRequestsParams = Pick<
+  GetRexRequestsFeedParams,
+  'resultLimit' | 'resultOffset'
+>;
+
 export type RexRequestResponseRow = {
   response_id: string;
   responder_id: string;
   responder_display_name: string;
   responder_handle: string;
   responder_avatar_url: string | null;
+  responder_verified: boolean;
   responded_at: string;
   rex_id: string;
   rex_place_name: string;
@@ -74,8 +83,15 @@ export type RexRequestCommentRow = {
   commenter_display_name: string;
   commenter_handle: string;
   commenter_avatar_url: string | null;
+  commenter_verified: boolean;
   body: string;
   created_at: string;
+  mentions?: MentionRef[];
+};
+
+export type CommentOnRexRequestParams = {
+  requestId: string;
+  body: string;
 };
 
 export type EditRexRequestParams = {
