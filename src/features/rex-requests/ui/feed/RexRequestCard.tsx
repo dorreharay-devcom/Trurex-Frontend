@@ -74,13 +74,6 @@ function categoryLabel(categories: RexRequestRow['categories']) {
 const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props) {
   const resolved = request.status === 'resolved';
   const asker = request.requester_display_name ?? 'You';
-  const eyebrow = [
-    `${asker} asked`,
-    formatCompactRelativeTime(request.created_at),
-    resolved ? 'Resolved' : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
   const category = categoryLabel(request.categories);
   const circles = (request.circle_names ?? []).join(', ');
 
@@ -94,10 +87,12 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
       <View className="flex-row items-center gap-2">
         <RequesterAvatar request={request} />
         <Text
-          className="min-w-0 flex-1 text-[11px] font-semibold uppercase tracking-[1.5px] text-accent-foreground"
+          className="min-w-0 flex-1 text-[11px] font-semibold text-accent-foreground"
           numberOfLines={1}
         >
-          {eyebrow}
+          <Text className="uppercase tracking-[1.5px]">{asker} asked</Text>
+          <Text className="font-medium"> · {formatCompactRelativeTime(request.created_at)}</Text>
+          {resolved ? <Text className="uppercase tracking-[1.5px]"> · Resolved</Text> : null}
         </Text>
         <View className="flex-row items-center gap-3">
           <Count icon={Tag} value={request.response_count} />
@@ -109,7 +104,7 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
         {request.looking_for_text}
       </Text>
 
-      <View className="mt-2 gap-1">
+      <View className="mt-3 gap-1">
         {request.location_text ? (
           <View className="flex-row items-center gap-1.5">
             <MapPin size={12} color={Theme.colors.secondaryText} />
