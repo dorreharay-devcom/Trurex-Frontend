@@ -24,6 +24,20 @@ import RexRequestDetailTabs, {
 import MyRexPickerSheet from '~/features/rex-requests/ui/detail/MyRexPickerSheet';
 import RexRequestDetailOverlays from '~/features/rex-requests/ui/detail/RexRequestDetailOverlays';
 
+function TagRexButton({ onPress }: { onPress: () => void }) {
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel="Tag a Rex"
+      className="flex-row items-center gap-1.5 rounded-full bg-primary px-4 py-2"
+    >
+      <Tag size={14} color={Theme.colors.primaryForeground} />
+      <Text className="text-sm font-semibold text-primary-foreground">Tag a Rex</Text>
+    </TouchableOpacity>
+  );
+}
+
 type Props = {
   visible: boolean;
   embedded?: boolean;
@@ -69,6 +83,8 @@ function RexRequestDetailModal({
   const isOwner = activeProfileId === request.requester_id;
   const showReport = authUser != null && activeProfileId !== request.requester_id;
   const openRequester = onUserPress ? () => onUserPress(request.requester_id) : undefined;
+  const tagButton =
+    request.status === 'open' ? <TagRexButton onPress={() => setPickerOpen(true)} /> : null;
 
   return (
     <OverlayModal
@@ -81,6 +97,9 @@ function RexRequestDetailModal({
         <DetailHeader
           isOwner={isOwner}
           showReport={showReport}
+          onShare={() =>
+            void shareRexRequest({ id: request.id, lookingForText: request.looking_for_text })
+          }
           onBack={handleClose}
           onEdit={
             isOwner && request.status === 'open' ? () => onEditRequest?.(request.id) : undefined
@@ -95,9 +114,6 @@ function RexRequestDetailModal({
         >
           <RexRequestSummaryCard
             request={request}
-            onSharePress={() =>
-              void shareRexRequest({ id: request.id, lookingForText: request.looking_for_text })
-            }
             onRequesterPress={openRequester}
             showResolve={isOwner && request.status === 'open'}
             resolving={resolve.pending}
@@ -113,23 +129,16 @@ function RexRequestDetailModal({
 
           {activeTab === 'responses' ? (
             <View className="gap-3">
-              {request.status === 'open' ? (
-                <TouchableOpacity
-                  onPress={() => setPickerOpen(true)}
-                  accessibilityRole="button"
-                  accessibilityLabel="Tag a Rex"
-                  className="flex-row items-center gap-1.5 self-end rounded-full bg-primary px-3 py-1.5"
-                >
-                  <Tag size={13} color={Theme.colors.primaryForeground} />
-                  <Text className="text-xs font-semibold text-primary-foreground">Tag a Rex</Text>
-                </TouchableOpacity>
-              ) : null}
               {responses.responses.length === 0 ? (
-                <Text className="py-2 text-center text-sm text-muted-foreground">
-                  No recommended Rex yet.
-                </Text>
+                <View className="items-center gap-3 py-4">
+                  <Text className="text-center text-sm text-muted-foreground">
+                    No recommended Rex yet.
+                  </Text>
+                  {tagButton}
+                </View>
               ) : (
                 <View className="gap-2">
+                  {tagButton ? <View className="items-end">{tagButton}</View> : null}
                   {responses.responses.map((r) => (
                     <RexRequestResponseCard
                       key={r.response_id}

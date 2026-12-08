@@ -1,21 +1,15 @@
 import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import {
-  CalendarClock,
-  Clock,
-  Globe,
-  MapPin,
-  MessageCircle,
-  Tag,
-  Users,
-  type LucideIcon,
-} from 'lucide-react-native';
+import { Clock, MapPin, MessageCircle, Tag, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
-import { formatCompactRelativeTime } from '~/shared/lib/data/date';
-import { needByLabel } from '~/features/rex-requests/config/needBy';
 import { cn } from '~/shared/lib/ui/styles';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
+import {
+  RequestAskedLine,
+  RequestMetaItem,
+  RequestTimingAndAudience,
+} from '~/features/rex-requests/ui/common/RequestMeta';
 
 type Props = {
   request: RexRequestRow;
@@ -27,17 +21,6 @@ function Count({ icon: Icon, value }: { icon: LucideIcon; value: number }) {
     <View className="flex-row items-center gap-1">
       <Icon size={13} color={Theme.colors.secondaryText} />
       <Text className="text-xs text-muted-foreground">{value}</Text>
-    </View>
-  );
-}
-
-function MetaItem({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
-  return (
-    <View className="flex-row items-center gap-1">
-      <Icon size={12} color={Theme.colors.secondaryText} />
-      <Text className="text-xs text-muted-foreground" numberOfLines={1}>
-        {label}
-      </Text>
     </View>
   );
 }
@@ -75,7 +58,6 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
   const resolved = request.status === 'resolved';
   const asker = request.requester_display_name ?? 'You';
   const category = categoryLabel(request.categories);
-  const circles = (request.circle_names ?? []).join(', ');
 
   return (
     <TouchableOpacity
@@ -86,14 +68,7 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
     >
       <View className="flex-row items-center gap-2">
         <RequesterAvatar request={request} />
-        <Text
-          className="min-w-0 flex-1 text-[11px] font-semibold text-accent-foreground"
-          numberOfLines={1}
-        >
-          <Text className="uppercase tracking-[1.5px]">{asker} asked</Text>
-          <Text className="font-medium"> · {formatCompactRelativeTime(request.created_at)}</Text>
-          {resolved ? <Text className="uppercase tracking-[1.5px]"> · Resolved</Text> : null}
-        </Text>
+        <RequestAskedLine name={asker} createdAt={request.created_at} resolved={resolved} />
         <View className="flex-row items-center gap-3">
           <Count icon={Tag} value={request.response_count} />
           <Count icon={MessageCircle} value={request.comment_count} />
@@ -106,12 +81,7 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
 
       <View className="mt-3 gap-1">
         {request.location_text ? (
-          <View className="flex-row items-center gap-1.5">
-            <MapPin size={12} color={Theme.colors.secondaryText} />
-            <Text className="min-w-0 flex-1 text-xs text-muted-foreground" numberOfLines={1}>
-              {request.location_text}
-            </Text>
-          </View>
+          <RequestMetaItem icon={MapPin} label={request.location_text} />
         ) : null}
         <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
           {category ? (
@@ -119,9 +89,7 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
               {category}
             </Text>
           ) : null}
-          <MetaItem icon={CalendarClock} label={needByLabel(request.need_by)} />
-          {request.is_public ? <MetaItem icon={Globe} label="Public" /> : null}
-          {circles ? <MetaItem icon={Users} label={circles} /> : null}
+          <RequestTimingAndAudience request={request} />
         </View>
       </View>
     </TouchableOpacity>
