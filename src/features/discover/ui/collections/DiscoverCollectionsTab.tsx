@@ -56,13 +56,11 @@ const DiscoverCollectionsTab = ({ onOpenCollection, headerSlot }: Props) => {
       {headerSlot}
 
       <View style={{ paddingHorizontal: grid.gridPad }}>
-        <View className="pt-4">
-          <TabSearchRow
-            value={grid.searchQuery}
-            onChangeText={grid.setSearchQuery}
-            placeholder="Search collections"
-          />
-        </View>
+        <TabSearchRow
+          value={grid.searchQuery}
+          onChangeText={grid.setSearchQuery}
+          placeholder="Search collections"
+        />
 
         <View className="mt-4 w-full" onLayout={grid.onGridLayout}>
           {grid.hasItems ? (

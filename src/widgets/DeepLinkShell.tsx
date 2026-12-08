@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import Header from '~/widgets/Header';
 import TabBar from '~/widgets/TabBar';
 import type { Tab } from '~/shared/config/mainTabs';
+import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
 import { useOpenMyBusinessPage } from '~/features/business-account/hooks/useOpenMyBusinessPage';
 import { Routes, toUserRoute } from '~/shared/config/routes';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
@@ -18,6 +19,8 @@ type Props = {
 const DeepLinkShell = ({ currentTab, onTabChange, onRexPress, children }: Props) => {
   const router = useRouter();
   const openMyBusinessPage = useOpenMyBusinessPage();
+  const compact = useCompactLayout();
+  const tabBar = <TabBar currentTab={currentTab} onTabChange={onTabChange} />;
 
   return (
     <View className="flex-1 bg-background">
@@ -27,8 +30,9 @@ const DeepLinkShell = ({ currentTab, onTabChange, onRexPress, children }: Props)
         onReferralsPress={() => router.push(Routes.Referrals)}
         onMyBusinessPagePress={() => void openMyBusinessPage()}
       />
-      <TabBar currentTab={currentTab} onTabChange={onTabChange} />
-      {children}
+      {compact ? null : tabBar}
+      <View className="min-h-0 flex-1">{children}</View>
+      {compact ? tabBar : null}
     </View>
   );
 };

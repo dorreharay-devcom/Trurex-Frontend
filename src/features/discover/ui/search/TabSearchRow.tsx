@@ -20,7 +20,7 @@ const TabSearchRow = ({
   filterSlot,
   trailingSlot,
 }: Props) => (
-  <View className="flex-row items-center gap-3 mb-4">
+  <View className="flex-row items-center gap-2">
     <ClearableSearchInput
       value={value}
       onChangeText={onChangeText}

@@ -1,9 +1,10 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { TrendingUp } from 'lucide-react-native';
-import { Theme } from '~/shared/theme/Theme';
 import { useTrendingTags } from '~/features/discover/hooks/useTrendingTags';
 import PillSkeletonRow from '~/features/discover/ui/feed/PillSkeletonRow';
+import FilterSectionLabel from '~/features/discover/ui/filters/FilterSectionLabel';
+import { buttonA11y } from '~/shared/lib/a11y';
+import { cn } from '~/shared/lib/ui/styles';
 
 type TrendingTagsProps = {
   activeTag: string | null;
@@ -13,12 +14,11 @@ type TrendingTagsProps = {
 const TrendingTags = ({ activeTag, onToggleTag }: TrendingTagsProps) => {
   const { data: trendingTags = [], isPending } = useTrendingTags();
 
+  if (!isPending && trendingTags.length === 0) return null;
+
   return (
-    <View className="mb-6">
-      <View className="flex-row items-center gap-2 mb-3">
-        <TrendingUp size={16} color={Theme.colors.primary} />
-        <Text className="text-sm font-display font-semibold text-foreground">Trending Now</Text>
-      </View>
+    <View>
+      <FilterSectionLabel>Trending now</FilterSectionLabel>
       {isPending ? (
         <PillSkeletonRow />
       ) : (
@@ -30,10 +30,17 @@ const TrendingTags = ({ activeTag, onToggleTag }: TrendingTagsProps) => {
                 key={tag.id}
                 onPress={() => onToggleTag(tag.slug)}
                 activeOpacity={0.7}
-                className={`px-3 py-1.5 rounded-full border ${active ? 'bg-primary border-primary' : 'bg-card border-border'}`}
+                className={cn(
+                  'rounded-full border px-3 py-1.5',
+                  active ? 'border-primary bg-primary' : 'border-border bg-card',
+                )}
+                {...buttonA11y(`#${tag.label}`, { selected: active })}
               >
                 <Text
-                  className={`text-xs ${active ? 'text-primary-foreground font-semibold' : 'text-muted-foreground'}`}
+                  className={cn(
+                    'text-xs',
+                    active ? 'font-semibold text-primary-foreground' : 'text-muted-foreground',
+                  )}
                 >
                   #{tag.label}
                 </Text>

@@ -1,6 +1,8 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { DISCOVER_TABS, type DiscoverTab } from '~/features/discover/config/tabs';
+import { tabA11y } from '~/shared/lib/a11y';
+import { cn } from '~/shared/lib/ui/styles';
 
 type Props = {
   activeTab: DiscoverTab;
@@ -8,28 +10,29 @@ type Props = {
 };
 
 const DiscoverTabs = ({ activeTab, onChange }: Props) => (
-  <View className="flex-row border-b border-border">
+  <View accessibilityRole="tablist" className="flex-row rounded-full bg-neutral-200/60 p-1">
     {DISCOVER_TABS.map((tab) => {
       const selected = activeTab === tab.id;
       return (
-        <TouchableOpacity
+        <Pressable
           key={tab.id}
           onPress={() => onChange(tab.id)}
-          className="flex-1 items-center gap-1 py-3"
-          activeOpacity={0.7}
-          accessibilityRole="tab"
-          accessibilityState={{ selected }}
+          {...tabA11y(tab.label, selected)}
+          className={cn(
+            'flex-1 items-center justify-center rounded-full px-2 py-2',
+            selected && 'bg-white shadow-sm',
+          )}
         >
-          <View className="flex-row items-center gap-1.5">
-            <Text style={{ fontSize: 14 }}>{tab.emoji}</Text>
-            <Text
-              className={`text-xs font-medium ${selected ? 'text-foreground' : 'text-muted-foreground'}`}
-            >
-              {tab.label}
-            </Text>
-          </View>
-          {selected ? <View className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary" /> : null}
-        </TouchableOpacity>
+          <Text
+            numberOfLines={1}
+            className={cn(
+              'text-[13px] font-semibold',
+              selected ? 'text-[#1f1f1f]' : 'text-muted-foreground',
+            )}
+          >
+            {tab.label}
+          </Text>
+        </Pressable>
       );
     })}
   </View>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
-import { PlusCircle } from 'lucide-react-native';
+import { Plus } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 
 type Props = {
@@ -27,7 +27,7 @@ function AddRexFab({ visible, onPress }: Props) {
         shadowRadius: 4,
       }}
     >
-      <PlusCircle size={28} color={Theme.colors.primaryForeground} />
+      <Plus size={28} strokeWidth={2.25} color={Theme.colors.primaryForeground} />
     </TouchableOpacity>
   );
 }

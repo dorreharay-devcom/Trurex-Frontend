@@ -11,10 +11,11 @@ import AccountMenuRow from '~/widgets/header/AccountMenuRow';
 import { useAccountMenu } from '~/widgets/hooks/useAccountMenu';
 
 type Props = {
+  compact: boolean;
   children: ReactNode;
 };
 
-function AccountMenu({ children }: Props) {
+function AccountMenu({ compact, children }: Props) {
   const menu = useAccountMenu();
 
   return (
@@ -24,12 +25,19 @@ function AccountMenu({ children }: Props) {
         activeOpacity={0.7}
         accessibilityRole="button"
         accessibilityLabel="Account menu"
-        className="flex-row items-center gap-0.5 rounded-xl border border-border bg-background p-1 pr-1.5"
+        className={cn(
+          'flex-row items-center',
+          compact
+            ? 'rounded-full p-1'
+            : 'gap-0.5 rounded-xl border border-border bg-background p-1 pr-1.5',
+        )}
       >
         {children}
-        <View className="items-center justify-center p-1">
-          <ChevronDown size={16} color={Theme.colors.foreground} />
-        </View>
+        {compact ? null : (
+          <View className="items-center justify-center p-1">
+            <ChevronDown size={16} color={Theme.colors.foreground} />
+          </View>
+        )}
       </TouchableOpacity>
       <BottomSheet open={menu.open} onClose={menu.hide}>
         <View className={cn('gap-0.5 px-3 pb-6', isWeb && 'pt-4')}>

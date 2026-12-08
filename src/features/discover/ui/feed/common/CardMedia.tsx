@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, type TextStyle } from 'react-native';
-import { Link2, Star, MapPin, DollarSign, type LucideIcon } from 'lucide-react-native';
+import { Star, MapPin, DollarSign, type LucideIcon } from 'lucide-react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
@@ -125,7 +125,6 @@ function CardMedia({ rec }: { rec: Recommendation }) {
         <Text className="text-lg font-bold text-white">{placeDisplayTitle(rec.title)}</Text>
         <View className="mt-1 flex-col items-start gap-y-1">
           <MetaLine icon={MapPin} text={rec.location || undefined} />
-          <MetaLine icon={Link2} text={rec.placeWebsiteUrl?.trim()} />
           <RatingLine rec={rec} />
         </View>
       </View>

@@ -1,6 +1,7 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import AudienceFilterRow from '~/features/discover/ui/filters/AudienceFilterRow';
+import FilterSectionLabel from '~/features/discover/ui/filters/FilterSectionLabel';
 
 type Props<T extends string> = {
   selected: readonly T[];
@@ -17,9 +18,7 @@ function AudienceFilterOptionsList<T extends string>({
 }: Props<T>) {
   return (
     <>
-      <Text className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        {sectionLabel}
-      </Text>
+      <FilterSectionLabel>{sectionLabel}</FilterSectionLabel>
       <View>
         {options.map((option) => (
           <AudienceFilterRow

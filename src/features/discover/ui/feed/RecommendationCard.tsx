@@ -4,7 +4,6 @@ import type { Recommendation, RecommendationOpenOptions } from '~/shared/types/r
 import CardActions from './common/CardActions';
 import CardHeader from './common/CardHeader';
 import CardMedia from './common/CardMedia';
-import CardTags from './common/CardTags';
 
 type Props = {
   recommendation: Recommendation;
@@ -28,10 +27,11 @@ const RecommendationCard = memo(function RecommendationCard({
     >
       <CardHeader rec={rec} onRemove={onRemove} />
       <CardMedia rec={rec} />
-      <Text className="px-4 pt-3 text-sm text-foreground opacity-[0.85]" numberOfLines={3}>
-        {rec.description ?? ''}
-      </Text>
-      <CardTags tags={rec.tags} />
+      {rec.description ? (
+        <Text className="px-4 pt-3 text-sm text-foreground opacity-[0.85]" numberOfLines={2}>
+          {rec.description}
+        </Text>
+      ) : null}
       <CardActions key={rec.id} rec={rec} onTap={onTap} onSave={onSave} />
     </Wrapper>
   );

@@ -8,13 +8,15 @@ import { openCreateRex, openRex } from '~/shared/lib/navigation/createRex';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
 import { openMainTab } from '~/shared/lib/mainTab';
 import { Theme } from '~/shared/theme/Theme';
+import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
+import { useKeyboardVisible } from '~/shared/hooks/useKeyboardVisible';
 import Header from '~/widgets/Header';
 import TabBar from '~/widgets/TabBar';
 import FrozenAccountBanner from '~/pages/home/ui/FrozenAccountBanner';
 import OfflineBanner from '~/pages/home/ui/OfflineBanner';
 import AddRexFab from '~/pages/home/ui/AddRexFab';
 import { AddRexFabChromeProvider, useAddRexFabVisible } from '~/pages/home/ui/addRexFabChrome';
-import { StickyTopChromeLayout } from '~/pages/home/ui/StickyTopChromeLayout';
+import { StickyChromeLayout } from '~/pages/home/ui/StickyChromeLayout';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
 
 function MainTabsChrome() {
@@ -22,6 +24,8 @@ function MainTabsChrome() {
   const pathname = usePathname();
   const currentTab = tabFromPathname(pathname);
   const fabVisible = useAddRexFabVisible();
+  const compact = useCompactLayout();
+  const keyboardVisible = useKeyboardVisible();
 
   const changeTab = useCallback(
     (tab: typeof currentTab) => {
@@ -64,9 +68,11 @@ function MainTabsChrome() {
     void openMyBusinessPage();
   }, [openMyBusinessPage]);
 
+  const tabBar = <TabBar currentTab={currentTab} onTabChange={changeTab} />;
+
   return (
     <View className="min-h-0 flex-1 bg-background">
-      <StickyTopChromeLayout
+      <StickyChromeLayout
         topChrome={
           <>
             <Header
@@ -77,11 +83,12 @@ function MainTabsChrome() {
               onReferralsPress={onReferralsPress}
               onMyBusinessPagePress={onMyBusinessPagePress}
             />
-            <TabBar currentTab={currentTab} onTabChange={changeTab} />
+            {compact ? null : tabBar}
             <OfflineBanner />
             <FrozenAccountBanner />
           </>
         }
+        bottomChrome={compact && !keyboardVisible ? tabBar : null}
       >
         <Tabs
           initialRouteName="discover"
@@ -103,9 +110,8 @@ function MainTabsChrome() {
           <Tabs.Screen name="map" options={{ title: 'Map' }} />
           <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
         </Tabs>
-      </StickyTopChromeLayout>
-
-      <AddRexFab visible={fabVisible} onPress={onAddPress} />
+        <AddRexFab visible={fabVisible} onPress={onAddPress} />
+      </StickyChromeLayout>
     </View>
   );
 }

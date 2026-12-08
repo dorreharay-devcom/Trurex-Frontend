@@ -25,8 +25,7 @@ import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/us
 import { webCardStyle } from '~/shared/lib/ui/styles';
 import { DISCOVER_TAB, type DiscoverTab } from '~/features/discover/config/tabs';
 import DiscoverTopChrome from '~/features/discover/ui/DiscoverTopChrome';
-import TabSearchRow from '~/features/discover/ui/search/TabSearchRow';
-import AudienceFilterControl from '~/features/discover/ui/filters/AudienceFilterControl';
+import DiscoverBrowseControls from '~/features/discover/ui/DiscoverBrowseControls';
 import {
   AUDIENCE_FILTER_OPTIONS,
   AUDIENCE_FILTER_OPTIONS_NO_PRIVATE,
@@ -109,6 +108,10 @@ const DiscoverPage = ({
     },
     [scroll.offsetRef],
   );
+  const clearCategories = useCallback(() => {
+    pendingScrollRestoreRef.current = scroll.offsetRef.current;
+    setCategoryFilter([]);
+  }, [scroll.offsetRef]);
   const debouncedLatestRexSearch = useDebouncedValue(latestRexSearch, DEFAULT_SEARCH_DEBOUNCE_MS);
   const categories = useCategories();
   const rexRequests = useRexRequestsFeedList({
@@ -116,7 +119,11 @@ const DiscoverPage = ({
     categories,
   });
 
-  const { activeTag, toggleTag } = useCategoryTagFilter();
+  const { activeTag, toggleTag, clearTag } = useCategoryTagFilter();
+  const trending = useMemo(
+    () => ({ activeTag, onToggleTag: toggleTag, onClearTag: clearTag }),
+    [activeTag, toggleTag, clearTag],
+  );
 
   const filters = useSearchFilters();
   const searchCategoryId = categoryFilter.length === 1 ? categoryFilter[0]! : ALL_CATEGORIES;
@@ -167,30 +174,22 @@ const DiscoverPage = ({
   const listHeader = useMemo(
     () => (
       <>
-        <DiscoverTopChrome
-          activeTab={activeTab}
-          onChangeTab={setActiveTab}
-          showBrowse={!search.hasSearch}
-          categories={categories}
-          activeCategory={categoryFilter}
-          activeTag={activeTag}
-          onToggleCategory={toggleCategory}
-          onToggleTag={toggleTag}
-        />
-        <View className="px-4 pt-4">
-          <TabSearchRow
-            value={latestRexSearch}
-            onChangeText={setLatestRexSearch}
-            placeholder="Search rex..."
-            filterSlot={
-              <AudienceFilterControl
-                options={AUDIENCE_FILTER_OPTIONS}
-                selected={circleFilter}
-                onApply={setCircleFilter}
-              />
-            }
+        <DiscoverTopChrome activeTab={activeTab} onChangeTab={setActiveTab}>
+          <DiscoverBrowseControls
+            searchValue={latestRexSearch}
+            onSearchChange={setLatestRexSearch}
+            searchPlaceholder="Search rex..."
+            audienceOptions={AUDIENCE_FILTER_OPTIONS}
+            audienceSelected={circleFilter}
+            onAudienceChange={setCircleFilter}
+            categories={categories}
+            activeCategory={categoryFilter}
+            onToggleCategory={toggleCategory}
+            onClearCategories={clearCategories}
+            showCategoryChips={!search.hasSearch}
+            trending={trending}
           />
-        </View>
+        </DiscoverTopChrome>
         <FeedListHeader
           hasSearch={search.hasSearch}
           filters={filters}
@@ -204,9 +203,9 @@ const DiscoverPage = ({
       search.hasSearch,
       categories,
       categoryFilter,
-      activeTag,
       toggleCategory,
-      toggleTag,
+      clearCategories,
+      trending,
       latestRexSearch,
       circleFilter,
       filters,
@@ -247,42 +246,29 @@ const DiscoverPage = ({
 
   const rexRequestListHeader = useMemo(
     () => (
-      <>
-        <DiscoverTopChrome
-          activeTab={activeTab}
-          onChangeTab={setActiveTab}
-          showBrowse
-          showTrending={false}
+      <DiscoverTopChrome activeTab={activeTab} onChangeTab={setActiveTab}>
+        <DiscoverBrowseControls
+          searchValue={rexRequests.searchQuery}
+          onSearchChange={rexRequests.setSearchQuery}
+          searchPlaceholder="Search rex requests"
+          audienceOptions={AUDIENCE_FILTER_OPTIONS_NO_PRIVATE}
+          audienceSelected={rexRequests.circleFilter}
+          onAudienceChange={rexRequests.setCircleFilter}
           categories={categories}
           activeCategory={rexRequests.categoryFilter}
-          activeTag={activeTag}
           onToggleCategory={rexRequests.toggleCategory}
-          onToggleTag={toggleTag}
+          onClearCategories={rexRequests.clearCategories}
+          showCategoryChips
+          trailingSlot={<NewRexRequestButton onPress={onCreateRexRequest} />}
         />
-        <View className="px-4 pt-6">
-          <TabSearchRow
-            value={rexRequests.searchQuery}
-            onChangeText={rexRequests.setSearchQuery}
-            placeholder="Search rex requests"
-            filterSlot={
-              <AudienceFilterControl
-                options={AUDIENCE_FILTER_OPTIONS_NO_PRIVATE}
-                selected={rexRequests.circleFilter}
-                onApply={rexRequests.setCircleFilter}
-              />
-            }
-            trailingSlot={<NewRexRequestButton onPress={onCreateRexRequest} />}
-          />
-        </View>
-      </>
+      </DiscoverTopChrome>
     ),
     [
       activeTab,
       categories,
-      activeTag,
-      toggleTag,
       rexRequests.categoryFilter,
       rexRequests.toggleCategory,
+      rexRequests.clearCategories,
       rexRequests.searchQuery,
       rexRequests.setSearchQuery,
       rexRequests.circleFilter,
@@ -371,18 +357,7 @@ const DiscoverPage = ({
       {activeTab === DISCOVER_TAB.collections ? (
         <DiscoverCollectionsTab
           onOpenCollection={onOpenCollection}
-          headerSlot={
-            <DiscoverTopChrome
-              activeTab={activeTab}
-              onChangeTab={setActiveTab}
-              showBrowse={false}
-              categories={categories}
-              activeCategory={categoryFilter}
-              activeTag={activeTag}
-              onToggleCategory={toggleCategory}
-              onToggleTag={toggleTag}
-            />
-          }
+          headerSlot={<DiscoverTopChrome activeTab={activeTab} onChangeTab={setActiveTab} />}
         />
       ) : null}
 
