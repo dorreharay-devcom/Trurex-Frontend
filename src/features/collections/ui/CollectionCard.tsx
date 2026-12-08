@@ -5,12 +5,11 @@ import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import type { UserCollection } from '~/features/collections/types/collection';
-import type { FallbackGradient } from '~/features/collections/lib/fallbackGradient';
 
 const CARD_WIDTH = 176;
 const CARD_HEIGHT = 224;
 const COLLECTION_ASPECT = CARD_WIDTH / CARD_HEIGHT;
-const COLLECTION_FALLBACK_GRADIENT_COLORS: FallbackGradient = ['#F59B0A', '#B7C7CF'];
+const COLLECTION_FALLBACK_GRADIENT_COLORS = ['#F59B0A', '#B7C7CF'] as const;
 
 type CollectionBadge = 'mine' | 'saved';
 
@@ -27,7 +26,6 @@ type CollectionCardProps = {
   fill?: boolean;
   badge?: CollectionBadge | null;
   owner?: CollectionOwner;
-  fallbackColors?: FallbackGradient;
   onPress?: () => void;
 };
 
@@ -40,7 +38,6 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
   fill = false,
   badge,
   owner,
-  fallbackColors = COLLECTION_FALLBACK_GRADIENT_COLORS,
   onPress,
 }) => {
   const backgroundImagePath =
@@ -60,7 +57,7 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
       style={sizeStyle}
     >
       <LinearGradient
-        colors={fallbackColors}
+        colors={COLLECTION_FALLBACK_GRADIENT_COLORS}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}

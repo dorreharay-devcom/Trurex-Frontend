@@ -1,7 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import CollectionCard from '~/features/collections/ui/CollectionCard';
-import { collectionFallbackGradient } from '~/features/collections/lib/fallbackGradient';
 import ProfileGridCell from '~/features/profile/ui/ProfileGridCell';
 import { ProfileCollectionsSkeleton } from '~/features/profile/ui/skeleton';
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
@@ -74,7 +73,6 @@ const DiscoverCollectionsTab = ({ onOpenCollection, headerSlot }: Props) => {
                       fill
                       badge={item.is_saved ? 'saved' : null}
                       owner={{ name: item.owner_display_name, avatar: item.owner_avatar_url }}
-                      fallbackColors={collectionFallbackGradient(item.id)}
                       onPress={() => onOpenCollection?.(item.id)}
                     />
                   </ProfileGridCell>
