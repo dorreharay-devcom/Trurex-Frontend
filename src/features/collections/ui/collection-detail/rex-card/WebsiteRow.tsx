@@ -8,10 +8,10 @@ function WebsiteRow({ item }: { item: CollectionRexEntry }) {
   if (!item.is_online_place || !item.place_website_url) return null;
 
   return (
-    <View className="mt-1 min-w-0 flex-row items-center gap-0.5 overflow-hidden">
-      <Link2 size={10} color={Theme.colors.muted} style={{ flexShrink: 0 }} />
+    <View className="mt-1 min-w-0 flex-row items-center gap-1 overflow-hidden">
+      <Link2 size={12} color={Theme.colors.muted} style={{ flexShrink: 0 }} />
       <Text
-        className="min-w-0 flex-1 text-[11px] text-muted-foreground"
+        className="min-w-0 flex-1 text-xs text-muted-foreground"
         numberOfLines={1}
         ellipsizeMode="tail"
       >

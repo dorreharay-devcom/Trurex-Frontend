@@ -10,9 +10,8 @@ function SavedNote({ note, hidden }: Props) {
   if (!note || hidden) return null;
 
   return (
-    <View className="mx-3 mb-3 flex-row items-start gap-1.5 bg-muted/50 rounded-lg px-2.5 py-1.5">
-      <Text className="text-xs text-muted-foreground">💬</Text>
-      <Text className="text-xs text-muted-foreground italic flex-1">{note}</Text>
+    <View className="mx-3 mb-3 border-l-2 border-primary pl-3">
+      <Text className="text-sm italic leading-snug text-foreground/80">{note}</Text>
     </View>
   );
 }

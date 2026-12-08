@@ -27,7 +27,7 @@ function CollectionRexCard({ item, isMyCollection, noteEditor, onPress, onRemove
           <Pressable onPress={onPress} className="flex-1 flex-row gap-3 p-3">
             <RexCoverThumbnail
               rec={entryToRecommendation(item)}
-              className="h-16 w-16 rounded-lg flex-shrink-0"
+              className="h-[72px] w-[72px] rounded-lg flex-shrink-0"
             />
             <RexCardDetails item={item} />
           </Pressable>
