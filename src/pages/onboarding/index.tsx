@@ -23,7 +23,7 @@ const OnboardingPage = () => {
           onSkip={onboarding.skip}
         />
         <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
-          <OnboardingSlideView slide={onboarding.slide} />
+          <OnboardingSlideView slide={onboarding.slide} illustration={onboarding.illustration} />
         </ScrollView>
         <OnboardingFooter label={onboarding.actionLabel} onPress={onboarding.advance} />
       </View>
