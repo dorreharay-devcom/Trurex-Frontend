@@ -55,22 +55,20 @@ function DetailBody({
       contentContainerStyle={isWeb ? undefined : { paddingBottom: 180 }}
     >
       <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
-        <View className="gap-3">
-          <DetailHero recommendation={recommendation} detail={detail} />
-          <DetailAuthorCard
-            name={authorName}
-            handle={recommendation.user?.handle}
-            createdAt={detail.rexDetail?.created_at ?? recommendation.createdAt}
-            avatar={recommendation.user?.avatar ?? ''}
-            authorId={effectiveAuthorId}
-            authorTierIcon={detail.rexDetail?.author_tier_icon}
-            verified={detail.rexDetail?.author_verified}
-            onPress={onAuthorPress}
-            rexId={recommendation.id}
-            isThanked={detail.rexDetail?.is_thanked ?? false}
-            showThankButton={!isOwner}
-          />
-        </View>
+        <DetailHero recommendation={recommendation} detail={detail} />
+        <DetailAuthorCard
+          name={authorName}
+          handle={recommendation.user?.handle}
+          createdAt={detail.rexDetail?.created_at ?? recommendation.createdAt}
+          avatar={recommendation.user?.avatar ?? ''}
+          authorId={effectiveAuthorId}
+          authorTierIcon={detail.rexDetail?.author_tier_icon}
+          verified={detail.rexDetail?.author_verified}
+          onPress={onAuthorPress}
+          rexId={recommendation.id}
+          isThanked={detail.rexDetail?.is_thanked ?? false}
+          showThankButton={!isOwner}
+        />
         <DetailDescription text={recommendation.description} />
         <DetailBrandProduct
           brandName={detail.rexDetail?.brand_name}

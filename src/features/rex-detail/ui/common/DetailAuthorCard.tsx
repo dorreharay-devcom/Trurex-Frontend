@@ -34,7 +34,7 @@ function DetailAuthorCard({
   const subtitle = [handle?.trim(), formatRelativeTime(createdAt)].filter(Boolean).join(' · ');
 
   return (
-    <View className="flex-row items-center gap-3">
+    <View className="flex-row items-center gap-3 py-1">
       <Pressable
         onPress={onPress}
         disabled={!authorId}
