@@ -1,9 +1,11 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { ArrowLeft, MoreVertical } from 'lucide-react-native';
-import CollectionMenu from '~/features/collections/ui/collection-detail/CollectionMenu';
+import { BookmarkMinus, BookmarkPlus, Pencil, Share2, Trash2 } from 'lucide-react-native';
+import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import ActionMenu, {
+  MoreOptionsButton,
+  type ActionMenuItem,
+} from '~/features/rex-detail/ui/common/ActionMenu';
 import type { CollectionActionsState } from '~/features/collections/hooks/collection-detail/useCollectionActions';
-import { Theme } from '~/shared/theme/Theme';
 
 type Props = {
   isMyCollection: boolean;
@@ -11,29 +13,53 @@ type Props = {
   onBack: () => void;
 };
 
+function buildItems(isMyCollection: boolean, actions: CollectionActionsState): ActionMenuItem[] {
+  const share: ActionMenuItem = {
+    key: 'share',
+    icon: Share2,
+    label: 'Share collection',
+    onPress: () => void actions.shareCollection(),
+  };
+  if (isMyCollection) {
+    return [
+      {
+        key: 'edit',
+        icon: Pencil,
+        label: 'Edit details',
+        onPress: () => actions.setShowEdit(true),
+      },
+      share,
+      {
+        key: 'delete',
+        icon: Trash2,
+        label: 'Delete collection',
+        destructive: true,
+        onPress: () => actions.setShowDeleteConfirm(true),
+      },
+    ];
+  }
+  return [
+    share,
+    {
+      key: 'save',
+      icon: actions.isSaved ? BookmarkMinus : BookmarkPlus,
+      label: actions.isSaved ? 'Remove from saved' : 'Save to my collections',
+      destructive: actions.isSaved,
+      onPress: actions.toggleSaved,
+    },
+  ];
+}
+
 function CollectionHeaderBar({ isMyCollection, actions, onBack }: Props) {
   return (
-    <>
-      <View className="relative z-20 w-full flex-row items-center justify-between px-4 py-4">
-        <TouchableOpacity onPress={onBack} className="flex-row items-center gap-1">
-          <ArrowLeft size={16} color={Theme.colors.muted} />
-          <Text className="text-sm text-muted-foreground">Back</Text>
-        </TouchableOpacity>
-        <View className="relative">
-          <TouchableOpacity onPress={() => actions.setShowMenu(!actions.showMenu)} className="p-2">
-            <MoreVertical size={18} color={Theme.colors.muted} />
-          </TouchableOpacity>
-          <CollectionMenu isMyCollection={isMyCollection} actions={actions} />
-        </View>
-      </View>
-
-      {actions.showMenu ? (
-        <Pressable
-          onPress={() => actions.setShowMenu(false)}
-          style={[StyleSheet.absoluteFill, { zIndex: 10 }]}
-        />
-      ) : null}
-    </>
+    <DetailTopBar onBack={onBack}>
+      <ActionMenu
+        items={buildItems(isMyCollection, actions)}
+        open={actions.showMenu}
+        onOpenChange={actions.setShowMenu}
+        trigger={<MoreOptionsButton onPress={() => actions.setShowMenu(!actions.showMenu)} />}
+      />
+    </DetailTopBar>
   );
 }
 

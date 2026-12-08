@@ -49,22 +49,13 @@ type Props = {
   onOpenWebsite?: () => void;
 };
 
-function DetailHeader({
-  isOwner,
-  showReport,
-  canAddToWishList = false,
-  save,
-  onShare,
+export function DetailTopBar({
   onBack,
-  onEdit,
-  onDelete,
-  onReport,
-  onAddToWishList,
-  onAddYourOwn,
-  onOpenBusinessPage,
-  onOpenMaps,
-  onOpenWebsite,
-}: Props) {
+  children,
+}: {
+  onBack: () => void;
+  children?: React.ReactNode;
+}) {
   return (
     <View
       className="sticky top-0 z-10 border-b border-border bg-card/95 px-4 py-4 backdrop-blur sm:px-6"
@@ -84,39 +75,62 @@ function DetailHeader({
         </View>
         <View className="min-w-0 flex-1" />
         <View className="min-w-[60px] shrink-0 flex-row items-center justify-end gap-1">
-          {onShare ? (
-            <HeaderIconButton label="Share" onPress={onShare}>
-              <Share2 size={20} color={Theme.colors.foreground} />
-            </HeaderIconButton>
-          ) : null}
-          {save ? (
-            <HeaderIconButton
-              label={save.isSaved ? 'Saved' : 'Save this recommendation'}
-              onPress={save.onPress}
-            >
-              <Bookmark
-                size={20}
-                color={save.isSaved ? Theme.colors.primary : Theme.colors.foreground}
-                fill={save.isSaved ? Theme.colors.primary : 'transparent'}
-              />
-            </HeaderIconButton>
-          ) : null}
-          <HeaderOverflowMenu
-            isOwner={isOwner}
-            showReport={showReport}
-            canAddToWishList={canAddToWishList}
-            onEdit={onEdit}
-            onDelete={onDelete}
-            onReport={onReport}
-            onAddToWishList={onAddToWishList}
-            onAddYourOwn={onAddYourOwn}
-            onOpenBusinessPage={onOpenBusinessPage}
-            onOpenMaps={onOpenMaps}
-            onOpenWebsite={onOpenWebsite}
-          />
+          {children}
         </View>
       </View>
     </View>
+  );
+}
+
+function DetailHeader({
+  isOwner,
+  showReport,
+  canAddToWishList = false,
+  save,
+  onShare,
+  onBack,
+  onEdit,
+  onDelete,
+  onReport,
+  onAddToWishList,
+  onAddYourOwn,
+  onOpenBusinessPage,
+  onOpenMaps,
+  onOpenWebsite,
+}: Props) {
+  return (
+    <DetailTopBar onBack={onBack}>
+      {onShare ? (
+        <HeaderIconButton label="Share" onPress={onShare}>
+          <Share2 size={20} color={Theme.colors.foreground} />
+        </HeaderIconButton>
+      ) : null}
+      {save ? (
+        <HeaderIconButton
+          label={save.isSaved ? 'Saved' : 'Save this recommendation'}
+          onPress={save.onPress}
+        >
+          <Bookmark
+            size={20}
+            color={save.isSaved ? Theme.colors.primary : Theme.colors.foreground}
+            fill={save.isSaved ? Theme.colors.primary : 'transparent'}
+          />
+        </HeaderIconButton>
+      ) : null}
+      <HeaderOverflowMenu
+        isOwner={isOwner}
+        showReport={showReport}
+        canAddToWishList={canAddToWishList}
+        onEdit={onEdit}
+        onDelete={onDelete}
+        onReport={onReport}
+        onAddToWishList={onAddToWishList}
+        onAddYourOwn={onAddYourOwn}
+        onOpenBusinessPage={onOpenBusinessPage}
+        onOpenMaps={onOpenMaps}
+        onOpenWebsite={onOpenWebsite}
+      />
+    </DetailTopBar>
   );
 }
 

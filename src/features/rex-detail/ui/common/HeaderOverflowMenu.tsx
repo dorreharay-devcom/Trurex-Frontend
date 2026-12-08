@@ -1,19 +1,6 @@
 import React, { useState } from 'react';
-import { Pressable } from 'react-native';
-import {
-  Flag,
-  Gift,
-  Link2,
-  MapPin,
-  MoreVertical,
-  Pencil,
-  Plus,
-  Store,
-  Trash2,
-} from 'lucide-react-native';
-import { Theme } from '~/shared/theme/Theme';
-import { isWeb } from '~/shared/lib/ui/platform';
-import ActionMenu, { type ActionMenuItem } from './ActionMenu';
+import { Flag, Gift, Link2, MapPin, Pencil, Plus, Store, Trash2 } from 'lucide-react-native';
+import ActionMenu, { MoreOptionsButton, type ActionMenuItem } from './ActionMenu';
 
 type Props = {
   isOwner: boolean;
@@ -95,20 +82,6 @@ function buildItems({
   return items;
 }
 
-function TriggerButton({ onPress }: { onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      hitSlop={isWeb ? 8 : undefined}
-      accessibilityRole="button"
-      accessibilityLabel="More options"
-      className="h-9 w-9 items-center justify-center rounded-full active:opacity-80"
-    >
-      <MoreVertical size={20} color={Theme.colors.foreground} />
-    </Pressable>
-  );
-}
-
 function HeaderOverflowMenu(props: Props) {
   const [open, setOpen] = useState(false);
   const items = buildItems(props);
@@ -119,7 +92,7 @@ function HeaderOverflowMenu(props: Props) {
       items={items}
       open={open}
       onOpenChange={setOpen}
-      trigger={<TriggerButton onPress={() => setOpen((v) => !v)} />}
+      trigger={<MoreOptionsButton onPress={() => setOpen((v) => !v)} />}
     />
   );
 }
