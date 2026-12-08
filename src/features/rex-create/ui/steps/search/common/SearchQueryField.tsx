@@ -37,7 +37,7 @@ function SearchQueryField({
       clearIconColor={Theme.colors.secondaryText}
       iconSize={20}
       inputClassName={cn(
-        'w-full rounded-xl border border-border bg-card pl-11 pr-10 text-base text-foreground',
+        'w-full rounded-xl border border-border bg-muted/50 pl-11 pr-10 text-base text-foreground',
         isWeb ? 'py-2.5' : 'py-0',
         INPUT_FOCUS_RING_CLASS,
       )}

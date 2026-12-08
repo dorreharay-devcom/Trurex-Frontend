@@ -35,7 +35,7 @@ function VisibilityToggleRow({ value, onChange }: Props) {
               activeOpacity={0.7}
               className={cn(
                 'flex-1 items-center py-3 rounded-xl border',
-                active ? 'border-primary bg-accent' : 'border-border bg-card',
+                active ? 'border-primary bg-accent' : 'border-border bg-search-field',
               )}
             >
               <Icon size={16} color={active ? Theme.brand.colorDark : Theme.colors.secondaryText} />

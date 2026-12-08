@@ -33,7 +33,7 @@ function CategoryTagPicker({ value, onChange }: Props) {
               onPress={() => onChange(on ? null : tag)}
               className={cn(
                 'rounded-full border px-3 py-1.5 active:opacity-90',
-                on ? 'border-primary bg-primary' : 'border-border bg-card',
+                on ? 'border-primary bg-primary' : 'border-border bg-muted/50',
               )}
               accessibilityRole="button"
               accessibilityState={{ selected: on }}

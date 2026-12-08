@@ -28,7 +28,7 @@ function EditNameField({ value, onChange }: Props) {
           textFieldSingleLineStyle,
           textFieldSingleLineDefaultHeightStyle,
         ]}
-        className="w-full px-3 py-2.5 rounded-xl border border-border bg-card text-sm text-foreground"
+        className="w-full px-3 py-2.5 rounded-xl border border-border bg-search-field text-sm text-foreground"
       />
     </FieldWithCounter>
   );
