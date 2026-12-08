@@ -27,7 +27,7 @@ const CircleList = ({ rows, onOpenCircle }: Props) => {
     <View className="overflow-hidden rounded-xl border border-border bg-card">
       {rows.map((row, index) => (
         <View key={row.id}>
-          {index > 0 ? <View className="ml-[72px] h-px bg-border" /> : null}
+          {index > 0 ? <View className="h-px bg-border" /> : null}
           <CircleListItem row={row} onPress={() => onOpenCircle(row.id)} />
         </View>
       ))}

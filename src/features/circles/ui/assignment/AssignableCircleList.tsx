@@ -11,7 +11,7 @@ const SCROLL_EVENT_THROTTLE_MS = 16;
 
 type Props = { sheet: AssignmentSheetState };
 
-const Divider = () => <View className="ml-[72px] h-px bg-border" />;
+const Divider = () => <View className="h-px bg-border" />;
 
 const AssignableCircleList = ({ sheet }: Props) => {
   return (
