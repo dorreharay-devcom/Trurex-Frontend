@@ -13,12 +13,13 @@ const CreateCircleTrigger = ({ disabled, onPress }: Props) => {
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      className="flex-row items-center gap-3 rounded-xl border border-dashed border-border bg-background p-4 active:opacity-90"
+      accessibilityRole="button"
+      className="flex-row items-center gap-3 px-4 py-3 active:opacity-70"
     >
-      <View className="h-11 w-11 items-center justify-center rounded-full bg-primary">
-        <Plus size={18} color={Theme.colors.primaryForeground} />
+      <View className="h-11 w-11 items-center justify-center rounded-xl bg-accent">
+        <Plus size={18} color={Theme.colors.accentForeground} />
       </View>
-      <Text className="text-sm font-medium text-foreground">Create new circle</Text>
+      <Text className="text-sm font-semibold text-foreground">Create new circle</Text>
     </Pressable>
   );
 };

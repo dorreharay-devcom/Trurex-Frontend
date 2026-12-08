@@ -24,7 +24,7 @@ const AssignableCircleRow = ({ circle, pending, disabled, onPress }: Props) => {
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      className="flex-row items-center gap-3 rounded-xl border border-border bg-background p-4 active:opacity-90"
+      className="flex-row items-center gap-3 px-4 py-3 active:opacity-70"
     >
       <CircleGlyph
         iconKind={circleIconKind(circle)}

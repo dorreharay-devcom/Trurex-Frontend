@@ -1,6 +1,6 @@
 import React from 'react';
-import { Pressable, Text } from 'react-native';
-import { PlusCircle } from 'lucide-react-native';
+import { Pressable } from 'react-native';
+import { UserPlus } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { NetworkUserRow } from '~/features/circles/types/networkUser';
 import ConnectionRowShell from '~/features/circles/ui/common/rows/ConnectionRowShell';
@@ -12,10 +12,12 @@ type Props = {
 };
 
 const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
+  const name = row.display_name || 'Member';
+
   return (
     <ConnectionRowShell
       userId={row.user_id}
-      name={row.display_name || 'Member'}
+      name={name}
       handle={row.handle}
       avatarUrl={row.avatar_url}
       verified={row.verified}
@@ -24,10 +26,12 @@ const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
       {onAddToCircle && (
         <Pressable
           onPress={onAddToCircle}
-          className="flex-row items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 active:bg-muted/60"
+          hitSlop={4}
+          accessibilityRole="button"
+          accessibilityLabel={`Add ${name} to a circle`}
+          className="h-9 w-9 items-center justify-center rounded-full bg-accent active:opacity-70"
         >
-          <PlusCircle size={13} color={Theme.colors.secondaryText} />
-          <Text className="text-[11px] font-medium text-muted-foreground">Add to Circle</Text>
+          <UserPlus size={16} color={Theme.colors.accentForeground} />
         </Pressable>
       )}
     </ConnectionRowShell>

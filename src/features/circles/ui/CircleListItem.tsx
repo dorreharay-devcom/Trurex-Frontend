@@ -14,7 +14,7 @@ const CircleListItem = ({ row, onPress }: Props) => {
   return (
     <Pressable
       onPress={onPress}
-      className="flex-row items-center gap-3 px-4 py-3 active:bg-muted/20"
+      className="flex-row items-center gap-3 px-4 py-3 active:opacity-70"
     >
       <CircleGlyph iconKind={row.iconKind} color={row.accent} bg={row.iconBg} size={20} />
       <View className="min-w-0 flex-1">

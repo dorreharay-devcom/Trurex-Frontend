@@ -1,9 +1,10 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { X } from 'lucide-react-native';
+import { ArrowLeft, X } from 'lucide-react-native';
 import { useAssignmentSheet } from '~/features/circles/hooks/assignment/useAssignmentSheet';
 import AssignableCircleList from '~/features/circles/ui/assignment/AssignableCircleList';
 import AssignmentSheetShell from '~/features/circles/ui/assignment/AssignmentSheetShell';
+import CreateAndAssignForm from '~/features/circles/ui/assignment/CreateAndAssignForm';
 import SectionSpinner from '~/features/circles/ui/common/SectionSpinner';
 import { Theme } from '~/shared/theme/Theme';
 
@@ -14,32 +15,69 @@ type Props = {
   memberName: string;
 };
 
+type HeaderProps = {
+  title: string;
+  subtitle: string;
+  onBack?: () => void;
+  onClose: () => void;
+};
+
+const SheetHeader = ({ title, subtitle, onBack, onClose }: HeaderProps) => (
+  <View className="mb-4 flex-row items-start gap-3">
+    {onBack ? (
+      <Pressable
+        onPress={onBack}
+        hitSlop={10}
+        accessibilityRole="button"
+        accessibilityLabel="Back to circles"
+        className="p-1 active:opacity-70"
+      >
+        <ArrowLeft size={20} color={Theme.colors.secondaryText} />
+      </Pressable>
+    ) : null}
+    <View className="min-w-0 flex-1">
+      <Text className="font-display text-lg text-foreground">{title}</Text>
+      <Text className="text-sm text-muted-foreground" numberOfLines={1}>
+        {subtitle}
+      </Text>
+    </View>
+    <Pressable
+      onPress={onClose}
+      hitSlop={10}
+      accessibilityRole="button"
+      accessibilityLabel="Close"
+      className="p-1 active:opacity-70"
+    >
+      <X size={22} color={Theme.colors.secondaryText} />
+    </Pressable>
+  </View>
+);
+
 const CircleAssignmentSheet = ({ open, onClose, memberId, memberName }: Props) => {
   const sheet = useAssignmentSheet({ open, memberId, onClose });
 
   return (
     <AssignmentSheetShell open={open} onClose={onClose}>
-      <View className="mb-4 flex-row items-start justify-between gap-3">
-        <Text className="flex-1 text-center font-display text-lg font-semibold text-foreground">
-          Add {memberName} to a Circle?
-        </Text>
-        <Pressable onPress={onClose} hitSlop={10} className="p-1 active:opacity-70">
-          <X size={22} color={Theme.colors.secondaryText} />
-        </Pressable>
-      </View>
-
-      {sheet.circlesLoading ? (
-        <SectionSpinner className="items-center py-8" />
+      {sheet.showCreate ? (
+        <>
+          <SheetHeader
+            title="New circle"
+            subtitle={`${memberName} will be added to it`}
+            onBack={sheet.closeCreateForm}
+            onClose={onClose}
+          />
+          <CreateAndAssignForm sheet={sheet} />
+        </>
       ) : (
-        <AssignableCircleList sheet={sheet} />
+        <>
+          <SheetHeader title="Add to a circle" subtitle={memberName} onClose={onClose} />
+          {sheet.circlesLoading ? (
+            <SectionSpinner className="items-center py-8" />
+          ) : (
+            <AssignableCircleList sheet={sheet} />
+          )}
+        </>
       )}
-
-      <Pressable
-        onPress={onClose}
-        className="mt-4 items-center rounded-xl border border-border py-3 active:bg-muted/40"
-      >
-        <Text className="text-sm font-medium text-foreground">Skip for now</Text>
-      </Pressable>
     </AssignmentSheetShell>
   );
 };
