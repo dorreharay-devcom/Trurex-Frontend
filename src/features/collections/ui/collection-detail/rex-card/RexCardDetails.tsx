@@ -6,7 +6,7 @@ import type { CollectionRexEntry } from '~/features/collections/types/collection
 
 function RexCardDetails({ item }: { item: CollectionRexEntry }) {
   return (
-    <View className="flex-1 min-w-0">
+    <View className="min-w-0 flex-1 gap-1.5">
       <Text className="text-base font-semibold leading-snug text-foreground" numberOfLines={2}>
         {item.place_name}
       </Text>
@@ -16,7 +16,7 @@ function RexCardDetails({ item }: { item: CollectionRexEntry }) {
       <WebsiteRow item={item} />
       <MetaRow item={item} />
       {!!item.recommender_name && (
-        <View className="mt-0.5 min-w-0 flex-row items-center gap-1">
+        <View className="min-w-0 flex-row items-center gap-1">
           <Text className="shrink text-xs font-medium text-muted-foreground" numberOfLines={1}>
             Recommended by {item.recommender_name}
           </Text>

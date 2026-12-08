@@ -8,7 +8,7 @@ function MetaRow({ item }: { item: CollectionRexEntry }) {
   if (!item.location && !item.rating) return null;
 
   return (
-    <View className="mt-1 min-w-0 flex-row items-center gap-2 overflow-hidden">
+    <View className="min-w-0 flex-row items-center gap-2 overflow-hidden">
       <LocationStat location={item.location} />
       <RatingStat rating={item.rating} />
     </View>
