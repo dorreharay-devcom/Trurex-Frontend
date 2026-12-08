@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text } from 'react-native';
-import { Flag, Heart, Reply, Trash2, type LucideIcon } from 'lucide-react-native';
+import { Heart, Reply, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
@@ -111,26 +111,24 @@ export function ReplyAction({ onPress }: { onPress: () => void }) {
   );
 }
 
-export function DeleteAction({ onPress }: { onPress: () => void }) {
+export function CommentCornerAction({
+  icon: Icon,
+  label,
+  onPress,
+}: {
+  icon: LucideIcon;
+  label: string;
+  onPress: () => void;
+}) {
   return (
-    <TextAction
-      icon={Trash2}
-      label="Delete"
-      accessibilityLabel="Delete comment"
-      webHoverClass="hover:text-destructive"
+    <Pressable
       onPress={onPress}
-    />
-  );
-}
-
-export function ReportAction({ onPress }: { onPress: () => void }) {
-  return (
-    <TextAction
-      icon={Flag}
-      label="Report"
-      accessibilityLabel="Report comment"
-      webHoverClass="hover:text-destructive"
-      onPress={onPress}
-    />
+      hitSlop={12}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      className="h-6 w-6 items-center justify-center rounded-full active:opacity-70"
+    >
+      <Icon size={14} color={Theme.colors.secondaryText} strokeWidth={1.75} />
+    </Pressable>
   );
 }

@@ -1,35 +1,12 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, Pressable } from 'react-native';
-import { Flag, Trash2, type LucideIcon } from 'lucide-react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Flag, Trash2 } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import CollapsibleMentionText from '~/features/mentions/ui/CollapsibleMentionText';
 import { canDeleteRexComment } from '~/features/rex-detail/api/rexCommentsApi';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
-import { Theme } from '~/shared/theme/Theme';
-import { LikeAction, ReplyAction } from './CommentActions';
-
-function CornerAction({
-  icon: Icon,
-  label,
-  onPress,
-}: {
-  icon: LucideIcon;
-  label: string;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      hitSlop={12}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      className="h-6 w-6 items-center justify-center rounded-full active:opacity-70"
-    >
-      <Icon size={14} color={Theme.colors.secondaryText} strokeWidth={1.75} />
-    </Pressable>
-  );
-}
+import { CommentCornerAction, LikeAction, ReplyAction } from './CommentActions';
 
 export type CommentRowProps = {
   comment: RexComment;
@@ -95,14 +72,14 @@ const CommentRow: React.FC<CommentRowProps> = ({
             </Text>
           </View>
           {canDelete ? (
-            <CornerAction
+            <CommentCornerAction
               icon={Trash2}
               label="Delete comment"
               onPress={() => onDelete(comment.id)}
             />
           ) : null}
           {canReport ? (
-            <CornerAction
+            <CommentCornerAction
               icon={Flag}
               label="Report comment"
               onPress={() => onReport?.(comment.id)}
