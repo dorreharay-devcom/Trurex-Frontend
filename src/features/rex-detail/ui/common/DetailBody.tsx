@@ -56,6 +56,7 @@ function DetailBody({
     >
       <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
         <View className="gap-3">
+          <DetailHero recommendation={recommendation} detail={detail} />
           <DetailAuthorCard
             name={authorName}
             handle={recommendation.user?.handle}
@@ -69,7 +70,6 @@ function DetailBody({
             isThanked={detail.rexDetail?.is_thanked ?? false}
             showThankButton={!isOwner}
           />
-          <DetailHero recommendation={recommendation} detail={detail} />
         </View>
         <DetailDescription text={recommendation.description} />
         <DetailBrandProduct
