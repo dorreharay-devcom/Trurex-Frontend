@@ -1,4 +1,4 @@
-import React, { useMemo, useState, type ReactNode } from 'react';
+import React, { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import CategoryChipsRow from '~/features/discover/ui/categories/CategoryChipsRow';
 import DiscoverFilterButton from '~/features/discover/ui/filters/DiscoverFilterButton';
@@ -41,11 +41,6 @@ function DiscoverBrowseControls<T extends string>({
 }: Props<T>) {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const orderedCats = useMemo(
-    () => [...categories.pinnedCats, ...categories.remainingCats],
-    [categories.pinnedCats, categories.remainingCats],
-  );
-
   const activeCount =
     audienceSelected.length + activeCategory.length + (trending?.activeTag ? 1 : 0);
 
@@ -77,7 +72,7 @@ function DiscoverBrowseControls<T extends string>({
       </View>
       {showCategoryChips ? (
         <CategoryChipsRow
-          cats={orderedCats}
+          cats={categories.pinnedFirstCats}
           pending={categories.categoriesPending}
           activeCategory={activeCategory}
           onSelectCategory={onToggleCategory}

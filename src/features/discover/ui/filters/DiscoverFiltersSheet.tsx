@@ -56,6 +56,21 @@ function DiscoverFiltersSheet<T extends string>({
         showsVerticalScrollIndicator={false}
       >
         <View>
+          <FilterSectionLabel>Categories</FilterSectionLabel>
+          <View className="-mx-1.5">
+            <CategoryGrid
+              cats={categories.pinnedFirstCats}
+              activeCategory={activeCategory}
+              pending={categories.categoriesPending}
+              isPinned={categories.isPinned}
+              isTogglingPin={categories.isTogglingPin}
+              onSelectCategory={onToggleCategory}
+              onTogglePin={categories.togglePin}
+            />
+          </View>
+          {categories.pinnedCats.length === 0 && !categories.categoriesPending ? <PinHint /> : null}
+        </View>
+        <View>
           <AudienceFilterOptionsList
             options={audienceOptions}
             selected={audienceSelected}
@@ -65,21 +80,6 @@ function DiscoverFiltersSheet<T extends string>({
         {trending ? (
           <TrendingTags activeTag={trending.activeTag} onToggleTag={trending.onToggleTag} />
         ) : null}
-        <View>
-          <FilterSectionLabel>Categories</FilterSectionLabel>
-          <View className="-mx-1.5">
-            <CategoryGrid
-              cats={categories.allCats}
-              activeCategory={activeCategory}
-              pending={categories.categoriesPending}
-              isPinned={categories.isPinned}
-              isTogglingPin={categories.isTogglingPin}
-              onSelectCategory={onToggleCategory}
-              onTogglePin={categories.togglePin}
-            />
-          </View>
-          <PinHint />
-        </View>
       </ScrollView>
       <View
         className="border-t border-border p-4"
