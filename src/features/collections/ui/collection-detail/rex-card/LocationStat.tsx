@@ -7,7 +7,7 @@ function LocationStat({ location }: { location: string | null | undefined }) {
   if (!location) return null;
 
   return (
-    <View className="min-w-0 flex-1 flex-row items-center gap-1 overflow-hidden">
+    <View className="min-w-0 flex-row items-center gap-1 overflow-hidden">
       <MapPin size={12} color={Theme.colors.muted} style={{ flexShrink: 0 }} />
       <Text
         className="min-w-0 flex-1 text-xs text-muted-foreground"
