@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
-import { MessageCircle } from 'lucide-react-native';
 import { useRexComments } from '~/features/rex-detail/hooks/comments/useRexComments';
 import { useCommentActions } from '~/features/rex-detail/hooks/comments/useCommentActions';
 import { useCommentComposer } from '~/features/rex-detail/hooks/comments/useCommentComposer';
@@ -119,12 +118,10 @@ const RexCommentsSection: React.FC<RexCommentsSectionProps> = ({
 
   return (
     <View className="gap-4 pt-2">
-      <View className="flex-row items-center gap-1.5">
-        <MessageCircle size={14} color={Theme.colors.secondaryText} />
-        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          Comments & Questions ({total})
-        </Text>
-      </View>
+      <Text className="text-base font-semibold text-foreground">
+        Comments
+        {total > 0 ? <Text className="font-normal text-muted-foreground"> · {total}</Text> : null}
+      </Text>
 
       <CommentsList
         loading={loading}
