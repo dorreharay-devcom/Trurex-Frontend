@@ -11,7 +11,7 @@ import { cn } from '~/shared/lib/ui/styles';
 import DetailAuthorCard from './DetailAuthorCard';
 import DetailBrandProduct from './DetailBrandProduct';
 import DetailHero from './DetailHero';
-import DetailDescription from './DetailDescription';
+import DetailQuote from './DetailQuote';
 import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
 
@@ -69,7 +69,7 @@ function DetailBody({
           isThanked={detail.rexDetail?.is_thanked ?? false}
           showThankButton={!isOwner}
         />
-        <DetailDescription text={recommendation.description} />
+        <DetailQuote text={recommendation.description} />
         <DetailBrandProduct
           brandName={detail.rexDetail?.brand_name}
           productName={detail.rexDetail?.product_name}
