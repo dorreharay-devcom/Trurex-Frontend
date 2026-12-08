@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Image } from 'expo-image';
+import { Image, type ImageRef, type ImageSource } from 'expo-image';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import {
   ONBOARDING_ILLUSTRATION_ASPECT_RATIO,
@@ -10,21 +10,17 @@ import type { OnboardingSlide } from '~/features/onboarding/types/onboardingSlid
 
 type Props = {
   slide: OnboardingSlide;
+  illustration: ImageRef | ImageSource;
 };
 
-const OnboardingSlideView = ({ slide }: Props) => (
-  <View>
+const OnboardingSlideView = ({ slide, illustration }: Props) => (
+  <Animated.View key={slide.key} entering={FadeIn.duration(ONBOARDING_TRANSITION_MS)}>
     <Image
-      source={slide.illustration}
+      source={illustration}
       style={{ width: '100%', aspectRatio: ONBOARDING_ILLUSTRATION_ASPECT_RATIO }}
       contentFit="contain"
-      transition={ONBOARDING_TRANSITION_MS}
     />
-    <Animated.View
-      key={slide.key}
-      entering={FadeIn.duration(ONBOARDING_TRANSITION_MS)}
-      style={{ paddingHorizontal: 20 }}
-    >
+    <View style={{ paddingHorizontal: 20 }}>
       <Text className="text-[11px] font-semibold uppercase tracking-[2px] text-accent-foreground">
         {slide.eyebrow}
       </Text>
@@ -35,8 +31,8 @@ const OnboardingSlideView = ({ slide }: Props) => (
         {slide.title}
       </Text>
       <Text className="mt-3 text-[14px] leading-[21px] text-muted-foreground">{slide.body}</Text>
-    </Animated.View>
-  </View>
+    </View>
+  </Animated.View>
 );
 
 export default OnboardingSlideView;
