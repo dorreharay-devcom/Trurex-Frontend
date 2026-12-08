@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import { TrendingUp } from 'lucide-react-native';
+import { Theme } from '~/shared/theme/Theme';
 import { useTrendingTags } from '~/features/discover/hooks/useTrendingTags';
 import PillSkeletonRow from '~/features/discover/ui/feed/PillSkeletonRow';
 import FilterSectionLabel from '~/features/discover/ui/filters/FilterSectionLabel';
@@ -18,7 +20,9 @@ const TrendingTags = ({ activeTag, onToggleTag }: TrendingTagsProps) => {
 
   return (
     <View>
-      <FilterSectionLabel>Trending now</FilterSectionLabel>
+      <FilterSectionLabel icon={<TrendingUp size={16} color={Theme.colors.primary} />}>
+        Trending Now
+      </FilterSectionLabel>
       {isPending ? (
         <PillSkeletonRow />
       ) : (

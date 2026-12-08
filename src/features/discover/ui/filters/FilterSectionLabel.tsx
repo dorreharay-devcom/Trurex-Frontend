@@ -1,10 +1,20 @@
-import React from 'react';
-import { Text } from 'react-native';
+import React, { type ReactNode } from 'react';
+import { Text, View } from 'react-native';
 
-const FilterSectionLabel = ({ children }: { children: string }) => (
-  <Text className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-    {children}
-  </Text>
+type Props = {
+  children: string;
+  icon?: ReactNode;
+  trailing?: ReactNode;
+};
+
+const FilterSectionLabel = ({ children, icon, trailing }: Props) => (
+  <View className="mb-3 flex-row items-center justify-between">
+    <View className="flex-row items-center gap-2">
+      {icon}
+      <Text className="text-sm font-display font-semibold text-foreground">{children}</Text>
+    </View>
+    {trailing}
+  </View>
 );
 
 export default FilterSectionLabel;

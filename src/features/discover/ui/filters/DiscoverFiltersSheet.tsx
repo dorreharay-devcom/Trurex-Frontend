@@ -8,6 +8,7 @@ import AudienceFilterOptionsList from '~/features/discover/ui/filters/AudienceFi
 import FilterSectionLabel from '~/features/discover/ui/filters/FilterSectionLabel';
 import CategoryGrid from '~/features/discover/ui/categories/CategoryGrid';
 import PinHint from '~/features/discover/ui/categories/PinHint';
+import PinnedCategoriesRow from '~/features/discover/ui/categories/PinnedCategoriesRow';
 import TrendingTags from '~/features/discover/ui/feed/TrendingTags';
 import type { CategoriesState } from '~/features/discover/hooks/useCategories';
 
@@ -55,11 +56,22 @@ function DiscoverFiltersSheet<T extends string>({
         contentContainerClassName="gap-6 px-4 py-4"
         showsVerticalScrollIndicator={false}
       >
+        {trending ? (
+          <TrendingTags activeTag={trending.activeTag} onToggleTag={trending.onToggleTag} />
+        ) : null}
+        {categories.pinnedCats.length > 0 ? (
+          <PinnedCategoriesRow
+            cats={categories.pinnedCats}
+            activeCategory={activeCategory}
+            onSelectCategory={onToggleCategory}
+            onUnpin={(serverId) => categories.togglePin(serverId, true)}
+          />
+        ) : null}
         <View>
           <FilterSectionLabel>Categories</FilterSectionLabel>
           <View className="-mx-1.5">
             <CategoryGrid
-              cats={categories.pinnedFirstCats}
+              cats={categories.allCats}
               activeCategory={activeCategory}
               pending={categories.categoriesPending}
               isPinned={categories.isPinned}
@@ -77,9 +89,6 @@ function DiscoverFiltersSheet<T extends string>({
             onSelect={onToggleAudience}
           />
         </View>
-        {trending ? (
-          <TrendingTags activeTag={trending.activeTag} onToggleTag={trending.onToggleTag} />
-        ) : null}
       </ScrollView>
       <View
         className="border-t border-border p-4"
