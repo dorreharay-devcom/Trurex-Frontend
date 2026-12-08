@@ -19,6 +19,10 @@ import type { OAuthProvider } from '~/features/auth/lib/oauth';
 import { useOAuthSignIn } from '~/features/auth/hooks/useOAuthSignIn';
 import { writeStoredBusinessSignupIntent } from '~/features/auth/lib/businessSignupIntentStorage';
 import { writeOnboardingPending } from '~/features/onboarding/lib/onboardingPendingStore';
+import { useAuth } from '~/features/auth/providers/AuthProvider';
+import { useEnterApp } from '~/features/auth/hooks/useEnterApp';
+import { unknownErrorMessage } from '~/shared/lib/data/guards';
+import { toastError } from '~/shared/lib/appToast';
 import {
   SIGNUP_ACCOUNT_TYPE,
   SIGNUP_ACCOUNT_TYPE_CONFIG,
@@ -35,8 +39,13 @@ type SignupErrors = {
   general?: string;
 };
 
+const MFA_SEND_FAILED_AFTER_SIGNUP_MESSAGE =
+  'Your account was created, but we could not send your verification code. Please sign in.';
+
 export function useSignupByEmail() {
   const router = useRouter();
+  const { setMfaPending } = useAuth();
+  const { enterApp, resetAuthGate } = useEnterApp();
   const { signInWithOAuth, oauthPending } = useOAuthSignIn();
   const invite = useAuthInviteCode();
   const searchParams = useLocalSearchParams<{
@@ -68,15 +77,14 @@ export function useSignupByEmail() {
     return isFieldErrorsEmpty(fieldErrors) && inviteValid;
   }
 
-  async function handleSignup() {
-    if (!validateForm()) return;
+  function failAfterSignup(error: unknown) {
+    toastError(unknownErrorMessage(error, MFA_SEND_FAILED_AFTER_SIGNUP_MESSAGE));
+  }
 
-    await persistTermsAcceptance();
-    setLoading(true);
-    setErrors({});
-
+  async function createAccount(): Promise<boolean> {
     try {
       await writeStoredBusinessSignupIntent(false);
+      await setMfaPending(true);
       const result = await AuthApi.signUp({
         email,
         password,
@@ -87,12 +95,31 @@ export function useSignupByEmail() {
       });
       if (isExistingAccountSignUp(result)) {
         setErrors({ email: EMAIL_ALREADY_USED_MESSAGE });
-        return;
+        return false;
       }
       await writeOnboardingPending(Boolean(result.session));
-      router.replace(Routes.Login);
+      if (!result.session) router.replace(Routes.Login);
+      return Boolean(result.session);
     } catch (error: unknown) {
       mapAuthError(error, setErrors);
+      return false;
+    }
+  }
+
+  async function handleSignup() {
+    if (!validateForm()) return;
+
+    await persistTermsAcceptance();
+    setLoading(true);
+    setErrors({});
+
+    try {
+      const signedUp = await createAccount();
+      if (signedUp) {
+        await enterApp().catch(failAfterSignup);
+        return;
+      }
+      await resetAuthGate();
     } finally {
       setLoading(false);
     }

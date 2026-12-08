@@ -9,15 +9,13 @@ import {
   isFieldErrorsEmpty,
 } from '~/features/auth/lib/credentials';
 import { mapAuthError } from '~/features/auth/lib/errors';
-import { navigateAfterAuthenticatedSession } from '~/features/auth/lib/mfa';
 import { writeStoredBusinessSignupIntent } from '~/features/auth/lib/businessSignupIntentStorage';
-import { TAB } from '~/shared/config/mainTabs';
-import { openMainTab } from '~/shared/lib/mainTab';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
 import { toastError } from '~/shared/lib/appToast';
 import { useAuthInviteCode } from '~/features/auth/hooks/useAuthInviteCode';
 import type { OAuthProvider } from '~/features/auth/lib/oauth';
 import { useOAuthSignIn } from '~/features/auth/hooks/useOAuthSignIn';
+import { useEnterApp } from '~/features/auth/hooks/useEnterApp';
 
 type LoginErrors = {
   email?: string;
@@ -27,7 +25,8 @@ type LoginErrors = {
 
 export function useLoginByEmail() {
   const router = useRouter();
-  const { setMfaPending, setMfaChecking } = useAuth();
+  const { setMfaChecking } = useAuth();
+  const { enterApp, resetAuthGate } = useEnterApp();
   const { signInWithOAuth, oauthPending } = useOAuthSignIn();
   const invite = useAuthInviteCode();
 
@@ -46,13 +45,7 @@ export function useLoginByEmail() {
     return isFieldErrorsEmpty(fieldErrors) && inviteValid;
   }
 
-  async function resetMfaGate() {
-    await setMfaPending(false);
-    setMfaChecking(false);
-  }
-
-  async function failAfterSignIn(error: unknown) {
-    await AuthApi.signOut().catch(() => {});
+  function failAfterSignIn(error: unknown) {
     setErrors({
       general: unknownErrorMessage(
         error,
@@ -66,32 +59,28 @@ export function useLoginByEmail() {
     mapAuthError(error, setErrors);
   }
 
+  async function signIn(): Promise<boolean> {
+    try {
+      setMfaChecking(true);
+      await writeStoredBusinessSignupIntent(false);
+      await AuthApi.signIn({ email, password });
+      return true;
+    } catch (error: unknown) {
+      await resetAuthGate();
+      failCredentials(error);
+      return false;
+    }
+  }
+
   async function handleLogin() {
     if (!validateForm()) return;
 
     setLoading(true);
     setErrors({});
-    let signedIn = false;
 
     try {
-      setMfaChecking(true);
-      await writeStoredBusinessSignupIntent(false);
-      await AuthApi.signIn({ email, password });
-      signedIn = true;
-
-      await navigateAfterAuthenticatedSession({
-        setMfaPending,
-        setMfaChecking,
-        onRedirect: (href) => router.replace(href),
-        onReady: () => openMainTab(router, TAB.discover),
-      });
-    } catch (error: unknown) {
-      await resetMfaGate();
-      if (signedIn) {
-        await failAfterSignIn(error);
-      } else {
-        failCredentials(error);
-      }
+      const signedIn = await signIn();
+      if (signedIn) await enterApp().catch(failAfterSignIn);
     } finally {
       setLoading(false);
     }
