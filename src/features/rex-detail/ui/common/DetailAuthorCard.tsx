@@ -1,8 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { ChevronRight } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
-import { Theme } from '~/shared/theme/Theme';
 import ThankRexButton from './ThankRexButton';
 
 type Props = {
@@ -29,32 +27,26 @@ function DetailAuthorCard({
   showThankButton,
 }: Props) {
   return (
-    <View className="flex-row items-center gap-3 rounded-xl bg-border/40 p-4">
+    <View className="flex-row items-center gap-3">
       <Pressable
         onPress={onPress}
+        disabled={!authorId}
         accessibilityRole="button"
         accessibilityLabel={`View ${name}'s profile`}
-        className="flex-1 flex-row items-center gap-3 active:opacity-90"
+        className="min-w-0 flex-1 flex-row items-center gap-3 active:opacity-90"
       >
         <SignedUserAvatar name={name} avatar={avatar} verified={verified} className="h-10 w-10" />
-        <View className="flex-1">
-          <Text className="text-sm text-muted-foreground">Recommended by</Text>
+        <View className="min-w-0 flex-1">
+          <Text className="text-xs text-muted-foreground">Recommended by</Text>
           <View className="min-w-0 flex-row items-center gap-1.5">
-            <Text className="shrink font-semibold text-foreground">{name}</Text>
+            <Text numberOfLines={1} className="shrink font-semibold text-foreground">
+              {name}
+            </Text>
             {authorTierIcon ? <Text className="text-xs">{authorTierIcon}</Text> : null}
           </View>
         </View>
       </Pressable>
-      {showThankButton && <ThankRexButton rexId={rexId} initialThanked={isThanked} />}
-      {authorId && (
-        <Pressable
-          onPress={onPress}
-          accessibilityRole="button"
-          accessibilityLabel={`View ${name}'s profile`}
-        >
-          <ChevronRight size={16} color={Theme.colors.secondaryText} />
-        </Pressable>
-      )}
+      {showThankButton ? <ThankRexButton rexId={rexId} initialThanked={isThanked} /> : null}
     </View>
   );
 }

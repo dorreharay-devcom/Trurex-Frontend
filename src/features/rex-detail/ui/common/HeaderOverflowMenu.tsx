@@ -1,6 +1,15 @@
 import React, { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Flag, Gift, MoreVertical, Pencil, Trash2, type LucideIcon } from 'lucide-react-native';
+import {
+  Flag,
+  Gift,
+  MoreVertical,
+  Pencil,
+  Plus,
+  Store,
+  Trash2,
+  type LucideIcon,
+} from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
@@ -22,6 +31,8 @@ type Props = {
   onDelete: () => void;
   onReport: () => void;
   onAddToWishList: (() => void) | undefined;
+  onAddYourOwn?: () => void;
+  onOpenBusinessPage?: () => void;
 };
 
 function buildItems({
@@ -32,8 +43,26 @@ function buildItems({
   onDelete,
   onReport,
   onAddToWishList,
+  onAddYourOwn,
+  onOpenBusinessPage,
 }: Props): MenuItem[] {
   const items: MenuItem[] = [];
+  if (onAddYourOwn) {
+    items.push({
+      key: 'add-your-own',
+      icon: Plus,
+      label: 'Add your own rex for this place',
+      onPress: onAddYourOwn,
+    });
+  }
+  if (onOpenBusinessPage) {
+    items.push({
+      key: 'business-page',
+      icon: Store,
+      label: 'View business page',
+      onPress: onOpenBusinessPage,
+    });
+  }
   if (canAddToWishList && onAddToWishList) {
     items.push({
       key: 'wish-list',

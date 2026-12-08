@@ -1,30 +1,59 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { ArrowLeft } from 'lucide-react-native';
+import { ArrowLeft, Bookmark } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import HeaderOverflowMenu from './HeaderOverflowMenu';
+
+type SaveAction = {
+  isSaved: boolean;
+  onPress: () => void;
+};
+
+function SaveIconButton({ isSaved, onPress }: SaveAction) {
+  return (
+    <Pressable
+      onPress={onPress}
+      hitSlop={isWeb ? 8 : undefined}
+      accessibilityRole="button"
+      accessibilityLabel={isSaved ? 'Saved' : 'Save this recommendation'}
+      className="h-9 w-9 items-center justify-center rounded-full active:opacity-80"
+    >
+      <Bookmark
+        size={20}
+        color={isSaved ? Theme.colors.primary : Theme.colors.foreground}
+        fill={isSaved ? Theme.colors.primary : 'transparent'}
+      />
+    </Pressable>
+  );
+}
 
 type Props = {
   isOwner: boolean;
   showReport: boolean;
   canAddToWishList?: boolean;
+  save?: SaveAction;
   onBack: () => void;
   onEdit: (() => void) | undefined;
   onDelete: () => void;
   onReport: () => void;
   onAddToWishList?: (() => void) | undefined;
+  onAddYourOwn?: () => void;
+  onOpenBusinessPage?: () => void;
 };
 
 function DetailHeader({
   isOwner,
   showReport,
   canAddToWishList = false,
+  save,
   onBack,
   onEdit,
   onDelete,
   onReport,
   onAddToWishList,
+  onAddYourOwn,
+  onOpenBusinessPage,
 }: Props) {
   return (
     <View
@@ -44,7 +73,8 @@ function DetailHeader({
           </Pressable>
         </View>
         <View className="min-w-0 flex-1" />
-        <View className="w-[60px] shrink-0 items-end justify-center">
+        <View className="min-w-[60px] shrink-0 flex-row items-center justify-end gap-1">
+          {save ? <SaveIconButton isSaved={save.isSaved} onPress={save.onPress} /> : null}
           <HeaderOverflowMenu
             isOwner={isOwner}
             showReport={showReport}
@@ -53,6 +83,8 @@ function DetailHeader({
             onDelete={onDelete}
             onReport={onReport}
             onAddToWishList={onAddToWishList}
+            onAddYourOwn={onAddYourOwn}
+            onOpenBusinessPage={onOpenBusinessPage}
           />
         </View>
       </View>

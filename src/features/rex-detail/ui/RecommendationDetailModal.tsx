@@ -9,7 +9,10 @@ import { useDeleteRex } from '~/features/rex-detail/hooks/useDeleteRex';
 import { useReportTarget } from '~/features/rex-detail/hooks/report/useReportTarget';
 import { useRexDetail } from '~/features/rex-detail/hooks/useRexDetail';
 import { useSaveRex } from '~/features/rex-detail/hooks/useSaveRex';
-import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
+import {
+  buildAddYourOwnRecSource,
+  type AddYourOwnRecSource,
+} from '~/features/rex-create/lib/addYourOwn';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { isIos } from '~/shared/lib/ui/platform';
 import { canOfferAddToWishList } from '~/features/wish-list/lib/feedGating';
@@ -92,6 +95,8 @@ const RecommendationDetailModal: React.FC<Props> = ({
     onAuthorPress(effectiveAuthorId);
   };
 
+  const businessRexId = detail.businessPage?.rexId;
+
   return (
     <OverlayModal
       embedded={embedded}
@@ -105,27 +110,35 @@ const RecommendationDetailModal: React.FC<Props> = ({
           isOwner={isOwner}
           showReport={showReport}
           canAddToWishList={canOfferAddToWishList(recommendation)}
+          save={{ isSaved: save.isSaved, onPress: save.openSave }}
           onBack={handleClose}
           onEdit={onEditRex ? () => onEditRex(recommendation.id) : undefined}
           onDelete={del.openConfirm}
           onReport={report.openRexReport}
           onAddToWishList={onAddToWishList ? () => onAddToWishList(recommendation) : undefined}
+          onAddYourOwn={
+            onAddYourOwn
+              ? () => onAddYourOwn(buildAddYourOwnRecSource(recommendation, detail.rexDetail))
+              : undefined
+          }
+          onOpenBusinessPage={
+            onOpenBusinessPage && businessRexId
+              ? () => onOpenBusinessPage(businessRexId)
+              : undefined
+          }
         />
         <DetailBody
           recommendation={recommendation}
           detail={detail}
-          save={save}
           commentsScroll={commentsScroll}
           effectiveAuthorId={effectiveAuthorId}
           isOwner={isOwner}
           onAuthorPress={handleAuthorPress}
-          onAddYourOwn={onAddYourOwn}
           onCommentCountChange={onCommentCountChange}
           scrollToComments={scrollToComments}
           scrollToCommentId={scrollToCommentId}
           onUserPress={onUserPress}
           onReportComment={report.openCommentReport}
-          onOpenBusinessPage={onOpenBusinessPage}
         />
         <DetailOverlays report={report} del={del} save={save} />
       </View>
