@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react-native';
 import { useMyCircleRows } from '~/features/circles/hooks/data/useMyCircleRows';
 import RowSkeletonList from '~/features/circles/ui/common/RowSkeletonList';
 import CircleList from '~/features/circles/ui/CircleList';
-import CreateCircleCard from '~/features/circles/ui/CreateCircleCard';
+import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
 import { Theme } from '~/shared/theme/Theme';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
@@ -19,20 +19,19 @@ const MyCirclesSection = ({ enabled, onOpenCircle }: Props) => {
 
   return (
     <>
-      <Text className="mb-3 text-base font-semibold text-foreground">My Circles</Text>
-
       <View className="mb-3 flex-row items-center justify-between">
-        <Text className="text-sm font-medium text-foreground">Trust Circles</Text>
+        <Text className="text-base font-semibold text-foreground">My Circles</Text>
         <Pressable
-          onPress={() => setShowCreate((open) => !open)}
+          onPress={() => setShowCreate(true)}
+          accessibilityRole="button"
           className="flex-row items-center gap-1 rounded-lg bg-primary px-3 py-2 active:opacity-90"
         >
           <Plus size={14} color={Theme.colors.primaryForeground} />
-          <Text className="text-xs font-semibold text-primary-foreground">New Circle</Text>
+          <Text className="text-xs font-semibold text-primary-foreground">New circle</Text>
         </Pressable>
       </View>
 
-      {showCreate && <CreateCircleCard onClose={() => setShowCreate(false)} />}
+      <CreateCircleModal open={showCreate} onClose={() => setShowCreate(false)} />
 
       {isLoading && <RowSkeletonList count={3} className="gap-3" />}
 
