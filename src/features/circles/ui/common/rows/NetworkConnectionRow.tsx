@@ -1,6 +1,6 @@
 import React from 'react';
-import { Pressable } from 'react-native';
-import { UserPlus } from 'lucide-react-native';
+import { Pressable, Text } from 'react-native';
+import { Plus } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { NetworkUserRow } from '~/features/circles/types/networkUser';
 import ConnectionRowShell from '~/features/circles/ui/common/rows/ConnectionRowShell';
@@ -26,12 +26,13 @@ const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
       {onAddToCircle && (
         <Pressable
           onPress={onAddToCircle}
-          hitSlop={4}
+          hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel={`Add ${name} to a circle`}
-          className="h-9 w-9 items-center justify-center rounded-full bg-accent active:opacity-70"
+          className="h-8 flex-row items-center gap-1 rounded-full bg-accent px-3 active:opacity-70"
         >
-          <UserPlus size={16} color={Theme.colors.accentForeground} />
+          <Plus size={14} color={Theme.colors.accentForeground} />
+          <Text className="text-xs font-semibold text-accent-foreground">Circle</Text>
         </Pressable>
       )}
     </ConnectionRowShell>
