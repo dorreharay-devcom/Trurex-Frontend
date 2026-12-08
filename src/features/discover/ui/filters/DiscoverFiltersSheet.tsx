@@ -5,10 +5,8 @@ import { isWeb } from '~/shared/lib/ui/platform';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
 import SheetHeader from '~/features/collections/ui/common/SheetHeader';
 import AudienceFilterOptionsList from '~/features/discover/ui/filters/AudienceFilterOptionsList';
-import FilterSectionLabel from '~/features/discover/ui/filters/FilterSectionLabel';
-import CategoryGrid from '~/features/discover/ui/categories/CategoryGrid';
-import PinHint from '~/features/discover/ui/categories/PinHint';
 import PinnedCategoriesRow from '~/features/discover/ui/categories/PinnedCategoriesRow';
+import CategoriesAccordion from '~/features/discover/ui/filters/CategoriesAccordion';
 import TrendingTags from '~/features/discover/ui/feed/TrendingTags';
 import type { CategoriesState } from '~/features/discover/hooks/useCategories';
 
@@ -67,21 +65,11 @@ function DiscoverFiltersSheet<T extends string>({
             onUnpin={(serverId) => categories.togglePin(serverId, true)}
           />
         ) : null}
-        <View>
-          <FilterSectionLabel>Categories</FilterSectionLabel>
-          <View className="-mx-1.5">
-            <CategoryGrid
-              cats={categories.allCats}
-              activeCategory={activeCategory}
-              pending={categories.categoriesPending}
-              isPinned={categories.isPinned}
-              isTogglingPin={categories.isTogglingPin}
-              onSelectCategory={onToggleCategory}
-              onTogglePin={categories.togglePin}
-            />
-          </View>
-          {categories.pinnedCats.length === 0 && !categories.categoriesPending ? <PinHint /> : null}
-        </View>
+        <CategoriesAccordion
+          categories={categories}
+          activeCategory={activeCategory}
+          onToggleCategory={onToggleCategory}
+        />
         <View>
           <AudienceFilterOptionsList
             options={audienceOptions}
