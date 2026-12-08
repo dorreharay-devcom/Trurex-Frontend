@@ -1,14 +1,35 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, Text, TouchableOpacity, Pressable } from 'react-native';
-import { Flag, MoreHorizontal, Trash2 } from 'lucide-react-native';
+import { Flag, Trash2, type LucideIcon } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import CollapsibleMentionText from '~/features/mentions/ui/CollapsibleMentionText';
 import { canDeleteRexComment } from '~/features/rex-detail/api/rexCommentsApi';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import { Theme } from '~/shared/theme/Theme';
-import ActionMenu, { type ActionMenuItem } from '~/features/rex-detail/ui/common/ActionMenu';
 import { LikeAction, ReplyAction } from './CommentActions';
+
+function CornerAction({
+  icon: Icon,
+  label,
+  onPress,
+}: {
+  icon: LucideIcon;
+  label: string;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      hitSlop={12}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      className="h-6 w-6 items-center justify-center rounded-full active:opacity-70"
+    >
+      <Icon size={14} color={Theme.colors.secondaryText} strokeWidth={1.75} />
+    </Pressable>
+  );
+}
 
 export type CommentRowProps = {
   comment: RexComment;
@@ -43,39 +64,10 @@ const CommentRow: React.FC<CommentRowProps> = ({
 
   const goToProfile = () => comment.author_id && onUserPress?.(comment.author_id);
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuItems: ActionMenuItem[] = [
-    ...(canDelete
-      ? [
-          {
-            key: 'delete',
-            icon: Trash2,
-            label: 'Delete comment',
-            destructive: true,
-            onPress: () => onDelete(comment.id),
-          },
-        ]
-      : []),
-    ...(canReport
-      ? [
-          {
-            key: 'report',
-            icon: Flag,
-            label: 'Report comment',
-            destructive: true,
-            onPress: () => onReport?.(comment.id),
-          },
-        ]
-      : []),
-  ];
-  const hasMenu = menuItems.length > 0;
-
   return (
-    <Pressable
+    <View
       ref={(node) => onRowRef?.(comment.id, node)}
       collapsable={false}
-      accessible={false}
-      onLongPress={hasMenu ? () => setMenuOpen(true) : undefined}
       className={`flex-row gap-2.5 rounded-lg ${isReply ? 'ml-10' : ''} ${highlight ? 'bg-primary/10' : ''}`}
       style={
         highlight ? { paddingHorizontal: 6, paddingVertical: 4, marginHorizontal: -6 } : undefined
@@ -102,23 +94,18 @@ const CommentRow: React.FC<CommentRowProps> = ({
               {formatCompactRelativeTime(comment.created_at)}
             </Text>
           </View>
-          {hasMenu ? (
-            <ActionMenu
-              title="Comment"
-              items={menuItems}
-              open={menuOpen}
-              onOpenChange={setMenuOpen}
-              trigger={
-                <Pressable
-                  onPress={() => setMenuOpen((v) => !v)}
-                  hitSlop={12}
-                  accessibilityRole="button"
-                  accessibilityLabel="Comment options"
-                  className="h-6 w-6 items-center justify-center rounded-full active:opacity-70"
-                >
-                  <MoreHorizontal size={16} color={Theme.colors.secondaryText} />
-                </Pressable>
-              }
+          {canDelete ? (
+            <CornerAction
+              icon={Trash2}
+              label="Delete comment"
+              onPress={() => onDelete(comment.id)}
+            />
+          ) : null}
+          {canReport ? (
+            <CornerAction
+              icon={Flag}
+              label="Report comment"
+              onPress={() => onReport?.(comment.id)}
             />
           ) : null}
         </View>
@@ -138,7 +125,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
           {!isReply ? <ReplyAction onPress={() => onReply(comment.id)} /> : null}
         </View>
       </View>
-    </Pressable>
+    </View>
   );
 };
 
