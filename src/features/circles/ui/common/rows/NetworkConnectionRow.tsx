@@ -31,8 +31,8 @@ const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
           accessibilityLabel={`Add ${name} to a circle`}
           className="h-8 flex-row items-center gap-1 rounded-full bg-accent px-3 active:opacity-70"
         >
-          <Plus size={14} color={Theme.colors.accentForeground} />
-          <Text className="text-xs font-semibold text-accent-foreground">Circle</Text>
+          <Plus size={14} color={Theme.colors.primaryForeground} />
+          <Text className="text-xs font-semibold text-primary-foreground">Circle</Text>
         </Pressable>
       )}
     </ConnectionRowShell>
