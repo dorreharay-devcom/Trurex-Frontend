@@ -5,7 +5,7 @@ import {
   Theme,
   textFieldCaretStyle,
   textFieldNativeSingleLineNoWrapStyle,
-  textFieldSingleLineLargeHeightStyle,
+  textFieldSingleLineDefaultHeightStyle,
   textFieldSingleLineStyle,
 } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
@@ -40,15 +40,15 @@ function SearchTextField({
       placeholderTextColor={Theme.colors.secondaryText}
       editable={editable}
       className={cn(
-        'w-full rounded-xl border border-border bg-muted/50 px-4 text-base text-foreground',
-        isWeb ? 'py-3.5' : 'py-0',
+        'w-full rounded-xl border border-border bg-card px-4 text-base text-foreground',
+        isWeb ? 'py-2.5' : 'py-0',
         INPUT_FOCUS_RING_CLASS,
       )}
       style={[
         webNoOutline,
         textFieldCaretStyle,
         textFieldSingleLineStyle,
-        textFieldSingleLineLargeHeightStyle,
+        textFieldSingleLineDefaultHeightStyle,
         textFieldNativeSingleLineNoWrapStyle,
       ]}
       autoCorrect={autoCorrect}

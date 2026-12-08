@@ -4,7 +4,7 @@ import {
   Theme,
   textFieldCaretStyle,
   textFieldNativeSingleLineNoWrapStyle,
-  textFieldSingleLineLargeHeightStyle,
+  textFieldSingleLineDefaultHeightStyle,
   textFieldSingleLineStyle,
 } from '~/shared/theme/Theme';
 import { INPUT_FOCUS_RING_CLASS } from '~/shared/config/inputFocus';
@@ -37,8 +37,8 @@ function SearchQueryField({
       clearIconColor={Theme.colors.secondaryText}
       iconSize={20}
       inputClassName={cn(
-        'w-full rounded-xl border border-border bg-muted/50 pl-11 pr-10 text-base text-foreground',
-        isWeb ? 'py-3.5' : 'py-0',
+        'w-full rounded-xl border border-border bg-card pl-11 pr-10 text-base text-foreground',
+        isWeb ? 'py-2.5' : 'py-0',
         INPUT_FOCUS_RING_CLASS,
       )}
       autoCorrect={false}
@@ -49,7 +49,7 @@ function SearchQueryField({
         webNoOutline,
         textFieldCaretStyle,
         textFieldSingleLineStyle,
-        textFieldSingleLineLargeHeightStyle,
+        textFieldSingleLineDefaultHeightStyle,
         textFieldNativeSingleLineNoWrapStyle,
         webDisabledCursor(!editable),
       ]}

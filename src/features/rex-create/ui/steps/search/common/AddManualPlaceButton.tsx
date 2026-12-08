@@ -23,7 +23,7 @@ function AddManualPlaceButton({ disabled, onPress }: Props) {
         accessibilityState={{ disabled }}
         style={disabledCursor}
         className={cn(
-          'w-full flex-row items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-transparent p-4',
+          'w-full flex-row items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-transparent px-4 py-3',
           disabled
             ? 'cursor-not-allowed opacity-50'
             : 'cursor-pointer active:border-primary/40 active:opacity-90',
@@ -31,10 +31,8 @@ function AddManualPlaceButton({ disabled, onPress }: Props) {
         accessibilityRole="button"
         accessibilityLabel="Add a new place manually"
       >
-        <Plus size={20} color={Theme.colors.secondaryText} />
-        <Text className="text-base font-medium text-muted-foreground">
-          Add a new place manually
-        </Text>
+        <Plus size={18} color={Theme.colors.secondaryText} />
+        <Text className="text-sm font-medium text-muted-foreground">Add a new place manually</Text>
       </Pressable>
     </View>
   );
