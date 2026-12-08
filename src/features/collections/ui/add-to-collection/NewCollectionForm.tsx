@@ -30,7 +30,7 @@ function NewCollectionForm({ name, creating, onChangeName, onSubmit }: Props) {
         autoFocus
         returnKeyType="done"
         onSubmitEditing={onSubmit}
-        className="flex-1 rounded-lg border border-border bg-search-field px-3 py-2.5 text-sm text-foreground"
+        className="flex-1 rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-foreground"
         style={[
           textFieldCaretStyle,
           textFieldSingleLineStyle,

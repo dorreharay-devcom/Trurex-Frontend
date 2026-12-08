@@ -34,7 +34,7 @@ function CollectionNameField({ value, onChange }: Props) {
           textFieldSingleLineDefaultHeightStyle,
         ]}
         className={cn(
-          'w-full rounded-xl border border-border bg-search-field px-4 py-3 text-sm text-foreground',
+          'w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground',
           INPUT_FOCUS_BORDER_CLASS,
         )}
       />

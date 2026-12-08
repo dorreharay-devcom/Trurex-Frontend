@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Globe, Lock, Users, type LucideIcon } from 'lucide-react-native';
+import { Globe, Link2, Lock, type LucideIcon } from 'lucide-react-native';
 import type { CollectionVisibility } from '~/features/collections/types/collection';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
@@ -12,7 +12,7 @@ const VISIBILITY_OPTIONS: {
   Icon: LucideIcon;
 }[] = [
   { value: 'private', label: 'Private', sublabel: 'Only you', Icon: Lock },
-  { value: 'shared', label: 'Circles', sublabel: 'Your circles', Icon: Users },
+  { value: 'shared', label: 'Shared', sublabel: 'Link & Circles', Icon: Link2 },
   { value: 'public', label: 'Public', sublabel: 'Everyone', Icon: Globe },
 ];
 
@@ -35,7 +35,7 @@ function VisibilityToggleRow({ value, onChange }: Props) {
               activeOpacity={0.7}
               className={cn(
                 'flex-1 items-center py-3 rounded-xl border',
-                active ? 'border-primary bg-accent' : 'border-border bg-search-field',
+                active ? 'border-primary bg-accent' : 'border-border bg-card',
               )}
             >
               <Icon size={16} color={active ? Theme.brand.colorDark : Theme.colors.secondaryText} />

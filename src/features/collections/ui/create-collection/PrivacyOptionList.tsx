@@ -44,14 +44,14 @@ function PrivacyOptionList({ value, onChange }: Props) {
               onPress={() => onChange(option)}
               className={cn(
                 'w-full rounded-xl border p-3',
-                selected ? 'border-primary bg-accent' : 'border-border bg-search-field',
+                selected ? 'border-primary bg-accent' : 'border-border bg-card',
               )}
             >
               <View className="flex-row items-center gap-3">
                 <View
                   className={cn(
                     'h-8 w-8 items-center justify-center rounded-lg',
-                    selected ? 'bg-primary/15' : 'bg-card',
+                    selected ? 'bg-primary/15' : 'bg-background',
                   )}
                 >
                   <Icon
