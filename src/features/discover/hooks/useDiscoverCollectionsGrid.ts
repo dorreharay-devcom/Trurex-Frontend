@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { useWindowDimensions } from 'react-native';
-import { profileGridLayout } from '~/features/profile/ui/ProfileGridCell';
 import { useDiscoverCollectionsFeed } from '~/features/discover/hooks/useDiscoverCollectionsFeed';
 import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/useDebouncedValue';
 
 const GRID_PAD = 16;
+const GRID_GAP = 12;
+const TWO_COLUMN_MIN_WIDTH = 700;
 const NEAR_END_PX = 320;
 
 export function useDiscoverCollectionsGrid() {
@@ -17,7 +18,8 @@ export function useDiscoverCollectionsGrid() {
   const [gridContentWidth, setGridContentWidth] = useState(() =>
     Math.max(windowWidth - GRID_PAD * 2, 1),
   );
-  const { numColumns, gap } = profileGridLayout(gridContentWidth);
+  const numColumns = gridContentWidth >= TWO_COLUMN_MIN_WIDTH ? 2 : 1;
+  const cardWidth = Math.floor((gridContentWidth - GRID_GAP * (numColumns - 1)) / numColumns);
 
   const onGridLayout = useCallback((event: LayoutChangeEvent) => {
     const next = Math.floor(event.nativeEvent.layout.width);
@@ -42,10 +44,8 @@ export function useDiscoverCollectionsGrid() {
     setSearchQuery,
     feed,
     hasItems,
-    gridContentWidth,
-    numColumns,
-    gap,
-    halfGap: gap / 2,
+    cardWidth,
+    gap: GRID_GAP,
     onGridLayout,
     onScroll,
     gridPad: GRID_PAD,
