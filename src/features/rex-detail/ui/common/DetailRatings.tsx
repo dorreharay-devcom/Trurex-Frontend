@@ -5,29 +5,29 @@ import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { DetailRatingRow } from '~/features/rex-detail/lib/detailRatings';
 
-function OverallPill({ rating }: { rating: DetailRatingRow }) {
+function OverallScore({ rating }: { rating: DetailRatingRow }) {
   return (
     <View
       accessible
       accessibilityLabel={`${rating.label} ${rating.value.toFixed(1)} out of 5`}
-      className="flex-row items-center gap-1 rounded-full bg-rating-star/15 px-2.5 py-1"
+      className="flex-row items-center gap-2"
     >
-      <Star size={14} color={Theme.colors.ratingStar} fill={Theme.colors.ratingStar} />
-      <Text className="text-sm font-bold text-foreground">{rating.value.toFixed(1)}</Text>
-      <Text className="text-xs text-muted-foreground">overall</Text>
+      <Star size={20} color={Theme.colors.ratingStar} fill={Theme.colors.ratingStar} />
+      <Text className="font-display text-2xl text-foreground">{rating.value.toFixed(1)}</Text>
+      <Text className="text-sm text-muted-foreground">{rating.label}</Text>
     </View>
   );
 }
 
-function RatingChip({ rating }: { rating: DetailRatingRow }) {
+function RatingRow({ rating }: { rating: DetailRatingRow }) {
   return (
     <View
       accessible
       accessibilityLabel={`${rating.label} ${rating.value.toFixed(1)} out of 5`}
-      className="flex-row items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5"
+      className="flex-row items-center justify-between gap-3"
     >
-      <Text className="text-[13px] text-foreground">{rating.label}</Text>
-      <Text className="text-[13px] font-semibold text-foreground">{rating.value.toFixed(1)}</Text>
+      <Text className="min-w-0 flex-1 text-sm text-foreground">{rating.label}</Text>
+      <Text className="text-sm font-semibold text-foreground">{rating.value.toFixed(1)}</Text>
     </View>
   );
 }
@@ -36,20 +36,14 @@ function DetailRatings({ ratings }: { ratings: RexDetailView['detailRatings'] })
   const hasRatings = ratings.overall != null || ratings.dimensions.length > 0;
   if (!hasRatings) return null;
   return (
-    <View className="gap-3">
-      <View className="flex-row items-center justify-between">
-        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          Ratings
-        </Text>
-        {ratings.overall ? <OverallPill rating={ratings.overall} /> : null}
-      </View>
-      {ratings.dimensions.length > 0 ? (
-        <View className="flex-row flex-wrap gap-2">
-          {ratings.dimensions.map((r, index) => (
-            <RatingChip key={`${r.label}-${index}`} rating={r} />
-          ))}
-        </View>
+    <View className="gap-3 rounded-xl bg-border/30 p-4">
+      {ratings.overall ? <OverallScore rating={ratings.overall} /> : null}
+      {ratings.overall != null && ratings.dimensions.length > 0 ? (
+        <View className="h-px bg-border" />
       ) : null}
+      {ratings.dimensions.map((r, index) => (
+        <RatingRow key={`${r.label}-${index}`} rating={r} />
+      ))}
     </View>
   );
 }

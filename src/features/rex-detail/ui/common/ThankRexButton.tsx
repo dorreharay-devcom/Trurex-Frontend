@@ -51,8 +51,8 @@ function ThankRexButton({ rexId, initialThanked }: Props) {
           accessibilityRole="button"
           accessibilityLabel={thanked ? 'You thanked this rex' : 'Send a thank you'}
           className={cn(
-            'h-9 flex-row items-center gap-1.5 rounded-full border px-3 active:opacity-90',
-            thanked ? 'border-rating-star/40 bg-rating-star/15' : 'border-border bg-card',
+            'h-8 flex-row items-center gap-1.5 rounded-full px-3 active:opacity-90',
+            thanked ? 'bg-rating-star/15' : 'bg-border/40',
           )}
         >
           <Text className="text-sm leading-none">👏</Text>

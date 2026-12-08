@@ -11,10 +11,9 @@ import { cn } from '~/shared/lib/ui/styles';
 import DetailAuthorCard from './DetailAuthorCard';
 import DetailBrandProduct from './DetailBrandProduct';
 import DetailHero from './DetailHero';
-import DetailQuote from './DetailQuote';
+import DetailDescription from './DetailDescription';
 import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
-import DetailTitleBlock from './DetailTitleBlock';
 
 type Props = {
   recommendation: Recommendation;
@@ -56,24 +55,27 @@ function DetailBody({
       contentContainerStyle={isWeb ? undefined : { paddingBottom: 180 }}
     >
       <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
-        <DetailHero recommendation={recommendation} detail={detail} />
-        <DetailTitleBlock recommendation={recommendation} detail={detail} />
-        <DetailAuthorCard
-          name={authorName}
-          avatar={recommendation.user?.avatar ?? ''}
-          authorId={effectiveAuthorId}
-          authorTierIcon={detail.rexDetail?.author_tier_icon}
-          verified={detail.rexDetail?.author_verified}
-          onPress={onAuthorPress}
-          rexId={recommendation.id}
-          isThanked={detail.rexDetail?.is_thanked ?? false}
-          showThankButton={!isOwner}
-        />
+        <View className="gap-3">
+          <DetailAuthorCard
+            name={authorName}
+            handle={recommendation.user?.handle}
+            createdAt={detail.rexDetail?.created_at ?? recommendation.createdAt}
+            avatar={recommendation.user?.avatar ?? ''}
+            authorId={effectiveAuthorId}
+            authorTierIcon={detail.rexDetail?.author_tier_icon}
+            verified={detail.rexDetail?.author_verified}
+            onPress={onAuthorPress}
+            rexId={recommendation.id}
+            isThanked={detail.rexDetail?.is_thanked ?? false}
+            showThankButton={!isOwner}
+          />
+          <DetailHero recommendation={recommendation} detail={detail} />
+        </View>
+        <DetailDescription text={recommendation.description} />
         <DetailBrandProduct
           brandName={detail.rexDetail?.brand_name}
           productName={detail.rexDetail?.product_name}
         />
-        <DetailQuote text={recommendation.description} />
         <DetailRatings ratings={detail.detailRatings} />
         <DetailTags tags={recommendation.tags} />
 

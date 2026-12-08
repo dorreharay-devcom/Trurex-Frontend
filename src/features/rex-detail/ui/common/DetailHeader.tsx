@@ -40,6 +40,8 @@ type Props = {
   onAddToWishList?: (() => void) | undefined;
   onAddYourOwn?: () => void;
   onOpenBusinessPage?: () => void;
+  onOpenMaps?: () => void;
+  onOpenWebsite?: () => void;
 };
 
 function DetailHeader({
@@ -54,6 +56,8 @@ function DetailHeader({
   onAddToWishList,
   onAddYourOwn,
   onOpenBusinessPage,
+  onOpenMaps,
+  onOpenWebsite,
 }: Props) {
   return (
     <View
@@ -85,6 +89,8 @@ function DetailHeader({
             onAddToWishList={onAddToWishList}
             onAddYourOwn={onAddYourOwn}
             onOpenBusinessPage={onOpenBusinessPage}
+            onOpenMaps={onOpenMaps}
+            onOpenWebsite={onOpenWebsite}
           />
         </View>
       </View>

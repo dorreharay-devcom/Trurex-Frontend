@@ -126,6 +126,8 @@ const RecommendationDetailModal: React.FC<Props> = ({
               ? () => onOpenBusinessPage(businessRexId)
               : undefined
           }
+          onOpenMaps={detail.placeLocationLine ? detail.openMaps : undefined}
+          onOpenWebsite={detail.website.href ? detail.website.open : undefined}
         />
         <DetailBody
           recommendation={recommendation}

@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-nativ
 import {
   Flag,
   Gift,
+  Link2,
+  MapPin,
   MoreVertical,
   Pencil,
   Plus,
@@ -33,6 +35,8 @@ type Props = {
   onAddToWishList: (() => void) | undefined;
   onAddYourOwn?: () => void;
   onOpenBusinessPage?: () => void;
+  onOpenMaps?: () => void;
+  onOpenWebsite?: () => void;
 };
 
 function buildItems({
@@ -45,6 +49,8 @@ function buildItems({
   onAddToWishList,
   onAddYourOwn,
   onOpenBusinessPage,
+  onOpenMaps,
+  onOpenWebsite,
 }: Props): MenuItem[] {
   const items: MenuItem[] = [];
   if (onAddYourOwn) {
@@ -62,6 +68,12 @@ function buildItems({
       label: 'View business page',
       onPress: onOpenBusinessPage,
     });
+  }
+  if (onOpenMaps) {
+    items.push({ key: 'maps', icon: MapPin, label: 'Open in Maps', onPress: onOpenMaps });
+  }
+  if (onOpenWebsite) {
+    items.push({ key: 'website', icon: Link2, label: 'Visit website', onPress: onOpenWebsite });
   }
   if (canAddToWishList && onAddToWishList) {
     items.push({

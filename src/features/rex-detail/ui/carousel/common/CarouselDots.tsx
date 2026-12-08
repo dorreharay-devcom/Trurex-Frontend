@@ -2,18 +2,23 @@ import React from 'react';
 import { View, Pressable } from 'react-native';
 import { cn } from '~/shared/lib/ui/styles';
 
+export type DotsPlacement = 'bottom' | 'top';
+
+const PLACEMENT_CLASS: Record<DotsPlacement, string> = {
+  bottom: 'absolute bottom-2.5 left-0 right-0 z-[11] items-center',
+  top: 'absolute right-2.5 top-2.5 z-[11]',
+};
+
 type Props = {
   count: number;
   activeIndex: number;
   onSelect: (index: number) => void;
+  placement?: DotsPlacement;
 };
 
-function CarouselDots({ count, activeIndex, onSelect }: Props) {
+function CarouselDots({ count, activeIndex, onSelect, placement = 'bottom' }: Props) {
   return (
-    <View
-      className="absolute bottom-2.5 left-0 right-0 z-[11] items-center"
-      pointerEvents="box-none"
-    >
+    <View className={PLACEMENT_CLASS[placement]} pointerEvents="box-none">
       <View
         className="flex-row items-center justify-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1.5"
         pointerEvents="box-none"

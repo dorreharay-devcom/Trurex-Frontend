@@ -7,10 +7,10 @@ import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { useInfiniteHorizontalCarousel } from '~/features/rex-detail/hooks/useInfiniteHorizontalCarousel';
 import { cn } from '~/shared/lib/ui/styles';
 import CarouselArrows from './common/CarouselArrows';
-import CarouselDots from './common/CarouselDots';
+import CarouselDots, { type DotsPlacement } from './common/CarouselDots';
 import PhotoTapTarget from './common/PhotoTapTarget';
 
-const ASPECT = 16 / 9;
+const DEFAULT_ASPECT = 16 / 9;
 const HERO_H_PAD = 40;
 
 function resolvePaths(paths: string[]) {
@@ -24,6 +24,8 @@ type Props = {
   className?: string;
   accessibilityLabelBase?: string;
   onPhotoPress?: (index: number) => void;
+  aspect?: number;
+  dotsPlacement?: DotsPlacement;
 };
 
 function RexImageCarousel({
@@ -31,6 +33,8 @@ function RexImageCarousel({
   className,
   accessibilityLabelBase = 'Photo',
   onPhotoPress,
+  aspect = DEFAULT_ASPECT,
+  dotsPlacement = 'bottom',
 }: Props) {
   const { width: winW } = useWindowDimensions();
   const [measuredW, setMeasuredW] = useState(0);
@@ -58,7 +62,7 @@ function RexImageCarousel({
     return (
       <View
         className={cn('w-full overflow-hidden rounded-xl', className)}
-        style={{ aspectRatio: ASPECT }}
+        style={{ aspectRatio: aspect }}
         accessibilityLabel="No photos"
         accessibilityRole="image"
       >
@@ -74,7 +78,7 @@ function RexImageCarousel({
         onPress={onPhotoPress}
         accessibilityLabel={accessibilityLabelBase}
         className={cn('w-full overflow-hidden rounded-xl', className)}
-        style={{ aspectRatio: ASPECT }}
+        style={{ aspectRatio: aspect }}
       >
         <SignedStorageImage
           bucket={REX_IMAGES_BUCKET}
@@ -88,7 +92,7 @@ function RexImageCarousel({
     );
   }
 
-  const itemH = itemWidth / ASPECT;
+  const itemH = itemWidth / aspect;
 
   return (
     <View
@@ -144,7 +148,12 @@ function RexImageCarousel({
         onPrev={() => goToReal(realIndex - 1)}
         onNext={() => goToReal(realIndex + 1)}
       />
-      <CarouselDots count={count} activeIndex={realIndex} onSelect={goToReal} />
+      <CarouselDots
+        count={count}
+        activeIndex={realIndex}
+        onSelect={goToReal}
+        placement={dotsPlacement}
+      />
     </View>
   );
 }
