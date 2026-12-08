@@ -1,6 +1,15 @@
 import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Clock, MapPin, MessageCircle, Tag, type LucideIcon } from 'lucide-react-native';
+import {
+  CalendarClock,
+  Clock,
+  Globe,
+  MapPin,
+  MessageCircle,
+  Tag,
+  Users,
+  type LucideIcon,
+} from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
@@ -18,6 +27,17 @@ function Count({ icon: Icon, value }: { icon: LucideIcon; value: number }) {
     <View className="flex-row items-center gap-1">
       <Icon size={13} color={Theme.colors.secondaryText} />
       <Text className="text-xs text-muted-foreground">{value}</Text>
+    </View>
+  );
+}
+
+function MetaItem({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
+  return (
+    <View className="flex-row items-center gap-1">
+      <Icon size={12} color={Theme.colors.secondaryText} />
+      <Text className="text-xs text-muted-foreground" numberOfLines={1}>
+        {label}
+      </Text>
     </View>
   );
 }
@@ -61,14 +81,8 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
   ]
     .filter(Boolean)
     .join(' · ');
-  const details = [
-    categoryLabel(request.categories),
-    `Need by: ${needByLabel(request.need_by)}`,
-    ...(request.is_public ? ['Public'] : []),
-    ...(request.circle_names ?? []),
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const category = categoryLabel(request.categories);
+  const circles = (request.circle_names ?? []).join(', ');
 
   return (
     <TouchableOpacity
@@ -104,9 +118,16 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
             </Text>
           </View>
         ) : null}
-        <Text className="text-xs text-muted-foreground" numberOfLines={1}>
-          {details}
-        </Text>
+        <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
+          {category ? (
+            <Text className="text-xs font-medium text-foreground" numberOfLines={1}>
+              {category}
+            </Text>
+          ) : null}
+          <MetaItem icon={CalendarClock} label={needByLabel(request.need_by)} />
+          {request.is_public ? <MetaItem icon={Globe} label="Public" /> : null}
+          {circles ? <MetaItem icon={Users} label={circles} /> : null}
+        </View>
       </View>
     </TouchableOpacity>
   );
