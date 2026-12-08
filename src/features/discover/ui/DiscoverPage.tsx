@@ -1,8 +1,6 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { FlashList, type ListRenderItem } from '@shopify/flash-list';
-import { Plus } from 'lucide-react-native';
-import { Theme } from '~/shared/theme/Theme';
 import AddToCollectionSheet from '~/features/collections/ui/AddToCollectionSheet';
 import PeopleYouMayKnowSection from '~/features/circles/ui/people/PeopleYouMayKnowSection';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
@@ -26,6 +24,7 @@ import { webCardStyle } from '~/shared/lib/ui/styles';
 import { DISCOVER_TAB, type DiscoverTab } from '~/features/discover/config/tabs';
 import DiscoverTopChrome from '~/features/discover/ui/DiscoverTopChrome';
 import DiscoverBrowseControls from '~/features/discover/ui/DiscoverBrowseControls';
+import NewItemButton from '~/features/discover/ui/search/NewItemButton';
 import {
   AUDIENCE_FILTER_OPTIONS,
   AUDIENCE_FILTER_OPTIONS_NO_PRIVATE,
@@ -52,21 +51,6 @@ type DiscoverPageProps = {
 };
 
 const rexRequestKeyExtractor = (item: RexRequestRow) => item.id;
-
-function NewRexRequestButton({ onPress }: { onPress?: () => void }) {
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      activeOpacity={0.85}
-      accessibilityRole="button"
-      accessibilityLabel="Create Rex Request"
-      className="h-10 flex-row items-center gap-1.5 rounded-xl bg-primary px-3"
-    >
-      <Plus size={16} color={Theme.colors.primaryForeground} />
-      <Text className="text-sm font-semibold text-primary-foreground">New</Text>
-    </TouchableOpacity>
-  );
-}
 
 type FeedRowProps = {
   item: Recommendation;
@@ -188,6 +172,7 @@ const DiscoverPage = ({
             onClearCategories={clearCategories}
             showCategoryChips={!search.hasSearch}
             trending={trending}
+            trailingSlot={<NewItemButton accessibilityLabel="Add Rex" onPress={onCreateRex} />}
           />
         </DiscoverTopChrome>
         <FeedListHeader
@@ -210,6 +195,7 @@ const DiscoverPage = ({
       circleFilter,
       filters,
       isLoading,
+      onCreateRex,
     ],
   );
 
@@ -259,7 +245,9 @@ const DiscoverPage = ({
           onToggleCategory={rexRequests.toggleCategory}
           onClearCategories={rexRequests.clearCategories}
           showCategoryChips
-          trailingSlot={<NewRexRequestButton onPress={onCreateRexRequest} />}
+          trailingSlot={
+            <NewItemButton accessibilityLabel="Create Rex Request" onPress={onCreateRexRequest} />
+          }
         />
       </DiscoverTopChrome>
     ),
@@ -357,7 +345,11 @@ const DiscoverPage = ({
       {activeTab === DISCOVER_TAB.collections ? (
         <DiscoverCollectionsTab
           onOpenCollection={onOpenCollection}
-          headerSlot={<DiscoverTopChrome activeTab={activeTab} onChangeTab={setActiveTab} />}
+          renderTopChrome={(controls) => (
+            <DiscoverTopChrome activeTab={activeTab} onChangeTab={setActiveTab}>
+              {controls}
+            </DiscoverTopChrome>
+          )}
         />
       ) : null}
 

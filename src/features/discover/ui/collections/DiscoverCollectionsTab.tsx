@@ -1,11 +1,13 @@
 import React, { type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
+import CreateCollectionModal from '~/features/collections/ui/CreateCollectionModal';
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
 import { useDiscoverCollectionsGrid } from '~/features/discover/hooks/useDiscoverCollectionsGrid';
 import CollectionsFeedEmptyState from '~/features/discover/ui/collections/CollectionsFeedEmptyState';
 import DiscoverCollectionCard from '~/features/discover/ui/collections/DiscoverCollectionCard';
 import TabSearchRow from '~/features/discover/ui/search/TabSearchRow';
+import NewItemButton from '~/features/discover/ui/search/NewItemButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
@@ -14,7 +16,7 @@ const LOADING_CARD_COUNT = 3;
 
 type Props = {
   onOpenCollection?: (collectionId: string) => void;
-  headerSlot?: ReactNode;
+  renderTopChrome: (controls: ReactNode) => ReactNode;
 };
 
 function GridEmptyState({
@@ -48,8 +50,8 @@ function GridEmptyState({
   return <CollectionsFeedEmptyState hasSearch={hasSearch} />;
 }
 
-const DiscoverCollectionsTab = ({ onOpenCollection, headerSlot }: Props) => {
-  const grid = useDiscoverCollectionsGrid();
+const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) => {
+  const grid = useDiscoverCollectionsGrid(onOpenCollection);
 
   return (
     <ScrollView
@@ -59,16 +61,24 @@ const DiscoverCollectionsTab = ({ onOpenCollection, headerSlot }: Props) => {
       onScroll={grid.onScroll}
       contentContainerStyle={[webContainerStyle, { paddingBottom: 96 }]}
     >
-      {headerSlot}
+      {renderTopChrome(
+        <View style={{ paddingHorizontal: grid.gridPad }}>
+          <TabSearchRow
+            value={grid.searchQuery}
+            onChangeText={grid.setSearchQuery}
+            placeholder="Search collections"
+            trailingSlot={
+              <NewItemButton
+                accessibilityLabel="Create collection"
+                onPress={grid.openCreateCollection}
+              />
+            }
+          />
+        </View>,
+      )}
 
       <View style={{ paddingHorizontal: grid.gridPad }}>
-        <TabSearchRow
-          value={grid.searchQuery}
-          onChangeText={grid.setSearchQuery}
-          placeholder="Search collections"
-        />
-
-        <View className="mt-4 w-full" onLayout={grid.onGridLayout}>
+        <View className="w-full" onLayout={grid.onGridLayout}>
           {grid.hasItems ? (
             <>
               <View className="flex-row flex-wrap" style={{ gap: grid.gap }}>
@@ -97,6 +107,12 @@ const DiscoverCollectionsTab = ({ onOpenCollection, headerSlot }: Props) => {
           )}
         </View>
       </View>
+
+      <CreateCollectionModal
+        open={grid.creatingCollection}
+        onClose={grid.closeCreateCollection}
+        onCreated={grid.onCollectionCreated}
+      />
     </ScrollView>
   );
 };
