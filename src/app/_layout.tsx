@@ -144,6 +144,22 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
+                name="edit-profile"
+                options={{
+                  presentation: 'transparentModal',
+                  animation: 'none',
+                  contentStyle: { flex: 1, backgroundColor: 'transparent' },
+                }}
+              />
+              <Stack.Screen
+                name="blocked-users"
+                options={{
+                  presentation: 'transparentModal',
+                  animation: 'none',
+                  contentStyle: { flex: 1, backgroundColor: 'transparent' },
+                }}
+              />
+              <Stack.Screen
                 name="referrals"
                 options={{
                   presentation: 'transparentModal',

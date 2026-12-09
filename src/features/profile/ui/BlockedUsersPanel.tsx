@@ -1,15 +1,10 @@
 import React from 'react';
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { ArrowLeft } from 'lucide-react-native';
 import { useBlockedUsersPanel } from '~/features/profile/hooks/edit/useBlockedUsersPanel';
 import { formatProfileHandle } from '~/features/profile/lib/handle';
 import type { BlockedUserRow } from '~/features/profile/types/blockedUser';
 import { Theme } from '~/shared/theme/Theme';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
-
-type Props = {
-  onBack: () => void;
-};
 
 type RowProps = {
   row: BlockedUserRow;
@@ -117,27 +112,9 @@ function BlockedUsersPanelBody({ panel }: { panel: Panel }) {
   );
 }
 
-function BlockedUsersPanel({ onBack }: Props) {
+function BlockedUsersPanel() {
   const panel = useBlockedUsersPanel();
-
-  return (
-    <View className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
-      <View className="flex-row items-center gap-3 border-b border-border px-4 py-4">
-        <TouchableOpacity
-          onPress={onBack}
-          activeOpacity={0.7}
-          className="rounded-lg p-1.5"
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-          accessibilityRole="button"
-          accessibilityLabel="Back"
-        >
-          <ArrowLeft size={20} color={Theme.colors.foreground} />
-        </TouchableOpacity>
-        <Text className="text-lg font-bold text-foreground">Blocked users</Text>
-      </View>
-      <BlockedUsersPanelBody panel={panel} />
-    </View>
-  );
+  return <BlockedUsersPanelBody panel={panel} />;
 }
 
 export default BlockedUsersPanel;

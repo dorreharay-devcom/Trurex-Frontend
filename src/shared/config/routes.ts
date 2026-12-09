@@ -3,8 +3,8 @@ import type { Href } from 'expo-router';
 export const Routes = {
   Main: '/discover',
   Profile: '/profile',
-  ProfileEdit: '/profile/edit',
-  ProfileBlocked: '/profile/blocked',
+  ProfileEdit: '/edit-profile',
+  ProfileBlocked: '/blocked-users',
   ProfileEditBusiness: '/profile/edit-business',
   MyBusinessPage: '/profile?view=page',
   Gems: '/gems',

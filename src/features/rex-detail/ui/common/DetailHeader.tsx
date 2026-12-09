@@ -51,9 +51,11 @@ type Props = {
 
 export function DetailTopBar({
   onBack,
+  title,
   children,
 }: {
   onBack: () => void;
+  title?: string;
   children?: React.ReactNode;
 }) {
   return (
@@ -73,7 +75,13 @@ export function DetailTopBar({
             <Text className="text-sm font-medium text-foreground">Back</Text>
           </Pressable>
         </View>
-        <View className="min-w-0 flex-1" />
+        <View className="min-w-0 flex-1 items-center">
+          {title ? (
+            <Text className="text-base font-semibold text-foreground" numberOfLines={1}>
+              {title}
+            </Text>
+          ) : null}
+        </View>
         <View className="min-w-[60px] shrink-0 flex-row items-center justify-end gap-1">
           {children}
         </View>
