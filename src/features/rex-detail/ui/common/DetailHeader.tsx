@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { ArrowLeft } from 'lucide-react-native';
+import { ArrowLeft, Share2 } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import HeaderOverflowMenu from './HeaderOverflowMenu';
@@ -10,6 +10,7 @@ type Props = {
   showReport: boolean;
   canAddToWishList?: boolean;
   onBack: () => void;
+  onShare?: () => void;
   onEdit: (() => void) | undefined;
   onDelete: () => void;
   onReport: () => void;
@@ -21,6 +22,7 @@ function DetailHeader({
   showReport,
   canAddToWishList = false,
   onBack,
+  onShare,
   onEdit,
   onDelete,
   onReport,
@@ -44,7 +46,17 @@ function DetailHeader({
           </Pressable>
         </View>
         <View className="min-w-0 flex-1" />
-        <View className="w-[60px] shrink-0 items-end justify-center">
+        <View className="min-w-[60px] shrink-0 flex-row items-center justify-end gap-1">
+          {onShare ? (
+            <Pressable
+              onPress={onShare}
+              className="h-9 w-9 items-center justify-center rounded-full active:opacity-80"
+              accessibilityRole="button"
+              accessibilityLabel="Share recommendation"
+            >
+              <Share2 size={20} color={Theme.colors.foreground} />
+            </Pressable>
+          ) : null}
           <HeaderOverflowMenu
             isOwner={isOwner}
             showReport={showReport}
