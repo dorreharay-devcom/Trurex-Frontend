@@ -1,12 +1,12 @@
 import React from 'react';
-import ProfileHighlightTile from '~/features/profile/ui/ProfileHighlightTile';
+import ProfileQuickLink from '~/features/profile/ui/ProfileQuickLink';
 
 type Props = {
   onPress: () => void;
 };
 
 function ProfileReferralsSection({ onPress }: Props) {
-  return <ProfileHighlightTile emoji="🤝" label="Invite" onPress={onPress} />;
+  return <ProfileQuickLink emoji="🤝" label="Invite friends" onPress={onPress} />;
 }
 
 export default ProfileReferralsSection;

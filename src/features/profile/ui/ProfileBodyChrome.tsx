@@ -45,7 +45,7 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
       {flow.isOwnProfile && business.showContentTabs ? <BusinessClaimProfileEntry /> : null}
 
       {profile && business.showContentTabs ? (
-        <View className="flex-row gap-3 px-4 pt-5">
+        <View className="flex-row gap-2 px-4">
           {flow.isOwnProfile ? <ProfileReferralsSection onPress={flow.openReferrals} /> : null}
           <ProfileWishListSection
             profile={profile}
