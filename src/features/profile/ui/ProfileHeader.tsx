@@ -81,7 +81,11 @@ const ProfileHeader = ({
           />
         </View>
 
-        <ProfileHeaderAbout bio={profile.bio} location={profile.location} />
+        <ProfileHeaderAbout
+          bio={profile.bio}
+          location={profile.location}
+          currently={profile.currently}
+        />
         <ProfileStats
           rexCount={profile.rexCount}
           followers={profile.followers}

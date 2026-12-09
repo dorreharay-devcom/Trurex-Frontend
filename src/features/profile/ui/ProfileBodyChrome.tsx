@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import BusinessClaimProfileEntry from '~/features/business-account/ui/claim/BusinessClaimProfileEntry';
 import BusinessProfileViewTabs from '~/features/business-account/ui/profile/BusinessProfileViewTabs';
 import type { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
-import CurrentlySection from '~/features/profile/ui/CurrentlySection';
 import ProfileHeader from '~/features/profile/ui/ProfileHeader';
 import ProfileReferralsSection from '~/features/profile/ui/ProfileReferralsSection';
 import ProfileTabs from '~/features/profile/ui/ProfileTabs';
@@ -45,28 +44,15 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
 
       {flow.isOwnProfile && business.showContentTabs ? <BusinessClaimProfileEntry /> : null}
 
-      {profile && flow.isOwnProfile && business.showContentTabs ? (
-        <View className="mx-4 mt-3 overflow-hidden rounded-xl border border-border bg-card">
-          <ProfileReferralsSection onPress={flow.openReferrals} />
+      {profile && business.showContentTabs ? (
+        <View className="flex-row gap-3 px-4 pt-5">
+          {flow.isOwnProfile ? <ProfileReferralsSection onPress={flow.openReferrals} /> : null}
           <ProfileWishListSection
             profile={profile}
-            isOwnProfile
+            isOwnProfile={flow.isOwnProfile}
             onOpenWishList={flow.openWishList}
-            grouped
           />
         </View>
-      ) : null}
-
-      {profile && !flow.isOwnProfile && business.showContentTabs ? (
-        <ProfileWishListSection
-          profile={profile}
-          isOwnProfile={false}
-          onOpenWishList={flow.openWishList}
-        />
-      ) : null}
-
-      {profile?.currently && business.showContentTabs ? (
-        <CurrentlySection currently={profile.currently} />
       ) : null}
 
       {business.showContentTabs ? (
