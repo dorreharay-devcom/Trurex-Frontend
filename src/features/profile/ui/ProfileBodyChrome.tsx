@@ -46,7 +46,7 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
       {flow.isOwnProfile && business.showContentTabs ? <BusinessClaimProfileEntry /> : null}
 
       {profile && flow.isOwnProfile && business.showContentTabs ? (
-        <View className="mx-4 mt-3 overflow-hidden rounded-xl border border-border bg-background">
+        <View className="mx-4 mt-3 overflow-hidden rounded-xl border border-border bg-card">
           <ProfileReferralsSection onPress={flow.openReferrals} />
           <ProfileWishListSection
             profile={profile}

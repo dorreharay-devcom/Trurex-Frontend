@@ -60,8 +60,6 @@ const ProfileHeader = ({
             disabled={!avatarEditable || avatarUploading}
             avatarRefreshKey={avatarRefreshKey}
             onPress={onAvatarPress}
-            verified={profile.verified}
-            business={profile.isBusiness}
             tier={tier}
             isTopTier={tier ? isTopTier(tier.code) : false}
           />
@@ -69,6 +67,8 @@ const ProfileHeader = ({
             displayName={profile.displayName}
             handle={profile.handle}
             relationshipStatus={profile.relationshipStatus}
+            verified={profile.verified}
+            business={profile.isBusiness}
             tierBadge={
               tier ? (
                 <ProfileTierBadge

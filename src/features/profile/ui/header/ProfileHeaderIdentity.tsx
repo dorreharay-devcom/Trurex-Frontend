@@ -3,11 +3,14 @@ import { Text, View } from 'react-native';
 import type { RelationshipStatus } from '~/features/profile/types/profile';
 import { RELATIONSHIP_STATUS } from '~/shared/config/relationshipStatus';
 import { Theme } from '~/shared/theme/Theme';
+import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';
 
 type Props = {
   displayName: string;
   handle: string;
   relationshipStatus: RelationshipStatus;
+  verified?: boolean;
+  business?: boolean;
   tierBadge?: React.ReactNode;
 };
 
@@ -33,12 +36,20 @@ function RelationshipBadge({ status }: { status: RelationshipStatus }) {
   );
 }
 
-const ProfileHeaderIdentity = ({ displayName, handle, relationshipStatus, tierBadge }: Props) => (
+const ProfileHeaderIdentity = ({
+  displayName,
+  handle,
+  relationshipStatus,
+  verified = false,
+  business = false,
+  tierBadge,
+}: Props) => (
   <View className="min-w-0 flex-1 gap-0.5">
-    <View className="flex-row flex-wrap items-center gap-2">
+    <View className="flex-row flex-wrap items-center gap-1.5">
       <Text className="shrink text-xl font-bold text-foreground" numberOfLines={2}>
         {displayName}
       </Text>
+      {verified ? <VerifiedBadge size={18} business={business} /> : null}
       <RelationshipBadge status={relationshipStatus} />
     </View>
     {handle ? (

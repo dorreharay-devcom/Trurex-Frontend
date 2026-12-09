@@ -21,7 +21,7 @@ function ProfileLinkRow({ emoji, title, subtitle, onPress }: Props) {
     >
       <Text className="text-2xl">{emoji}</Text>
       <View className="min-w-0 flex-1 gap-0.5">
-        <Text className="text-sm font-medium text-foreground">{title}</Text>
+        <Text className="text-sm font-semibold text-foreground">{title}</Text>
         <Text className="text-xs text-muted-foreground">{subtitle}</Text>
       </View>
       <ChevronRight size={18} color={Theme.colors.muted} />

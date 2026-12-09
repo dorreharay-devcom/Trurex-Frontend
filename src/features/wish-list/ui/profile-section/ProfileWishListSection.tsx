@@ -42,9 +42,7 @@ function ProfileWishListSection({ profile, isOwnProfile, onOpenWishList, grouped
   }
 
   return (
-    <View className="mx-4 mt-3 overflow-hidden rounded-xl border border-border bg-background">
-      {row}
-    </View>
+    <View className="mx-4 mt-3 overflow-hidden rounded-xl border border-border bg-card">{row}</View>
   );
 }
 
