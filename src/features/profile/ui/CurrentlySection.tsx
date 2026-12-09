@@ -30,7 +30,7 @@ const CurrentlySection = ({ currently }: Props) => {
               <Text className="text-lg">{item.emoji}</Text>
               <View className="min-w-0 flex-1">
                 <Text className="text-[11px] text-muted-foreground">{item.label}</Text>
-                <Text className="text-sm font-semibold text-foreground" numberOfLines={2}>
+                <Text className="text-sm text-foreground" numberOfLines={2}>
                   {currently[item.key]}
                 </Text>
               </View>
