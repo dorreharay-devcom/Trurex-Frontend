@@ -25,11 +25,16 @@ function Count({ icon: Icon, value }: { icon: LucideIcon; value: number }) {
   );
 }
 
-function ResolvedPill() {
+const RESOLVED_GREEN = '#15803D';
+
+function ResolvedStatus() {
   return (
-    <View className="flex-row items-center gap-1 rounded-full bg-primary/25 px-2 py-0.5">
-      <Check size={12} color={Theme.colors.foreground} />
-      <Text className="text-[11px] font-semibold text-foreground">Resolved</Text>
+    <View className="flex-row items-center gap-0.5">
+      <Text className="text-xs text-muted-foreground">· </Text>
+      <Check size={12} color={RESOLVED_GREEN} strokeWidth={2.5} />
+      <Text className="text-xs font-semibold" style={{ color: RESOLVED_GREEN }}>
+        Resolved
+      </Text>
     </View>
   );
 }
@@ -37,7 +42,7 @@ function ResolvedPill() {
 function RequesterLine({ request }: { request: RexRequestRow }) {
   if (!request.requester_display_name) {
     return (
-      <Text className="min-w-0 flex-1 text-xs text-muted-foreground" numberOfLines={1}>
+      <Text className="text-xs text-muted-foreground" numberOfLines={1}>
         {formatCompactRelativeTime(request.created_at)}
       </Text>
     );
@@ -75,8 +80,10 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
       className="rounded-xl border border-border bg-card p-4"
     >
       <View className="flex-row items-center gap-2">
-        <RequesterLine request={request} />
-        {resolved ? <ResolvedPill /> : null}
+        <View className="min-w-0 flex-1 flex-row items-center gap-2">
+          <RequesterLine request={request} />
+          {resolved ? <ResolvedStatus /> : null}
+        </View>
         <View className="flex-row items-center gap-3">
           <Count icon={Tag} value={request.response_count} />
           <Count icon={MessageCircle} value={request.comment_count} />

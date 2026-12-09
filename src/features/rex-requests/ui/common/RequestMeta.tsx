@@ -35,7 +35,7 @@ type AskedLineProps = {
 export function RequestAskedLine({ name, createdAt }: AskedLineProps) {
   return (
     <Text
-      className="min-w-0 flex-1 text-[11px] font-semibold text-accent-foreground"
+      className="min-w-0 shrink text-[11px] font-semibold text-accent-foreground"
       numberOfLines={1}
     >
       <Text className="uppercase tracking-[1.5px]">{name} asked</Text>
