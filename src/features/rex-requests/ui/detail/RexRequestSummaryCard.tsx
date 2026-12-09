@@ -109,7 +109,7 @@ function RexRequestSummaryCard({
 
       <View className="gap-1.5">
         {request.location_text ? (
-          <RequestMetaItem icon={MapPin} label={request.location_text} />
+          <RequestMetaItem icon={MapPin} label={request.location_text} truncate />
         ) : null}
         <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
           <RequestTimingAndAudience request={request} />

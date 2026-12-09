@@ -81,7 +81,7 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
 
       <View className="mt-3 gap-1">
         {request.location_text ? (
-          <RequestMetaItem icon={MapPin} label={request.location_text} />
+          <RequestMetaItem icon={MapPin} label={request.location_text} truncate />
         ) : null}
         <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
           {category ? (

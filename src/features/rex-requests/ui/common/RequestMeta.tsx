@@ -2,15 +2,25 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { CalendarClock, Globe, Users, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { cn } from '~/shared/lib/ui/styles';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import { needByLabel } from '~/features/rex-requests/config/needBy';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
 
-export function RequestMetaItem({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
+type MetaItemProps = {
+  icon: LucideIcon;
+  label: string;
+  truncate?: boolean;
+};
+
+export function RequestMetaItem({ icon: Icon, label, truncate = false }: MetaItemProps) {
   return (
-    <View className="min-w-0 max-w-full shrink flex-row items-center gap-1">
+    <View className={cn('flex-row items-center gap-1', truncate && 'min-w-0')}>
       <Icon size={12} color={Theme.colors.secondaryText} />
-      <Text className="shrink text-xs text-muted-foreground" numberOfLines={1}>
+      <Text
+        className={cn('text-xs text-muted-foreground', truncate && 'min-w-0 flex-1')}
+        numberOfLines={1}
+      >
         {label}
       </Text>
     </View>
