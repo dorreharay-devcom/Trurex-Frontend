@@ -12,7 +12,7 @@ type Props = {
 const FollowAction = ({ isFollowing, pending, onFollow }: Props) => {
   if (isFollowing) {
     return (
-      <View className="rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5">
+      <View className="items-center rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5">
         <Text className="text-xs font-semibold text-foreground">Following</Text>
       </View>
     );
@@ -21,7 +21,7 @@ const FollowAction = ({ isFollowing, pending, onFollow }: Props) => {
     <Pressable
       onPress={onFollow}
       disabled={pending}
-      className="flex-row items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 active:opacity-90 disabled:opacity-50"
+      className="flex-row items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 active:opacity-90 disabled:opacity-50"
     >
       <UserPlus size={14} color={Theme.colors.primaryForeground} />
       <Text className="text-xs font-semibold text-primary-foreground">Follow</Text>

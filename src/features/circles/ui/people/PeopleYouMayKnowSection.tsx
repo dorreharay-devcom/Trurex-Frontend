@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { SUGGESTION_RELATIONSHIP } from '~/features/circles/config/peopleSuggestions';
 import { usePeopleSuggestions } from '~/features/circles/hooks/data/usePeopleSuggestions';
 import PeopleYouMayKnowCard from '~/features/circles/ui/people/PeopleYouMayKnowCard';
@@ -7,9 +7,7 @@ import RowSkeletonList from '~/features/circles/ui/common/RowSkeletonList';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { webCardStyle } from '~/shared/lib/ui/styles';
 
-const CARD_MAX_WIDTH = 288;
-const CARD_MIN_WIDTH = 240;
-const CARD_WINDOW_MARGIN = 48;
+const CARD_STYLE = { width: 152 };
 
 type Props = {
   enabled: boolean;
@@ -19,11 +17,6 @@ type Props = {
 
 const PeopleYouMayKnowSection = ({ enabled, onUserPress, embedInFeed = false }: Props) => {
   const people = usePeopleSuggestions(enabled);
-  const { width: windowWidth } = useWindowDimensions();
-  const cardWidth = Math.min(
-    CARD_MAX_WIDTH,
-    Math.max(CARD_MIN_WIDTH, Math.floor(windowWidth - CARD_WINDOW_MARGIN)),
-  );
 
   const showSkeleton = people.isLoading && people.suggestions.length === 0;
   const isEmpty = !people.isError && !showSkeleton && people.suggestions.length === 0;
@@ -70,7 +63,7 @@ const PeopleYouMayKnowSection = ({ enabled, onUserPress, embedInFeed = false }: 
           {people.suggestions.map((suggestion) => (
             <PeopleYouMayKnowCard
               key={suggestion.candidate_user_id}
-              cardStyle={{ width: cardWidth }}
+              cardStyle={CARD_STYLE}
               suggestion={suggestion}
               isFollowing={suggestion.relationship_status === SUGGESTION_RELATIONSHIP.following}
               dismissPending={people.isDismissing(suggestion.candidate_user_id)}

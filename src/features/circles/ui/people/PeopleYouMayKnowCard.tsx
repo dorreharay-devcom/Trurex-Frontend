@@ -2,9 +2,8 @@ import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Pressable, Text, View } from 'react-native';
 import { X } from 'lucide-react-native';
-import { suggestionSubtitle } from '~/features/circles/lib/labels';
+import { ordinalDegreeLabel } from '~/features/circles/lib/labels';
 import type { PeopleSuggestionRow } from '~/features/circles/types/peopleSuggestions';
-import DegreeBadge from '~/features/circles/ui/people/DegreeBadge';
 import FollowAction from '~/features/circles/ui/people/FollowAction';
 import { Theme } from '~/shared/theme/Theme';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
@@ -21,6 +20,11 @@ type Props = {
   onUserPress?: (userId: string) => void;
 };
 
+function degreeLabel(degree: number | null | undefined) {
+  if (degree == null || degree < 1) return 'Suggested for you';
+  return `${ordinalDegreeLabel(degree)} degree`;
+}
+
 const PeopleYouMayKnowCard = ({
   suggestion,
   onDismiss,
@@ -32,19 +36,20 @@ const PeopleYouMayKnowCard = ({
   onUserPress,
 }: Props) => {
   const label = suggestion.display_name ?? 'Member';
-  const subline = suggestionSubtitle(suggestion);
   const pressProfile = onUserPress ? () => onUserPress(suggestion.candidate_user_id) : undefined;
 
   return (
     <View
       style={cardStyle}
-      className="relative shrink-0 flex-col self-stretch rounded-xl border border-border bg-card p-3 shadow-sm"
+      className="relative shrink-0 items-center gap-3 rounded-xl border border-border bg-card px-3 pb-3 pt-5"
     >
       <Pressable
         onPress={onDismiss}
         hitSlop={8}
         disabled={dismissPending}
-        className="absolute right-2 top-2 z-10 rounded-md p-1 active:opacity-70 disabled:opacity-40"
+        accessibilityRole="button"
+        accessibilityLabel={`Dismiss ${label}`}
+        className="absolute right-1.5 top-1.5 z-10 rounded-md p-1 active:opacity-70 disabled:opacity-40"
       >
         <X size={14} color={Theme.colors.muted} />
       </Pressable>
@@ -52,38 +57,28 @@ const PeopleYouMayKnowCard = ({
       <Pressable
         onPress={pressProfile}
         disabled={!pressProfile}
-        className={cn('flex-row items-start gap-3 pr-6', pressProfile && 'active:opacity-80')}
+        accessibilityRole="button"
+        accessibilityLabel={`View ${label}'s profile`}
+        className={cn('w-full items-center gap-2', pressProfile && 'active:opacity-80')}
       >
         <SignedUserAvatar
           name={label}
           avatar={suggestion.avatar_url}
           verified={suggestion.verified}
-          className="h-12 w-12 rounded-xl"
-          sizePt={48}
+          className="h-16 w-16"
+          sizePt={64}
         />
-        <View className="min-w-0 flex-1">
+        <View className="w-full items-center">
           <Text className="text-sm font-semibold text-foreground" numberOfLines={1}>
             {label}
           </Text>
-          <DegreeBadge degree={suggestion.connection_degree} />
-          {subline && (
-            <Text className="mt-1.5 text-xs text-muted-foreground" numberOfLines={2}>
-              {subline}
-            </Text>
-          )}
-          <Text
-            className={cn(
-              'mt-0.5 text-xs text-muted-foreground',
-              !suggestion.handle && 'opacity-0',
-            )}
-            numberOfLines={1}
-          >
-            {suggestion.handle ? `@${suggestion.handle}` : '@placeholder'}
+          <Text className="text-xs text-muted-foreground" numberOfLines={1}>
+            {degreeLabel(suggestion.connection_degree)}
           </Text>
         </View>
       </Pressable>
 
-      <View className="mt-1.5 flex-row justify-end">
+      <View className="w-full">
         <FollowAction isFollowing={isFollowing} pending={followPending} onFollow={onFollow} />
       </View>
     </View>

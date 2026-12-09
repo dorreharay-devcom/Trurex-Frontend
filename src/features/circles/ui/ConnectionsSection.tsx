@@ -50,14 +50,17 @@ const ConnectionsSection = ({ userId, onUserPress, onAddToCircle }: Props) => {
 
       {scoped.phase === CONNECTION_PHASE.rows && (
         <View className="gap-2">
-          {scoped.rows.map((row) => (
-            <NetworkConnectionRow
-              key={row.user_id}
-              row={row}
-              onAddToCircle={allowAddToCircle ? () => onAddToCircle(row) : undefined}
-              onUserPress={onUserPress}
-            />
-          ))}
+          <View className="rounded-xl border border-border bg-card">
+            {scoped.rows.map((row, index) => (
+              <NetworkConnectionRow
+                key={row.user_id}
+                row={row}
+                divider={index > 0}
+                onAddToCircle={allowAddToCircle ? () => onAddToCircle(row) : undefined}
+                onUserPress={onUserPress}
+              />
+            ))}
+          </View>
           {scoped.isFetchNextPageError ? (
             <QueryListFooter isError onRetry={scoped.fetchNextPage} />
           ) : (

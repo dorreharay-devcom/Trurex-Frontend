@@ -11,9 +11,10 @@ type Props = {
   row: NetworkUserRow;
   onAddToCircle?: () => void;
   onUserPress?: (userId: string) => void;
+  divider?: boolean;
 };
 
-const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
+const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress, divider = false }: Props) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const name = row.display_name || 'Member';
   const items: ActionMenuItem[] = [
@@ -42,6 +43,8 @@ const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
       onUserPress={onUserPress}
       showChevron={items.length === 0}
       raised={menuOpen}
+      grouped
+      divider={divider}
     >
       {items.length > 0 ? (
         <ActionMenu

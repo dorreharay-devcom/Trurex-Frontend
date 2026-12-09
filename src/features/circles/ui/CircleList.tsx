@@ -23,10 +23,7 @@ function CircleTile({ row, onPress }: { row: CircleDisplayRow; onPress: () => vo
       accessibilityLabel={`${row.title}, ${memberLabel(row.memberCount)}`}
       className="w-[76px] items-center gap-1.5 active:opacity-70"
     >
-      <View
-        className="h-16 w-16 items-center justify-center rounded-full border-2"
-        style={{ backgroundColor: row.iconBg, borderColor: row.accent }}
-      >
+      <View className="h-16 w-16 items-center justify-center rounded-full border border-border bg-card">
         <CircleGlyph iconKind={row.iconKind} color={row.accent} size={22} />
       </View>
       <View className="w-full items-center">
@@ -49,7 +46,7 @@ function NewCircleTile({ onPress }: { onPress: () => void }) {
       accessibilityLabel="New circle"
       className="w-[76px] items-center gap-1.5 active:opacity-70"
     >
-      <View className="h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-border bg-card">
+      <View className="h-16 w-16 items-center justify-center rounded-full border border-dashed border-muted bg-card">
         <Plus size={22} color={Theme.colors.secondaryText} />
       </View>
       <Text className="text-xs font-semibold text-foreground">New</Text>
