@@ -61,7 +61,7 @@ export function toBusinessRoute(rexId: string): Href {
 }
 
 export function toCircleRoute(circleId: string): Href {
-  return `/circles/${circleId}`;
+  return `/circle/${circleId}`;
 }
 
 export function toSignupRoute(options?: { referralCode?: string }): string {

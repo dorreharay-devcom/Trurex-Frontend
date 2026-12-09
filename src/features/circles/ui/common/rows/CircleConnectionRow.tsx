@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text } from 'react-native';
-import { UserPlus } from 'lucide-react-native';
+import { Check } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { NetworkUserRow } from '~/features/circles/types/networkUser';
 import { cn } from '~/shared/lib/ui/styles';
@@ -12,22 +12,30 @@ type Props = {
   isMember: boolean;
   isAdding: boolean;
   onUserPress?: (userId: string) => void;
+  divider?: boolean;
 };
 
 const AddButtonContent = ({ isMember, isAdding }: { isMember: boolean; isAdding: boolean }) => {
-  if (isAdding) return <ActivityIndicator size="small" color={Theme.colors.primary} />;
+  if (isAdding) return <ActivityIndicator size="small" color={Theme.colors.primaryForeground} />;
   if (isMember) {
-    return <Text className="text-xs font-medium text-foreground">In circle</Text>;
+    return (
+      <>
+        <Check size={14} color={Theme.colors.secondaryText} />
+        <Text className="text-xs font-medium text-muted-foreground">In circle</Text>
+      </>
+    );
   }
-  return (
-    <>
-      <UserPlus size={14} color={Theme.colors.foreground} />
-      <Text className="text-xs font-medium text-foreground">Add to circle</Text>
-    </>
-  );
+  return <Text className="text-xs font-semibold text-primary-foreground">Add</Text>;
 };
 
-const CircleConnectionRow = ({ row, onAdd, isMember, isAdding, onUserPress }: Props) => {
+const CircleConnectionRow = ({
+  row,
+  onAdd,
+  isMember,
+  isAdding,
+  onUserPress,
+  divider = false,
+}: Props) => {
   return (
     <ConnectionRowShell
       userId={row.user_id}
@@ -36,15 +44,19 @@ const CircleConnectionRow = ({ row, onAdd, isMember, isAdding, onUserPress }: Pr
       avatarUrl={row.avatar_url}
       verified={row.verified}
       onUserPress={onUserPress}
+      showChevron={false}
+      grouped
+      divider={divider}
     >
       <Pressable
         onPress={onAdd}
         disabled={isMember || isAdding}
+        hitSlop={6}
+        accessibilityRole="button"
+        accessibilityLabel={isMember ? 'Already in circle' : `Add ${row.display_name || 'member'}`}
         className={cn(
-          'flex-row items-center gap-1 rounded-lg border px-3 py-2',
-          isMember
-            ? 'border-[#d4d4d4cc] bg-[#d4d4d466]'
-            : 'border-border bg-background active:opacity-90',
+          'h-8 min-w-[64px] flex-row items-center justify-center gap-1 rounded-full px-3',
+          isMember ? 'bg-transparent' : 'bg-accent active:opacity-70',
         )}
       >
         <AddButtonContent isMember={isMember} isAdding={isAdding} />

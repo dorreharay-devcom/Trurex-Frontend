@@ -37,9 +37,7 @@ const AddToCircleSection = ({
 
   return (
     <>
-      <Text className="mb-3 mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Add to this circle
-      </Text>
+      <Text className="mb-3 text-base font-semibold text-foreground">Add people</Text>
 
       <ConnectionScopeTabs
         tabs={TAB_ORDER}
@@ -59,16 +57,19 @@ const AddToCircleSection = ({
 
       {scoped.phase === CONNECTION_PHASE.rows && (
         <View className="mb-8 gap-2">
-          {scoped.rows.map((row) => (
-            <CircleConnectionRow
-              key={row.user_id}
-              row={row}
-              isMember={memberIds.has(row.user_id)}
-              isAdding={addingMemberId === row.user_id}
-              onAdd={() => onAddMember(row.user_id)}
-              onUserPress={onUserPress}
-            />
-          ))}
+          <View className="rounded-xl border border-border bg-card">
+            {scoped.rows.map((row, index) => (
+              <CircleConnectionRow
+                key={row.user_id}
+                row={row}
+                divider={index > 0}
+                isMember={memberIds.has(row.user_id)}
+                isAdding={addingMemberId === row.user_id}
+                onAdd={() => onAddMember(row.user_id)}
+                onUserPress={onUserPress}
+              />
+            ))}
+          </View>
           {scoped.isFetchNextPageError ? (
             <QueryListFooter isError onRetry={scoped.fetchNextPage} />
           ) : (
