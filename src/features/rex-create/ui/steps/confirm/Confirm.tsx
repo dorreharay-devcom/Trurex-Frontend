@@ -16,7 +16,7 @@ import {
 } from '~/features/rex-create/lib/confirmPreview';
 import type { CreateRecSearchPlace, SearchEntryMode } from '~/features/rex-create/types/create';
 import type { CategoryTagOption } from '~/features/rex-create/types/categoryCreateConfig';
-import { ConfirmPreviewCard } from './common';
+import { ConfirmPreviewCard, ConfirmSummary } from './common';
 
 const DYNO_IMAGE_SOURCE = require('@assets/dyno.svg');
 
@@ -40,6 +40,7 @@ type Props = {
   subcategoryLabel: string | null;
   photoCount: number;
   videoCount: number;
+  coverPath: string | null;
   selectedTagSlugs: string[];
   tagOptions: CategoryTagOption[];
 };
@@ -64,6 +65,7 @@ const Confirm: React.FC<Props> = ({
   subcategoryLabel,
   photoCount,
   videoCount,
+  coverPath,
   selectedTagSlugs,
   tagOptions,
 }) => {
@@ -101,10 +103,10 @@ const Confirm: React.FC<Props> = ({
     ],
   );
 
-  const ratingDisplay = useMemo(
-    () => averageCategoryRatings(categoryRatings, scoreValueForMoney),
-    [categoryRatings, scoreValueForMoney],
-  );
+  const rating = useMemo(() => {
+    const average = averageCategoryRatings(categoryRatings, scoreValueForMoney);
+    return average == null ? null : Number(average);
+  }, [categoryRatings, scoreValueForMoney]);
   const tagLabels = useMemo(
     () => getConfirmTagLabels(selectedTagSlugs, tagOptions),
     [selectedTagSlugs, tagOptions],
@@ -123,8 +125,8 @@ const Confirm: React.FC<Props> = ({
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-36"
     >
-      <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
-        <View className="items-center space-y-2">
+      <View className={`${CREATE_REC_STEP_INNER} gap-4`}>
+        <View className="mb-2 items-center gap-2">
           <View className="flex-row items-center justify-center gap-2">
             <CreateStepTitle>Looking good!</CreateStepTitle>
             <Image
@@ -135,23 +137,28 @@ const Confirm: React.FC<Props> = ({
             />
           </View>
           <Text className="text-center text-sm text-muted-foreground">
-            Here&apos;s how your recommendation will appear
+            Here&apos;s how your Rex will look in the feed
           </Text>
         </View>
 
         <ConfirmPreviewCard
           author={author}
+          avatarUrl={meProfile?.avatarUrl ?? null}
           place={place}
+          coverPath={coverPath}
           selectedCategoryId={selectedCategoryId}
           categoryDisplayName={categoryDisplayName}
           subcategoryLabel={subcategoryLabel}
-          photoCount={photoCount}
-          videoCount={videoCount}
-          ratingDisplay={ratingDisplay}
+          rating={rating}
           tagLabels={tagLabels}
           tip={tip}
           review={review}
+        />
+
+        <ConfirmSummary
           sharingLabel={sharingLabel}
+          photoCount={photoCount}
+          videoCount={videoCount}
         />
       </View>
     </ScrollView>

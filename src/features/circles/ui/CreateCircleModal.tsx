@@ -6,14 +6,16 @@ import CircleFormModal from '~/features/circles/ui/form/CircleFormModal';
 type Props = {
   open: boolean;
   onClose: () => void;
+  onCreated?: (circleId: string) => void;
 };
 
-const CreateCircleModal = ({ open, onClose }: Props) => {
+const CreateCircleModal = ({ open, onClose, onCreated }: Props) => {
   const form = useCircleForm();
   const create = useCreateCircle({
-    onCreated: () => {
+    onCreated: (circle) => {
       form.reset();
       onClose();
+      onCreated?.(circle.id);
     },
   });
 
