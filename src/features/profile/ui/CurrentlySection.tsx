@@ -22,14 +22,19 @@ const CurrentlySection = ({ currently }: Props) => {
         {active.map((item, index) => (
           <View key={item.key}>
             {index > 0 ? <View className="h-px bg-border" /> : null}
-            <View className="flex-row items-center gap-3 px-4 py-3">
-              <Text className="text-xl">{item.emoji}</Text>
-              <View className="min-w-0 flex-1">
-                <Text className="text-[11px] text-muted-foreground">{item.label}</Text>
-                <Text className="text-sm font-semibold text-foreground" numberOfLines={1}>
-                  {currently[item.key]}
-                </Text>
-              </View>
+            <View
+              accessible
+              accessibilityLabel={`${item.viewLabel}: ${currently[item.key]}`}
+              className="flex-row items-center gap-3 px-4 py-2.5"
+            >
+              <Text className="text-base">{item.emoji}</Text>
+              <Text className="text-sm text-muted-foreground">{item.label}</Text>
+              <Text
+                className="min-w-0 flex-1 text-right text-sm font-semibold text-foreground"
+                numberOfLines={1}
+              >
+                {currently[item.key]}
+              </Text>
             </View>
           </View>
         ))}

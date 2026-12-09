@@ -84,7 +84,7 @@ function EmptyBlock({
 const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
   const { width: windowWidth } = useWindowDimensions();
   const [gridContentWidth, setGridContentWidth] = useState(() =>
-    Math.max(windowWidth - GRID_PAD * 4, 1),
+    Math.max(windowWidth - GRID_PAD * 2, 1),
   );
   const { numColumns, cellWidth, gap } = profileGridLayout(gridContentWidth);
   const { content, business } = flow;
@@ -144,14 +144,13 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
         webContainerStyle,
         {
           flexGrow: 0,
-          padding: GRID_PAD,
           paddingBottom: 96,
         },
       ]}
     >
-      {onBack ? <ProfileBackButton onPress={onBack} className="mb-3" /> : null}
+      {onBack ? <ProfileBackButton onPress={onBack} className="mx-4 mt-4" /> : null}
 
-      <View className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
+      <View>
         <ProfileBodyChrome flow={flow} avatarRefreshKey={avatarRefreshKey} />
 
         {business.showMyBusinessPage ? (

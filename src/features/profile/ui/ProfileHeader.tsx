@@ -50,7 +50,7 @@ const ProfileHeader = ({
   const tier = getTier(profile.rexTier);
 
   return (
-    <View className="overflow-hidden rounded-t-xl bg-card">
+    <View>
       <View className="px-4 pt-5">
         <View className="flex-row items-center gap-4">
           <ProfileHeaderAvatar
