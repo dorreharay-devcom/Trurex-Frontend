@@ -42,26 +42,27 @@ function ReferredUserRow({ user, onPress }: Props) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={user.display_name}
-      className="flex-row items-center gap-3 px-4 py-3 active:opacity-70"
+      className="flex-row items-center gap-3 px-4 py-3.5 active:opacity-70"
     >
       <SignedUserAvatar
         name={user.display_name}
         avatar={user.avatar_url}
         verified={user.verified}
-        sizePt={36}
+        className="h-10 w-10"
+        sizePt={40}
       />
       <View className="min-w-0 flex-1 gap-0.5">
-        <Text className="text-sm font-medium text-foreground" numberOfLines={1}>
+        <Text className="text-base font-medium text-foreground" numberOfLines={1}>
           {user.display_name}
         </Text>
         {handle ? (
-          <Text className="text-xs text-muted-foreground" numberOfLines={1}>
+          <Text className="text-sm text-muted-foreground" numberOfLines={1}>
             {handle}
           </Text>
         ) : null}
       </View>
-      <View className={cn('shrink-0 rounded-full px-2.5 py-1', toneStyle.pill)}>
-        <Text className={cn('text-[10px] font-medium', toneStyle.text)}>{status.label}</Text>
+      <View className={cn('shrink-0 rounded-full px-3 py-1.5', toneStyle.pill)}>
+        <Text className={cn('text-xs font-semibold', toneStyle.text)}>{status.label}</Text>
       </View>
     </Pressable>
   );
