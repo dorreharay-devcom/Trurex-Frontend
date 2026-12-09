@@ -9,7 +9,7 @@ import { openMainTab } from '~/shared/lib/mainTab';
 
 export function useEnterApp() {
   const router = useRouter();
-  const { setMfaPending, setMfaChecking } = useAuth();
+  const { setMfaPending, setMfaChecking, endAddAccount } = useAuth();
 
   const resetAuthGate = useCallback(async () => {
     await writeStoredBusinessSignupIntent(false);
@@ -18,6 +18,7 @@ export function useEnterApp() {
   }, [setMfaChecking, setMfaPending]);
 
   const enterApp = useCallback(async () => {
+    endAddAccount();
     try {
       await navigateAfterAuthenticatedSession({
         setMfaPending,
@@ -30,7 +31,7 @@ export function useEnterApp() {
       await AuthApi.signOut().catch(() => {});
       throw error;
     }
-  }, [resetAuthGate, router, setMfaChecking, setMfaPending]);
+  }, [endAddAccount, resetAuthGate, router, setMfaChecking, setMfaPending]);
 
   return { enterApp, resetAuthGate };
 }

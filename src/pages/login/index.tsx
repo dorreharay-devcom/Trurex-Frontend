@@ -77,6 +77,15 @@ const LoginPage = () => {
         onPress={login.goToSignup}
         accessibilityLabel="Sign up"
       />
+
+      {login.addingAccount ? (
+        <AuthSwitchLink
+          prompt="Changed your mind?"
+          actionLabel="Go back"
+          onPress={login.cancelAddAccount}
+          accessibilityLabel="Go back to your account"
+        />
+      ) : null}
     </AuthLayout>
   );
 };

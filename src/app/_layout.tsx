@@ -19,6 +19,7 @@ import { Theme } from '~/shared/theme/Theme';
 import { setupPushNotifications } from '~/features/push-notifications/lib/setupPushNotifications';
 import PushNotificationRoutingBridge from '~/features/push-notifications/ui/PushNotificationRoutingBridge';
 import ActingProfileBridge from '~/features/business-account/ui/ActingProfileBridge';
+import SavedAccountProfileBridge from '~/features/auth/ui/SavedAccountProfileBridge';
 import NotificationsRealtimeBridge from '~/widgets/NotificationsRealtimeBridge';
 import { fetchRexScoreTiers } from '~/features/rex-score/api/rexScoreTiersApi';
 import { REX_SCORE_TIERS_QUERY_KEY } from '~/shared/config/queryKeys';
@@ -87,6 +88,7 @@ export default function RootLayout() {
           <AuthProvider>
             <BootstrapEffects />
             <ActingProfileBridge />
+            <SavedAccountProfileBridge />
             <NotificationsRealtimeBridge />
             <PushNotificationRoutingBridge />
             <TierUpgradeCelebrationBridge />
