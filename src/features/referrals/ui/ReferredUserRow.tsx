@@ -8,10 +8,10 @@ import type { ReferredUser } from '~/features/referrals/types/referral';
 type StatusTone = 'muted' | 'success' | 'complete' | 'pending';
 
 const STATUS_TONE_STYLES: Record<StatusTone, { pill: string; text: string }> = {
-  muted: { pill: 'bg-border/40', text: 'text-foreground' },
-  success: { pill: 'bg-accent', text: 'text-foreground' },
-  complete: { pill: 'bg-green-500/10', text: 'text-green-700' },
-  pending: { pill: 'bg-yellow-500/15', text: 'text-yellow-800' },
+  muted: { pill: 'border-border/80 bg-border/40', text: 'text-foreground' },
+  success: { pill: 'border-primary/40 bg-primary/10', text: 'text-foreground' },
+  complete: { pill: 'border-green-500/40 bg-green-500/10', text: 'text-green-700' },
+  pending: { pill: 'border-yellow-500/40 bg-yellow-500/10', text: 'text-yellow-700' },
 };
 
 function referralStatus(user: ReferredUser): { label: string; tone: StatusTone } {
@@ -42,27 +42,26 @@ function ReferredUserRow({ user, onPress }: Props) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={user.display_name}
-      className="flex-row items-center gap-3 px-4 py-3.5 active:opacity-70"
+      className="flex-row items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
     >
       <SignedUserAvatar
         name={user.display_name}
         avatar={user.avatar_url}
         verified={user.verified}
-        className="h-10 w-10"
-        sizePt={40}
+        sizePt={36}
       />
       <View className="min-w-0 flex-1 gap-0.5">
-        <Text className="text-base font-medium text-foreground" numberOfLines={1}>
+        <Text className="text-sm font-medium text-foreground" numberOfLines={1}>
           {user.display_name}
         </Text>
         {handle ? (
-          <Text className="text-sm text-muted-foreground" numberOfLines={1}>
+          <Text className="text-xs text-muted-foreground" numberOfLines={1}>
             {handle}
           </Text>
         ) : null}
       </View>
-      <View className={cn('shrink-0 rounded-full px-3 py-1.5', toneStyle.pill)}>
-        <Text className={cn('text-xs font-semibold', toneStyle.text)}>{status.label}</Text>
+      <View className={cn('shrink-0 rounded-full border px-2.5 py-1', toneStyle.pill)}>
+        <Text className={cn('text-[10px] font-medium', toneStyle.text)}>{status.label}</Text>
       </View>
     </Pressable>
   );
