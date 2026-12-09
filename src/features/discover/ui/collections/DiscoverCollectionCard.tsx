@@ -10,6 +10,8 @@ import type { DiscoverCollectionRow } from '~/features/discover/api/types';
 const CARD_ASPECT = 16 / 9;
 const SCRIM_COLORS = ['rgba(0,0,0,0.15)', 'rgba(0,0,0,0.3)', 'rgba(0,0,0,0.8)'] as const;
 const SCRIM_LOCATIONS = [0, 0.45, 1] as const;
+const COUNT_PILL_STYLE = { backgroundColor: 'rgba(0,0,0,0.4)' };
+const OWNER_TEXT_STYLE = { color: 'rgba(255,255,255,0.85)' };
 
 type Props = {
   collection: DiscoverCollectionRow;
@@ -52,7 +54,7 @@ function DiscoverCollectionCard({ collection, onPress }: Props) {
 
       <View className="flex-1 justify-between p-4">
         <View className="flex-row items-start justify-between gap-2">
-          <View className="rounded-full bg-black/40 px-2.5 py-1">
+          <View className="rounded-full px-2.5 py-1" style={COUNT_PILL_STYLE}>
             <Text className="text-[11px] font-semibold text-white">{collection.rex_count} rex</Text>
           </View>
           {collection.is_saved ? (
@@ -73,7 +75,7 @@ function DiscoverCollectionCard({ collection, onPress }: Props) {
               className="h-5 w-5"
               sizePt={20}
             />
-            <Text className="min-w-0 flex-1 text-xs text-white/85" numberOfLines={1}>
+            <Text className="min-w-0 flex-1 text-xs" style={OWNER_TEXT_STYLE} numberOfLines={1}>
               {owner}
             </Text>
           </View>
