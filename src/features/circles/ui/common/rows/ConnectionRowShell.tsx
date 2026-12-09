@@ -12,6 +12,7 @@ type Props = {
   avatarName?: string;
   verified?: boolean;
   onUserPress?: (userId: string) => void;
+  showChevron?: boolean;
   children?: ReactNode;
 };
 
@@ -23,6 +24,7 @@ const ConnectionRowShell = ({
   avatarName,
   verified,
   onUserPress,
+  showChevron = true,
   children,
 }: Props) => {
   const pressProfile = onUserPress ? () => onUserPress(userId) : undefined;
@@ -48,7 +50,7 @@ const ConnectionRowShell = ({
         </View>
       </ProfileTapArea>
       {children}
-      <ProfileChevronButton label={name} onPress={pressProfile} />
+      {showChevron ? <ProfileChevronButton label={name} onPress={pressProfile} /> : null}
     </View>
   );
 };

@@ -1,9 +1,11 @@
-import React from 'react';
-import { Pressable, Text } from 'react-native';
-import { Plus } from 'lucide-react-native';
-import { Theme } from '~/shared/theme/Theme';
+import React, { useState } from 'react';
+import { Orbit, UserRound } from 'lucide-react-native';
 import type { NetworkUserRow } from '~/features/circles/types/networkUser';
 import ConnectionRowShell from '~/features/circles/ui/common/rows/ConnectionRowShell';
+import ActionMenu, {
+  MoreOptionsButton,
+  type ActionMenuItem,
+} from '~/features/rex-detail/ui/common/ActionMenu';
 
 type Props = {
   row: NetworkUserRow;
@@ -12,7 +14,23 @@ type Props = {
 };
 
 const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
+  const [menuOpen, setMenuOpen] = useState(false);
   const name = row.display_name || 'Member';
+  const items: ActionMenuItem[] = [
+    ...(onAddToCircle
+      ? [{ key: 'add-to-circle', icon: Orbit, label: 'Add to circle', onPress: onAddToCircle }]
+      : []),
+    ...(onUserPress
+      ? [
+          {
+            key: 'profile',
+            icon: UserRound,
+            label: 'View profile',
+            onPress: () => onUserPress(row.user_id),
+          },
+        ]
+      : []),
+  ];
 
   return (
     <ConnectionRowShell
@@ -22,19 +40,17 @@ const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
       avatarUrl={row.avatar_url}
       verified={row.verified}
       onUserPress={onUserPress}
+      showChevron={items.length === 0}
     >
-      {onAddToCircle && (
-        <Pressable
-          onPress={onAddToCircle}
-          hitSlop={6}
-          accessibilityRole="button"
-          accessibilityLabel={`Add ${name} to a circle`}
-          className="h-8 flex-row items-center gap-1 rounded-full bg-accent px-3 active:opacity-70"
-        >
-          <Plus size={14} color={Theme.colors.primaryForeground} />
-          <Text className="text-xs font-semibold text-primary-foreground">Circle</Text>
-        </Pressable>
-      )}
+      {items.length > 0 ? (
+        <ActionMenu
+          title={name}
+          items={items}
+          open={menuOpen}
+          onOpenChange={setMenuOpen}
+          trigger={<MoreOptionsButton onPress={() => setMenuOpen((open) => !open)} />}
+        />
+      ) : null}
     </ConnectionRowShell>
   );
 };
