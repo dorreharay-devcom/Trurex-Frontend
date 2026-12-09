@@ -14,7 +14,7 @@ function SavedNote({ note, hidden }: Props) {
   return (
     <View className="mx-4 mb-4 flex-row items-start gap-2 rounded-lg border-l-4 border-primary bg-accent px-3 py-2">
       <Quote size={14} color={Theme.brand.colorDark} style={{ marginTop: 2 }} />
-      <Text className="flex-1 text-sm italic leading-snug text-foreground">&quot;{note}&quot;</Text>
+      <Text className="min-w-0 flex-1 break-words text-sm italic leading-snug text-foreground">&quot;{note}&quot;</Text>
     </View>
   );
 }
