@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-nativ
 import { MoreVertical, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
+import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
 import { cn } from '~/shared/lib/ui/styles';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
 
@@ -83,7 +84,7 @@ function WebDropdownMenu({ items, open, onOpenChange, trigger }: Props) {
   );
 }
 
-function NativeSheetMenu({ items, open, onOpenChange, trigger, title = 'Actions' }: Props) {
+function SheetMenu({ items, open, onOpenChange, trigger, title = 'Actions' }: Props) {
   const pendingItemRef = useRef<ActionMenuItem | null>(null);
 
   const handleSelect = (item: ActionMenuItem) => {
@@ -131,7 +132,8 @@ function NativeSheetMenu({ items, open, onOpenChange, trigger, title = 'Actions'
 }
 
 function ActionMenu(props: Props) {
-  return isWeb ? <WebDropdownMenu {...props} /> : <NativeSheetMenu {...props} />;
+  const compact = useCompactLayout();
+  return isWeb && !compact ? <WebDropdownMenu {...props} /> : <SheetMenu {...props} />;
 }
 
 export default ActionMenu;

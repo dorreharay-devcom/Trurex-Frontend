@@ -41,6 +41,7 @@ const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress }: Props) => {
       verified={row.verified}
       onUserPress={onUserPress}
       showChevron={items.length === 0}
+      raised={menuOpen}
     >
       {items.length > 0 ? (
         <ActionMenu

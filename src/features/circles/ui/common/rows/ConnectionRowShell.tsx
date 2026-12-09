@@ -4,6 +4,8 @@ import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import ProfileChevronButton from '~/features/circles/ui/common/rows/ProfileChevronButton';
 import ProfileTapArea from '~/features/circles/ui/common/rows/ProfileTapArea';
 
+const RAISED_STYLE = { zIndex: 10 };
+
 type Props = {
   userId: string;
   name: string;
@@ -13,6 +15,7 @@ type Props = {
   verified?: boolean;
   onUserPress?: (userId: string) => void;
   showChevron?: boolean;
+  raised?: boolean;
   children?: ReactNode;
 };
 
@@ -25,12 +28,16 @@ const ConnectionRowShell = ({
   verified,
   onUserPress,
   showChevron = true,
+  raised = false,
   children,
 }: Props) => {
   const pressProfile = onUserPress ? () => onUserPress(userId) : undefined;
 
   return (
-    <View className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-3">
+    <View
+      className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-3"
+      style={raised ? RAISED_STYLE : undefined}
+    >
       <ProfileTapArea label={name} onPress={pressProfile}>
         <SignedUserAvatar
           name={avatarName ?? name}
