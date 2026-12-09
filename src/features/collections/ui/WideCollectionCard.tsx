@@ -5,7 +5,6 @@ import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { COLLECTION_FALLBACK_GRADIENT_COLORS } from '~/features/collections/ui/CollectionCard';
-import type { DiscoverCollectionRow } from '~/features/discover/api/types';
 
 const CARD_ASPECT = 16 / 9;
 const SCRIM_COLORS = ['rgba(0,0,0,0.15)', 'rgba(0,0,0,0.3)', 'rgba(0,0,0,0.8)'] as const;
@@ -13,21 +12,29 @@ const SCRIM_LOCATIONS = [0, 0.45, 1] as const;
 const COUNT_PILL_STYLE = { backgroundColor: 'rgba(0,0,0,0.4)' };
 const OWNER_TEXT_STYLE = { color: 'rgba(255,255,255,0.85)' };
 
+type Owner = {
+  name: string;
+  avatarUrl: string | null;
+};
+
 type Props = {
-  collection: DiscoverCollectionRow;
+  title: string;
+  rexCount: number;
+  imagePath: string | null;
+  saved: boolean;
+  owner?: Owner;
   onPress?: () => void;
 };
 
-function DiscoverCollectionCard({ collection, onPress }: Props) {
-  const imagePath = collection.cover_image_path ?? collection.first_rex_photo_path;
-  const owner = collection.owner_display_name || `@${collection.owner_handle}`;
+function WideCollectionCard({ title, rexCount, imagePath, saved, owner, onPress }: Props) {
+  const ownerLabel = owner ? `, curated by ${owner.name}` : '';
 
   return (
     <TouchableOpacity
       activeOpacity={0.85}
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${collection.display_name}, ${collection.rex_count} rex, curated by ${owner}`}
+      accessibilityLabel={`${title}, ${rexCount} rex${ownerLabel}`}
       className="w-full overflow-hidden rounded-2xl bg-muted"
       style={{ aspectRatio: CARD_ASPECT }}
     >
@@ -55,9 +62,9 @@ function DiscoverCollectionCard({ collection, onPress }: Props) {
       <View className="flex-1 justify-between p-4">
         <View className="flex-row items-start justify-between gap-2">
           <View className="rounded-full px-2.5 py-1" style={COUNT_PILL_STYLE}>
-            <Text className="text-[11px] font-semibold text-white">{collection.rex_count} rex</Text>
+            <Text className="text-[11px] font-semibold text-white">{rexCount} rex</Text>
           </View>
-          {collection.is_saved ? (
+          {saved ? (
             <View className="rounded-full bg-white/90 px-2.5 py-1">
               <Text className="text-[11px] font-semibold text-foreground">Saved</Text>
             </View>
@@ -66,23 +73,25 @@ function DiscoverCollectionCard({ collection, onPress }: Props) {
 
         <View>
           <Text className="text-lg font-bold leading-tight text-white" numberOfLines={2}>
-            {collection.display_name}
+            {title}
           </Text>
-          <View className="mt-1.5 flex-row items-center gap-1.5">
-            <SignedUserAvatar
-              name={owner}
-              avatar={collection.owner_avatar_url}
-              className="h-5 w-5"
-              sizePt={20}
-            />
-            <Text className="min-w-0 flex-1 text-xs" style={OWNER_TEXT_STYLE} numberOfLines={1}>
-              {owner}
-            </Text>
-          </View>
+          {owner ? (
+            <View className="mt-1.5 flex-row items-center gap-1.5">
+              <SignedUserAvatar
+                name={owner.name}
+                avatar={owner.avatarUrl}
+                className="h-5 w-5"
+                sizePt={20}
+              />
+              <Text className="min-w-0 flex-1 text-xs" style={OWNER_TEXT_STYLE} numberOfLines={1}>
+                {owner.name}
+              </Text>
+            </View>
+          ) : null}
         </View>
       </View>
     </TouchableOpacity>
   );
 }
 
-export default DiscoverCollectionCard;
+export default WideCollectionCard;

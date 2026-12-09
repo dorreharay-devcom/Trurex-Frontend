@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import MyBusinessPage from '~/features/business-account/ui/page/MyBusinessPage';
-import CollectionCard from '~/features/collections/ui/CollectionCard';
+import WideCollectionCard from '~/features/collections/ui/WideCollectionCard';
 import { PROFILE_TAB, type ProfileTab } from '~/features/profile/config/tabs';
 import { profileGridLayout } from '~/features/profile/ui/ProfileGridCell';
 import type { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
@@ -132,6 +132,7 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
   );
 
   const halfGap = gap / 2;
+  const wideColumns = numColumns > 2 ? 2 : 1;
 
   return (
     <ScrollView
@@ -184,10 +185,12 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
                           </ProfileGridCell>
                         ))
                       : content.myCollections.map((item) => (
-                          <ProfileGridCell key={item.id} numColumns={numColumns} gap={gap}>
-                            <CollectionCard
-                              collection={item}
-                              fill
+                          <ProfileGridCell key={item.id} numColumns={wideColumns} gap={gap}>
+                            <WideCollectionCard
+                              title={item.display_name}
+                              rexCount={item.rex_count ?? 0}
+                              imagePath={item.cover_image_path ?? item.first_rex_photo_path ?? null}
+                              saved={flow.isOwnProfile && !item.is_my_collection}
                               onPress={() => flow.openCollection(item.id)}
                             />
                           </ProfileGridCell>

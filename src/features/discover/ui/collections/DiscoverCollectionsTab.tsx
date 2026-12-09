@@ -5,7 +5,7 @@ import CreateCollectionModal from '~/features/collections/ui/CreateCollectionMod
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
 import { useDiscoverCollectionsGrid } from '~/features/discover/hooks/useDiscoverCollectionsGrid';
 import CollectionsFeedEmptyState from '~/features/discover/ui/collections/CollectionsFeedEmptyState';
-import DiscoverCollectionCard from '~/features/discover/ui/collections/DiscoverCollectionCard';
+import WideCollectionCard from '~/features/collections/ui/WideCollectionCard';
 import TabSearchRow from '~/features/discover/ui/search/TabSearchRow';
 import NewItemButton from '~/features/discover/ui/search/NewItemButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
@@ -84,8 +84,15 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
               <View className="flex-row flex-wrap" style={{ gap: grid.gap }}>
                 {grid.feed.rows.map((item: DiscoverCollectionRow) => (
                   <View key={item.id} style={{ width: grid.cardWidth }}>
-                    <DiscoverCollectionCard
-                      collection={item}
+                    <WideCollectionCard
+                      title={item.display_name}
+                      rexCount={item.rex_count}
+                      imagePath={item.cover_image_path ?? item.first_rex_photo_path}
+                      saved={item.is_saved}
+                      owner={{
+                        name: item.owner_display_name || `@${item.owner_handle}`,
+                        avatarUrl: item.owner_avatar_url,
+                      }}
                       onPress={() => onOpenCollection?.(item.id)}
                     />
                   </View>
