@@ -1,3 +1,4 @@
+import type { RexVideo } from '~/shared/types/rexMedia';
 import type { RexVisibility } from '~/features/rex-create/lib/sharing';
 
 export type CategoryQuestionType = 'select' | 'text';
@@ -61,6 +62,7 @@ export type CreateRexRpcParams = {
   circle_ids?: string[] | null;
   tag_names: string[];
   photo_paths: string[] | null;
+  p_videos?: RexVideo[] | null;
   p_linked_place_id?: string | null;
   p_is_online_place?: boolean | null;
   p_place_website_url?: string | null;

@@ -62,6 +62,14 @@ function schedulePersist(): void {
   }, PERSIST_DEBOUNCE_MS);
 }
 
+export async function clearSignedUrlCache(): Promise<void> {
+  if (persistTimer != null) clearTimeout(persistTimer);
+  persistTimer = null;
+  urlCache.clear();
+  inFlight.clear();
+  await StorageService.removeItem(STORAGE_KEY);
+}
+
 export function getCachedSignedUrl(key: string): string | null {
   const entry = urlCache.get(key);
   if (!entry) return null;

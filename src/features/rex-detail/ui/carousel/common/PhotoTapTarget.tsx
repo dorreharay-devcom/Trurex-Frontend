@@ -5,12 +5,21 @@ type Props = {
   index: number;
   onPress?: (index: number) => void;
   accessibilityLabel: string;
+  accessibilityHint?: string;
   className?: string;
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
 };
 
-function PhotoTapTarget({ index, onPress, accessibilityLabel, className, style, children }: Props) {
+function PhotoTapTarget({
+  index,
+  onPress,
+  accessibilityLabel,
+  accessibilityHint = 'Opens the photo full screen',
+  className,
+  style,
+  children,
+}: Props) {
   if (!onPress) {
     return (
       <View className={className} style={style}>
@@ -26,7 +35,7 @@ function PhotoTapTarget({ index, onPress, accessibilityLabel, className, style, 
       style={style}
       accessibilityRole="imagebutton"
       accessibilityLabel={accessibilityLabel}
-      accessibilityHint="Opens the photo full screen"
+      accessibilityHint={accessibilityHint}
     >
       {children}
     </Pressable>

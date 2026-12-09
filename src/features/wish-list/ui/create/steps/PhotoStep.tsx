@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import type { WishListWizardFlow } from '~/features/wish-list/hooks/create/useWishListItemWizard';
-import { PhotoUploadGrid } from '~/features/rex-create/ui/PhotoUploadGrid';
+import { MediaUploadGrid } from '~/features/rex-create/ui/MediaUploadGrid';
 import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
@@ -26,11 +26,12 @@ function PhotoStep({ flow }: Props) {
           </Text>
         </View>
 
-        <PhotoUploadGrid
+        <MediaUploadGrid
           bucket={REX_IMAGES_BUCKET}
-          maxPhotos={1}
-          photos={flow.photoPath ? [flow.photoPath] : []}
-          onChange={(paths) => flow.setPhotoPath(paths[0] ?? null)}
+          maxItems={1}
+          photos={flow.photoPaths}
+          onPhotosChange={flow.setPhotoPaths}
+          uploads={flow.photoUploads}
         />
       </View>
     </ScrollView>

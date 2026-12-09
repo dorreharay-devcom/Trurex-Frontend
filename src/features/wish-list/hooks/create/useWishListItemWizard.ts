@@ -6,6 +6,8 @@ import { WISH_LIST_QUERY_KEYS } from '~/features/wish-list/config/queryKeys';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
 import { toastError } from '~/shared/lib/appToast';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
+import { REX_IMAGES_BUCKET } from '~/shared/config/app';
+import { useMediaUploadQueue } from '~/features/rex-create/hooks/useMediaUploadQueue';
 
 export const WISH_LIST_STEP_ORDER = ['details', 'photo', 'confirm'] as const;
 export type WishListStepId = (typeof WISH_LIST_STEP_ORDER)[number];
@@ -34,13 +36,17 @@ export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
   const [size, setSize] = useState(prefill?.kind === 'edit' ? (prefill.item.size ?? '') : '');
   const [colour, setColour] = useState(prefill?.kind === 'edit' ? (prefill.item.colour ?? '') : '');
   const [note, setNote] = useState(prefill?.kind === 'edit' ? (prefill.item.note ?? '') : '');
-  const [photoPath, setPhotoPath] = useState<string | null>(
-    prefill?.kind === 'edit'
-      ? prefill.item.photo_path
-      : prefill?.kind === 'fromRex'
-        ? prefill.photoPath
-        : null,
-  );
+  const [photoPaths, setPhotoPaths] = useState<string[]>(() => {
+    const initial =
+      prefill?.kind === 'edit'
+        ? prefill.item.photo_path
+        : prefill?.kind === 'fromRex'
+          ? prefill.photoPath
+          : null;
+    return initial ? [initial] : [];
+  });
+  const photoPath = photoPaths[0] ?? null;
+  const photoUploads = useMediaUploadQueue({ bucket: REX_IMAGES_BUCKET, setPhotos: setPhotoPaths });
 
   const tags = useSelectionSet();
   const { replace: replaceTags } = tags;
@@ -133,7 +139,9 @@ export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
     setNote,
     tags,
     photoPath,
-    setPhotoPath,
+    photoPaths,
+    setPhotoPaths,
+    photoUploads,
   };
 }
 

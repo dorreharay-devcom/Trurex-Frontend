@@ -1,3 +1,4 @@
+import type { RexVideo } from '~/shared/types/rexMedia';
 import type { RexVisibility } from '~/features/rex-create/lib/sharing';
 import type { RelationshipStatus } from '~/shared/config/relationshipStatus';
 
@@ -64,6 +65,7 @@ export type RexDetailRow = {
   is_saved: boolean;
   tag_slugs: string[];
   photo_paths: string[];
+  videos: RexVideo[];
   placeholder_colors?: string[] | null;
   overall_rating: number | null;
 };
@@ -90,4 +92,5 @@ export type RexForEditRow = {
   circle_ids: string[];
   tag_slugs: string[];
   photo_paths: string[];
+  videos: RexVideo[];
 };

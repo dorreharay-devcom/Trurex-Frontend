@@ -3,7 +3,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useAuth } from '~/features/auth/providers';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { toastError } from '~/shared/lib/appToast';
-import { generateRexImageStoragePath } from '~/shared/lib/media/photos/photoUtils';
+import { generateUserStoragePath } from '~/shared/lib/media/photos/photoUtils';
 import {
   preparePickerImageForUpload,
   uploadBlobToStorageBucket,
@@ -44,7 +44,7 @@ export function useCoverImagePicker() {
         asset.mimeType,
         COVER_MAX_DIMENSION,
       );
-      const path = generateRexImageStoragePath(user.id, prepared.fileName ?? fileName);
+      const path = generateUserStoragePath(user.id, prepared.fileName ?? fileName);
       await uploadBlobToStorageBucket(REX_IMAGES_BUCKET, path, prepared.body, prepared.contentType);
       setStoragePath(path);
     } catch (e: unknown) {

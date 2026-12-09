@@ -9,6 +9,7 @@ import { useDeleteRex } from '~/features/rex-detail/hooks/useDeleteRex';
 import { useReportTarget } from '~/features/rex-detail/hooks/report/useReportTarget';
 import { useRexDetail } from '~/features/rex-detail/hooks/useRexDetail';
 import { useSaveRex } from '~/features/rex-detail/hooks/useSaveRex';
+import { useShareRex } from '~/features/rex-detail/hooks/useShareRex';
 import {
   buildAddYourOwnRecSource,
   type AddYourOwnRecSource,
@@ -16,6 +17,7 @@ import {
 import type { Recommendation } from '~/shared/types/recommendation';
 import { isIos } from '~/shared/lib/ui/platform';
 import { canOfferAddToWishList } from '~/features/wish-list/lib/feedGating';
+import { REX_VISIBILITY } from '~/features/rex-create/lib/sharing';
 import DetailBody from './common/DetailBody';
 import DetailHeader from './common/DetailHeader';
 import DetailOverlays from './common/DetailOverlays';
@@ -67,6 +69,8 @@ const RecommendationDetailModal: React.FC<Props> = ({
   const detail = useRexDetail(recommendation, visible);
   const report = useReportTarget(recommendation);
   const save = useSaveRex(recommendation);
+  const { shareRecommendation } = useShareRex();
+  const isPrivate = detail.rexDetail?.visibility === REX_VISIBILITY.private;
   const del = useDeleteRex({ recommendationId, visible, onDeleted: handleClose });
   const commentsScroll = useCommentsScroll({
     visible,
@@ -112,6 +116,7 @@ const RecommendationDetailModal: React.FC<Props> = ({
           canAddToWishList={canOfferAddToWishList(recommendation)}
           save={{ isSaved: save.isSaved, onPress: save.openSave }}
           onBack={handleClose}
+          onShare={isPrivate ? undefined : () => void shareRecommendation(recommendation)}
           onEdit={onEditRex ? () => onEditRex(recommendation.id) : undefined}
           onDelete={del.openConfirm}
           onReport={report.openRexReport}

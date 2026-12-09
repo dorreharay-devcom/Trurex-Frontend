@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, type ReactNode } from 'react';
 import { Text, View } from 'react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
@@ -9,7 +9,7 @@ import { CATEGORY_ICON_FALLBACK } from '~/shared/api/categories';
 import { categoryDisplayLabel, placeDisplayTitle } from '~/shared/lib/recommendation';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import type { Recommendation } from '~/shared/types/recommendation';
-import RexImageCarousel from '../carousel/RexImageCarousel';
+import RexMediaCarousel from '../carousel/RexMediaCarousel';
 import PhotoTapTarget from '../carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '../viewer/RexPhotoViewer';
 
@@ -21,67 +21,78 @@ type Props = {
 };
 
 type HeroMediaProps = Props & {
-  onPhotoPress: (index: number) => void;
+  overlay: ReactNode;
+  onItemPress: (index: number) => void;
 };
 
-function HeroMedia({ recommendation, detail, onPhotoPress }: HeroMediaProps) {
-  const { showHeroLoading, galleryPaths, hasCoverImage, coverPath, coverHttp } = detail;
+function HeroMedia({ recommendation, detail, overlay, onItemPress }: HeroMediaProps) {
+  const { showHeroLoading, galleryItems, hasCoverImage, coverPath, coverHttp } = detail;
 
   if (showHeroLoading) {
     return (
-      <View
-        className="w-full"
-        style={{ aspectRatio: HERO_ASPECT }}
-        accessibilityLabel="Loading photos"
-      >
-        <Skeleton className="h-full w-full rounded-none bg-muted/40" />
-      </View>
+      <>
+        <View
+          className="w-full"
+          style={{ aspectRatio: HERO_ASPECT }}
+          accessibilityLabel="Loading photos"
+        >
+          <Skeleton className="h-full w-full rounded-none bg-muted/40" />
+        </View>
+        {overlay}
+      </>
     );
   }
 
-  if (galleryPaths.length > 0) {
+  if (galleryItems.length > 0) {
     return (
-      <RexImageCarousel
-        paths={galleryPaths}
+      <RexMediaCarousel
+        items={galleryItems}
         aspect={HERO_ASPECT}
         dotsPlacement="top"
+        overlay={overlay}
         accessibilityLabelBase={recommendation.title}
-        onPhotoPress={onPhotoPress}
+        onItemPress={onItemPress}
       />
     );
   }
 
   if (hasCoverImage) {
     return (
-      <PhotoTapTarget
-        index={0}
-        onPress={onPhotoPress}
-        accessibilityLabel={recommendation.title}
-        className="w-full overflow-hidden"
-        style={{ aspectRatio: HERO_ASPECT }}
-      >
-        <SignedStorageImage
-          bucket={REX_IMAGES_BUCKET}
-          storagePath={coverPath}
-          remoteUri={coverHttp}
-          className="h-full w-full"
-          contentFit="cover"
-          skeletonUntilLoaded
+      <>
+        <PhotoTapTarget
+          index={0}
+          onPress={onItemPress}
           accessibilityLabel={recommendation.title}
-        />
-      </PhotoTapTarget>
+          className="w-full overflow-hidden"
+          style={{ aspectRatio: HERO_ASPECT }}
+        >
+          <SignedStorageImage
+            bucket={REX_IMAGES_BUCKET}
+            storagePath={coverPath}
+            remoteUri={coverHttp}
+            className="h-full w-full"
+            contentFit="cover"
+            skeletonUntilLoaded
+            accessibilityLabel={recommendation.title}
+          />
+        </PhotoTapTarget>
+        {overlay}
+      </>
     );
   }
 
   return (
-    <RexPhotoPlaceholder
-      categoryIcon={recommendation.categoryIcon}
-      colors={recommendation.placeholderColors}
-      className="w-full"
-      style={{ aspectRatio: HERO_ASPECT }}
-      emojiSize={54}
-      accessibilityLabel={recommendation.title}
-    />
+    <>
+      <RexPhotoPlaceholder
+        categoryIcon={recommendation.categoryIcon}
+        colors={recommendation.placeholderColors}
+        className="w-full"
+        style={{ aspectRatio: HERO_ASPECT }}
+        emojiSize={54}
+        accessibilityLabel={recommendation.title}
+      />
+      {overlay}
+    </>
   );
 }
 
@@ -102,20 +113,26 @@ function CategoryChip({ recommendation }: { recommendation: Recommendation }) {
 function DetailHero({ recommendation, detail }: Props) {
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
+  const infoBand = (
+    <RexInfoBand
+      size="lg"
+      title={placeDisplayTitle(recommendation.title)}
+      location={detail.placeLocationLine || detail.onlineLocationText || undefined}
+      rating={detail.detailRatings.overall?.value ?? recommendation.rating}
+      valueForMoney={detail.rexDetail?.score_value_for_money ?? recommendation.scoreValueForMoney}
+    />
+  );
+
   return (
     <>
       <View className="relative w-full overflow-hidden rounded-xl bg-muted">
-        <HeroMedia recommendation={recommendation} detail={detail} onPhotoPress={setViewerIndex} />
-        <CategoryChip recommendation={recommendation} />
-        <RexInfoBand
-          size="lg"
-          title={placeDisplayTitle(recommendation.title)}
-          location={detail.placeLocationLine || detail.onlineLocationText || undefined}
-          rating={detail.detailRatings.overall?.value ?? recommendation.rating}
-          valueForMoney={
-            detail.rexDetail?.score_value_for_money ?? recommendation.scoreValueForMoney
-          }
+        <HeroMedia
+          recommendation={recommendation}
+          detail={detail}
+          overlay={infoBand}
+          onItemPress={setViewerIndex}
         />
+        <CategoryChip recommendation={recommendation} />
       </View>
       {viewerIndex == null ? null : (
         <RexPhotoViewer

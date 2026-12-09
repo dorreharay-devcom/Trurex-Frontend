@@ -9,7 +9,7 @@ const LABELS: Record<CreateRecStepId, string> = {
   type: 'Type',
   brandProduct: 'Brand',
   scorecard: 'Scorecard',
-  photos: 'Photos',
+  media: 'Media',
   circles: 'Circles',
   confirm: 'Confirm',
 };

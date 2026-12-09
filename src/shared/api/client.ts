@@ -12,6 +12,7 @@ import {
 import { isActingAsBusiness, withActingProfileHeader } from '~/shared/api/actingProfile';
 import { fetchWithTimeout } from '~/shared/api/fetchWithTimeout';
 import { isWeb } from '~/shared/lib/ui/platform';
+import { REX_VIDEOS_BUCKET } from '~/shared/config/app';
 import '~/shared/api/urlPolyfill';
 import '~/features/auth/lib/passwordRecoverySnapshot';
 
@@ -22,6 +23,14 @@ const BACKEND_KEY =
   '';
 
 const AUTH_API_TIMEOUT_MS = 4000;
+const VIDEO_UPLOAD_TIMEOUT_MS = 10 * 60_000;
+const VIDEO_UPLOAD_PATH = `/storage/v1/object/${REX_VIDEOS_BUCKET}/`;
+
+function requestTimeoutMs(url: string): number | undefined {
+  if (url.includes('/auth/v1/')) return AUTH_API_TIMEOUT_MS;
+  if (url.includes(VIDEO_UPLOAD_PATH)) return VIDEO_UPLOAD_TIMEOUT_MS;
+  return undefined;
+}
 
 function requestUrl(input: RequestInfo | URL): string {
   if (typeof input === 'string') return input;
@@ -31,11 +40,10 @@ function requestUrl(input: RequestInfo | URL): string {
 
 const supabaseFetch: typeof fetch = async (input, init) => {
   const url = requestUrl(input);
-  const timeoutMs = url.includes('/auth/v1/') ? AUTH_API_TIMEOUT_MS : undefined;
   const response = await fetchWithTimeout(
     input,
     withActingProfileHeader(url, init, isActingAsBusiness()),
-    timeoutMs,
+    requestTimeoutMs(url),
   );
   if (response.status === 401) {
     terminateSessionForUnauthorizedRequest();

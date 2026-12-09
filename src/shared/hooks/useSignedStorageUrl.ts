@@ -25,7 +25,7 @@ export function useSignedStorageUrl(
   expiresInSec = DEFAULT_EXPIRES_IN_SEC,
   cacheVersion?: string | number,
   transform?: StorageImageTransform | null,
-): { uri: string | null; loading: boolean; cacheKey: string } {
+): { uri: string | null; loading: boolean; failed: boolean; cacheKey: string } {
   const path = normalizeObjectPath(bucket, objectPath);
   const transformKey = imageTransformCacheSuffix(transform);
   const cacheKey = path ? signedUrlCacheKey(bucket, path, transform, cacheVersion) : '';
@@ -36,6 +36,7 @@ export function useSignedStorageUrl(
   const [loading, setLoading] = useState(
     () => Boolean(cacheKey) && getCachedSignedUrl(cacheKey) == null,
   );
+  const [failedKey, setFailedKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (!cacheKey) {
@@ -58,6 +59,7 @@ export function useSignedStorageUrl(
       const resolved = await resolveSignedUrlOnce(cacheKey, bucket, path, expiresInSec, transform);
       if (!active) return;
       if (resolved) cacheSignedUrl(cacheKey, resolved);
+      setFailedKey(resolved ? null : cacheKey);
       setUri(resolved?.url ?? null);
       setLoading(false);
     })();
@@ -67,5 +69,5 @@ export function useSignedStorageUrl(
     };
   }, [bucket, path, cacheKey, expiresInSec, transformKey, transform]);
 
-  return { uri, loading, cacheKey };
+  return { uri, loading, failed: Boolean(cacheKey) && failedKey === cacheKey, cacheKey };
 }

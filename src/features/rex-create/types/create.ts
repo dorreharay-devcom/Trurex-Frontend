@@ -4,7 +4,7 @@ export const CREATE_REC_STEP_ORDER = [
   'type',
   'brandProduct',
   'scorecard',
-  'photos',
+  'media',
   'circles',
   'confirm',
 ] as const;
@@ -17,7 +17,7 @@ export const STEP_ID = {
   type: 'type',
   brandProduct: 'brandProduct',
   scorecard: 'scorecard',
-  photos: 'photos',
+  media: 'media',
   circles: 'circles',
   confirm: 'confirm',
 } as const satisfies Record<CreateRecStepId, CreateRecStepId>;

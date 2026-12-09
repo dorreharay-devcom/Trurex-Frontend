@@ -66,7 +66,7 @@ export function buildOptimisticRecommendationFromCreate(params: {
     rating: null,
     scoreValueForMoney: flow.scorecard.scoreValueForMoney,
     tags: flow.scorecard.selectedTagSlugs,
-    photoPath: flow.photos.paths[0] ?? null,
+    photoPath: flow.photos.paths[0] ?? flow.videos.items[0]?.thumbnail_path ?? null,
     photoPaths: flow.photos.paths,
     createdAt: new Date().toISOString(),
     user: author,

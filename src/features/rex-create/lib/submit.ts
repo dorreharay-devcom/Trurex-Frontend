@@ -102,7 +102,7 @@ export function buildCreateRexParams(
   config: CreateConfigState,
   categoryApiCode: string,
 ) {
-  const { place, scorecard, productBrand, circles, photos } = flow;
+  const { place, scorecard, productBrand, circles, photos, videos } = flow;
   const isOnline = place.searchMode === SEARCH_MODE.online;
   const isProductOrBrand = config.subcategoryCodeForMerge === PRODUCT_BRAND_SUBCATEGORY_CODE;
   const placeName = getPlaceNameForRex(
@@ -130,6 +130,7 @@ export function buildCreateRexParams(
         : undefined,
     tag_names: scorecard.selectedTagSlugs,
     photo_paths: photos.paths.length > 0 ? photos.paths : null,
+    p_videos: videos.items,
     p_linked_place_id: isOnline ? null : (getLinkedPlaceId(place.linkedPlaceId) ?? undefined),
     p_is_online_place: isOnline,
     p_place_website_url: isOnline ? place.onlineWebsiteUrl.trim() || null : null,

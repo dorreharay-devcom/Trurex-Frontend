@@ -20,6 +20,7 @@ const baseDeps = (): CanProceedDeps => ({
   privateRex: false,
   selectedSubcategoryCode: null,
   brandName: '',
+  mediaUploading: false,
 });
 
 describe('create steps', () => {
@@ -88,7 +89,10 @@ describe('create steps', () => {
     d.brandName = 'Aesop';
     expect(canProceedForStep(STEP_ID.brandProduct, d)).toBe(true);
     expect(canProceedForStep(STEP_ID.scorecard, d)).toBe(true);
-    expect(canProceedForStep(STEP_ID.photos, d)).toBe(true);
+    expect(canProceedForStep(STEP_ID.media, d)).toBe(true);
+    d.mediaUploading = true;
+    expect(canProceedForStep(STEP_ID.media, d)).toBe(false);
+    d.mediaUploading = false;
     expect(canProceedForStep(STEP_ID.circles, d)).toBe(false);
     d.privateRex = true;
     expect(canProceedForStep(STEP_ID.circles, d)).toBe(true);

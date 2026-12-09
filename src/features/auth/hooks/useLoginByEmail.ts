@@ -25,7 +25,7 @@ type LoginErrors = {
 
 export function useLoginByEmail() {
   const router = useRouter();
-  const { setMfaChecking } = useAuth();
+  const { setMfaChecking, addingAccount, endAddAccount } = useAuth();
   const { enterApp, resetAuthGate } = useEnterApp();
   const { signInWithOAuth, oauthPending } = useOAuthSignIn();
   const invite = useAuthInviteCode();
@@ -111,5 +111,10 @@ export function useLoginByEmail() {
     handleLogin,
     goToForgotPassword: () => router.push(Routes.ForgotPassword),
     goToSignup: () => router.push(Routes.Signup),
+    addingAccount,
+    cancelAddAccount: () => {
+      endAddAccount();
+      router.replace(Routes.Main);
+    },
   };
 }

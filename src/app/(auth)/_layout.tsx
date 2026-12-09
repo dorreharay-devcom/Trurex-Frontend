@@ -13,7 +13,7 @@ const SIGNED_IN_ALLOWED_AUTH_ROUTES: readonly string[] = [
 ];
 
 export default function AuthLayout() {
-  const { session, booting, mfaPending } = useAuth();
+  const { session, booting, mfaPending, addingAccount } = useAuth();
   const pathname = usePathname();
 
   if (booting) return null;
@@ -22,7 +22,12 @@ export default function AuthLayout() {
     return <Redirect href={Routes.Mfa} />;
   }
 
-  if (session && !mfaPending && !SIGNED_IN_ALLOWED_AUTH_ROUTES.includes(pathname)) {
+  if (
+    session &&
+    !mfaPending &&
+    !addingAccount &&
+    !SIGNED_IN_ALLOWED_AUTH_ROUTES.includes(pathname)
+  ) {
     return <Redirect href={Routes.Main} />;
   }
 

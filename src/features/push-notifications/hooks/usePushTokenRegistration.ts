@@ -1,12 +1,9 @@
 import { useCallback, useEffect, useRef } from 'react';
 import * as Notifications from 'expo-notifications';
-import { registerPushToken } from '~/features/push-notifications/api/pushTokensApi';
+import { registerDevicePushToken } from '~/features/push-notifications/lib/currentDevicePushToken';
 import { requestExpoPushToken } from '~/features/push-notifications/lib/pushToken';
-import { rememberPushToken } from '~/features/push-notifications/lib/rememberedPushToken';
-import { isAndroid, isWeb } from '~/shared/lib/ui/platform';
-import { track, AnalyticsEvent } from '~/shared/lib/analytics/track';
+import { isWeb } from '~/shared/lib/ui/platform';
 
-const platform = isAndroid ? 'android' : 'ios';
 const REGISTRATION_START_DELAY_MS = 4000;
 
 export function usePushTokenRegistration(userId: string | null | undefined) {
@@ -16,10 +13,8 @@ export function usePushTokenRegistration(userId: string | null | undefined) {
   const register = useCallback(async (id: string, token: string) => {
     const key = `${id}:${token}`;
     if (registeredForRef.current === key) return;
-    await registerPushToken(token, platform);
+    await registerDevicePushToken(token);
     registeredForRef.current = key;
-    await rememberPushToken(token);
-    track(AnalyticsEvent.PushTokenRegistered, { platform });
   }, []);
 
   useEffect(() => {

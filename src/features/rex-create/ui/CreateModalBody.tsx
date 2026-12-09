@@ -12,7 +12,7 @@ import {
   SubCategory,
   BrandProduct,
   ScorecardStep,
-  Photos,
+  MediaStep,
   CirclesStep,
   ConfirmStep,
 } from './steps';
@@ -89,9 +89,7 @@ const CreateModalBody = ({
               />
             )}
             {stepId === STEP_ID.scorecard && <ScorecardStep flow={flow} config={config} />}
-            {stepId === STEP_ID.photos && (
-              <Photos photoPaths={flow.photos.paths} onPhotoPathsChange={flow.photos.setPaths} />
-            )}
+            {stepId === STEP_ID.media && <MediaStep flow={flow} />}
             {stepId === STEP_ID.circles && <CirclesStep flow={flow} circles={circles} />}
             {stepId === STEP_ID.confirm && (
               <ConfirmStep

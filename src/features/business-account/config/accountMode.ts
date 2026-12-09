@@ -19,11 +19,9 @@ export const ACCOUNT_MODE_OPTIONS = [
   {
     id: ACCOUNT_MODE.personal,
     label: 'Personal',
-    description: 'Post and comment as yourself',
   },
   {
     id: ACCOUNT_MODE.business,
     label: 'Business',
-    description: 'Post and comment as your business',
   },
 ] as const;

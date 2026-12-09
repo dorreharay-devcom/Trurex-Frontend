@@ -63,6 +63,7 @@ function blankDraft(overrides: Partial<ReturnType<typeof buildCreateWizardDraft>
     questionAnswers: {},
     selectedTagSlugs: [],
     photoStoragePaths: [],
+    videos: [],
     selectedCircleIds: [],
     privateRex: false,
     ...overrides,

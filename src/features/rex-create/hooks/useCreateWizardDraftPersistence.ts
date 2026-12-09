@@ -56,7 +56,7 @@ export function useCreateWizardDraftPersistence({
       const draft = await loadCreateWizardDraft();
       if (cancelled) return;
 
-      const { place, category, scorecard, circles, photos, nav } = flowRef.current;
+      const { place, category, scorecard, circles, photos, videos, nav } = flowRef.current;
 
       if (draft && createWizardDraftIsMeaningful(draft)) {
         place.hydrateFromDraft({
@@ -83,6 +83,7 @@ export function useCreateWizardDraftPersistence({
           privateRex: draft.privateRex,
         });
         photos.setPaths(draft.photoStoragePaths);
+        videos.setItems(draft.videos);
       } else {
         await clearCreateWizardDraft();
         if (nav.stepId !== STEP_ID.search) {
@@ -128,6 +129,7 @@ export function useCreateWizardDraftPersistence({
         questionAnswers: f.scorecard.questionAnswers,
         selectedTagSlugs: f.scorecard.selectedTagSlugs,
         photoStoragePaths: f.photos.paths,
+        videos: f.videos.items,
         selectedCircleIds: [...f.circles.selectedCircleIds],
         privateRex: f.circles.privateRex,
       });
@@ -161,6 +163,7 @@ export function useCreateWizardDraftPersistence({
     flow.scorecard.questionAnswers,
     flow.scorecard.selectedTagSlugs,
     flow.photos.paths,
+    flow.videos.items,
     flow.circles.selectedCircleIds,
     flow.circles.privateRex,
   ]);
