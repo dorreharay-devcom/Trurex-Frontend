@@ -4,7 +4,6 @@ import BusinessClaimProfileEntry from '~/features/business-account/ui/claim/Busi
 import BusinessProfileViewTabs from '~/features/business-account/ui/profile/BusinessProfileViewTabs';
 import type { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
 import ProfileHeader from '~/features/profile/ui/ProfileHeader';
-import ProfileReferralsSection from '~/features/profile/ui/ProfileReferralsSection';
 import ProfileTabs from '~/features/profile/ui/ProfileTabs';
 import ProfileWishListSection from '~/features/wish-list/ui/profile-section/ProfileWishListSection';
 
@@ -39,21 +38,17 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
           onBlockPress={social.openBlockConfirm}
           onUnblockPress={social.onUnblock}
           blockLoading={social.blockPending}
+          statsExtra={
+            <ProfileWishListSection
+              profile={profile}
+              isOwnProfile={flow.isOwnProfile}
+              onOpenWishList={flow.openWishList}
+            />
+          }
         />
       ) : null}
 
       {flow.isOwnProfile && business.showContentTabs ? <BusinessClaimProfileEntry /> : null}
-
-      {profile && business.showContentTabs ? (
-        <View className="flex-row gap-2 px-4">
-          {flow.isOwnProfile ? <ProfileReferralsSection onPress={flow.openReferrals} /> : null}
-          <ProfileWishListSection
-            profile={profile}
-            isOwnProfile={flow.isOwnProfile}
-            onOpenWishList={flow.openWishList}
-          />
-        </View>
-      ) : null}
 
       {business.showContentTabs ? (
         <ProfileTabs

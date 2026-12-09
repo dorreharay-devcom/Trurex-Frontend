@@ -27,6 +27,7 @@ type Props = {
   onUnblockPress?: () => void;
   blockLoading?: boolean;
   avatarEditable?: boolean;
+  statsExtra?: React.ReactNode;
 };
 
 const ProfileHeader = ({
@@ -44,6 +45,7 @@ const ProfileHeader = ({
   onUnblockPress,
   blockLoading = false,
   avatarEditable = isOwnProfile,
+  statsExtra,
 }: Props) => {
   const onShare = () => void shareProfile(profile, isOwnProfile);
   const { getTier, isTopTier } = useRexScoreTiers();
@@ -90,6 +92,7 @@ const ProfileHeader = ({
           rexCount={profile.rexCount}
           followers={profile.followers}
           following={profile.following}
+          extra={statsExtra}
         />
 
         {isOwnProfile ? (

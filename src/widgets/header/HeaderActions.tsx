@@ -66,7 +66,7 @@ const HeaderActions = ({
       onMyBusinessPagePress={onMyBusinessPagePress}
     />
 
-    <AccountMenu compact={compact}>
+    <AccountMenu compact={compact} onInviteFriends={onReferralsPress}>
       <SignedUserAvatar
         name={profileName}
         avatar={avatarPath}

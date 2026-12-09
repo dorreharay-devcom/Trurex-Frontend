@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 type Props = {
   rexCount: number;
   followers: number;
   following: number;
+  extra?: ReactNode;
 };
 
 function Stat({ value, label }: { value: number; label: string }) {
@@ -20,11 +21,12 @@ function Stat({ value, label }: { value: number; label: string }) {
   );
 }
 
-const ProfileStats = ({ rexCount, followers, following }: Props) => (
+const ProfileStats = ({ rexCount, followers, following, extra }: Props) => (
   <View className="mt-4 flex-row flex-wrap gap-x-5 gap-y-1">
     <Stat value={rexCount} label="Rex" />
     <Stat value={followers} label="Followers" />
     <Stat value={following} label="Following" />
+    {extra}
   </View>
 );
 
