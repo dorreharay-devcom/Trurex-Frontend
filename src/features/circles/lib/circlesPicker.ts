@@ -17,8 +17,13 @@ export function partitionPublicAndPrivateRings(rows: CircleDisplayRow[]): {
   return { publicCircle, ringsInnerToBroader };
 }
 
-export function circleFooterSubtitle(c: CircleDisplayRow): string {
-  if (c.systemKind === 'broader_network') return 'Visible to anyone on TruRex';
+export function circleBubbleSubtitle(c: CircleDisplayRow): string {
+  if (c.systemKind === 'broader_network') return 'Everyone';
   const n = c.memberCount;
-  return `${n} ${n === 1 ? 'member' : 'members'}`;
+  return `${n} ${n === 1 ? 'person' : 'people'}`;
+}
+
+export function circleSelectionSummary(count: number): string {
+  if (count === 0) return 'Pick at least one circle';
+  return `Sharing with ${count} ${count === 1 ? 'circle' : 'circles'}`;
 }

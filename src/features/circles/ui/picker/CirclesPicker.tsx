@@ -3,15 +3,23 @@ import { View, Text, ScrollView, ActivityIndicator, Pressable } from 'react-nati
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 import {
+  circleSelectionSummary,
   effectiveCirclesAfterLoadError,
   partitionPublicAndPrivateRings,
 } from '~/features/circles/lib/circlesPicker';
+import SegmentedControl from '~/shared/ui/primitives/SegmentedControl';
 import { Theme } from '~/shared/theme/Theme';
 import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
 import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
-import CirclePickList from './CirclePickList';
-import PickSection from './PickSection';
-import PrivateRexRow from './PrivateRexRow';
+import CircleBubbleGrid from './CircleBubbleGrid';
+import PrivateRexNotice from './PrivateRexNotice';
+
+type Audience = 'circles' | 'private';
+
+const AUDIENCE_OPTIONS = [
+  { id: 'circles', label: 'My circles' },
+  { id: 'private', label: 'Only me' },
+] as const;
 
 type Props = {
   circles: CircleDisplayRow[];
@@ -36,17 +44,18 @@ const CirclesPicker: React.FC<Props> = ({
   showPrivateOption = true,
   privateSelected = false,
   onPrivateSelectedChange,
-  subtitle = 'Pick who gets to see it. You can choose more than one.',
+  subtitle = 'Tap the circles you want to share with.',
 }) => {
   const [showCreate, setShowCreate] = useState(false);
   const visible = useMemo(
     () => effectiveCirclesAfterLoadError(loadError, circles),
     [loadError, circles],
   );
-  const { publicCircle, ringsInnerToBroader } = useMemo(
-    () => partitionPublicAndPrivateRings(visible),
-    [visible],
-  );
+  const ordered = useMemo(() => {
+    const { publicCircle, ringsInnerToBroader } = partitionPublicAndPrivateRings(visible);
+    return publicCircle ? [publicCircle, ...ringsInnerToBroader] : [];
+  }, [visible]);
+  const audience: Audience = showPrivateOption && privateSelected ? 'private' : 'circles';
 
   return (
     <>
@@ -62,7 +71,15 @@ const CirclesPicker: React.FC<Props> = ({
             <Text className="text-center text-sm text-muted-foreground">{subtitle}</Text>
           </View>
 
-          {loadError ? (
+          {showPrivateOption ? (
+            <SegmentedControl
+              options={AUDIENCE_OPTIONS}
+              value={audience}
+              onChange={(id) => onPrivateSelectedChange?.(id === 'private')}
+            />
+          ) : null}
+
+          {audience === 'circles' && loadError ? (
             <View className="items-center gap-3 py-4">
               <Text className="text-center text-sm text-destructive">
                 Couldn&apos;t load your circles. Check your connection and try again.
@@ -77,44 +94,28 @@ const CirclesPicker: React.FC<Props> = ({
             </View>
           ) : null}
 
-          {showFetchSpinner ? (
+          {audience === 'circles' && showFetchSpinner ? (
             <View className="items-center py-8">
               <ActivityIndicator color={Theme.colors.primary} />
               <Text className="mt-3 text-sm text-muted-foreground">Loading circles…</Text>
             </View>
           ) : null}
 
-          {!showFetchSpinner && publicCircle != null ? (
-            <>
-              <PickSection title="Everyone">
-                <CirclePickList
-                  circles={[publicCircle]}
-                  selectedIds={selectedIds}
-                  onToggle={onToggle}
-                  disabled={privateSelected}
-                />
-              </PickSection>
-
-              <PickSection title="Your circles">
-                <CirclePickList
-                  circles={ringsInnerToBroader}
-                  selectedIds={selectedIds}
-                  onToggle={onToggle}
-                  onCreate={() => setShowCreate(true)}
-                  disabled={privateSelected}
-                />
-              </PickSection>
-            </>
-          ) : null}
-
-          {showPrivateOption ? (
-            <PickSection title="Private">
-              <PrivateRexRow
-                selected={privateSelected}
-                onChange={onPrivateSelectedChange ?? (() => {})}
+          {audience === 'circles' && !showFetchSpinner && ordered.length > 0 ? (
+            <View className="gap-5">
+              <Text className="text-center text-sm font-medium text-foreground">
+                {circleSelectionSummary(selectedIds.size)}
+              </Text>
+              <CircleBubbleGrid
+                circles={ordered}
+                selectedIds={selectedIds}
+                onToggle={onToggle}
+                onCreate={() => setShowCreate(true)}
               />
-            </PickSection>
+            </View>
           ) : null}
+
+          {audience === 'private' ? <PrivateRexNotice /> : null}
         </View>
       </ScrollView>
 
