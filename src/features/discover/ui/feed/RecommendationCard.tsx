@@ -23,7 +23,7 @@ const RecommendationCard = memo(function RecommendationCard({
   return (
     <Wrapper
       {...(onTap ? { activeOpacity: 0.95, onPress: () => onTap(rec) } : {})}
-      className="bg-card border border-border rounded-xl overflow-hidden mb-4"
+      className="bg-card border border-border rounded-xl overflow-hidden"
     >
       <CardHeader rec={rec} onRemove={onRemove} />
       <CardMedia rec={rec} />
