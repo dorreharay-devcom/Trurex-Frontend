@@ -1,9 +1,12 @@
-import React from 'react';
-import { View, Text } from 'react-native';
+import React, { useState } from 'react';
+import { Pressable, View, Text } from 'react-native';
 import { Star } from 'lucide-react-native';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { DetailRatingRow } from '~/features/rex-detail/lib/detailRatings';
+import { isListCollapsible, visibleListItems } from '~/shared/lib/data/collapsibleList';
+
+const COLLAPSED_DIMENSIONS = 4;
 
 function OverallScore({ rating }: { rating: DetailRatingRow }) {
   return (
@@ -33,17 +36,32 @@ function RatingRow({ rating }: { rating: DetailRatingRow }) {
 }
 
 function DetailRatings({ ratings }: { ratings: RexDetailView['detailRatings'] }) {
+  const [showAll, setShowAll] = useState(false);
   const hasRatings = ratings.overall != null || ratings.dimensions.length > 0;
   if (!hasRatings) return null;
+  const collapsible = isListCollapsible(ratings.dimensions, COLLAPSED_DIMENSIONS);
+
   return (
     <View className="gap-3 rounded-xl bg-border/30 p-4">
       {ratings.overall ? <OverallScore rating={ratings.overall} /> : null}
       {ratings.overall != null && ratings.dimensions.length > 0 ? (
         <View className="h-px bg-border" />
       ) : null}
-      {ratings.dimensions.map((r, index) => (
+      {visibleListItems(ratings.dimensions, showAll, COLLAPSED_DIMENSIONS).map((r, index) => (
         <RatingRow key={`${r.label}-${index}`} rating={r} />
       ))}
+      {collapsible ? (
+        <Pressable
+          onPress={() => setShowAll((value) => !value)}
+          hitSlop={6}
+          accessibilityRole="button"
+          className="self-start active:opacity-70"
+        >
+          <Text className="text-sm font-semibold text-accent-foreground">
+            {showAll ? 'Show less' : `Show all ${ratings.dimensions.length} ratings`}
+          </Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
