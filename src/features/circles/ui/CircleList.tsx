@@ -4,6 +4,9 @@ import { Plus, Users } from 'lucide-react-native';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 import { CircleGlyph } from '~/features/circles/ui/CircleGlyph';
 import { Theme } from '~/shared/theme/Theme';
+import { rgbaFromHexColor } from '~/shared/lib/ui/color';
+
+const RING_ALPHA = 0.45;
 
 type Props = {
   rows: CircleDisplayRow[];
@@ -23,7 +26,13 @@ function CircleTile({ row, onPress }: { row: CircleDisplayRow; onPress: () => vo
       accessibilityLabel={`${row.title}, ${memberLabel(row.memberCount)}`}
       className="w-[76px] items-center gap-1.5 active:opacity-70"
     >
-      <View className="h-16 w-16 items-center justify-center rounded-full border border-border bg-card">
+      <View
+        className="h-16 w-16 items-center justify-center rounded-full border-[1.5px]"
+        style={{
+          backgroundColor: row.iconBg,
+          borderColor: rgbaFromHexColor(row.accent, RING_ALPHA),
+        }}
+      >
         <CircleGlyph iconKind={row.iconKind} color={row.accent} size={22} />
       </View>
       <View className="w-full items-center">
