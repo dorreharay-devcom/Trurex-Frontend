@@ -1,12 +1,9 @@
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import { Plus, Users } from 'lucide-react-native';
+import { Users } from 'lucide-react-native';
 import type { CircleDisplayRow } from '~/shared/types/circles';
-import { CircleGlyph } from '~/features/circles/ui/CircleGlyph';
+import { CircleBubble, NewCircleBubble } from '~/features/circles/ui/CircleBubble';
 import { Theme } from '~/shared/theme/Theme';
-import { rgbaFromHexColor } from '~/shared/lib/ui/color';
-
-const RING_ALPHA = 0.45;
 
 type Props = {
   rows: CircleDisplayRow[];
@@ -16,51 +13,6 @@ type Props = {
 
 function memberLabel(count: number) {
   return count === 1 ? '1 person' : `${count} people`;
-}
-
-function CircleTile({ row, onPress }: { row: CircleDisplayRow; onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`${row.title}, ${memberLabel(row.memberCount)}`}
-      className="w-[76px] items-center gap-1.5 active:opacity-70"
-    >
-      <View
-        className="h-16 w-16 items-center justify-center rounded-full border-[1.5px]"
-        style={{
-          backgroundColor: row.iconBg,
-          borderColor: rgbaFromHexColor(row.accent, RING_ALPHA),
-        }}
-      >
-        <CircleGlyph iconKind={row.iconKind} color={row.accent} size={22} />
-      </View>
-      <View className="w-full items-center">
-        <Text className="text-xs font-semibold text-foreground" numberOfLines={1}>
-          {row.title}
-        </Text>
-        <Text className="text-[11px] text-muted-foreground" numberOfLines={1}>
-          {memberLabel(row.memberCount)}
-        </Text>
-      </View>
-    </Pressable>
-  );
-}
-
-function NewCircleTile({ onPress }: { onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel="New circle"
-      className="w-[76px] items-center gap-1.5 active:opacity-70"
-    >
-      <View className="h-16 w-16 items-center justify-center rounded-full border border-dashed border-muted bg-card">
-        <Plus size={22} color={Theme.colors.secondaryText} />
-      </View>
-      <Text className="text-xs font-semibold text-foreground">New</Text>
-    </Pressable>
-  );
 }
 
 const CircleList = ({ rows, onOpenCircle, onCreate }: Props) => {
@@ -90,9 +42,17 @@ const CircleList = ({ rows, onOpenCircle, onCreate }: Props) => {
       className="-mx-4"
       contentContainerClassName="gap-3 px-4"
     >
-      <NewCircleTile onPress={onCreate} />
+      <NewCircleBubble onPress={onCreate} />
       {rows.map((row) => (
-        <CircleTile key={row.id} row={row} onPress={() => onOpenCircle(row.id)} />
+        <CircleBubble
+          key={row.id}
+          title={row.title}
+          subtitle={memberLabel(row.memberCount)}
+          iconKind={row.iconKind}
+          accent={row.accent}
+          iconBg={row.iconBg}
+          onPress={() => onOpenCircle(row.id)}
+        />
       ))}
     </ScrollView>
   );
