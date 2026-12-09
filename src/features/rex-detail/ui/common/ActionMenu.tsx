@@ -103,8 +103,8 @@ function SheetMenu({ items, open, onOpenChange, trigger, title = 'Actions' }: Pr
       {trigger}
 
       <BottomSheet open={open} onClose={() => onOpenChange(false)} onClosed={handleClosed}>
-        <View className="-mt-2 pb-10">
-          <Text className="px-5 pb-4 pt-1 text-xl font-display font-bold text-foreground">
+        <View className={cn(isWeb ? 'pb-3 pt-4' : '-mt-1 pb-8')}>
+          <Text className="px-5 pb-3 text-base font-semibold text-foreground" numberOfLines={1}>
             {title}
           </Text>
           <View className="h-px bg-border" />
