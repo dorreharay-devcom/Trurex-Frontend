@@ -8,10 +8,10 @@ import type { ReferredUser } from '~/features/referrals/types/referral';
 type StatusTone = 'muted' | 'success' | 'complete' | 'pending';
 
 const STATUS_TONE_STYLES: Record<StatusTone, { pill: string; text: string }> = {
-  muted: { pill: 'border-border/80 bg-border/40', text: 'text-foreground' },
-  success: { pill: 'border-primary/40 bg-primary/10', text: 'text-foreground' },
-  complete: { pill: 'border-green-500/40 bg-green-500/10', text: 'text-green-700' },
-  pending: { pill: 'border-yellow-500/40 bg-yellow-500/10', text: 'text-yellow-700' },
+  muted: { pill: 'bg-border/40', text: 'text-foreground' },
+  success: { pill: 'bg-accent', text: 'text-foreground' },
+  complete: { pill: 'bg-green-500/10', text: 'text-green-700' },
+  pending: { pill: 'bg-yellow-500/15', text: 'text-yellow-800' },
 };
 
 function referralStatus(user: ReferredUser): { label: string; tone: StatusTone } {
@@ -42,7 +42,7 @@ function ReferredUserRow({ user, onPress }: Props) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={user.display_name}
-      className="flex-row items-center gap-3 rounded-xl border border-border bg-card px-4 py-3"
+      className="flex-row items-center gap-3 px-4 py-3 active:opacity-70"
     >
       <SignedUserAvatar
         name={user.display_name}
@@ -60,7 +60,7 @@ function ReferredUserRow({ user, onPress }: Props) {
           </Text>
         ) : null}
       </View>
-      <View className={cn('shrink-0 rounded-full border px-2.5 py-1', toneStyle.pill)}>
+      <View className={cn('shrink-0 rounded-full px-2.5 py-1', toneStyle.pill)}>
         <Text className={cn('text-[10px] font-medium', toneStyle.text)}>{status.label}</Text>
       </View>
     </Pressable>

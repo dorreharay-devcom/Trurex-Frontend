@@ -12,26 +12,31 @@ type Props = {
 };
 
 function ReferredUsersList({ users, loading, totalReferrals, onUserPress }: Props) {
+  if (loading) {
+    return (
+      <View className="items-center py-6">
+        <ActivityIndicator color={Theme.colors.muted} />
+      </View>
+    );
+  }
+
   return (
     <View className="gap-3">
-      <View className="h-px bg-border" />
-
-      {loading ? (
-        <View className="items-center py-6">
-          <ActivityIndicator color={Theme.colors.muted} />
-        </View>
-      ) : users.length === 0 ? (
-        <View className="flex-row items-center justify-between">
-          <Text className="text-sm font-semibold text-foreground">{totalReferrals} joined</Text>
-          <Text className="text-sm text-muted-foreground">Your referrals will appear here.</Text>
-        </View>
+      <Text className="text-base font-semibold text-foreground">
+        Friends who joined
+        <Text className="font-normal text-muted-foreground"> · {totalReferrals}</Text>
+      </Text>
+      {users.length === 0 ? (
+        <Text className="text-sm text-muted-foreground">Your referrals will appear here.</Text>
       ) : (
-        <>
-          <Text className="text-sm font-semibold text-foreground">{totalReferrals} joined</Text>
-          {users.map((user) => (
-            <ReferredUserRow key={user.id} user={user} onPress={() => onUserPress(user.id)} />
+        <View className="overflow-hidden rounded-xl border border-border bg-card">
+          {users.map((user, index) => (
+            <View key={user.id}>
+              {index > 0 ? <View className="h-px bg-border" /> : null}
+              <ReferredUserRow user={user} onPress={() => onUserPress(user.id)} />
+            </View>
           ))}
-        </>
+        </View>
       )}
     </View>
   );
