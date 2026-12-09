@@ -1,6 +1,5 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { CATEGORY_ICON_FALLBACK } from '~/shared/api/categories';
 import type { RelationshipStatus } from '~/features/profile/types/profile';
 import { RELATIONSHIP_STATUS } from '~/shared/config/relationshipStatus';
 import { Theme } from '~/shared/theme/Theme';
@@ -8,8 +7,6 @@ import { Theme } from '~/shared/theme/Theme';
 type Props = {
   displayName: string;
   handle: string;
-  bio?: string | null;
-  location?: string | null;
   relationshipStatus: RelationshipStatus;
   tierBadge?: React.ReactNode;
 };
@@ -36,27 +33,20 @@ function RelationshipBadge({ status }: { status: RelationshipStatus }) {
   );
 }
 
-const ProfileHeaderIdentity = ({
-  displayName,
-  handle,
-  bio,
-  location,
-  relationshipStatus,
-  tierBadge,
-}: Props) => (
-  <View className="mt-3">
+const ProfileHeaderIdentity = ({ displayName, handle, relationshipStatus, tierBadge }: Props) => (
+  <View className="min-w-0 flex-1 gap-0.5">
     <View className="flex-row flex-wrap items-center gap-2">
-      <Text className="text-xl font-bold text-foreground">{displayName}</Text>
+      <Text className="shrink text-xl font-bold text-foreground" numberOfLines={2}>
+        {displayName}
+      </Text>
       <RelationshipBadge status={relationshipStatus} />
     </View>
-    {handle ? <Text className="text-sm text-muted-foreground">{handle}</Text> : null}
-    {tierBadge ? <View className="mt-2 self-start">{tierBadge}</View> : null}
-    {bio ? <Text className="mt-2 text-sm leading-relaxed text-foreground/80">{bio}</Text> : null}
-    {location ? (
-      <Text className="mt-1.5 text-xs text-muted-foreground">
-        {CATEGORY_ICON_FALLBACK} {location}
+    {handle ? (
+      <Text className="text-sm text-muted-foreground" numberOfLines={1}>
+        {handle}
       </Text>
     ) : null}
+    {tierBadge ? <View className="mt-1 self-start">{tierBadge}</View> : null}
   </View>
 );
 

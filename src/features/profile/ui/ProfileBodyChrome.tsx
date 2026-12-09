@@ -30,7 +30,6 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
           profile={profile}
           isOwnProfile={flow.isOwnProfile}
           onEditProfile={flow.openEdit}
-          onSignOut={flow.signOut}
           onAvatarPress={avatar.handleAvatarPress}
           avatarUploading={avatar.avatarUploading}
           avatarRefreshKey={avatarRefreshKey}
@@ -46,14 +45,22 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
 
       {flow.isOwnProfile && business.showContentTabs ? <BusinessClaimProfileEntry /> : null}
 
-      {flow.isOwnProfile && business.showContentTabs ? (
-        <ProfileReferralsSection onPress={flow.openReferrals} />
+      {profile && flow.isOwnProfile && business.showContentTabs ? (
+        <View className="mx-4 mt-3 overflow-hidden rounded-xl border border-border bg-background">
+          <ProfileReferralsSection onPress={flow.openReferrals} />
+          <ProfileWishListSection
+            profile={profile}
+            isOwnProfile
+            onOpenWishList={flow.openWishList}
+            grouped
+          />
+        </View>
       ) : null}
 
-      {profile && business.showContentTabs ? (
+      {profile && !flow.isOwnProfile && business.showContentTabs ? (
         <ProfileWishListSection
           profile={profile}
-          isOwnProfile={flow.isOwnProfile}
+          isOwnProfile={false}
           onOpenWishList={flow.openWishList}
         />
       ) : null}

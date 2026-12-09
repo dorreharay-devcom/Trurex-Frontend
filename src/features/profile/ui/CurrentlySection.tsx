@@ -3,6 +3,8 @@ import { Text, View } from 'react-native';
 import { CURRENTLY_FIELDS } from '~/features/profile/config/currently';
 import type { ProfileData } from '~/features/profile/types/profile';
 
+const VALUE_STYLE = { maxWidth: 220 };
+
 type Props = {
   currently?: ProfileData['currently'];
 };
@@ -14,24 +16,29 @@ const CurrentlySection = ({ currently }: Props) => {
   if (active.length === 0) return null;
 
   return (
-    <View className="gap-2 px-4 pb-3 pt-5">
-      <Text className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-        Currently...
+    <View className="gap-2 px-4 pt-4">
+      <Text className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+        Currently
       </Text>
-      {active.map((item) => (
-        <View
-          key={item.key}
-          className="flex-row items-center gap-3 rounded-xl border border-border bg-background p-3"
-        >
-          <Text className="text-xl">{item.emoji}</Text>
-          <View className="flex-1">
-            <Text className="mb-0.5 text-[11px] text-muted-foreground">{item.viewLabel}</Text>
-            <Text className="text-sm font-semibold text-foreground" numberOfLines={1}>
+      <View className="flex-row flex-wrap gap-2">
+        {active.map((item) => (
+          <View
+            key={item.key}
+            accessible
+            accessibilityLabel={`${item.viewLabel}: ${currently[item.key]}`}
+            className="flex-row items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1.5"
+          >
+            <Text className="text-sm">{item.emoji}</Text>
+            <Text
+              className="text-xs font-medium text-foreground"
+              style={VALUE_STYLE}
+              numberOfLines={1}
+            >
               {currently[item.key]}
             </Text>
           </View>
-        </View>
-      ))}
+        ))}
+      </View>
     </View>
   );
 };

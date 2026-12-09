@@ -1,10 +1,12 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { LogOut, Share2 } from 'lucide-react-native';
+import { Share2 } from 'lucide-react-native';
 import { shareProfile } from '~/features/profile/lib/share';
+import ProfileHeaderAbout from '~/features/profile/ui/header/ProfileHeaderAbout';
 import ProfileHeaderAvatar from '~/features/profile/ui/header/ProfileHeaderAvatar';
 import ProfileHeaderIdentity from '~/features/profile/ui/header/ProfileHeaderIdentity';
 import ProfileHeaderOtherActions from '~/features/profile/ui/header/ProfileHeaderOtherActions';
+import ProfileStats from '~/features/profile/ui/header/ProfileStats';
 import type { ProfileData } from '~/features/profile/types/profile';
 import { Theme } from '~/shared/theme/Theme';
 import { useRexScoreTiers } from '~/features/rex-score/hooks/useRexScoreTiers';
@@ -14,7 +16,6 @@ type Props = {
   profile: ProfileData;
   isOwnProfile?: boolean;
   onEditProfile?: () => void;
-  onSignOut?: () => void;
   onAvatarPress?: () => void;
   avatarUploading?: boolean;
   onFollow?: () => void;
@@ -32,7 +33,6 @@ const ProfileHeader = ({
   profile,
   isOwnProfile = false,
   onEditProfile,
-  onSignOut,
   onAvatarPress,
   avatarUploading = false,
   onFollow,
@@ -52,7 +52,7 @@ const ProfileHeader = ({
   return (
     <View className="overflow-hidden rounded-t-xl bg-card">
       <View className="px-4 pt-5">
-        <View className="self-start">
+        <View className="flex-row items-center gap-4">
           <ProfileHeaderAvatar
             displayName={profile.displayName}
             avatarUrl={profile.avatarUrl}
@@ -62,24 +62,30 @@ const ProfileHeader = ({
             onPress={onAvatarPress}
             verified={profile.verified}
             business={profile.isBusiness}
+            tier={tier}
+            isTopTier={tier ? isTopTier(tier.code) : false}
+          />
+          <ProfileHeaderIdentity
+            displayName={profile.displayName}
+            handle={profile.handle}
+            relationshipStatus={profile.relationshipStatus}
+            tierBadge={
+              tier ? (
+                <ProfileTierBadge
+                  tier={tier}
+                  isTopTier={isTopTier(tier.code)}
+                  tappable={isOwnProfile}
+                />
+              ) : null
+            }
           />
         </View>
 
-        <ProfileHeaderIdentity
-          displayName={profile.displayName}
-          handle={profile.handle}
-          bio={profile.bio}
-          location={profile.location}
-          relationshipStatus={profile.relationshipStatus}
-          tierBadge={
-            tier ? (
-              <ProfileTierBadge
-                tier={tier}
-                isTopTier={isTopTier(tier.code)}
-                tappable={isOwnProfile}
-              />
-            ) : null
-          }
+        <ProfileHeaderAbout bio={profile.bio} location={profile.location} />
+        <ProfileStats
+          rexCount={profile.rexCount}
+          followers={profile.followers}
+          following={profile.following}
         />
 
         {isOwnProfile ? (
@@ -92,7 +98,7 @@ const ProfileHeader = ({
                 accessibilityRole="button"
                 accessibilityLabel="Edit Profile"
               >
-                <Text className="text-sm font-medium text-foreground">Edit Profile</Text>
+                <Text className="text-sm font-medium text-foreground">Edit profile</Text>
               </TouchableOpacity>
             ) : null}
             <TouchableOpacity
@@ -102,15 +108,6 @@ const ProfileHeader = ({
             >
               <Share2 size={15} color={Theme.colors.foreground} />
               <Text className="text-sm font-medium text-foreground">Share</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={onSignOut}
-              activeOpacity={0.7}
-              className="items-center justify-center rounded-lg border border-destructive px-3 py-2.5"
-              accessibilityRole="button"
-              accessibilityLabel="Log out"
-            >
-              <LogOut size={16} color={Theme.colors.destructive} />
             </TouchableOpacity>
           </View>
         ) : (
