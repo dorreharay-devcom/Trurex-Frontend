@@ -8,6 +8,7 @@ import type {
 import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
 import type { DiscardDraftRexDataResult } from '~/features/rex-create/types/rexApi';
 import { isFiniteNumber, isPlainObject } from '~/shared/lib/data/guards';
+import { coerceRexVideos } from '~/shared/lib/media/rexMedia';
 
 export async function fetchAllCategoryCreateConfigs(): Promise<CategoryCreateConfig[]> {
   const { data, error } = await Backend.rpc('get_all_category_create_configs');
@@ -45,6 +46,7 @@ function normalizeRexForEditPayload(data: unknown): RexForEditRow | null {
     circle_ids: stringListFromUnknown(row.circle_ids),
     tag_slugs: stringListFromUnknown(row.tag_slugs),
     photo_paths: stringListFromUnknown(row.photo_paths),
+    videos: coerceRexVideos(row.videos),
   };
 }
 

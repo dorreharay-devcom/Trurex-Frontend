@@ -1,15 +1,15 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
-import { PhotoUploadGrid } from '~/features/rex-create/ui/PhotoUploadGrid';
+import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
+import { MediaUploadGrid } from '~/features/rex-create/ui/MediaUploadGrid';
 import CreateStepTitle from '../../CreateStepTitle';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 
 type Props = {
-  photoPaths: string[];
-  onPhotoPathsChange: (paths: string[]) => void;
+  flow: CreateRecFlow;
 };
 
-function Photos({ photoPaths, onPhotoPathsChange }: Props) {
+function MediaStep({ flow }: Props) {
   return (
     <ScrollView
       className="flex-1"
@@ -19,16 +19,21 @@ function Photos({ photoPaths, onPhotoPathsChange }: Props) {
     >
       <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
         <View className="items-center gap-2">
-          <CreateStepTitle>Add photos</CreateStepTitle>
+          <CreateStepTitle>Add media</CreateStepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             Show others what makes this place special.
           </Text>
         </View>
 
-        <PhotoUploadGrid photos={photoPaths} onChange={onPhotoPathsChange} />
+        <MediaUploadGrid
+          photos={flow.photos.paths}
+          onPhotosChange={flow.photos.setPaths}
+          videos={{ items: flow.videos.items, onChange: flow.videos.setItems }}
+          uploads={flow.mediaUploads}
+        />
       </View>
     </ScrollView>
   );
 }
 
-export default Photos;
+export default MediaStep;

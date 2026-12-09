@@ -68,6 +68,8 @@ module.exports = {
       ['expo-router', { sitemap: false }],
       'expo-secure-store',
       'expo-updates',
+      'expo-video',
+      'react-native-compressor',
       [
         'expo-image-picker',
         {

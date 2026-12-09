@@ -1,4 +1,4 @@
-export function generateRexImageStoragePath(userId: string, originalFilename: string): string {
+export function generateUserStoragePath(userId: string, originalFilename: string): string {
   const ext = originalFilename.includes('.')
     ? originalFilename
         .split('.')

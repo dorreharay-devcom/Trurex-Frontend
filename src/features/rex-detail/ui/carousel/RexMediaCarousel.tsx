@@ -1,44 +1,94 @@
 import React, { useMemo, useState } from 'react';
-import { View, FlatList, useWindowDimensions } from 'react-native';
+import { View, FlatList, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
+import { VideoBadge } from '~/shared/ui/media/VideoBadge';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { CREATE_REC_MODAL_MAX_W } from '~/features/rex-create/config/layout';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { useInfiniteHorizontalCarousel } from '~/features/rex-detail/hooks/useInfiniteHorizontalCarousel';
+import { rexMediaItemsKey, rexMediaPreviewPath } from '~/shared/lib/media/rexMedia';
 import { cn } from '~/shared/lib/ui/styles';
+import type { RexMediaItem } from '~/shared/types/rexMedia';
 import CarouselArrows from './common/CarouselArrows';
 import CarouselDots from './common/CarouselDots';
 import PhotoTapTarget from './common/PhotoTapTarget';
+import InlineVideoPlayer from './common/InlineVideoPlayer';
 
 const ASPECT = 16 / 9;
 const HERO_H_PAD = 40;
+const VIDEO_BADGE_PX = 52;
 
-function resolvePaths(paths: string[]) {
-  return paths
-    .map((p) => String(p ?? '').trim())
-    .filter((p) => p && p !== 'null' && p !== 'undefined');
+type SlideProps = {
+  item: RexMediaItem;
+  index: number;
+  label: string;
+  playing: boolean;
+  onPhotoPress?: (index: number) => void;
+  onPlay: (index: number) => void;
+  className?: string;
+  style?: StyleProp<ViewStyle>;
+};
+
+function MediaSlide({
+  item,
+  index,
+  label,
+  playing,
+  onPhotoPress,
+  onPlay,
+  className,
+  style,
+}: SlideProps) {
+  const isVideo = item.kind === 'video';
+  if (isVideo && playing) {
+    return (
+      <View className={className} style={style}>
+        <InlineVideoPlayer path={item.path} accessibilityLabel={label} />
+      </View>
+    );
+  }
+  return (
+    <PhotoTapTarget
+      index={index}
+      onPress={isVideo ? onPlay : onPhotoPress}
+      accessibilityLabel={isVideo ? `${label}, video` : label}
+      accessibilityHint={isVideo ? 'Plays the video' : undefined}
+      className={className}
+      style={style}
+    >
+      <SignedStorageImage
+        bucket={REX_IMAGES_BUCKET}
+        storagePath={rexMediaPreviewPath(item)}
+        className="h-full w-full"
+        contentFit="cover"
+        skeletonUntilLoaded
+        accessibilityLabel={label}
+      />
+      {isVideo ? <VideoBadge size={VIDEO_BADGE_PX} /> : null}
+    </PhotoTapTarget>
+  );
 }
 
 type Props = {
-  paths: string[];
+  items: RexMediaItem[];
   className?: string;
   accessibilityLabelBase?: string;
-  onPhotoPress?: (index: number) => void;
+  onItemPress?: (index: number) => void;
 };
 
-function RexImageCarousel({
-  paths,
+function RexMediaCarousel({
+  items,
   className,
   accessibilityLabelBase = 'Photo',
-  onPhotoPress,
+  onItemPress,
 }: Props) {
   const { width: winW } = useWindowDimensions();
   const [measuredW, setMeasuredW] = useState(0);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const itemWidth = useMemo(() => {
     if (measuredW > 0) return measuredW;
     return Math.max(1, Math.min(winW, CREATE_REC_MODAL_MAX_W) - HERO_H_PAD);
   }, [measuredW, winW]);
-  const resolvedPaths = useMemo(() => resolvePaths(paths), [paths]);
 
   const {
     listRef,
@@ -52,9 +102,9 @@ function RexImageCarousel({
     getItemLayout,
     goToReal,
     listIndexToReal,
-  } = useInfiniteHorizontalCarousel({ items: resolvedPaths, itemWidth });
+  } = useInfiniteHorizontalCarousel({ items, itemWidth, getItemsKey: rexMediaItemsKey });
 
-  if (resolvedPaths.length === 0) {
+  if (items.length === 0) {
     return (
       <View
         className={cn('w-full overflow-hidden rounded-xl', className)}
@@ -67,24 +117,18 @@ function RexImageCarousel({
     );
   }
 
-  if (resolvedPaths.length === 1) {
+  if (items.length === 1) {
     return (
-      <PhotoTapTarget
+      <MediaSlide
+        item={items[0]!}
         index={0}
-        onPress={onPhotoPress}
-        accessibilityLabel={accessibilityLabelBase}
+        label={accessibilityLabelBase}
+        playing={playingIndex === 0}
+        onPhotoPress={onItemPress}
+        onPlay={setPlayingIndex}
         className={cn('w-full overflow-hidden rounded-xl', className)}
         style={{ aspectRatio: ASPECT }}
-      >
-        <SignedStorageImage
-          bucket={REX_IMAGES_BUCKET}
-          storagePath={resolvedPaths[0]!}
-          className="h-full w-full"
-          contentFit="cover"
-          skeletonUntilLoaded
-          accessibilityLabel={accessibilityLabelBase}
-        />
-      </PhotoTapTarget>
+      />
     );
   }
 
@@ -116,25 +160,19 @@ function RexImageCarousel({
           scrollEventThrottle={16}
           onMomentumScrollEnd={onMomentumScrollEnd}
           renderItem={({ item, index }) => {
-            const photoIndex = isInfinite ? listIndexToReal(index) : index;
-            const label = `${accessibilityLabelBase} ${photoIndex + 1} of ${count}`;
+            const itemIndex = isInfinite ? listIndexToReal(index) : index;
+            const isClone = isInfinite && (index === 0 || index === listData.length - 1);
             return (
-              <PhotoTapTarget
-                index={photoIndex}
-                onPress={onPhotoPress}
-                accessibilityLabel={label}
-                style={{ width: itemWidth, height: itemH }}
+              <MediaSlide
+                item={item}
+                index={itemIndex}
+                label={`${accessibilityLabelBase} ${itemIndex + 1} of ${count}`}
+                playing={!isClone && itemIndex === playingIndex && itemIndex === realIndex}
+                onPhotoPress={onItemPress}
+                onPlay={setPlayingIndex}
                 className="overflow-hidden"
-              >
-                <SignedStorageImage
-                  bucket={REX_IMAGES_BUCKET}
-                  storagePath={item}
-                  className="h-full w-full"
-                  contentFit="cover"
-                  skeletonUntilLoaded
-                  accessibilityLabel={label}
-                />
-              </PhotoTapTarget>
+                style={{ width: itemWidth, height: itemH }}
+              />
             );
           }}
         />
@@ -149,4 +187,4 @@ function RexImageCarousel({
   );
 }
 
-export default RexImageCarousel;
+export default RexMediaCarousel;

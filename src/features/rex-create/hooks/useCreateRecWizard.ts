@@ -10,6 +10,9 @@ import { useStepNavigation } from '~/features/rex-create/hooks/wizard/useStepNav
 import { STEP_ID } from '~/features/rex-create/types/create';
 import type { CategoryRatingDimension } from '~/features/rex-create/types/categoryCreateConfig';
 import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import type { RexVideo } from '~/shared/types/rexMedia';
+import { REX_IMAGES_BUCKET } from '~/shared/config/app';
+import { useMediaUploadQueue } from '~/features/rex-create/hooks/useMediaUploadQueue';
 
 export type CreateRecFlow = ReturnType<typeof useCreateRecWizard>;
 
@@ -31,6 +34,13 @@ export function useCreateRecWizard() {
   const circles = useShareCircles();
   const nav = useStepNavigation(category.activeSteps);
   const [photoStoragePaths, setPhotoStoragePaths] = useState<string[]>([]);
+  const [videos, setVideos] = useState<RexVideo[]>([]);
+  const mediaUploads = useMediaUploadQueue({
+    bucket: REX_IMAGES_BUCKET,
+    setPhotos: setPhotoStoragePaths,
+    setVideos,
+  });
+  const mediaUploading = mediaUploads.uploading;
 
   const {
     selectedCategoryId,
@@ -131,6 +141,7 @@ export function useCreateRecWizard() {
         privateRex,
         selectedSubcategoryCode,
         brandName,
+        mediaUploading,
       }),
     [
       stepId,
@@ -145,6 +156,7 @@ export function useCreateRecWizard() {
       privateRex,
       selectedSubcategoryCode,
       brandName,
+      mediaUploading,
     ],
   );
 
@@ -166,6 +178,7 @@ export function useCreateRecWizard() {
     resetProductBrand();
     resetCircles();
     setPhotoStoragePaths([]);
+    setVideos([]);
   }, [resetPlace, resetCategory, clearScorecard, resetProductBrand, resetCircles]);
 
   const reset = useCallback(() => {
@@ -209,6 +222,7 @@ export function useCreateRecWizard() {
       setSelectedCategoryId(row.category_code);
       setSelectedSubcategoryCode(row.subcategory_code || null);
       setPhotoStoragePaths(row.photo_paths ?? []);
+      setVideos(row.videos);
       setScoreQuickTip(row.must_know ?? '');
       setScoreReview(row.review ?? '');
       prefillProductBrandFrom(row);
@@ -244,6 +258,8 @@ export function useCreateRecWizard() {
     productBrand,
     circles,
     photos: { paths: photoStoragePaths, setPaths: setPhotoStoragePaths },
+    videos: { items: videos, setItems: setVideos },
+    mediaUploads,
     syncFormToConfig,
     reset,
     resetForms,

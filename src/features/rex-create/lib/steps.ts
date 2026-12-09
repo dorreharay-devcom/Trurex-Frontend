@@ -61,6 +61,7 @@ export type CanProceedDeps = {
   privateRex: boolean;
   selectedSubcategoryCode: string | null;
   brandName: string;
+  mediaUploading: boolean;
 };
 
 function hasCompleteManualPlace(d: CanProceedDeps): boolean {
@@ -81,7 +82,7 @@ const STEP_GUARDS: Record<CreateRecStepId, (d: CanProceedDeps) => boolean> = {
   type: (d) => d.selectedSubcategoryCode !== null,
   brandProduct: (d) => d.brandName.trim().length > 0,
   scorecard: () => true,
-  photos: () => true,
+  media: (d) => !d.mediaUploading,
   circles: (d) => d.privateRex || d.selectedCircleIds.size > 0,
   confirm: () => true,
 };

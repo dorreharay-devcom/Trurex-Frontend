@@ -7,7 +7,8 @@ import { gridCoverImageTransform } from '~/shared/lib/media/imageTransform';
 import { useIsNarrowWeb } from '~/shared/hooks/useIsNarrowWeb';
 import { fillsHeaderPhotoGrid, headerPhotoGridRows } from '~/features/business/lib/placePhotos';
 import { viewerPhotosFromPaths } from '~/features/rex-detail/lib/photoViewer';
-import RexImageCarousel from '~/features/rex-detail/ui/carousel/RexImageCarousel';
+import RexMediaCarousel from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
+import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
 
@@ -23,6 +24,7 @@ type PhotoGridMediaProps = Props & {
 
 function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoGridMediaProps) {
   const isNarrowWeb = useIsNarrowWeb();
+  const carouselItems = useMemo(() => rexMediaItems(photoPaths, []), [photoPaths]);
 
   if (photoPaths.length === 0) {
     return (
@@ -54,10 +56,10 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
 
   if (isNarrowWeb || !fillsHeaderPhotoGrid(photoPaths.length)) {
     return (
-      <RexImageCarousel
-        paths={photoPaths}
+      <RexMediaCarousel
+        items={carouselItems}
         accessibilityLabelBase={name}
-        onPhotoPress={onPhotoPress}
+        onItemPress={onPhotoPress}
       />
     );
   }

@@ -2,6 +2,7 @@ import { Backend, unwrap } from '~/shared/api/client';
 import type { RexDetailRow } from '~/features/rex-detail/types/rexDetail';
 import { coerceStringList, firstRecord } from '~/shared/lib/data/guards';
 import { throwRpcIfFailed } from '~/shared/lib/errors/restriction';
+import { coerceRexVideos } from '~/shared/lib/media/rexMedia';
 
 export async function fetchRexDetail(rexId: string): Promise<RexDetailRow> {
   const data = unwrap(
@@ -15,6 +16,7 @@ export async function fetchRexDetail(rexId: string): Promise<RexDetailRow> {
   return {
     ...(record as unknown as RexDetailRow),
     photo_paths: coerceStringList(record.photo_paths),
+    videos: coerceRexVideos(record.videos),
   };
 }
 

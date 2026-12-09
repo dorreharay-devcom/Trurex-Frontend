@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { ArrowLeft, ArrowRight, RefreshCw, type LucideIcon } from 'lucide-react-native';
+import { ArrowLeft, ArrowRight, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
 
@@ -33,43 +33,28 @@ function ArrangeButton({ icon: Icon, label, disabled, onPress }: ArrangeButtonPr
 type Props = {
   canMoveLeft: boolean;
   canMoveRight: boolean;
-  showMove: boolean;
   disabled: boolean;
   onMoveLeft: () => void;
   onMoveRight: () => void;
-  onReplace: () => void;
 };
 
-function PhotoArrangeBar({
-  canMoveLeft,
-  canMoveRight,
-  showMove,
-  disabled,
-  onMoveLeft,
-  onMoveRight,
-  onReplace,
-}: Props) {
+function MediaArrangeBar({ canMoveLeft, canMoveRight, disabled, onMoveLeft, onMoveRight }: Props) {
   return (
     <View className="flex-row flex-wrap items-center gap-2">
-      {showMove ? (
-        <>
-          <ArrangeButton
-            icon={ArrowLeft}
-            label="Move left"
-            disabled={disabled || !canMoveLeft}
-            onPress={onMoveLeft}
-          />
-          <ArrangeButton
-            icon={ArrowRight}
-            label="Move right"
-            disabled={disabled || !canMoveRight}
-            onPress={onMoveRight}
-          />
-        </>
-      ) : null}
-      <ArrangeButton icon={RefreshCw} label="Replace" disabled={disabled} onPress={onReplace} />
+      <ArrangeButton
+        icon={ArrowLeft}
+        label="Move left"
+        disabled={disabled || !canMoveLeft}
+        onPress={onMoveLeft}
+      />
+      <ArrangeButton
+        icon={ArrowRight}
+        label="Move right"
+        disabled={disabled || !canMoveRight}
+        onPress={onMoveRight}
+      />
     </View>
   );
 }
 
-export default PhotoArrangeBar;
+export default MediaArrangeBar;

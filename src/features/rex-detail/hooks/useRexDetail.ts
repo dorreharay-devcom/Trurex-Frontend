@@ -15,6 +15,7 @@ import { toastError } from '~/shared/lib/appToast';
 import { usePlaceSummary } from '~/features/business/hooks/usePlaceSummary';
 import { rexPlaceRef } from '~/features/business/lib/placeRef';
 import { rexHeroViewerPhotos } from '~/features/rex-detail/lib/photoViewer';
+import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 
 function normalizeGalleryPath(raw: string): string | null {
   const trimmed = raw.trim();
@@ -55,9 +56,14 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
       rexDetail?.photo_paths
         ?.map((p) => normalizeGalleryPath(String(p)))
         .filter((p): p is string => p != null) ?? [];
-    if (fromDetail.length > 0) return fromDetail;
+    if (fromDetail.length > 0 || rexDetail?.videos.length) return fromDetail;
     return rexPhotoStoragePathsFromRecommendation(recommendation);
   }, [rexDetail, recommendation]);
+
+  const galleryItems = useMemo(
+    () => rexMediaItems(galleryPaths, rexDetail?.videos ?? []),
+    [galleryPaths, rexDetail?.videos],
+  );
 
   const placeLocationLine = useMemo(() => {
     if (!recommendation) return '';
@@ -105,7 +111,7 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
   const showHeroLoading =
     Boolean(visible && recommendation) &&
     detailLoading &&
-    galleryPaths.length === 0 &&
+    galleryItems.length === 0 &&
     !hasCoverImage &&
     !recommendation?.placeholderColors?.length &&
     !recommendation?.categoryIcon?.trim();
@@ -113,7 +119,7 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
   return {
     rexDetail,
     detailRatings,
-    galleryPaths,
+    galleryItems,
     placeLocationLine,
     onlineLocationText,
     website: { text: websiteText, href: websiteHref, open: openWebsite },

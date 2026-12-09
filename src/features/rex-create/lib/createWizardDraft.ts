@@ -1,6 +1,8 @@
 import { StorageService } from '~/shared/lib/storage/kv';
 import type { CreateRecSearchPlace, SearchEntryMode } from '~/features/rex-create/types/create';
 import { SEARCH_MODE } from '~/features/rex-create/types/create';
+import { coerceRexVideos } from '~/shared/lib/media/rexMedia';
+import type { RexVideo } from '~/shared/types/rexMedia';
 
 const DRAFT_KEY = 'trurex_create_rex_wizard_draft_v1';
 const DRAFT_VERSION = 1 as const;
@@ -27,6 +29,7 @@ export type CreateWizardDraftV1 = {
   questionAnswers: Record<string, string>;
   selectedTagSlugs: string[];
   photoStoragePaths: string[];
+  videos: RexVideo[];
   selectedCircleIds: string[];
   privateRex: boolean;
 };
@@ -54,7 +57,7 @@ export function createWizardDraftIsMeaningful(draft: CreateWizardDraftV1): boole
   if (draft.online.name.trim()) return true;
   if (draft.selectedCategoryId) return true;
   if (draft.scoreQuickTip.trim() || draft.scoreReview.trim()) return true;
-  if (draft.photoStoragePaths.length > 0) return true;
+  if (draft.photoStoragePaths.length > 0 || draft.videos.length > 0) return true;
   if (draft.selectedCircleIds.length > 0 || draft.privateRex) return true;
   return false;
 }
@@ -73,6 +76,7 @@ export async function loadCreateWizardDraft(): Promise<CreateWizardDraftV1 | nul
       photoStoragePaths: durablePhotoStoragePaths(
         Array.isArray(draft.photoStoragePaths) ? draft.photoStoragePaths : [],
       ),
+      videos: coerceRexVideos(draft.videos),
     };
   } catch {
     return null;

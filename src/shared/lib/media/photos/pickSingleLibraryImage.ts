@@ -1,10 +1,7 @@
 import { Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { isWeb } from '~/shared/lib/ui/platform';
-import {
-  pickLibraryImages,
-  type PickedLibraryImage,
-} from '~/shared/lib/media/photos/imagePickerLaunch';
+import { pickLibraryAssets, type PickedLibraryAsset } from '~/shared/lib/media/libraryPicker';
 
 async function ensureLibraryPermission(permissionMessage: string): Promise<boolean> {
   if (isWeb) return true;
@@ -18,9 +15,9 @@ async function ensureLibraryPermission(permissionMessage: string): Promise<boole
 
 export async function pickSingleLibraryImage(
   permissionMessage: string,
-): Promise<PickedLibraryImage | null> {
+): Promise<PickedLibraryAsset | null> {
   if (!(await ensureLibraryPermission(permissionMessage))) return null;
 
-  const { images } = await pickLibraryImages(1);
-  return images[0] ?? null;
+  const { assets } = await pickLibraryAssets(1);
+  return assets[0] ?? null;
 }

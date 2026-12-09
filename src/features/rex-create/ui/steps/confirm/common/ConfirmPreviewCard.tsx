@@ -93,14 +93,28 @@ function ReviewText({ review }: { review: string }) {
   return <Text className="px-4 pb-3 text-sm leading-5 text-foreground opacity-85">{review}</Text>;
 }
 
-function CardFooter({ photoCount, sharingLabel }: { photoCount: number; sharingLabel: string }) {
+function CountLine({ label, count }: { label: string; count: number }) {
+  if (count === 0) return null;
+  return (
+    <Text className="mb-1 text-xs leading-5 text-muted-foreground">
+      {label}: <Text className="font-medium text-foreground">{count}</Text>
+    </Text>
+  );
+}
+
+function CardFooter({
+  photoCount,
+  videoCount,
+  sharingLabel,
+}: {
+  photoCount: number;
+  videoCount: number;
+  sharingLabel: string;
+}) {
   return (
     <View className="border-t border-border bg-muted/30 px-4 py-3">
-      {photoCount > 0 ? (
-        <Text className="mb-1 text-xs leading-5 text-muted-foreground">
-          Photos: <Text className="font-medium text-foreground">{photoCount}</Text>
-        </Text>
-      ) : null}
+      <CountLine label="Photos" count={photoCount} />
+      <CountLine label="Videos" count={videoCount} />
       <Text className="text-xs leading-5 text-muted-foreground">
         Sharing to: <Text className="font-medium text-foreground">{sharingLabel}</Text>
       </Text>
@@ -115,6 +129,7 @@ type Props = {
   categoryDisplayName: string | null;
   subcategoryLabel: string | null;
   photoCount: number;
+  videoCount: number;
   ratingDisplay: string | null;
   tagLabels: string[];
   tip: string;
@@ -129,6 +144,7 @@ function ConfirmPreviewCard({
   categoryDisplayName,
   subcategoryLabel,
   photoCount,
+  videoCount,
   ratingDisplay,
   tagLabels,
   tip,
@@ -165,7 +181,7 @@ function ConfirmPreviewCard({
       <RatingLine display={ratingDisplay} />
       <TagChips labels={tagLabels} />
       <ReviewText review={review} />
-      <CardFooter photoCount={photoCount} sharingLabel={sharingLabel} />
+      <CardFooter photoCount={photoCount} videoCount={videoCount} sharingLabel={sharingLabel} />
     </View>
   );
 }

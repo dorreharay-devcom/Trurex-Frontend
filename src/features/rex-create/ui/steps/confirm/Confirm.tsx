@@ -39,6 +39,7 @@ type Props = {
   circleTitleLookup: readonly { id: string; title: string }[];
   subcategoryLabel: string | null;
   photoCount: number;
+  videoCount: number;
   selectedTagSlugs: string[];
   tagOptions: CategoryTagOption[];
 };
@@ -62,6 +63,7 @@ const Confirm: React.FC<Props> = ({
   circleTitleLookup,
   subcategoryLabel,
   photoCount,
+  videoCount,
   selectedTagSlugs,
   tagOptions,
 }) => {
@@ -144,6 +146,7 @@ const Confirm: React.FC<Props> = ({
           categoryDisplayName={categoryDisplayName}
           subcategoryLabel={subcategoryLabel}
           photoCount={photoCount}
+          videoCount={videoCount}
           ratingDisplay={ratingDisplay}
           tagLabels={tagLabels}
           tip={tip}

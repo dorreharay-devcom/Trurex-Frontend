@@ -77,6 +77,7 @@ export default function RootLayout() {
         persistOptions={{
           persister: queryPersister,
           maxAge: 24 * 60 * 60_000,
+          buster: 'rex-videos',
           dehydrateOptions: {
             shouldDehydrateQuery: (query) => query.state.status === 'success',
           },

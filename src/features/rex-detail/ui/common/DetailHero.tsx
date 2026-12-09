@@ -6,7 +6,7 @@ import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import type { Recommendation } from '~/shared/types/recommendation';
-import RexImageCarousel from '../carousel/RexImageCarousel';
+import RexMediaCarousel from '../carousel/RexMediaCarousel';
 import PhotoTapTarget from '../carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '../viewer/RexPhotoViewer';
 
@@ -16,11 +16,11 @@ type Props = {
 };
 
 type HeroMediaProps = Props & {
-  onPhotoPress: (index: number) => void;
+  onItemPress: (index: number) => void;
 };
 
-function HeroMedia({ recommendation, detail, onPhotoPress }: HeroMediaProps) {
-  const { showHeroLoading, galleryPaths, hasCoverImage, coverPath, coverHttp } = detail;
+function HeroMedia({ recommendation, detail, onItemPress }: HeroMediaProps) {
+  const { showHeroLoading, galleryItems, hasCoverImage, coverPath, coverHttp } = detail;
 
   if (showHeroLoading) {
     return (
@@ -33,12 +33,12 @@ function HeroMedia({ recommendation, detail, onPhotoPress }: HeroMediaProps) {
     );
   }
 
-  if (galleryPaths.length > 0) {
+  if (galleryItems.length > 0) {
     return (
-      <RexImageCarousel
-        paths={galleryPaths}
+      <RexMediaCarousel
+        items={galleryItems}
         accessibilityLabelBase={recommendation.title}
-        onPhotoPress={onPhotoPress}
+        onItemPress={onItemPress}
       />
     );
   }
@@ -47,7 +47,7 @@ function HeroMedia({ recommendation, detail, onPhotoPress }: HeroMediaProps) {
     return (
       <PhotoTapTarget
         index={0}
-        onPress={onPhotoPress}
+        onPress={onItemPress}
         accessibilityLabel={recommendation.title}
         className="aspect-[16/9] w-full overflow-hidden rounded-xl"
       >
@@ -80,7 +80,7 @@ function DetailHero({ recommendation, detail }: Props) {
 
   return (
     <>
-      <HeroMedia recommendation={recommendation} detail={detail} onPhotoPress={setViewerIndex} />
+      <HeroMedia recommendation={recommendation} detail={detail} onItemPress={setViewerIndex} />
       {viewerIndex == null ? null : (
         <RexPhotoViewer
           photos={detail.viewerPhotos}

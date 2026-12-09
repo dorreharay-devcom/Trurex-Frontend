@@ -31,6 +31,7 @@ function ConfirmStep({ flow, config, circleTitleLookup }: Props) {
       circleTitleLookup={circleTitleLookup}
       subcategoryLabel={config.subcategoryLabel}
       photoCount={flow.photos.paths.length}
+      videoCount={flow.videos.items.length}
       selectedTagSlugs={scorecard.selectedTagSlugs}
       tagOptions={config.mergedTagOptions}
     />

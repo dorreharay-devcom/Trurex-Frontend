@@ -1,7 +1,7 @@
 import * as ImageManipulator from 'expo-image-manipulator';
 import { Platform } from 'react-native';
 import { Backend } from '~/shared/api/client';
-import { generateRexImageStoragePath } from './photoUtils';
+import { generateUserStoragePath } from './photoUtils';
 import { throwRpcIfFailed } from '~/shared/lib/errors/restriction';
 import { convertHeicIfNeeded } from './heicConversion';
 
@@ -183,7 +183,7 @@ export async function uploadLocalPickerImage(
   const storageFileName = isHeicLikeFile(prepared.fileName ?? name, prepared.contentType)
     ? (jpegFileName(prepared.fileName ?? name) ?? `photo-${Date.now()}.jpg`)
     : (prepared.fileName ?? name);
-  const storagePath = generateRexImageStoragePath(userId, storageFileName);
+  const storagePath = generateUserStoragePath(userId, storageFileName);
   await uploadBlobToStorageBucket(bucket, storagePath, prepared.body, prepared.contentType);
   return storagePath;
 }
