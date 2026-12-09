@@ -30,10 +30,9 @@ export function RequestMetaItem({ icon: Icon, label, truncate = false }: MetaIte
 type AskedLineProps = {
   name: string;
   createdAt: string;
-  resolved?: boolean;
 };
 
-export function RequestAskedLine({ name, createdAt, resolved = false }: AskedLineProps) {
+export function RequestAskedLine({ name, createdAt }: AskedLineProps) {
   return (
     <Text
       className="min-w-0 flex-1 text-[11px] font-semibold text-accent-foreground"
@@ -41,7 +40,6 @@ export function RequestAskedLine({ name, createdAt, resolved = false }: AskedLin
     >
       <Text className="uppercase tracking-[1.5px]">{name} asked</Text>
       <Text className="font-medium"> · {formatCompactRelativeTime(createdAt)}</Text>
-      {resolved ? <Text className="uppercase tracking-[1.5px]"> · Resolved</Text> : null}
     </Text>
   );
 }

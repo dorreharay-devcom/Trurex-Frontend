@@ -1,9 +1,9 @@
 import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Clock, MapPin, MessageCircle, Tag, type LucideIcon } from 'lucide-react-native';
+import { Check, MapPin, MessageCircle, Tag, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
-import { cn } from '~/shared/lib/ui/styles';
+import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
 import {
   RequestAskedLine,
@@ -25,25 +25,34 @@ function Count({ icon: Icon, value }: { icon: LucideIcon; value: number }) {
   );
 }
 
-function RequesterAvatar({ request }: { request: RexRequestRow }) {
+function ResolvedPill() {
+  return (
+    <View className="flex-row items-center gap-1 rounded-full bg-primary/25 px-2 py-0.5">
+      <Check size={12} color={Theme.colors.foreground} />
+      <Text className="text-[11px] font-semibold text-foreground">Resolved</Text>
+    </View>
+  );
+}
+
+function RequesterLine({ request }: { request: RexRequestRow }) {
   if (!request.requester_display_name) {
     return (
-      <View
-        className="h-7 w-7 items-center justify-center rounded-full"
-        style={{ backgroundColor: `${Theme.colors.primary}26` }}
-      >
-        <Clock size={14} color={Theme.colors.primary} />
-      </View>
+      <Text className="min-w-0 flex-1 text-xs text-muted-foreground" numberOfLines={1}>
+        {formatCompactRelativeTime(request.created_at)}
+      </Text>
     );
   }
   return (
-    <SignedUserAvatar
-      name={request.requester_display_name}
-      avatar={request.requester_avatar_url}
-      verified={request.requester_verified}
-      className="h-7 w-7"
-      sizePt={28}
-    />
+    <>
+      <SignedUserAvatar
+        name={request.requester_display_name}
+        avatar={request.requester_avatar_url}
+        verified={request.requester_verified}
+        className="h-7 w-7"
+        sizePt={28}
+      />
+      <RequestAskedLine name={request.requester_display_name} createdAt={request.created_at} />
+    </>
   );
 }
 
@@ -56,7 +65,6 @@ function categoryLabel(categories: RexRequestRow['categories']) {
 
 const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props) {
   const resolved = request.status === 'resolved';
-  const asker = request.requester_display_name ?? 'You';
   const category = categoryLabel(request.categories);
 
   return (
@@ -64,11 +72,11 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
       onPress={onPress}
       activeOpacity={0.85}
       disabled={!onPress}
-      className={cn('rounded-xl border border-border bg-card p-4', resolved && 'opacity-60')}
+      className="rounded-xl border border-border bg-card p-4"
     >
       <View className="flex-row items-center gap-2">
-        <RequesterAvatar request={request} />
-        <RequestAskedLine name={asker} createdAt={request.created_at} resolved={resolved} />
+        <RequesterLine request={request} />
+        {resolved ? <ResolvedPill /> : null}
         <View className="flex-row items-center gap-3">
           <Count icon={Tag} value={request.response_count} />
           <Count icon={MessageCircle} value={request.comment_count} />
