@@ -25,7 +25,7 @@ const AddButtonContent = ({ isMember, isAdding }: { isMember: boolean; isAdding:
       </>
     );
   }
-  return <Text className="text-xs font-semibold text-primary-foreground">Add</Text>;
+  return <Text className="text-xs font-semibold text-primary-foreground">Add to circle</Text>;
 };
 
 const CircleConnectionRow = ({

@@ -33,12 +33,12 @@ const CircleMemberRow = ({ member, onUserPress, onRemove, removing, divider = fa
           hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel={`Remove ${member.display_name ?? 'member'}`}
-          className="h-8 items-center justify-center px-2 active:opacity-70"
+          className="h-8 min-w-[72px] items-center justify-center rounded-full bg-destructive/10 px-3 active:opacity-70"
         >
           {removing ? (
             <ActivityIndicator size="small" color={Theme.colors.destructive} />
           ) : (
-            <Text className="text-sm font-medium text-destructive">Remove</Text>
+            <Text className="text-xs font-semibold text-destructive">Remove</Text>
           )}
         </Pressable>
       )}
