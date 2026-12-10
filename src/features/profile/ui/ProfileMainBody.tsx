@@ -2,8 +2,6 @@ import React, { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
   LayoutChangeEvent,
-  NativeScrollEvent,
-  NativeSyntheticEvent,
   ScrollView,
   Text,
   useWindowDimensions,
@@ -18,6 +16,8 @@ import ProfileBackButton from '~/features/profile/ui/ProfileBackButton';
 import ProfileBodyChrome from '~/features/profile/ui/ProfileBodyChrome';
 import ProfileGridCell from '~/features/profile/ui/ProfileGridCell';
 import ProfileRexCard from '~/features/profile/ui/ProfileRexCard';
+import ProfileShowMoreButton from '~/features/profile/ui/ProfileShowMoreButton';
+import { useProfileTabReveal } from '~/features/profile/hooks/useProfileTabReveal';
 import { ProfileCollectionsSkeleton, ProfileRexGridSkeleton } from '~/features/profile/ui/skeleton';
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
@@ -33,7 +33,6 @@ type Props = {
   onBack?: () => void;
 };
 
-const NEAR_END_PX = 320;
 const GRID_PAD = 16;
 
 function emptyLabel(activeTab: ProfileTab): string {
@@ -121,15 +120,21 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
     setGridContentWidth((prev) => (prev === next ? prev : next));
   }, []);
 
-  const onScroll = useCallback(
-    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      if (!hasItems) return;
-      const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
-      if (layoutMeasurement.height + contentOffset.y < contentSize.height - NEAR_END_PX) return;
-      loadMore();
-    },
-    [hasItems, loadMore],
-  );
+  const reveal = useProfileTabReveal({
+    activeTab: content.activeTab,
+    loadedCount: items.length,
+    hasNextPage: isRecs
+      ? content.hasNextRexesPage
+      : isCollections
+        ? content.hasNextCollectionsPage
+        : content.hasNextRexRequestsPage,
+    loadMore,
+  });
+  const fetchingNext = isRecs
+    ? content.isFetchingNextRexesPage
+    : isCollections
+      ? content.isFetchingNextCollectionsPage
+      : content.isFetchingNextRexRequestsPage;
 
   const halfGap = gap / 2;
 
@@ -138,8 +143,6 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
       className="min-h-0 flex-1"
       showsVerticalScrollIndicator={false}
       contentInsetAdjustmentBehavior="never"
-      scrollEventThrottle={16}
-      onScroll={onScroll}
       contentContainerStyle={[
         webContainerStyle,
         {
@@ -162,7 +165,7 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
             <View className="px-4 pb-4">
               {isRexRequests ? (
                 <View className="w-full gap-3" onLayout={onGridLayout}>
-                  {content.myRexRequests.map((item) => (
+                  {content.myRexRequests.slice(0, reveal.limit).map((item) => (
                     <RexRequestCard
                       key={item.id}
                       request={item}
@@ -174,7 +177,7 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
                 <View className="w-full" onLayout={onGridLayout}>
                   <View className="flex-row flex-wrap" style={{ marginHorizontal: -halfGap }}>
                     {isRecs
-                      ? content.myRexes.map((item) => (
+                      ? content.myRexes.slice(0, reveal.limit).map((item) => (
                           <ProfileGridCell key={item.id} numColumns={numColumns} gap={gap}>
                             <ProfileRexCard
                               rec={item}
@@ -183,7 +186,7 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
                             />
                           </ProfileGridCell>
                         ))
-                      : content.myCollections.map((item) => (
+                      : content.myCollections.slice(0, reveal.limit).map((item) => (
                           <ProfileGridCell key={item.id} numColumns={numColumns} gap={gap}>
                             <CollectionCard
                               collection={item}
@@ -196,14 +199,11 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
                 </View>
               )}
             </View>
+            {reveal.canShowMore ? (
+              <ProfileShowMoreButton loading={fetchingNext} onPress={reveal.showMore} />
+            ) : null}
             <QueryListFooter
-              loading={
-                isRecs
-                  ? content.isFetchingNextRexesPage
-                  : isCollections
-                    ? content.isFetchingNextCollectionsPage
-                    : content.isFetchingNextRexRequestsPage
-              }
+              loading={false}
               isError={
                 isRecs
                   ? content.isFetchNextRexesError
