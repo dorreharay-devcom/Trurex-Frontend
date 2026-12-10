@@ -16,7 +16,7 @@ type Props = {
 };
 
 const AddButtonContent = ({ isMember, isAdding }: { isMember: boolean; isAdding: boolean }) => {
-  if (isAdding) return <ActivityIndicator size="small" color={Theme.colors.primaryForeground} />;
+  if (isAdding) return <ActivityIndicator size="small" color={Theme.colors.foreground} />;
   if (isMember) {
     return (
       <>
@@ -25,7 +25,7 @@ const AddButtonContent = ({ isMember, isAdding }: { isMember: boolean; isAdding:
       </>
     );
   }
-  return <Text className="text-xs font-semibold text-primary-foreground">Add to circle</Text>;
+  return <Text className="text-xs font-semibold text-foreground">Add to circle</Text>;
 };
 
 const CircleConnectionRow = ({
@@ -55,8 +55,8 @@ const CircleConnectionRow = ({
         accessibilityRole="button"
         accessibilityLabel={isMember ? 'Already in circle' : `Add ${row.display_name || 'member'}`}
         className={cn(
-          'h-8 min-w-[64px] flex-row items-center justify-center gap-1 rounded-full px-3',
-          isMember ? 'bg-transparent' : 'bg-accent active:opacity-70',
+          'min-w-[64px] flex-row items-center justify-center gap-1 rounded-full px-3 py-1.5',
+          isMember ? 'bg-transparent' : 'bg-border/30 active:opacity-70',
         )}
       >
         <AddButtonContent isMember={isMember} isAdding={isAdding} />

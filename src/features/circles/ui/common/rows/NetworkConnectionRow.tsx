@@ -1,7 +1,7 @@
 import React from 'react';
-import { Pressable, Text } from 'react-native';
 import type { NetworkUserRow } from '~/features/circles/types/networkUser';
 import ConnectionRowShell from '~/features/circles/ui/common/rows/ConnectionRowShell';
+import RowActionPill from '~/shared/ui/primitives/RowActionPill';
 
 type Props = {
   row: NetworkUserRow;
@@ -26,15 +26,11 @@ const NetworkConnectionRow = ({ row, onAddToCircle, onUserPress, divider = false
       divider={divider}
     >
       {onAddToCircle ? (
-        <Pressable
-          onPress={onAddToCircle}
-          hitSlop={6}
-          accessibilityRole="button"
+        <RowActionPill
+          label="Add to circle"
           accessibilityLabel={`Add ${name} to a circle`}
-          className="h-8 items-center justify-center rounded-full bg-accent px-3 active:opacity-70"
-        >
-          <Text className="text-xs font-semibold text-primary-foreground">Add to circle</Text>
-        </Pressable>
+          onPress={onAddToCircle}
+        />
       ) : null}
     </ConnectionRowShell>
   );

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { CONNECTION_PHASE, CONNECTION_TAB } from '~/features/circles/config/connections';
 import { useScopedConnections } from '~/features/circles/hooks/useScopedConnections';
@@ -8,11 +8,13 @@ import NetworkConnectionRow from '~/features/circles/ui/common/rows/NetworkConne
 import ConnectionEmptyState from '~/features/circles/ui/connections/ConnectionEmptyState';
 import ConnectionScopeTabs from '~/features/circles/ui/connections/ConnectionScopeTabs';
 import ConnectionSearchField from '~/features/circles/ui/connections/ConnectionSearchField';
+import ConnectionShowMore from '~/features/circles/ui/connections/ConnectionShowMore';
 import PeopleYouMayKnowSection from '~/features/circles/ui/people/PeopleYouMayKnowSection';
-import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import type { NetworkUserRow } from '~/features/circles/types/networkUser';
+
+const PAGE_STEP = 5;
 
 const TAB_ORDER: readonly ConnectionScopeTab[] = [
   CONNECTION_TAB.trusted,
@@ -29,6 +31,19 @@ type Props = {
 const ConnectionsSection = ({ userId, onUserPress, onAddToCircle }: Props) => {
   const scoped = useScopedConnections({ userId, enabled: true });
   const allowAddToCircle = scoped.tab !== CONNECTION_TAB.following;
+  const [limit, setLimit] = useState(PAGE_STEP);
+  const canShowMore = scoped.rows.length > limit || scoped.hasNextPage;
+
+  const changeTab = (tab: ConnectionScopeTab) => {
+    setLimit(PAGE_STEP);
+    scoped.setTab(tab);
+  };
+
+  const showMore = () => {
+    const next = limit + PAGE_STEP;
+    setLimit(next);
+    if (next >= scoped.rows.length) scoped.fetchNextPage();
+  };
 
   return (
     <View className="mt-10">
@@ -37,7 +52,7 @@ const ConnectionsSection = ({ userId, onUserPress, onAddToCircle }: Props) => {
       <ConnectionScopeTabs
         tabs={TAB_ORDER}
         active={scoped.tab}
-        onChange={scoped.setTab}
+        onChange={changeTab}
         byTab={scoped.byTab}
       />
       <ConnectionSearchField {...scoped.search} />
@@ -50,8 +65,8 @@ const ConnectionsSection = ({ userId, onUserPress, onAddToCircle }: Props) => {
 
       {scoped.phase === CONNECTION_PHASE.rows && (
         <View className="gap-2">
-          <View className="rounded-xl border border-border bg-card">
-            {scoped.rows.map((row, index) => (
+          <View className="overflow-hidden rounded-xl border border-border bg-card">
+            {scoped.rows.slice(0, limit).map((row, index) => (
               <NetworkConnectionRow
                 key={row.user_id}
                 row={row}
@@ -60,16 +75,11 @@ const ConnectionsSection = ({ userId, onUserPress, onAddToCircle }: Props) => {
                 onUserPress={onUserPress}
               />
             ))}
+            {canShowMore ? <ConnectionShowMore onPress={showMore} /> : null}
           </View>
           {scoped.isFetchNextPageError ? (
             <QueryListFooter isError onRetry={scoped.fetchNextPage} />
-          ) : (
-            <LoadMoreButton
-              visible={scoped.hasNextPage}
-              loading={scoped.isFetchingNextPage}
-              onPress={scoped.fetchNextPage}
-            />
-          )}
+          ) : null}
         </View>
       )}
 
