@@ -144,7 +144,7 @@ function GemsPage({
   const getItemType = useCallback((row: GemsListRow) => row.kind, []);
 
   const renderItem = useCallback(
-    ({ item: row }: { item: GemsListRow }) => {
+    ({ item: row, index }: { item: GemsListRow; index: number }) => {
       if (row.kind === ROW_KIND.HEADER) {
         return (
           <GemsHeader
@@ -185,6 +185,7 @@ function GemsPage({
       return (
         <UncollectedRexRow
           item={row.item}
+          position={{ first: index === 1, last: index === rows.length - 1 }}
           onPress={onRecommendationPress ? () => onRecommendationPress(row.item) : undefined}
           onAdd={() => page.openAddToCollection(row.item)}
           onRemove={() => removeUncollected.setTarget(row.item)}
@@ -192,6 +193,7 @@ function GemsPage({
       );
     },
     [
+      rows.length,
       activeTab,
       counts,
       onCreate,

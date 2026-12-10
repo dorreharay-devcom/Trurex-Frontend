@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Check } from 'lucide-react-native';
-import { Theme } from '~/shared/theme/Theme';
+import RowActionPill from '~/shared/ui/primitives/RowActionPill';
 import { cn } from '~/shared/lib/ui/styles';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
@@ -61,16 +61,12 @@ function WishListItemRow({ item, onPress, onTriedThis, grouped = false, divider 
       </View>
 
       {onTriedThis ? (
-        <Pressable
-          onPress={onTriedThis}
-          hitSlop={6}
-          accessibilityRole="button"
+        <RowActionPill
+          icon={Check}
+          label="Tried it"
           accessibilityLabel="I've tried it now"
-          className="shrink-0 flex-row items-center gap-1 rounded-full bg-border/30 px-3 py-1.5 active:opacity-70"
-        >
-          <Check size={13} color={Theme.colors.foreground} />
-          <Text className="text-xs font-semibold text-foreground">Tried it</Text>
-        </Pressable>
+          onPress={onTriedThis}
+        />
       ) : null}
     </Pressable>
   );
