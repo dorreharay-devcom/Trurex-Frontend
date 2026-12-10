@@ -27,6 +27,10 @@ export function toUserRoute(userId: string): Href {
   return `/user/${userId}`;
 }
 
+export function toProfileItemsRoute(userId: string, section: string): Href {
+  return `/profile-items/${userId}/${section}`;
+}
+
 export function toRexRoute(
   rexId: string,
   options?: { scrollToCommentId?: string; scrollToComments?: boolean },

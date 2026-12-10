@@ -1,5 +1,6 @@
 import React from 'react';
 import { useWindowDimensions } from 'react-native';
+import type { ProfileSection } from '~/features/profile/config/sections';
 import { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
 import ProfileBlockConfirm from '~/features/profile/ui/ProfileBlockConfirm';
 import ProfileMainBody from '~/features/profile/ui/ProfileMainBody';
@@ -20,6 +21,7 @@ type Props = {
   onOpenRexRequest?: (requestId: string) => void;
   onOpenReferrals?: () => void;
   onOpenWishList?: (userId: string) => void;
+  onOpenAllItems?: (userId: string, section: ProfileSection) => void;
 };
 
 const ProfileView = ({
@@ -34,6 +36,7 @@ const ProfileView = ({
   onOpenRexRequest,
   onOpenReferrals,
   onOpenWishList,
+  onOpenAllItems,
 }: Props) => {
   const { width: windowWidth } = useWindowDimensions();
   const flow = useProfileScreen({
@@ -47,6 +50,7 @@ const ProfileView = ({
     onOpenRexRequest,
     onOpenReferrals,
     onOpenWishList,
+    onOpenAllItems,
   });
   const { social } = flow;
 

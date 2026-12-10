@@ -4,7 +4,6 @@ import BusinessClaimProfileEntry from '~/features/business-account/ui/claim/Busi
 import BusinessProfileViewTabs from '~/features/business-account/ui/profile/BusinessProfileViewTabs';
 import type { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
 import ProfileHeader from '~/features/profile/ui/ProfileHeader';
-import ProfileTabs from '~/features/profile/ui/ProfileTabs';
 import ProfileWishListSection from '~/features/wish-list/ui/profile-section/ProfileWishListSection';
 
 type Flow = ReturnType<typeof useProfileScreen>;
@@ -15,7 +14,7 @@ type Props = {
 };
 
 function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
-  const { profile, content, social, avatar, business } = flow;
+  const { profile, social, avatar, business } = flow;
 
   return (
     <View className="pb-3">
@@ -49,16 +48,6 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
       ) : null}
 
       {flow.isOwnProfile && business.showContentTabs ? <BusinessClaimProfileEntry /> : null}
-
-      {business.showContentTabs ? (
-        <ProfileTabs
-          activeTab={content.activeTab}
-          onChange={content.setActiveTab}
-          rexCount={content.rexTabCount}
-          collectionsCount={content.collectionsTabCount}
-          rexRequestsCount={content.rexRequestsTabCount}
-        />
-      ) : null}
     </View>
   );
 }

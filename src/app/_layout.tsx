@@ -176,6 +176,14 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
+                name="profile-items/[userId]/[section]"
+                options={{
+                  presentation: 'transparentModal',
+                  animation: 'none',
+                  contentStyle: { flex: 1, backgroundColor: 'transparent' },
+                }}
+              />
+              <Stack.Screen
                 name="collection/[id]"
                 options={{
                   presentation: 'transparentModal',

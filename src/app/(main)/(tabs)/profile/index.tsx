@@ -2,7 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import ProfileView from '~/features/profile/ui/ProfileView';
-import { Routes } from '~/shared/config/routes';
+import { Routes, toProfileItemsRoute } from '~/shared/config/routes';
 import { openRecommendation } from '~/shared/lib/navigation/createRex';
 import { openCollection } from '~/shared/lib/navigation/openCollection';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
@@ -29,6 +29,7 @@ export default function ProfileScreen() {
       onOpenCollection={(collectionId) => openCollection(router, collectionId)}
       onOpenRexRequest={(requestId) => openRexRequest(router, requestId)}
       onOpenWishList={(userId) => openUserWishList(router, userId)}
+      onOpenAllItems={(userId, section) => router.push(toProfileItemsRoute(userId, section))}
     />
   );
 }
