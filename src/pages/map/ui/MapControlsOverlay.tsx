@@ -3,7 +3,6 @@ import { LocateFixed } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { MAP_ACTION_INSET, MAP_RIGHT_CONTROLS_BOTTOM } from '~/features/map/config/mapUi';
 import MapLayerToggle from '~/features/map/ui/overlays/MapLayerToggle';
-import MapLegend from '~/features/map/ui/overlays/MapLegend';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { androidElevation } from '~/shared/lib/ui/styles';
@@ -24,7 +23,6 @@ const MapControlsOverlay = ({ visible, layers, onLayersChange, onLocateMe }: Pro
       pointerEvents="box-none"
       style={[StyleSheet.absoluteFillObject, { zIndex: 1100, elevation: 0 }]}
     >
-      <MapLegend />
       <MapLayerToggle visibility={layers} onChange={onLayersChange} />
 
       <Pressable

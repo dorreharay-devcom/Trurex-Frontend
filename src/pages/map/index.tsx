@@ -11,7 +11,8 @@ import MapEmptyBanners from '~/pages/map/ui/MapEmptyBanners';
 import MapListView from '~/pages/map/ui/MapListView';
 import MapPinOverlays from '~/pages/map/ui/MapPinOverlays';
 import type { Recommendation } from '~/shared/types/recommendation';
-import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
+import { cn, webContainerStyle } from '~/shared/lib/ui/styles';
 
 type Props = {
   onRecommendationPress?: (rec: Recommendation) => void;
@@ -19,6 +20,7 @@ type Props = {
 };
 
 const MapPage = ({ onRecommendationPress, onRexSheetOpenChange }: Props) => {
+  const compact = useCompactLayout();
   const flow = useMapScreen({ onRecommendationPress });
   const page = useMapPageState({ flow, onRexSheetOpenChange });
   const locationPrompt = useMapLocationPrompt({
@@ -27,8 +29,11 @@ const MapPage = ({ onRecommendationPress, onRexSheetOpenChange }: Props) => {
   });
 
   return (
-    <View className="relative min-h-0 w-full flex-1 bg-background pt-4">
-      <View className="relative min-h-0 w-full flex-1 px-4 pb-5" style={webContainerStyle}>
+    <View className={cn('relative min-h-0 w-full flex-1 bg-background', !compact && 'pt-4')}>
+      <View
+        className={cn('relative min-h-0 w-full flex-1', !compact && 'px-4 pb-5')}
+        style={compact ? undefined : webContainerStyle}
+      >
         <View className="relative min-h-0 w-full flex-1">
           <MapCanvas
             hidden={flow.listView}

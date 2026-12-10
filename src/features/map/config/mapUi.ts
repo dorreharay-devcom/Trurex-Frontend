@@ -1,6 +1,6 @@
 export const MAP_VIEW_MIN_HEIGHT = 360;
 
-export const MAP_ACTION_INSET = 20;
+export const MAP_ACTION_INSET = 12;
 export const MAP_LOCATION_PROMPT_TOP = MAP_ACTION_INSET + 56 + 8;
 export const MAP_RIGHT_CONTROLS_BOTTOM = MAP_ACTION_INSET + 76;
 export const MAP_LAYER_ABOVE_LOCATE = 52;

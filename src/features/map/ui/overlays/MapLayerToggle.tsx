@@ -6,10 +6,15 @@ import {
   MAP_LAYER_ABOVE_LOCATE,
   MAP_RIGHT_CONTROLS_BOTTOM,
 } from '~/features/map/config/mapUi';
-import { MAP_PIN_COLOR, MAP_PIN_TYPE } from '~/features/map/config/pins';
+import {
+  MAP_PIN_COLOR,
+  MAP_PIN_GLYPH,
+  MAP_PIN_GLYPH_COLOR,
+  MAP_PIN_TYPE,
+} from '~/features/map/config/pins';
 import { Theme } from '~/shared/theme/Theme';
 import { androidElevation } from '~/shared/lib/ui/styles';
-import type { PinVisibility } from '~/features/map/types/mapPin';
+import type { MapPinType, PinVisibility } from '~/features/map/types/mapPin';
 
 type Props = {
   visibility: PinVisibility;
@@ -18,20 +23,25 @@ type Props = {
 
 type LayerKey = keyof Pick<PinVisibility, 'network' | 'rex' | 'saved' | 'beenHere'>;
 
-const layerRows: { key: LayerKey; label: string; color: string }[] = [
-  { key: MAP_PIN_TYPE.rex, label: 'Rex', color: MAP_PIN_COLOR[MAP_PIN_TYPE.rex] },
-  { key: MAP_PIN_TYPE.network, label: 'Trusted Rex', color: MAP_PIN_COLOR[MAP_PIN_TYPE.network] },
-  {
-    key: MAP_PIN_TYPE.saved,
-    label: 'Saved / Want to Go',
-    color: MAP_PIN_COLOR[MAP_PIN_TYPE.saved],
-  },
-  {
-    key: MAP_PIN_TYPE.beenHere,
-    label: 'Been Here',
-    color: MAP_PIN_COLOR[MAP_PIN_TYPE.beenHere],
-  },
+const layerRows: { key: LayerKey; label: string }[] = [
+  { key: MAP_PIN_TYPE.rex, label: 'Rex' },
+  { key: MAP_PIN_TYPE.network, label: 'Trusted Rex' },
+  { key: MAP_PIN_TYPE.saved, label: 'Saved / Want to Go' },
+  { key: MAP_PIN_TYPE.beenHere, label: 'Been Here' },
 ];
+
+function PinDot({ pinType }: { pinType: MapPinType }) {
+  return (
+    <View
+      className="h-6 w-6 shrink-0 items-center justify-center rounded-full"
+      style={{ backgroundColor: MAP_PIN_COLOR[pinType] }}
+    >
+      <Text className="text-[11px]" style={{ color: MAP_PIN_GLYPH_COLOR[pinType] }}>
+        {MAP_PIN_GLYPH[pinType]}
+      </Text>
+    </View>
+  );
+}
 
 const MapLayerToggle = ({ visibility, onChange }: Props) => {
   const [open, setOpen] = useState(false);
@@ -54,23 +64,26 @@ const MapLayerToggle = ({ visibility, onChange }: Props) => {
       ]}
     >
       {open ? (
-        <View className="mb-2 w-52 rounded-xl border border-border bg-card/95 p-3 shadow-md">
-          <Text className="mb-1 text-xs font-semibold text-foreground">Pin Layers</Text>
+        <View className="mb-2 w-60 gap-1 rounded-2xl border border-border bg-card p-3 shadow-md">
+          <Text className="mb-1 text-sm font-semibold text-foreground">Show on map</Text>
           {layerRows.map((l) => (
-            <View key={l.key} className="mb-2 flex-row items-center gap-2">
+            <View key={l.key} className="flex-row items-center gap-2.5 py-1">
+              <PinDot pinType={l.key} />
+              <Text className="flex-1 text-sm text-foreground">{l.label}</Text>
               <Switch
                 value={visibility[l.key]}
                 onValueChange={() => toggle(l.key)}
                 trackColor={{ false: Theme.colors.border, true: Theme.colors.primary }}
                 thumbColor={Theme.colors.white}
               />
-              <View
-                className="h-3 w-3 shrink-0 rounded-full"
-                style={{ backgroundColor: l.color }}
-              />
-              <Text className="flex-1 text-xs text-foreground">{l.label}</Text>
             </View>
           ))}
+          <View className="mt-1 flex-row items-center gap-2.5 border-t border-border pt-2.5">
+            <PinDot pinType={MAP_PIN_TYPE.overlap} />
+            <Text className="flex-1 text-xs text-muted-foreground">
+              Overlap: a place that fits more than one of these
+            </Text>
+          </View>
         </View>
       ) : null}
 
