@@ -1,0 +1,1 @@
+export const FAB_SCROLL_CLEARANCE = 120;

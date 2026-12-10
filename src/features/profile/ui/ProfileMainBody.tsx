@@ -6,6 +6,7 @@ import ProfileBackButton from '~/features/profile/ui/ProfileBackButton';
 import ProfileBodyChrome from '~/features/profile/ui/ProfileBodyChrome';
 import ProfileContentSections from '~/features/profile/ui/sections/ProfileContentSections';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
 
 type Flow = ReturnType<typeof useProfileScreen>;
 
@@ -23,7 +24,10 @@ const ProfileMainBody = ({ flow, avatarRefreshKey, onBack }: Props) => {
       className="min-h-0 flex-1"
       showsVerticalScrollIndicator={false}
       contentInsetAdjustmentBehavior="never"
-      contentContainerStyle={[webContainerStyle, { flexGrow: 0, paddingBottom: 96 }]}
+      contentContainerStyle={[
+        webContainerStyle,
+        { flexGrow: 0, paddingBottom: FAB_SCROLL_CLEARANCE },
+      ]}
     >
       {onBack ? <ProfileBackButton onPress={onBack} className="mx-4 mt-4" /> : null}
 

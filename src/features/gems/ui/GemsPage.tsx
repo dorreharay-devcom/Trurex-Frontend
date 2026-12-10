@@ -22,6 +22,7 @@ import { useProductBrandRexes } from '~/features/wish-list/hooks/useProductBrand
 import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
 import WishListSection from '~/features/wish-list/ui/gems-section/WishListSection';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
 
 const COLLECTIONS_PREVIEW = 4;
 
@@ -231,7 +232,7 @@ function GemsPage({
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[webContainerStyle, { paddingBottom: 96 }]}
+        contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
         ListFooterComponent={
           <View className="px-4">
             {activeTab !== GEMS_TAB.saved ? null : uncollected.isFetchNextPageError ? (

@@ -11,6 +11,7 @@ import NewItemButton from '~/shared/ui/primitives/NewItemButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
 
 const LOADING_CARD_COUNT = 3;
 
@@ -59,7 +60,7 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
       showsVerticalScrollIndicator={false}
       scrollEventThrottle={16}
       onScroll={grid.onScroll}
-      contentContainerStyle={[webContainerStyle, { paddingBottom: 96 }]}
+      contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
     >
       {renderTopChrome(
         <View style={{ paddingHorizontal: grid.gridPad }}>

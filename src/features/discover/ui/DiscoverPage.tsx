@@ -40,6 +40,7 @@ import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { useRexRequestsFeedList } from '~/features/rex-requests/hooks/useRexRequestsFeedList';
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
 
 type DiscoverPageProps = {
   onRecommendationPress?: (rec: Recommendation, options?: RecommendationOpenOptions) => void;
@@ -219,7 +220,10 @@ const DiscoverPage = ({
     return <FeedFooterSpinner visible={feed.isFetchingNextPage} />;
   }, [search.hasSearch, feed.isFetchNextPageError, feed.retryNextPage, feed.isFetchingNextPage]);
 
-  const contentContainerStyle = useMemo(() => [webContainerStyle, { paddingBottom: 96 }], []);
+  const contentContainerStyle = useMemo(
+    () => [webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }],
+    [],
+  );
 
   const rexRequestRenderItem = useCallback<ListRenderItem<RexRequestRow>>(
     ({ item }) => (

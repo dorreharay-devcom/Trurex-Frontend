@@ -14,10 +14,10 @@ function SeeAllButton({ label, onPress }: Props) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      className="flex-row items-center justify-center gap-1 rounded-xl bg-border/30 py-3 active:opacity-70"
+      className="flex-row items-center justify-center gap-1 py-3 active:opacity-70"
     >
-      <Text className="text-sm font-semibold text-foreground">{label}</Text>
-      <ChevronRight size={16} color={Theme.colors.foreground} />
+      <Text className="text-sm font-semibold text-accent-foreground">{label}</Text>
+      <ChevronRight size={16} color={Theme.colors.accentForeground} />
     </Pressable>
   );
 }
