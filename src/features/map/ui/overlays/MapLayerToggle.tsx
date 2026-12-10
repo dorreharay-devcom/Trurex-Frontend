@@ -78,12 +78,6 @@ const MapLayerToggle = ({ visibility, onChange }: Props) => {
               />
             </View>
           ))}
-          <View className="mt-1 flex-row items-center gap-2.5 border-t border-border pt-2.5">
-            <PinDot pinType={MAP_PIN_TYPE.overlap} />
-            <Text className="flex-1 text-xs text-muted-foreground">
-              Overlap: a place that fits more than one of these
-            </Text>
-          </View>
         </View>
       ) : null}
 
