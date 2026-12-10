@@ -1,5 +1,5 @@
-import React from 'react';
-import { Text, View, useWindowDimensions } from 'react-native';
+import React, { useState } from 'react';
+import { ActivityIndicator, Text, View } from 'react-native';
 import CollectionCard from '~/features/collections/ui/CollectionCard';
 import {
   PROFILE_SECTION,
@@ -8,97 +8,105 @@ import {
 } from '~/features/profile/config/sections';
 import type { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
 import ProfileRexCard from '~/features/profile/ui/ProfileRexCard';
+import ProfileTabs from '~/features/profile/ui/ProfileTabs';
+import ProfileItemsGrid from '~/features/profile/ui/all/ProfileItemsGrid';
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
-import ProfileContentRow from './ProfileContentRow';
+import { Theme } from '~/shared/theme/Theme';
+import ProfileSeeAllButton from './ProfileSeeAllButton';
 
-const PREVIEW_LIMIT = 8;
-const TILE_WIDTH = 148;
-const REQUEST_MAX_WIDTH = 300;
-const REQUEST_SKELETON_HEIGHT = 140;
+const GRID_PREVIEW = 4;
+const REQUEST_PREVIEW = 2;
+
+const EMPTY_LABELS: Record<ProfileSection, string> = {
+  recs: 'No rex yet',
+  collections: 'No collections yet',
+  rexRequests: 'No rex requests yet',
+};
 
 type Flow = ReturnType<typeof useProfileScreen>;
 
-type Props = {
-  flow: Flow;
-};
-
-function ProfileContentSections({ flow }: Props) {
-  const { width: windowWidth } = useWindowDimensions();
-  const { content, isOwnProfile } = flow;
-  const requestWidth = Math.min(REQUEST_MAX_WIDTH, windowWidth - 64);
-  const emptyLabel = (noun: string) => (isOwnProfile ? `No ${noun} yet` : undefined);
-  const seeAll = (section: ProfileSection) => () => flow.openAllItems(section);
-
-  const nothingShared =
-    !isOwnProfile &&
-    !content.rexesLoading &&
-    !content.collectionsLoading &&
-    !content.rexRequestsLoading &&
-    content.myRexes.length + content.myCollections.length + content.myRexRequests.length === 0;
-
-  if (nothingShared) {
+function PreviewBody({ flow, section }: { flow: Flow; section: ProfileSection }) {
+  const { content } = flow;
+  if (section === PROFILE_SECTION.recs) {
     return (
-      <Text className="py-8 text-center text-sm text-muted-foreground">Nothing shared yet</Text>
+      <ProfileItemsGrid
+        items={content.myRexes.slice(0, GRID_PREVIEW)}
+        keyOf={(rec) => rec.id}
+        renderItem={(rec, width) => (
+          <ProfileRexCard rec={rec} width={width} onPress={() => flow.onRexPress?.(rec)} />
+        )}
+      />
     );
   }
+  if (section === PROFILE_SECTION.collections) {
+    return (
+      <ProfileItemsGrid
+        items={content.myCollections.slice(0, GRID_PREVIEW)}
+        keyOf={(collection) => collection.id}
+        renderItem={(collection) => (
+          <CollectionCard
+            collection={collection}
+            fill
+            onPress={() => flow.openCollection(collection.id)}
+          />
+        )}
+      />
+    );
+  }
+  return (
+    <View className="mb-3 gap-3">
+      {content.myRexRequests.slice(0, REQUEST_PREVIEW).map((request) => (
+        <RexRequestCard
+          key={request.id}
+          request={request}
+          onPress={() => flow.openRexRequest(request.id)}
+        />
+      ))}
+    </View>
+  );
+}
+
+function ProfileContentSections({ flow }: { flow: Flow }) {
+  const [active, setActive] = useState<ProfileSection>(PROFILE_SECTION.recs);
+  const { content } = flow;
+  const counts: Record<ProfileSection, number> = {
+    recs: content.rexCount,
+    collections: content.collectionsCount,
+    rexRequests: content.rexRequestsCount,
+  };
+  const loading = {
+    recs: content.rexesLoading,
+    collections: content.collectionsLoading,
+    rexRequests: content.rexRequestsLoading,
+  }[active];
+  const preview = active === PROFILE_SECTION.rexRequests ? REQUEST_PREVIEW : GRID_PREVIEW;
+  const count = counts[active];
 
   return (
-    <View className="gap-7 pt-4">
-      <ProfileContentRow
-        title={PROFILE_SECTION_TITLES.recs}
-        count={content.rexCount}
-        loading={content.rexesLoading}
-        emptyLabel={emptyLabel('rex')}
-        skeletonWidth={TILE_WIDTH}
-        skeletonHeight={TILE_WIDTH}
-        onSeeAll={seeAll(PROFILE_SECTION.recs)}
-      >
-        {content.myRexes.slice(0, PREVIEW_LIMIT).map((rec) => (
-          <ProfileRexCard
-            key={rec.id}
-            rec={rec}
-            width={TILE_WIDTH}
-            onPress={() => flow.onRexPress?.(rec)}
-          />
-        ))}
-      </ProfileContentRow>
-
-      <ProfileContentRow
-        title={PROFILE_SECTION_TITLES.collections}
-        count={content.collectionsCount}
-        loading={content.collectionsLoading}
-        emptyLabel={emptyLabel('collections')}
-        skeletonWidth={TILE_WIDTH}
-        skeletonHeight={TILE_WIDTH}
-        onSeeAll={seeAll(PROFILE_SECTION.collections)}
-      >
-        {content.myCollections.slice(0, PREVIEW_LIMIT).map((collection) => (
-          <View key={collection.id} style={{ width: TILE_WIDTH }}>
-            <CollectionCard
-              collection={collection}
-              fill
-              onPress={() => flow.openCollection(collection.id)}
-            />
+    <>
+      <ProfileTabs active={active} onChange={setActive} counts={counts} />
+      <View className="px-4 pt-4">
+        {count > 0 ? (
+          <>
+            <PreviewBody flow={flow} section={active} />
+            {count > preview ? (
+              <ProfileSeeAllButton
+                label={`See all ${count} ${PROFILE_SECTION_TITLES[active].toLowerCase()}`}
+                onPress={() => flow.openAllItems(active)}
+              />
+            ) : null}
+          </>
+        ) : loading ? (
+          <View className="items-center py-8">
+            <ActivityIndicator color={Theme.colors.muted} />
           </View>
-        ))}
-      </ProfileContentRow>
-
-      <ProfileContentRow
-        title={PROFILE_SECTION_TITLES.rexRequests}
-        count={content.rexRequestsCount}
-        loading={content.rexRequestsLoading}
-        emptyLabel={emptyLabel('requests')}
-        skeletonWidth={requestWidth}
-        skeletonHeight={REQUEST_SKELETON_HEIGHT}
-        onSeeAll={seeAll(PROFILE_SECTION.rexRequests)}
-      >
-        {content.myRexRequests.slice(0, PREVIEW_LIMIT).map((request) => (
-          <View key={request.id} style={{ width: requestWidth }}>
-            <RexRequestCard request={request} onPress={() => flow.openRexRequest(request.id)} />
-          </View>
-        ))}
-      </ProfileContentRow>
-    </View>
+        ) : (
+          <Text className="py-8 text-center text-sm text-muted-foreground">
+            {EMPTY_LABELS[active]}
+          </Text>
+        )}
+      </View>
+    </>
   );
 }
 
