@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { ClearableSearchInput } from '~/shared/ui/primitives/ClearableSearchInput';
+import TabSearchRow from '~/shared/ui/primitives/TabSearchRow';
 import NewItemButton from '~/shared/ui/primitives/NewItemButton';
 import SegmentedControl from '~/shared/ui/primitives/SegmentedControl';
 import {
@@ -9,12 +9,6 @@ import {
   GEMS_TAB_TITLES,
   type GemsTab,
 } from '~/features/gems/config/tabs';
-import {
-  Theme,
-  textFieldCaretStyle,
-  textFieldSingleLineDefaultHeightStyle,
-  textFieldSingleLineStyle,
-} from '~/shared/theme/Theme';
 
 const NEW_LABELS: Partial<Record<GemsTab, string>> = {
   collections: 'New collection',
@@ -51,29 +45,16 @@ function GemsHeader({
         onChange={onChangeTab}
       />
 
-      <View className="flex-row items-center gap-2">
-        <ClearableSearchInput
-          value={searchQuery}
-          onChangeText={onChangeSearch}
-          placeholder="Search your gems..."
-          placeholderTextColor={Theme.colors.muted}
-          containerClassName="flex-1"
-          iconColor={Theme.colors.muted}
-          clearIconColor={Theme.colors.muted}
-          inputClassName="h-10 w-full rounded-xl bg-muted/50 pl-9 pr-10 text-sm text-foreground"
-          inputStyle={[
-            textFieldCaretStyle,
-            textFieldSingleLineStyle,
-            textFieldSingleLineDefaultHeightStyle,
-          ]}
-          multiline={false}
-          numberOfLines={1}
-          scrollEnabled={false}
-        />
-        {newLabel ? (
-          <NewItemButton accessibilityLabel={newLabel} onPress={() => onCreate(activeTab)} />
-        ) : null}
-      </View>
+      <TabSearchRow
+        value={searchQuery}
+        onChangeText={onChangeSearch}
+        placeholder="Search your gems..."
+        trailingSlot={
+          newLabel ? (
+            <NewItemButton accessibilityLabel={newLabel} onPress={() => onCreate(activeTab)} />
+          ) : null
+        }
+      />
 
       {activeTab === GEMS_TAB.unsorted ? (
         <Text className="-mb-1 text-xs text-muted-foreground">

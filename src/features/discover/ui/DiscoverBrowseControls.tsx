@@ -5,7 +5,7 @@ import DiscoverFilterButton from '~/features/discover/ui/filters/DiscoverFilterB
 import DiscoverFiltersSheet, {
   type TrendingFilter,
 } from '~/features/discover/ui/filters/DiscoverFiltersSheet';
-import TabSearchRow from '~/features/discover/ui/search/TabSearchRow';
+import TabSearchRow from '~/shared/ui/primitives/TabSearchRow';
 import type { CategoriesState } from '~/features/discover/hooks/useCategories';
 
 type Props<T extends string> = {
