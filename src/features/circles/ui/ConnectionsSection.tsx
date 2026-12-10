@@ -8,7 +8,7 @@ import NetworkConnectionRow from '~/features/circles/ui/common/rows/NetworkConne
 import ConnectionEmptyState from '~/features/circles/ui/connections/ConnectionEmptyState';
 import ConnectionScopeTabs from '~/features/circles/ui/connections/ConnectionScopeTabs';
 import ConnectionSearchField from '~/features/circles/ui/connections/ConnectionSearchField';
-import ConnectionShowMore from '~/features/circles/ui/connections/ConnectionShowMore';
+import ListShowMoreRow from '~/shared/ui/primitives/ListShowMoreRow';
 import PeopleYouMayKnowSection from '~/features/circles/ui/people/PeopleYouMayKnowSection';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
@@ -75,7 +75,7 @@ const ConnectionsSection = ({ userId, onUserPress, onAddToCircle }: Props) => {
                 onUserPress={onUserPress}
               />
             ))}
-            {canShowMore ? <ConnectionShowMore onPress={showMore} /> : null}
+            {canShowMore ? <ListShowMoreRow onPress={showMore} /> : null}
           </View>
           {scoped.isFetchNextPageError ? (
             <QueryListFooter isError onRetry={scoped.fetchNextPage} />

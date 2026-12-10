@@ -3,10 +3,17 @@ import { Pressable, Text } from 'react-native';
 import { ChevronDown } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 
-function ConnectionShowMore({ onPress }: { onPress: () => void }) {
+function ListShowMoreRow({
+  onPress,
+  disabled = false,
+}: {
+  onPress: () => void;
+  disabled?: boolean;
+}) {
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       accessibilityRole="button"
       className="flex-row items-center justify-center gap-1 border-t border-border py-3 active:opacity-70"
     >
@@ -16,4 +23,4 @@ function ConnectionShowMore({ onPress }: { onPress: () => void }) {
   );
 }
 
-export default ConnectionShowMore;
+export default ListShowMoreRow;

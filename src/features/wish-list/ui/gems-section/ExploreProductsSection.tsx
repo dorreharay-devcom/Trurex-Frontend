@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
-import { ChevronDown } from 'lucide-react-native';
-import { Theme } from '~/shared/theme/Theme';
+import { Text, View } from 'react-native';
+import ListShowMoreRow from '~/shared/ui/primitives/ListShowMoreRow';
 import TabSearchRow from '~/shared/ui/primitives/TabSearchRow';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
@@ -65,15 +64,7 @@ function ExploreProductsSection({ explore, onAddToWishList, onOpenRex }: Props) 
             />
           ))}
           {explore.rows.length > limit || explore.hasNextPage ? (
-            <Pressable
-              onPress={showMore}
-              disabled={explore.isFetchingNextPage}
-              accessibilityRole="button"
-              className="flex-row items-center justify-center gap-1 border-t border-border py-3 active:opacity-70"
-            >
-              <Text className="text-sm font-semibold text-accent-foreground">Show more</Text>
-              <ChevronDown size={16} color={Theme.colors.accentForeground} />
-            </Pressable>
+            <ListShowMoreRow onPress={showMore} disabled={explore.isFetchingNextPage} />
           ) : null}
         </View>
       ) : null}
