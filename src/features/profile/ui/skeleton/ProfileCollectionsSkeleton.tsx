@@ -1,13 +1,13 @@
 import React from 'react';
 import { View } from 'react-native';
-import { profileGridLayout } from '~/features/profile/ui/ProfileGridCell';
+import { responsiveGridLayout } from '~/shared/ui/layout/ResponsiveGrid';
 
 type Props = {
   windowWidth: number;
 };
 
 export function ProfileCollectionsSkeleton({ windowWidth }: Props) {
-  const { numColumns, gap } = profileGridLayout(windowWidth);
+  const { numColumns, gap } = responsiveGridLayout(windowWidth);
   const halfGap = gap / 2;
   const aspect = 176 / 224;
 

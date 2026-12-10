@@ -24,7 +24,7 @@ import { webCardStyle } from '~/shared/lib/ui/styles';
 import { DISCOVER_TAB, type DiscoverTab } from '~/features/discover/config/tabs';
 import DiscoverTopChrome from '~/features/discover/ui/DiscoverTopChrome';
 import DiscoverBrowseControls from '~/features/discover/ui/DiscoverBrowseControls';
-import NewItemButton from '~/features/discover/ui/search/NewItemButton';
+import NewItemButton from '~/shared/ui/primitives/NewItemButton';
 import {
   AUDIENCE_FILTER_OPTIONS,
   AUDIENCE_FILTER_OPTIONS_NO_PRIVATE,

@@ -9,7 +9,7 @@ import { useMyRexRequests } from '~/features/rex-requests/hooks/useMyRexRequests
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
 import type { Recommendation } from '~/shared/types/recommendation';
 import ProfileAllItemsShell from './ProfileAllItemsShell';
-import ProfileItemsGrid from './ProfileItemsGrid';
+import ResponsiveGrid from '~/shared/ui/layout/ResponsiveGrid';
 
 type Props = {
   section: ProfileSection;
@@ -47,7 +47,7 @@ function AllRexes({ userId, onRexPress }: Pick<Props, 'userId' | 'onRexPress'>) 
   const query = useMyRexes(userId);
   return (
     <ProfileAllItemsShell {...shellProps(query, query.data.length, 'rex')}>
-      <ProfileItemsGrid
+      <ResponsiveGrid
         items={query.data}
         keyOf={(rec) => rec.id}
         renderItem={(rec, width) => (
@@ -62,7 +62,7 @@ function AllCollections({ userId, onOpenCollection }: Pick<Props, 'userId' | 'on
   const query = useMyCollections(userId);
   return (
     <ProfileAllItemsShell {...shellProps(query, query.data.length, 'collections')}>
-      <ProfileItemsGrid
+      <ResponsiveGrid
         items={query.data}
         keyOf={(collection) => collection.id}
         renderItem={(collection) => (

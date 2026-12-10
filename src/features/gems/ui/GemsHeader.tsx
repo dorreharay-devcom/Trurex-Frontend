@@ -1,12 +1,14 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { Plus } from 'lucide-react-native';
+import { Text, View } from 'react-native';
 import { ClearableSearchInput } from '~/shared/ui/primitives/ClearableSearchInput';
-import CollectionsRail from '~/features/gems/ui/CollectionsRail';
-import type { GemsCollectionsState } from '~/features/gems/hooks/useGemsData';
-import WishListSection, {
-  type WishListSectionProps,
-} from '~/features/wish-list/ui/gems-section/WishListSection';
+import NewItemButton from '~/shared/ui/primitives/NewItemButton';
+import SegmentedControl from '~/shared/ui/primitives/SegmentedControl';
+import {
+  GEMS_TAB,
+  GEMS_TAB_ORDER,
+  GEMS_TAB_TITLES,
+  type GemsTab,
+} from '~/features/gems/config/tabs';
 import {
   Theme,
   textFieldCaretStyle,
@@ -14,75 +16,70 @@ import {
   textFieldSingleLineStyle,
 } from '~/shared/theme/Theme';
 
+const NEW_LABELS: Partial<Record<GemsTab, string>> = {
+  collections: 'New collection',
+  wishlist: 'Add a product to your wishlist',
+};
+
 type Props = {
+  activeTab: GemsTab;
+  onChangeTab: (tab: GemsTab) => void;
+  counts: Record<GemsTab, number>;
   searchQuery: string;
   onChangeSearch: (value: string) => void;
-  collections: GemsCollectionsState;
-  onOpenCollection: (id: string) => void;
-  onCreateCollection: () => void;
-  wishList: WishListSectionProps;
+  onCreate: (tab: GemsTab) => void;
 };
 
 function GemsHeader({
+  activeTab,
+  onChangeTab,
+  counts,
   searchQuery,
   onChangeSearch,
-  collections,
-  onOpenCollection,
-  onCreateCollection,
-  wishList,
+  onCreate,
 }: Props) {
-  const count = collections.items.length;
+  const newLabel = NEW_LABELS[activeTab];
 
   return (
-    <View className="px-4 pt-6">
-      <ClearableSearchInput
-        value={searchQuery}
-        onChangeText={onChangeSearch}
-        placeholder="Search your saved gems..."
-        placeholderTextColor={Theme.colors.muted}
-        containerClassName="mb-4"
-        iconColor={Theme.colors.muted}
-        clearIconColor={Theme.colors.muted}
-        inputClassName="w-full pl-9 pr-10 py-2.5 rounded-xl border border-border bg-card text-sm text-foreground"
-        inputStyle={[
-          textFieldCaretStyle,
-          textFieldSingleLineStyle,
-          textFieldSingleLineDefaultHeightStyle,
-        ]}
-        multiline={false}
-        numberOfLines={1}
-        scrollEnabled={false}
+    <View className="gap-4 px-4 pb-4 pt-5">
+      <SegmentedControl
+        options={GEMS_TAB_ORDER.map((id) => ({
+          id,
+          label: `${GEMS_TAB_TITLES[id]} · ${counts[id]}`,
+        }))}
+        value={activeTab}
+        onChange={onChangeTab}
       />
 
-      <View className="flex-row items-center justify-between mb-1">
-        <Text className="text-lg font-display font-bold text-foreground">Gems</Text>
-        <TouchableOpacity
-          onPress={onCreateCollection}
-          activeOpacity={0.7}
-          className="flex-row items-center gap-1.5 px-3 py-2 rounded-lg border border-border"
-        >
-          <Plus size={14} color={Theme.colors.foreground} />
-          <Text className="text-xs font-medium text-foreground">New collection</Text>
-        </TouchableOpacity>
+      <View className="flex-row items-center gap-2">
+        <ClearableSearchInput
+          value={searchQuery}
+          onChangeText={onChangeSearch}
+          placeholder="Search your gems..."
+          placeholderTextColor={Theme.colors.muted}
+          containerClassName="flex-1"
+          iconColor={Theme.colors.muted}
+          clearIconColor={Theme.colors.muted}
+          inputClassName="h-10 w-full rounded-xl bg-muted/50 pl-9 pr-10 text-sm text-foreground"
+          inputStyle={[
+            textFieldCaretStyle,
+            textFieldSingleLineStyle,
+            textFieldSingleLineDefaultHeightStyle,
+          ]}
+          multiline={false}
+          numberOfLines={1}
+          scrollEnabled={false}
+        />
+        {newLabel ? (
+          <NewItemButton accessibilityLabel={newLabel} onPress={() => onCreate(activeTab)} />
+        ) : null}
       </View>
-      <Text className="text-xs text-muted-foreground mb-5">
-        Showing {count} collection{count !== 1 ? 's' : ''}
-      </Text>
 
-      <CollectionsRail
-        collections={collections}
-        onOpenCollection={onOpenCollection}
-        onCreateCollection={onCreateCollection}
-      />
-
-      <WishListSection {...wishList} />
-
-      <Text className="text-base font-display font-medium text-foreground mb-1">
-        Uncollected Rex
-      </Text>
-      <Text className="text-xs text-muted-foreground mb-4">
-        Rex you've saved but haven't added to a collection yet
-      </Text>
+      {activeTab === GEMS_TAB.unsorted ? (
+        <Text className="-mb-1 text-xs text-muted-foreground">
+          Rex you saved but haven&apos;t added to a collection yet
+        </Text>
+      ) : null}
     </View>
   );
 }

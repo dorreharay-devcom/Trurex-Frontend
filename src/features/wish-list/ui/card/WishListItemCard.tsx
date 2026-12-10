@@ -1,5 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { Check } from 'lucide-react-native';
+import { Theme } from '~/shared/theme/Theme';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
@@ -8,22 +10,21 @@ import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBrid
 import WishListTagRow from '~/features/wish-list/ui/card/WishListTagRow';
 import type { WishListItemRow } from '~/features/wish-list/api/types';
 
-export const WISH_LIST_CARD_WIDTH = 260;
-
 type Props = {
   item: WishListItemRow;
+  width: number;
   onPress: () => void;
   onTriedThis?: () => void;
 };
 
-function WishListItemCard({ item, onPress, onTriedThis }: Props) {
+function WishListItemCard({ item, width, onPress, onTriedThis }: Props) {
   const categoryIcon = useCategoryIcon(PRODUCT_BRAND_CATEGORY_CODE);
 
   return (
     <Pressable
       onPress={onPress}
-      style={{ width: WISH_LIST_CARD_WIDTH, flexShrink: 0 }}
-      className="overflow-hidden rounded-2xl border border-border bg-card shadow-card active:opacity-90"
+      style={{ width }}
+      className="flex-1 overflow-hidden rounded-xl border border-border bg-card active:opacity-90"
     >
       <View className="aspect-[4/3] w-full">
         {item.photo_path ? (
@@ -44,14 +45,14 @@ function WishListItemCard({ item, onPress, onTriedThis }: Props) {
         )}
       </View>
 
-      <View className="flex-1 justify-between gap-3 p-3">
-        <View className="gap-3">
+      <View className="flex-1 justify-between gap-2.5 p-3">
+        <View className="gap-2">
           <View>
-            <Text className="font-display text-base font-bold text-foreground" numberOfLines={2}>
+            <Text className="text-[15px] font-semibold text-foreground" numberOfLines={2}>
               {item.brand_name}
             </Text>
             {item.product_name ? (
-              <Text className="mt-0.5 text-sm text-muted-foreground" numberOfLines={1}>
+              <Text className="mt-0.5 text-xs text-muted-foreground" numberOfLines={1}>
                 {item.product_name}
               </Text>
             ) : null}
@@ -63,9 +64,12 @@ function WishListItemCard({ item, onPress, onTriedThis }: Props) {
         {onTriedThis ? (
           <Pressable
             onPress={onTriedThis}
-            className="w-full items-center rounded-xl border border-border py-2.5 active:opacity-70"
+            accessibilityRole="button"
+            accessibilityLabel="I've tried it now"
+            className="flex-row items-center justify-center gap-1 rounded-full bg-border/30 py-2 active:opacity-70"
           >
-            <Text className="text-sm font-semibold text-foreground">I&apos;ve tried it now</Text>
+            <Check size={14} color={Theme.colors.foreground} />
+            <Text className="text-xs font-semibold text-foreground">Tried it</Text>
           </Pressable>
         ) : null}
       </View>

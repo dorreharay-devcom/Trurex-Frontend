@@ -26,9 +26,7 @@ function ExploreProductsSection({ explore, onAddToWishList, onOpenRex }: Props) 
 
   return (
     <View>
-      <Text className="text-base font-display font-medium text-foreground mb-1">
-        Explore Products & Brands inspired by others
-      </Text>
+      <Text className="mb-1 font-display text-lg text-foreground">Inspired by others</Text>
       <Text className="text-xs text-muted-foreground mb-4">
         See what other members are loving and add it to your own Wishlist
       </Text>
@@ -41,7 +39,7 @@ function ExploreProductsSection({ explore, onAddToWishList, onOpenRex }: Props) 
         containerClassName="mb-4"
         iconColor={Theme.colors.muted}
         clearIconColor={Theme.colors.muted}
-        inputClassName="w-full pl-9 pr-10 py-2.5 rounded-xl border border-border bg-card text-sm text-foreground"
+        inputClassName="h-10 w-full rounded-xl bg-muted/50 pl-9 pr-10 text-sm text-foreground"
         inputStyle={[
           textFieldCaretStyle,
           textFieldSingleLineStyle,

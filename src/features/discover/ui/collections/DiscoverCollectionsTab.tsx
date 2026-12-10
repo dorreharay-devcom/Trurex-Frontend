@@ -7,7 +7,7 @@ import { useDiscoverCollectionsGrid } from '~/features/discover/hooks/useDiscove
 import CollectionsFeedEmptyState from '~/features/discover/ui/collections/CollectionsFeedEmptyState';
 import WideCollectionCard from '~/features/collections/ui/WideCollectionCard';
 import TabSearchRow from '~/features/discover/ui/search/TabSearchRow';
-import NewItemButton from '~/features/discover/ui/search/NewItemButton';
+import NewItemButton from '~/shared/ui/primitives/NewItemButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { webContainerStyle } from '~/shared/lib/ui/styles';

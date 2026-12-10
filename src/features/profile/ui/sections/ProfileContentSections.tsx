@@ -9,7 +9,7 @@ import {
 import type { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
 import ProfileRexCard from '~/features/profile/ui/ProfileRexCard';
 import ProfileTabs from '~/features/profile/ui/ProfileTabs';
-import ProfileItemsGrid from '~/features/profile/ui/all/ProfileItemsGrid';
+import ResponsiveGrid from '~/shared/ui/layout/ResponsiveGrid';
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
 import { Theme } from '~/shared/theme/Theme';
 import ProfileSeeAllButton from './ProfileSeeAllButton';
@@ -29,7 +29,7 @@ function PreviewBody({ flow, section }: { flow: Flow; section: ProfileSection })
   const { content } = flow;
   if (section === PROFILE_SECTION.recs) {
     return (
-      <ProfileItemsGrid
+      <ResponsiveGrid
         items={content.myRexes.slice(0, GRID_PREVIEW)}
         keyOf={(rec) => rec.id}
         renderItem={(rec, width) => (
@@ -40,7 +40,7 @@ function PreviewBody({ flow, section }: { flow: Flow; section: ProfileSection })
   }
   if (section === PROFILE_SECTION.collections) {
     return (
-      <ProfileItemsGrid
+      <ResponsiveGrid
         items={content.myCollections.slice(0, GRID_PREVIEW)}
         keyOf={(collection) => collection.id}
         renderItem={(collection) => (
