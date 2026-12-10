@@ -44,6 +44,7 @@ type GemsPageProps = {
   onOpenWishListItem?: (item: WishListItemRow, isOwner: boolean) => void;
   onNavigateToCreateRex?: (source: AddYourOwnRecSource) => void;
   onOpenRexId?: (rexId: string) => void;
+  onOpenFullWishList?: () => void;
 };
 
 function GemsPage({
@@ -53,6 +54,7 @@ function GemsPage({
   onOpenWishListItem,
   onNavigateToCreateRex,
   onOpenRexId,
+  onOpenFullWishList,
 }: GemsPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<GemsTab>(GEMS_TAB.collections);
@@ -79,6 +81,7 @@ function GemsPage({
         wishListPage.openTriedThis(item);
         wishListPage.triedThis.open();
       },
+      onSeeAll: () => onOpenFullWishList?.(),
       onAddFromExplore: (row: ProductBrandRexRow) =>
         wishListPage.openWizard({
           kind: 'fromRex',
@@ -89,7 +92,15 @@ function GemsPage({
         }),
       onOpenExploreRex: (row: ProductBrandRexRow) => onOpenRexId?.(row.id),
     }),
-    [myWishList, ownWishItems, productBrandRexes, onOpenWishListItem, wishListPage, onOpenRexId],
+    [
+      myWishList,
+      ownWishItems,
+      productBrandRexes,
+      onOpenWishListItem,
+      wishListPage,
+      onOpenRexId,
+      onOpenFullWishList,
+    ],
   );
 
   const counts = useMemo<Record<GemsTab, number>>(

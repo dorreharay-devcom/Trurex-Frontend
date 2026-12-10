@@ -1,5 +1,8 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { Check } from 'lucide-react-native';
+import { Theme } from '~/shared/theme/Theme';
+import { cn } from '~/shared/lib/ui/styles';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
@@ -11,17 +14,23 @@ type Props = {
   item: WishListItemRowData;
   onPress: () => void;
   onTriedThis?: () => void;
+  grouped?: boolean;
+  divider?: boolean;
 };
 
-function WishListItemRow({ item, onPress, onTriedThis }: Props) {
+function WishListItemRow({ item, onPress, onTriedThis, grouped = false, divider = false }: Props) {
   const categoryIcon = useCategoryIcon(PRODUCT_BRAND_CATEGORY_CODE);
 
   return (
     <Pressable
       onPress={onPress}
-      className="flex-row items-center gap-3 rounded-2xl border border-border bg-card p-3 active:opacity-90"
+      className={cn(
+        'flex-row items-center gap-3 active:opacity-90',
+        grouped ? 'px-4 py-3' : 'rounded-2xl border border-border bg-card p-3',
+        divider && 'border-t border-border',
+      )}
     >
-      <View className="h-14 w-14 shrink-0 overflow-hidden rounded-xl">
+      <View className="h-12 w-12 shrink-0 overflow-hidden rounded-lg">
         {item.photo_path ? (
           <SignedStorageImage
             bucket={REX_IMAGES_BUCKET}
@@ -41,7 +50,7 @@ function WishListItemRow({ item, onPress, onTriedThis }: Props) {
       </View>
 
       <View className="min-w-0 flex-1">
-        <Text className="font-display text-sm font-bold text-foreground" numberOfLines={1}>
+        <Text className="text-[15px] font-semibold text-foreground" numberOfLines={1}>
           {item.brand_name}
         </Text>
         {item.product_name ? (
@@ -54,9 +63,13 @@ function WishListItemRow({ item, onPress, onTriedThis }: Props) {
       {onTriedThis ? (
         <Pressable
           onPress={onTriedThis}
-          className="shrink-0 items-center rounded-lg border border-border px-2.5 py-1.5 active:opacity-70"
+          hitSlop={6}
+          accessibilityRole="button"
+          accessibilityLabel="I've tried it now"
+          className="shrink-0 flex-row items-center gap-1 rounded-full bg-border/30 px-3 py-1.5 active:opacity-70"
         >
-          <Text className="text-[11px] font-medium text-foreground">I&apos;ve tried it now</Text>
+          <Check size={13} color={Theme.colors.foreground} />
+          <Text className="text-xs font-semibold text-foreground">Tried it</Text>
         </Pressable>
       ) : null}
     </Pressable>

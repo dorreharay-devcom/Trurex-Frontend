@@ -12,6 +12,7 @@ export type WishListSectionProps = {
   explore: ProductBrandRexesState;
   onOpenItem: (item: WishListItemRow) => void;
   onTriedThis: (item: WishListItemRow) => void;
+  onSeeAll: () => void;
   onAddFromExplore: (row: ProductBrandRexRow) => void;
   onOpenExploreRex: (row: ProductBrandRexRow) => void;
 };
@@ -22,6 +23,7 @@ function WishListSection({
   explore,
   onOpenItem,
   onTriedThis,
+  onSeeAll,
   onAddFromExplore,
   onOpenExploreRex,
 }: WishListSectionProps) {
@@ -32,6 +34,7 @@ function WishListSection({
         items={ownItems}
         onOpenItem={onOpenItem}
         onTriedThis={onTriedThis}
+        onSeeAll={onSeeAll}
       />
       <ExploreProductsSection
         explore={explore}
