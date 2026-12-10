@@ -10,11 +10,6 @@ import {
   type GemsTab,
 } from '~/features/gems/config/tabs';
 
-const NEW_LABELS: Partial<Record<GemsTab, string>> = {
-  collections: 'New collection',
-  wishlist: 'Add a product to your wishlist',
-};
-
 type Props = {
   activeTab: GemsTab;
   onChangeTab: (tab: GemsTab) => void;
@@ -32,8 +27,6 @@ function GemsHeader({
   onChangeSearch,
   onCreate,
 }: Props) {
-  const newLabel = NEW_LABELS[activeTab];
-
   return (
     <View className="gap-4 px-4 pb-4 pt-5">
       <SegmentedControl
@@ -45,20 +38,33 @@ function GemsHeader({
         onChange={onChangeTab}
       />
 
-      <TabSearchRow
-        value={searchQuery}
-        onChangeText={onChangeSearch}
-        placeholder="Search your gems..."
-        trailingSlot={
-          newLabel ? (
-            <NewItemButton accessibilityLabel={newLabel} onPress={() => onCreate(activeTab)} />
-          ) : null
-        }
-      />
+      {activeTab === GEMS_TAB.collections ? (
+        <TabSearchRow
+          value={searchQuery}
+          onChangeText={onChangeSearch}
+          placeholder="Search your collections..."
+          trailingSlot={
+            <NewItemButton
+              accessibilityLabel="New collection"
+              onPress={() => onCreate(GEMS_TAB.collections)}
+            />
+          }
+        />
+      ) : null}
 
-      {activeTab === GEMS_TAB.unsorted ? (
-        <Text className="-mb-1 text-xs text-muted-foreground">
-          Rex you saved but haven&apos;t added to a collection yet
+      {activeTab === GEMS_TAB.wishlist ? (
+        <View className="flex-row items-center justify-between">
+          <Text className="font-display text-lg text-foreground">My wishlist</Text>
+          <NewItemButton
+            accessibilityLabel="Add a product to your wishlist"
+            onPress={() => onCreate(GEMS_TAB.wishlist)}
+          />
+        </View>
+      ) : null}
+
+      {activeTab === GEMS_TAB.saved ? (
+        <Text className="-mb-1 text-sm text-muted-foreground">
+          Rex you saved that aren&apos;t in a collection yet
         </Text>
       ) : null}
     </View>

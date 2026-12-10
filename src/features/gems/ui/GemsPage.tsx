@@ -37,12 +37,6 @@ type GemsListRow =
   | { kind: typeof ROW_KIND.EMPTY }
   | { kind: typeof ROW_KIND.ROW; item: Recommendation };
 
-function matchesWishListSearch(item: WishListItemRow, query: string): boolean {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  return [item.brand_name, item.product_name ?? ''].some((text) => text.toLowerCase().includes(q));
-}
-
 type GemsPageProps = {
   onRecommendationPress?: (rec: Recommendation, options?: RecommendationOpenOptions) => void;
   onOpenCollection?: (collectionId: string) => void;
@@ -73,10 +67,7 @@ function GemsPage({
     onOpenWishListWizard: onOpenWishListWizard ?? (() => {}),
   });
 
-  const ownWishItems = useMemo(
-    () => myWishList.items.filter((item) => matchesWishListSearch(item, searchQuery)),
-    [myWishList.items, searchQuery],
-  );
+  const ownWishItems = myWishList.items;
 
   const wishList = useMemo(
     () => ({
@@ -105,7 +96,7 @@ function GemsPage({
     () => ({
       collections: collections.items.length,
       wishlist: ownWishItems.length,
-      unsorted: uncollected.items.length,
+      saved: uncollected.items.length,
     }),
     [collections.items.length, ownWishItems.length, uncollected.items.length],
   );
@@ -175,7 +166,6 @@ function GemsPage({
           <UncollectedEmpty
             loading={uncollected.loading}
             isError={uncollected.isError}
-            hasSearch={Boolean(searchQuery.trim())}
             onRetry={uncollected.retry}
           />
         );
@@ -216,7 +206,7 @@ function GemsPage({
         contentContainerStyle={[webContainerStyle, { paddingBottom: 96 }]}
         ListFooterComponent={
           <View className="px-4">
-            {activeTab !== GEMS_TAB.unsorted ? null : uncollected.isFetchNextPageError ? (
+            {activeTab !== GEMS_TAB.saved ? null : uncollected.isFetchNextPageError ? (
               <QueryListFooter isError onRetry={uncollected.fetchNextPage} />
             ) : (
               <LoadMoreButton
