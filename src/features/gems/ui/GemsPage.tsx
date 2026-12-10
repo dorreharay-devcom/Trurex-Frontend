@@ -9,6 +9,7 @@ import { useRemoveUncollected } from '~/features/gems/hooks/useRemoveUncollected
 import { GEMS_TAB, type GemsTab } from '~/features/gems/config/tabs';
 import CollectionsGrid from '~/features/gems/ui/CollectionsGrid';
 import GemsHeader from '~/features/gems/ui/GemsHeader';
+import SeeAllButton from '~/shared/ui/primitives/SeeAllButton';
 import GemsOverlays from '~/features/gems/ui/GemsOverlays';
 import UncollectedEmpty from '~/features/gems/ui/UncollectedEmpty';
 import UncollectedRexRow from '~/features/gems/ui/uncollected-rex-row/UncollectedRexRow';
@@ -21,6 +22,8 @@ import { useProductBrandRexes } from '~/features/wish-list/hooks/useProductBrand
 import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
 import WishListSection from '~/features/wish-list/ui/gems-section/WishListSection';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
+
+const COLLECTIONS_PREVIEW = 4;
 
 const ROW_KIND = {
   HEADER: 'header',
@@ -45,6 +48,7 @@ type GemsPageProps = {
   onNavigateToCreateRex?: (source: AddYourOwnRecSource) => void;
   onOpenRexId?: (rexId: string) => void;
   onOpenFullWishList?: () => void;
+  onOpenAllCollections?: () => void;
 };
 
 function GemsPage({
@@ -55,9 +59,11 @@ function GemsPage({
   onNavigateToCreateRex,
   onOpenRexId,
   onOpenFullWishList,
+  onOpenAllCollections,
 }: GemsPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<GemsTab>(GEMS_TAB.collections);
+  const searching = searchQuery.trim().length > 0;
   const { collections, uncollected } = useGemsData(searchQuery);
   const page = useGemsPageState({ onOpenCollection });
   const removeUncollected = useRemoveUncollected();
@@ -165,7 +171,14 @@ function GemsPage({
               collections={collections}
               onOpenCollection={page.openCollection}
               onCreateCollection={page.openCreateCollection}
+              limit={searching ? undefined : COLLECTIONS_PREVIEW}
             />
+            {!searching && collections.items.length > COLLECTIONS_PREVIEW ? (
+              <SeeAllButton
+                label={`See all ${collections.items.length} collections`}
+                onPress={() => onOpenAllCollections?.()}
+              />
+            ) : null}
           </View>
         );
       }
@@ -193,6 +206,8 @@ function GemsPage({
       );
     },
     [
+      searching,
+      onOpenAllCollections,
       rows.length,
       activeTab,
       counts,

@@ -12,7 +12,7 @@ import ProfileTabs from '~/features/profile/ui/ProfileTabs';
 import ResponsiveGrid from '~/shared/ui/layout/ResponsiveGrid';
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
 import { Theme } from '~/shared/theme/Theme';
-import ProfileSeeAllButton from './ProfileSeeAllButton';
+import SeeAllButton from '~/shared/ui/primitives/SeeAllButton';
 
 const GRID_PREVIEW = 4;
 const REQUEST_PREVIEW = 2;
@@ -90,7 +90,7 @@ function ProfileContentSections({ flow }: { flow: Flow }) {
           <>
             <PreviewBody flow={flow} section={active} />
             {count > preview ? (
-              <ProfileSeeAllButton
+              <SeeAllButton
                 label={`See all ${count} ${PROFILE_SECTION_TITLES[active].toLowerCase()}`}
                 onPress={() => flow.openAllItems(active)}
               />

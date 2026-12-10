@@ -21,6 +21,7 @@ export const Routes = {
   CommunityGuidelines: '/community-guidelines',
   Privacy: '/privacy',
   Referrals: '/referrals',
+  GemsCollections: '/gems-collections',
 } as const satisfies Record<string, Href>;
 
 export function toUserRoute(userId: string): Href {

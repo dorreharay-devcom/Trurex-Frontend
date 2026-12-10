@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import GemsPage from '~/features/gems/ui/GemsPage';
 import { openCreateRex, openRecommendation, openRex } from '~/shared/lib/navigation/createRex';
 import { openCollection } from '~/shared/lib/navigation/openCollection';
+import { Routes } from '~/shared/config/routes';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import {
   openUserWishList,
@@ -21,6 +22,7 @@ export default function GemsScreen() {
       onOpenWishListItem={(item, isOwner) => openWishListItem(router, item, isOwner)}
       onNavigateToCreateRex={(source) => openCreateRex(router, { prefill: source })}
       onOpenRexId={(rexId) => openRex(router, rexId)}
+      onOpenAllCollections={() => router.push(Routes.GemsCollections)}
       onOpenFullWishList={() => {
         if (activeProfileId) openUserWishList(router, activeProfileId);
       }}

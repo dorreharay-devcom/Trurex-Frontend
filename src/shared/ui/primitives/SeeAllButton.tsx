@@ -8,7 +8,7 @@ type Props = {
   onPress: () => void;
 };
 
-function ProfileSeeAllButton({ label, onPress }: Props) {
+function SeeAllButton({ label, onPress }: Props) {
   return (
     <Pressable
       onPress={onPress}
@@ -22,4 +22,4 @@ function ProfileSeeAllButton({ label, onPress }: Props) {
   );
 }
 
-export default ProfileSeeAllButton;
+export default SeeAllButton;
