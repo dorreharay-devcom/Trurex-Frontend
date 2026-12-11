@@ -8,11 +8,9 @@ import { CATEGORY_ICON_FALLBACK } from '~/shared/api/categories';
 import { categoryDisplayLabel } from '~/shared/lib/recommendation';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import type { Recommendation } from '~/shared/types/recommendation';
-import RexMediaCarousel from '../carousel/RexMediaCarousel';
+import RexMediaCarousel, { REX_HERO_ASPECT as HERO_ASPECT } from '../carousel/RexMediaCarousel';
 import PhotoTapTarget from '../carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '../viewer/RexPhotoViewer';
-
-const HERO_ASPECT = 4 / 3;
 
 type Props = {
   recommendation: Recommendation;

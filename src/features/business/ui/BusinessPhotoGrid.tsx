@@ -7,7 +7,9 @@ import { gridCoverImageTransform } from '~/shared/lib/media/imageTransform';
 import { useIsNarrowWeb } from '~/shared/hooks/useIsNarrowWeb';
 import { fillsHeaderPhotoGrid, headerPhotoGridRows } from '~/features/business/lib/placePhotos';
 import { viewerPhotosFromPaths } from '~/features/rex-detail/lib/photoViewer';
-import RexMediaCarousel from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
+import RexMediaCarousel, {
+  REX_HERO_ASPECT,
+} from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
 import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
@@ -58,6 +60,7 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
     return (
       <RexMediaCarousel
         items={carouselItems}
+        aspect={REX_HERO_ASPECT}
         accessibilityLabelBase={name}
         onItemPress={onPhotoPress}
       />

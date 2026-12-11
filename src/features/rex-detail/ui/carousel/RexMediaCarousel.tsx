@@ -28,6 +28,7 @@ import PhotoTapTarget from './common/PhotoTapTarget';
 import CarouselVideoControls from './common/CarouselVideoControls';
 
 const DEFAULT_ASPECT = 16 / 9;
+export const REX_HERO_ASPECT = 4 / 3;
 const HERO_H_PAD = 40;
 const VIDEO_BADGE_PX = 52;
 
