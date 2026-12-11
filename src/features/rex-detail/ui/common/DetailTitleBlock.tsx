@@ -4,8 +4,7 @@ import { MapPin, Link2 } from 'lucide-react-native';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
-import { CATEGORY_ICON_FALLBACK } from '~/shared/api/categories';
-import { categoryDisplayLabel, placeDisplayTitle } from '~/shared/lib/recommendation';
+import { placeDisplayTitle } from '~/shared/lib/recommendation';
 import { singleLineEllipsisTextStyle } from '~/shared/lib/ui/styles';
 
 function WebsiteLink({ website }: { website: RexDetailView['website'] }) {
@@ -39,12 +38,6 @@ type Props = {
 function DetailTitleBlock({ recommendation, detail }: Props) {
   return (
     <View className="gap-1.5">
-      <View className="flex-row items-center gap-1.5 self-start rounded-full bg-border/40 px-2.5 py-1">
-        <Text className="text-xs">{recommendation.categoryIcon ?? CATEGORY_ICON_FALLBACK}</Text>
-        <Text className="text-xs font-medium capitalize text-foreground">
-          {categoryDisplayLabel(recommendation.category)}
-        </Text>
-      </View>
       <Text className="font-display text-2xl text-foreground">
         {placeDisplayTitle(recommendation.title)}
       </Text>

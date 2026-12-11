@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
+import { CATEGORY_ICON_FALLBACK } from '~/shared/api/categories';
+import { categoryDisplayLabel } from '~/shared/lib/recommendation';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import type { Recommendation } from '~/shared/types/recommendation';
 import RexMediaCarousel from '../carousel/RexMediaCarousel';
@@ -81,6 +83,20 @@ function HeroMedia({ recommendation, detail, onItemPress }: HeroMediaProps) {
   );
 }
 
+function CategoryChip({ recommendation }: { recommendation: Recommendation }) {
+  return (
+    <View
+      pointerEvents="none"
+      className="absolute left-3 top-3 flex-row items-center gap-1 rounded-full bg-black/45 px-2.5 py-1"
+    >
+      <Text className="text-[11px]">{recommendation.categoryIcon ?? CATEGORY_ICON_FALLBACK}</Text>
+      <Text className="text-[11px] font-semibold capitalize text-white">
+        {categoryDisplayLabel(recommendation.category)}
+      </Text>
+    </View>
+  );
+}
+
 function DetailHero({ recommendation, detail }: Props) {
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
@@ -88,6 +104,7 @@ function DetailHero({ recommendation, detail }: Props) {
     <>
       <View className="relative w-full overflow-hidden rounded-xl bg-muted">
         <HeroMedia recommendation={recommendation} detail={detail} onItemPress={setViewerIndex} />
+        <CategoryChip recommendation={recommendation} />
       </View>
       {viewerIndex == null ? null : (
         <RexPhotoViewer
