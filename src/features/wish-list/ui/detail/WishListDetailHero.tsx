@@ -6,6 +6,7 @@ import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
 import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBridge';
 import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
+import { REX_HERO_ASPECT } from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
 
 type Props = {
   photoPath: string | null;
@@ -20,7 +21,8 @@ function WishListDetailHero({ photoPath, name }: Props) {
     return (
       <RexPhotoPlaceholder
         categoryIcon={categoryIcon}
-        className="aspect-[16/9] w-full rounded-xl"
+        className="w-full rounded-xl"
+        style={{ aspectRatio: REX_HERO_ASPECT }}
         emojiSize={54}
         accessibilityLabel={name}
       />
@@ -33,7 +35,8 @@ function WishListDetailHero({ photoPath, name }: Props) {
         index={0}
         onPress={() => setViewerOpen(true)}
         accessibilityLabel={name}
-        className="aspect-[16/9] w-full overflow-hidden rounded-xl"
+        className="w-full overflow-hidden rounded-xl"
+        style={{ aspectRatio: REX_HERO_ASPECT }}
       >
         <SignedStorageImage
           bucket={REX_IMAGES_BUCKET}
