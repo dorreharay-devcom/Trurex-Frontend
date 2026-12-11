@@ -1,6 +1,7 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { Pencil, Share2 } from 'lucide-react-native';
+import OutlineActionButton from '~/shared/ui/primitives/OutlineActionButton';
 import { shareProfile } from '~/features/profile/lib/share';
 import ProfileHeaderAbout from '~/features/profile/ui/header/ProfileHeaderAbout';
 import ProfileHeaderAvatar from '~/features/profile/ui/header/ProfileHeaderAvatar';
@@ -8,7 +9,6 @@ import ProfileHeaderIdentity from '~/features/profile/ui/header/ProfileHeaderIde
 import ProfileHeaderOtherActions from '~/features/profile/ui/header/ProfileHeaderOtherActions';
 import ProfileStats from '~/features/profile/ui/header/ProfileStats';
 import type { ProfileData } from '~/features/profile/types/profile';
-import { Theme } from '~/shared/theme/Theme';
 import { useRexScoreTiers } from '~/features/rex-score/hooks/useRexScoreTiers';
 import ProfileTierBadge from '~/features/rex-score/ui/ProfileTierBadge';
 
@@ -98,27 +98,9 @@ const ProfileHeader = ({
         {isOwnProfile ? (
           <View className="mb-2 mt-4 flex-row gap-2">
             {onEditProfile ? (
-              <TouchableOpacity
-                onPress={onEditProfile}
-                activeOpacity={0.7}
-                className="flex-1 flex-row items-center justify-center gap-1.5 rounded-lg border border-border py-2.5"
-                accessibilityRole="button"
-                accessibilityLabel="Edit profile"
-              >
-                <Pencil size={15} color={Theme.colors.foreground} />
-                <Text className="text-sm font-medium text-foreground">Edit profile</Text>
-              </TouchableOpacity>
+              <OutlineActionButton icon={Pencil} label="Edit profile" onPress={onEditProfile} />
             ) : null}
-            <TouchableOpacity
-              onPress={onShare}
-              activeOpacity={0.7}
-              className="flex-1 flex-row items-center justify-center gap-1.5 rounded-lg border border-border py-2.5"
-              accessibilityRole="button"
-              accessibilityLabel="Share profile"
-            >
-              <Share2 size={15} color={Theme.colors.foreground} />
-              <Text className="text-sm font-medium text-foreground">Share profile</Text>
-            </TouchableOpacity>
+            <OutlineActionButton icon={Share2} label="Share profile" onPress={onShare} />
           </View>
         ) : (
           <ProfileHeaderOtherActions

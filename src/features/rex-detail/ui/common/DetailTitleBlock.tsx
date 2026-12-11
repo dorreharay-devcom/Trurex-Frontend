@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { MapPin, Link2, Plus, Store } from 'lucide-react-native';
-import RowActionPill from '~/shared/ui/primitives/RowActionPill';
+import OutlineActionButton from '~/shared/ui/primitives/OutlineActionButton';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
@@ -65,14 +65,14 @@ function DetailTitleBlock({ recommendation, detail, onOpenBusinessPage, onAddYou
         <Text className="text-sm text-muted-foreground">{detail.onlineLocationText}</Text>
       ) : null}
       {onOpenBusinessPage || onAddYourOwn ? (
-        <View className="mt-1.5 flex-row flex-wrap gap-2">
+        <View className="mt-3 flex-row gap-2">
           {onOpenBusinessPage ? (
-            <RowActionPill icon={Store} label="Business page" onPress={onOpenBusinessPage} />
+            <OutlineActionButton icon={Store} label="Business page" onPress={onOpenBusinessPage} />
           ) : null}
           {onAddYourOwn ? (
-            <RowActionPill
+            <OutlineActionButton
               icon={Plus}
-              label="Add your own rex"
+              label="Add your own"
               accessibilityLabel="Add your own rex for this place"
               onPress={onAddYourOwn}
             />
