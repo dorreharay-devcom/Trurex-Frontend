@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { SCORECARD_COLLAPSED_COUNT } from '~/features/business/lib/placeScorecard';
-import ScoreBarRow from '~/features/business/ui/common/ScoreBarRow';
+import ScoreBarRow from '~/shared/ui/primitives/ScoreBarRow';
 import type { DetailRatingRow } from '~/features/rex-detail/lib/detailRatings';
 import { isListCollapsible, visibleListItems } from '~/shared/lib/data/collapsibleList';
 import { ShowAllToggle } from '~/shared/ui/primitives/ShowAllToggle';

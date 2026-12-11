@@ -5,6 +5,7 @@ import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { DetailRatingRow } from '~/features/rex-detail/lib/detailRatings';
 import { isListCollapsible, visibleListItems } from '~/shared/lib/data/collapsibleList';
+import ScoreBarRow from '~/shared/ui/primitives/ScoreBarRow';
 import { ShowAllToggle } from '~/shared/ui/primitives/ShowAllToggle';
 
 const COLLAPSED_DIMENSIONS = 4;
@@ -23,19 +24,6 @@ function OverallScore({ rating }: { rating: DetailRatingRow }) {
   );
 }
 
-function RatingRow({ rating }: { rating: DetailRatingRow }) {
-  return (
-    <View
-      accessible
-      accessibilityLabel={`${rating.label} ${rating.value.toFixed(1)} out of 5`}
-      className="flex-row items-center justify-between gap-3"
-    >
-      <Text className="min-w-0 flex-1 text-sm text-foreground">{rating.label}</Text>
-      <Text className="text-sm font-semibold text-foreground">{rating.value.toFixed(1)}</Text>
-    </View>
-  );
-}
-
 function DetailRatings({ ratings }: { ratings: RexDetailView['detailRatings'] }) {
   const [showAll, setShowAll] = useState(false);
   const hasRatings = ratings.overall != null || ratings.dimensions.length > 0;
@@ -43,24 +31,22 @@ function DetailRatings({ ratings }: { ratings: RexDetailView['detailRatings'] })
   const collapsible = isListCollapsible(ratings.dimensions, COLLAPSED_DIMENSIONS);
 
   return (
-    <View className="gap-3 rounded-xl bg-border/30 p-4">
-      {ratings.overall || collapsible ? (
-        <View className="flex-row items-center justify-between gap-3">
-          {ratings.overall ? <OverallScore rating={ratings.overall} /> : <View />}
-          {collapsible ? (
-            <ShowAllToggle
-              showAll={showAll}
-              total={ratings.dimensions.length}
-              onToggle={() => setShowAll((value) => !value)}
-            />
-          ) : null}
-        </View>
-      ) : null}
-      {ratings.overall != null && ratings.dimensions.length > 0 ? (
-        <View className="h-px bg-border" />
-      ) : null}
-      {visibleListItems(ratings.dimensions, showAll, COLLAPSED_DIMENSIONS).map((r, index) => (
-        <RatingRow key={`${r.label}-${index}`} rating={r} />
+    <View className="gap-3">
+      <View className="flex-row items-center justify-between">
+        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          Scorecard
+        </Text>
+        {collapsible ? (
+          <ShowAllToggle
+            showAll={showAll}
+            total={ratings.dimensions.length}
+            onToggle={() => setShowAll((value) => !value)}
+          />
+        ) : null}
+      </View>
+      {ratings.overall ? <OverallScore rating={ratings.overall} /> : null}
+      {visibleListItems(ratings.dimensions, showAll, COLLAPSED_DIMENSIONS).map((row, index) => (
+        <ScoreBarRow key={`${row.label}-${index}`} row={row} />
       ))}
     </View>
   );
