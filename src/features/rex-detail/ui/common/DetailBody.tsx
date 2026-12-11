@@ -16,6 +16,7 @@ import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
 import DetailTitleBlock from './DetailTitleBlock';
 import DetailPlaceActions from './DetailPlaceActions';
+import DetailBusinessLink from './DetailBusinessLink';
 
 type Props = {
   recommendation: Recommendation;
@@ -63,6 +64,7 @@ function DetailBody({
       <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
         <DetailHero recommendation={recommendation} detail={detail} />
         <DetailTitleBlock recommendation={recommendation} detail={detail} />
+        {onOpenBusinessPage ? <DetailBusinessLink onPress={onOpenBusinessPage} /> : null}
         <DetailAuthorCard
           name={authorName}
           handle={recommendation.user?.handle}
@@ -85,7 +87,6 @@ function DetailBody({
         <DetailTags tags={recommendation.tags} />
         <DetailPlaceActions
           placeName={placeDisplayTitle(recommendation.title)}
-          onOpenBusinessPage={onOpenBusinessPage}
           onAddYourOwn={isOwner ? undefined : onAddYourOwn}
         />
 
