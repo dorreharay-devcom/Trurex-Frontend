@@ -111,10 +111,12 @@ const ProfileHeader = ({
             <TouchableOpacity
               onPress={onShare}
               activeOpacity={0.7}
-              className="flex-row items-center gap-1.5 rounded-lg border border-border px-4 py-2.5"
+              className="flex-1 flex-row items-center justify-center gap-1.5 rounded-lg border border-border py-2.5"
+              accessibilityRole="button"
+              accessibilityLabel="Share profile"
             >
               <Share2 size={15} color={Theme.colors.foreground} />
-              <Text className="text-sm font-medium text-foreground">Share</Text>
+              <Text className="text-sm font-medium text-foreground">Share profile</Text>
             </TouchableOpacity>
           </View>
         ) : (
