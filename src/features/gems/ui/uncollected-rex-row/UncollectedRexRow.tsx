@@ -48,7 +48,7 @@ function UncollectedRexRow({ item, position, onPress, onAdd, onRemove }: Props) 
         <View className="flex-row items-center gap-3">
           <RowActionPill
             icon={Plus}
-            label="Collection"
+            label="Add"
             accessibilityLabel={`Add ${item.title} to a collection`}
             onPress={onAdd}
           />
