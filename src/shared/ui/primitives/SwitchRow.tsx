@@ -1,29 +1,32 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Lock } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
 
 type Props = {
+  icon: LucideIcon;
+  title: string;
+  subtitle: string;
   value: boolean;
   onChange: (value: boolean) => void;
 };
 
-function PrivateRexSwitch({ value, onChange }: Props) {
+function SwitchRow({ icon: Icon, title, subtitle, value, onChange }: Props) {
   return (
     <Pressable
       onPress={() => onChange(!value)}
       accessibilityRole="switch"
       accessibilityState={{ checked: value }}
-      accessibilityLabel="Only me, keep this Rex private"
+      accessibilityLabel={`${title}, ${subtitle}`}
       className="flex-row items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 active:opacity-90"
     >
       <View className="h-10 w-10 items-center justify-center rounded-full bg-accent">
-        <Lock size={18} color={Theme.colors.accentForeground} />
+        <Icon size={18} color={Theme.colors.accentForeground} />
       </View>
       <View className="min-w-0 flex-1">
-        <Text className="text-[15px] font-semibold text-foreground">Only me</Text>
-        <Text className="text-xs text-muted-foreground">Keep this Rex private</Text>
+        <Text className="text-[15px] font-semibold text-foreground">{title}</Text>
+        <Text className="text-xs text-muted-foreground">{subtitle}</Text>
       </View>
       <View
         className={cn(
@@ -42,4 +45,4 @@ function PrivateRexSwitch({ value, onChange }: Props) {
   );
 }
 
-export default PrivateRexSwitch;
+export default SwitchRow;

@@ -37,14 +37,16 @@ function SearchSelectPanel({ place, search, onTagLocationPress, tagLocationLoadi
           </Text>
         </View>
 
-        <SearchQueryField
-          value={place.searchQuery}
-          onChangeText={place.setSearchQuery}
-          editable={!onlineSelected}
-        />
-        <SearchResults place={place} search={search} />
-        <AddManualPlaceButton disabled={onlineSelected} onPress={place.openManual} />
-        <OnlinePlaceToggle checked={onlineSelected} onChange={place.setOnlinePlaceSelected} />
+        <View className="mb-4">
+          <OnlinePlaceToggle checked={onlineSelected} onChange={place.setOnlinePlaceSelected} />
+        </View>
+        {onlineSelected ? null : (
+          <>
+            <SearchQueryField value={place.searchQuery} onChangeText={place.setSearchQuery} />
+            <SearchResults place={place} search={search} />
+            <AddManualPlaceButton onPress={place.openManual} />
+          </>
+        )}
         <OnlineEntryForm
           place={place}
           tagLocationLoading={tagLocationLoading}

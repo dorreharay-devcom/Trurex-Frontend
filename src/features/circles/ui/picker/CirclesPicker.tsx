@@ -11,7 +11,8 @@ import { Theme } from '~/shared/theme/Theme';
 import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
 import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
 import CircleBubbleGrid from './CircleBubbleGrid';
-import PrivateRexSwitch from './PrivateRexSwitch';
+import { Lock } from 'lucide-react-native';
+import SwitchRow from '~/shared/ui/primitives/SwitchRow';
 
 type Props = {
   circles: CircleDisplayRow[];
@@ -64,7 +65,10 @@ const CirclesPicker: React.FC<Props> = ({
           </View>
 
           {showPrivateOption ? (
-            <PrivateRexSwitch
+            <SwitchRow
+              icon={Lock}
+              title="Only me"
+              subtitle="Keep this Rex private"
               value={privateSelected}
               onChange={(value) => onPrivateSelectedChange?.(value)}
             />
