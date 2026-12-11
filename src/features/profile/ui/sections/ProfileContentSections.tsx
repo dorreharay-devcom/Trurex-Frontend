@@ -15,7 +15,7 @@ import { Theme } from '~/shared/theme/Theme';
 import SeeAllButton from '~/shared/ui/primitives/SeeAllButton';
 
 const GRID_PREVIEW = 4;
-const REQUEST_PREVIEW = 4;
+const REQUEST_PREVIEW = 3;
 
 const EMPTY_LABELS: Record<ProfileSection, string> = {
   recs: 'No rex yet',
