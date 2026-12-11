@@ -1,23 +1,18 @@
 import React from 'react';
-import { Text, View } from 'react-native';
-import { Plus } from 'lucide-react-native';
+import { View } from 'react-native';
+import { Plus, Store } from 'lucide-react-native';
 import ActionButton from '~/shared/ui/primitives/ActionButton';
 
 type Props = {
-  placeName: string;
+  onOpenBusinessPage: () => void;
   onAddYourOwn?: () => void;
 };
 
-function DetailPlaceActions({ placeName, onAddYourOwn }: Props) {
-  if (!onAddYourOwn) return null;
-
+function DetailPlaceActions({ onOpenBusinessPage, onAddYourOwn }: Props) {
   return (
-    <View className="gap-3 rounded-2xl bg-border/30 p-4">
-      <View className="gap-0.5">
-        <Text className="font-display text-lg text-foreground">Been here too?</Text>
-        <Text className="text-sm text-muted-foreground">Share your own take on {placeName}.</Text>
-      </View>
-      <View className="flex-row">
+    <View className="flex-row gap-2">
+      <ActionButton icon={Store} label="Business page" onPress={onOpenBusinessPage} />
+      {onAddYourOwn ? (
         <ActionButton
           icon={Plus}
           label="Add own rex"
@@ -25,7 +20,7 @@ function DetailPlaceActions({ placeName, onAddYourOwn }: Props) {
           accessibilityLabel="Add your own rex for this place"
           onPress={onAddYourOwn}
         />
-      </View>
+      ) : null}
     </View>
   );
 }
