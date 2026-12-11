@@ -15,7 +15,6 @@ import DetailQuote from './DetailQuote';
 import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
 import DetailTitleBlock from './DetailTitleBlock';
-import AddYourOwnButton from './AddYourOwnButton';
 
 type Props = {
   recommendation: Recommendation;
@@ -66,6 +65,7 @@ function DetailBody({
           recommendation={recommendation}
           detail={detail}
           onOpenBusinessPage={onOpenBusinessPage}
+          onAddYourOwn={onAddYourOwn}
         />
         <DetailAuthorCard
           name={authorName}
@@ -87,7 +87,6 @@ function DetailBody({
         />
         <DetailRatings ratings={detail.detailRatings} />
         <DetailTags tags={recommendation.tags} />
-        {onAddYourOwn ? <AddYourOwnButton onPress={onAddYourOwn} /> : null}
 
         <View ref={commentsScroll.commentsSectionWrapRef} collapsable={false}>
           <RexCommentsSection

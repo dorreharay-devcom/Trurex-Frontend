@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { ChevronRight, MapPin, Link2 } from 'lucide-react-native';
+import { MapPin, Link2, Plus, Store } from 'lucide-react-native';
+import RowActionPill from '~/shared/ui/primitives/RowActionPill';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
@@ -34,27 +35,15 @@ type Props = {
   recommendation: Recommendation;
   detail: RexDetailView;
   onOpenBusinessPage?: () => void;
+  onAddYourOwn?: () => void;
 };
 
-function DetailTitleBlock({ recommendation, detail, onOpenBusinessPage }: Props) {
+function DetailTitleBlock({ recommendation, detail, onOpenBusinessPage, onAddYourOwn }: Props) {
   return (
     <View className="gap-1.5">
-      <View className="flex-row items-center justify-between gap-2">
-        <Text className="flex-1 font-display text-2xl text-foreground">
-          {placeDisplayTitle(recommendation.title)}
-        </Text>
-        {onOpenBusinessPage ? (
-          <Pressable
-            onPress={onOpenBusinessPage}
-            accessibilityRole="link"
-            accessibilityLabel="Open business page"
-            className="shrink-0 flex-row items-center gap-1 active:opacity-80"
-          >
-            <Text className="text-sm text-muted-foreground">Business page</Text>
-            <ChevronRight size={14} color={Theme.colors.secondaryText} />
-          </Pressable>
-        ) : null}
-      </View>
+      <Text className="font-display text-2xl text-foreground">
+        {placeDisplayTitle(recommendation.title)}
+      </Text>
       {detail.placeLocationLine ? (
         <Pressable
           onPress={detail.openMaps}
@@ -74,6 +63,21 @@ function DetailTitleBlock({ recommendation, detail, onOpenBusinessPage }: Props)
       <WebsiteLink website={detail.website} />
       {detail.onlineLocationText ? (
         <Text className="text-sm text-muted-foreground">{detail.onlineLocationText}</Text>
+      ) : null}
+      {onOpenBusinessPage || onAddYourOwn ? (
+        <View className="mt-1.5 flex-row flex-wrap gap-2">
+          {onOpenBusinessPage ? (
+            <RowActionPill icon={Store} label="Business page" onPress={onOpenBusinessPage} />
+          ) : null}
+          {onAddYourOwn ? (
+            <RowActionPill
+              icon={Plus}
+              label="Add your own rex"
+              accessibilityLabel="Add your own rex for this place"
+              onPress={onAddYourOwn}
+            />
+          ) : null}
+        </View>
       ) : null}
     </View>
   );
