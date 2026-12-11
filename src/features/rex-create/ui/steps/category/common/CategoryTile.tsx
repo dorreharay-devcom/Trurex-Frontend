@@ -6,6 +6,9 @@ import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 
+const TILE_HEIGHT = 100;
+const LABEL_LINES = 3;
+
 export type CategoryTileProps = {
   grid: CategoryGridConfig;
   cat: CategoryPickerTile;
@@ -35,27 +38,27 @@ function CategoryTile({
       onPress={onSelect}
       android_ripple={{ color: `${Theme.colors.primary}26` }}
       className={cn(
-        'min-w-0 flex-col items-center justify-center rounded-xl border-2 bg-card p-3 active:scale-[0.95] active:opacity-90',
+        'min-w-0 flex-col items-center justify-center rounded-xl border px-1.5 py-2.5 active:scale-[0.95] active:opacity-90',
         preventStretch ? 'flex-shrink-0' : 'flex-1',
-        selected ? 'border-primary bg-primary/15' : 'border-border bg-card',
+        selected ? 'border-accent-foreground bg-accent' : 'border-border bg-card',
       )}
       style={{
-        minHeight: grid.tile.minHeight,
+        height: TILE_HEIGHT,
         ...(fixedWidth != null ? { width: fixedWidth, alignSelf: 'stretch' } : null),
       }}
     >
-      <View className="w-full items-center gap-1.5">
-        <View className="h-8 items-center justify-center">
+      <View className="w-full items-center gap-1">
+        <View className="h-7 items-center justify-center">
           <Text className="text-center text-2xl" style={isWeb ? undefined : { lineHeight: 30 }}>
             {cat.emoji}
           </Text>
         </View>
         <Text
           className={cn(
-            'w-full text-center text-xs font-medium leading-tight',
-            selected ? 'text-foreground' : 'text-muted-foreground',
+            'w-full text-center text-xs leading-tight text-foreground',
+            selected ? 'font-semibold' : 'font-medium',
           )}
-          numberOfLines={grid.label.numberOfLines}
+          numberOfLines={LABEL_LINES}
         >
           {cat.label}
         </Text>
