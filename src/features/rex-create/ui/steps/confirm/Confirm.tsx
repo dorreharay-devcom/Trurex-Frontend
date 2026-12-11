@@ -16,7 +16,7 @@ import {
 } from '~/features/rex-create/lib/confirmPreview';
 import type { CreateRecSearchPlace, SearchEntryMode } from '~/features/rex-create/types/create';
 import type { CategoryTagOption } from '~/features/rex-create/types/categoryCreateConfig';
-import { ConfirmPreviewCard, ConfirmSummary } from './common';
+import { ConfirmPreviewCard, ConfirmSharingLine } from './common';
 
 const DYNO_IMAGE_SOURCE = require('@assets/dyno.svg');
 
@@ -38,8 +38,6 @@ type Props = {
   privateRex: boolean;
   circleTitleLookup: readonly { id: string; title: string }[];
   subcategoryLabel: string | null;
-  photoCount: number;
-  videoCount: number;
   coverPath: string | null;
   selectedTagSlugs: string[];
   tagOptions: CategoryTagOption[];
@@ -63,8 +61,6 @@ const Confirm: React.FC<Props> = ({
   privateRex,
   circleTitleLookup,
   subcategoryLabel,
-  photoCount,
-  videoCount,
   coverPath,
   selectedTagSlugs,
   tagOptions,
@@ -155,10 +151,10 @@ const Confirm: React.FC<Props> = ({
           review={review}
         />
 
-        <ConfirmSummary
+        <ConfirmSharingLine
+          privateRex={privateRex}
+          hasCircles={selectedCircleIds.size > 0}
           sharingLabel={sharingLabel}
-          photoCount={photoCount}
-          videoCount={videoCount}
         />
       </View>
     </ScrollView>

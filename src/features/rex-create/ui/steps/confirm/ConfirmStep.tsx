@@ -32,8 +32,6 @@ function ConfirmStep({ flow, config, circleTitleLookup }: Props) {
       privateRex={circles.privateRex}
       circleTitleLookup={circleTitleLookup}
       subcategoryLabel={config.subcategoryLabel}
-      photoCount={flow.photos.paths.length}
-      videoCount={flow.videos.items.length}
       coverPath={cover ? rexMediaPreviewPath(cover) : null}
       selectedTagSlugs={scorecard.selectedTagSlugs}
       tagOptions={config.mergedTagOptions}
