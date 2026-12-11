@@ -5,6 +5,10 @@ import type { CategoryRatingDimension } from '~/features/rex-create/types/catego
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
 
+function scaleLine(left: string | undefined, right: string | undefined): string {
+  return [left ? `1 = ${left}` : null, right ? `5 = ${right}` : null].filter(Boolean).join(' · ');
+}
+
 type Props = {
   sectionTitle?: string;
   dimensions: CategoryRatingDimension[];
@@ -80,7 +84,7 @@ function ScorecardStarsTable({
                       </Text>
                     ) : null}
                   </View>
-                  <View className="mt-3 w-full flex-row justify-between">
+                  <View className="mt-2.5 flex-row gap-1.5 self-start">
                     {[1, 2, 3, 4, 5].map((star) => {
                       const active = star <= value;
                       return (
@@ -90,10 +94,10 @@ function ScorecardStarsTable({
                           onPress={() => onStarChange(dim.code, star === value ? 0 : star)}
                           accessibilityRole="button"
                           accessibilityLabel={`${dim.display_label}: ${active ? star : 'zero'} of 5 stars`}
-                          className="p-1 active:opacity-90"
+                          className="active:opacity-90"
                         >
                           <Star
-                            size={30}
+                            size={28}
                             color={active ? Theme.colors.ratingStar : Theme.colors.border}
                             fill={active ? Theme.colors.ratingStar : 'transparent'}
                           />
@@ -102,14 +106,9 @@ function ScorecardStarsTable({
                     })}
                   </View>
                   {hasScaleLabels ? (
-                    <View className="mt-1 flex-row justify-between gap-3">
-                      <Text className="min-w-0 flex-1 text-xs text-muted-foreground">
-                        {scaleLeft ?? ''}
-                      </Text>
-                      <Text className="min-w-0 flex-1 text-right text-xs text-muted-foreground">
-                        {scaleRight ?? ''}
-                      </Text>
-                    </View>
+                    <Text className="mt-1.5 text-xs text-muted-foreground">
+                      {scaleLine(scaleLeft, scaleRight)}
+                    </Text>
                   ) : null}
                 </>
               ) : null}
