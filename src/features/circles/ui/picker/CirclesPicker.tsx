@@ -7,19 +7,11 @@ import {
   effectiveCirclesAfterLoadError,
   partitionPublicAndPrivateRings,
 } from '~/features/circles/lib/circlesPicker';
-import SegmentedControl from '~/shared/ui/primitives/SegmentedControl';
 import { Theme } from '~/shared/theme/Theme';
 import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
 import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
 import CircleBubbleGrid from './CircleBubbleGrid';
-import PrivateRexNotice from './PrivateRexNotice';
-
-type Audience = 'circles' | 'private';
-
-const AUDIENCE_OPTIONS = [
-  { id: 'circles', label: 'My circles' },
-  { id: 'private', label: 'Only me' },
-] as const;
+import PrivateRexSwitch from './PrivateRexSwitch';
 
 type Props = {
   circles: CircleDisplayRow[];
@@ -55,7 +47,7 @@ const CirclesPicker: React.FC<Props> = ({
     const { publicCircle, ringsInnerToBroader } = partitionPublicAndPrivateRings(visible);
     return publicCircle ? [publicCircle, ...ringsInnerToBroader] : [];
   }, [visible]);
-  const audience: Audience = showPrivateOption && privateSelected ? 'private' : 'circles';
+  const isPrivate = showPrivateOption && privateSelected;
 
   return (
     <>
@@ -72,14 +64,13 @@ const CirclesPicker: React.FC<Props> = ({
           </View>
 
           {showPrivateOption ? (
-            <SegmentedControl
-              options={AUDIENCE_OPTIONS}
-              value={audience}
-              onChange={(id) => onPrivateSelectedChange?.(id === 'private')}
+            <PrivateRexSwitch
+              value={privateSelected}
+              onChange={(value) => onPrivateSelectedChange?.(value)}
             />
           ) : null}
 
-          {audience === 'circles' && loadError ? (
+          {loadError ? (
             <View className="items-center gap-3 py-4">
               <Text className="text-center text-sm text-destructive">
                 Couldn&apos;t load your circles. Check your connection and try again.
@@ -94,28 +85,27 @@ const CirclesPicker: React.FC<Props> = ({
             </View>
           ) : null}
 
-          {audience === 'circles' && showFetchSpinner ? (
+          {showFetchSpinner ? (
             <View className="items-center py-8">
               <ActivityIndicator color={Theme.colors.primary} />
               <Text className="mt-3 text-sm text-muted-foreground">Loading circles…</Text>
             </View>
           ) : null}
 
-          {audience === 'circles' && !showFetchSpinner && ordered.length > 0 ? (
+          {!showFetchSpinner && ordered.length > 0 ? (
             <View className="gap-5">
               <Text className="text-center text-sm font-medium text-foreground">
-                {circleSelectionSummary(selectedIds.size)}
+                {isPrivate ? 'Only you can see this Rex' : circleSelectionSummary(selectedIds.size)}
               </Text>
               <CircleBubbleGrid
                 circles={ordered}
                 selectedIds={selectedIds}
                 onToggle={onToggle}
                 onCreate={() => setShowCreate(true)}
+                disabled={isPrivate}
               />
             </View>
           ) : null}
-
-          {audience === 'private' ? <PrivateRexNotice /> : null}
         </View>
       </ScrollView>
 
