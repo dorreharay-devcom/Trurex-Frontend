@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { MapPin, Link2 } from 'lucide-react-native';
+import { ChevronRight, MapPin, Link2 } from 'lucide-react-native';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
@@ -33,14 +33,28 @@ function WebsiteLink({ website }: { website: RexDetailView['website'] }) {
 type Props = {
   recommendation: Recommendation;
   detail: RexDetailView;
+  onOpenBusinessPage?: () => void;
 };
 
-function DetailTitleBlock({ recommendation, detail }: Props) {
+function DetailTitleBlock({ recommendation, detail, onOpenBusinessPage }: Props) {
   return (
     <View className="gap-1.5">
-      <Text className="font-display text-2xl text-foreground">
-        {placeDisplayTitle(recommendation.title)}
-      </Text>
+      <View className="flex-row items-center justify-between gap-2">
+        <Text className="flex-1 font-display text-2xl text-foreground">
+          {placeDisplayTitle(recommendation.title)}
+        </Text>
+        {onOpenBusinessPage ? (
+          <Pressable
+            onPress={onOpenBusinessPage}
+            accessibilityRole="link"
+            accessibilityLabel="Open business page"
+            className="shrink-0 flex-row items-center gap-1 active:opacity-80"
+          >
+            <Text className="text-sm text-muted-foreground">Business page</Text>
+            <ChevronRight size={14} color={Theme.colors.secondaryText} />
+          </Pressable>
+        ) : null}
+      </View>
       {detail.placeLocationLine ? (
         <Pressable
           onPress={detail.openMaps}

@@ -15,6 +15,7 @@ import DetailQuote from './DetailQuote';
 import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
 import DetailTitleBlock from './DetailTitleBlock';
+import AddYourOwnButton from './AddYourOwnButton';
 
 type Props = {
   recommendation: Recommendation;
@@ -28,6 +29,8 @@ type Props = {
   scrollToCommentId?: string;
   onUserPress?: (userId: string) => void;
   onReportComment: (commentId: string) => void;
+  onAddYourOwn?: () => void;
+  onOpenBusinessPage?: () => void;
 };
 
 function DetailBody({
@@ -42,6 +45,8 @@ function DetailBody({
   scrollToCommentId,
   onUserPress,
   onReportComment,
+  onAddYourOwn,
+  onOpenBusinessPage,
 }: Props) {
   const authorName = authorDisplayName(recommendation.user);
   return (
@@ -57,7 +62,11 @@ function DetailBody({
     >
       <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
         <DetailHero recommendation={recommendation} detail={detail} />
-        <DetailTitleBlock recommendation={recommendation} detail={detail} />
+        <DetailTitleBlock
+          recommendation={recommendation}
+          detail={detail}
+          onOpenBusinessPage={onOpenBusinessPage}
+        />
         <DetailAuthorCard
           name={authorName}
           handle={recommendation.user?.handle}
@@ -78,6 +87,7 @@ function DetailBody({
         />
         <DetailRatings ratings={detail.detailRatings} />
         <DetailTags tags={recommendation.tags} />
+        {onAddYourOwn ? <AddYourOwnButton onPress={onAddYourOwn} /> : null}
 
         <View ref={commentsScroll.commentsSectionWrapRef} collapsable={false}>
           <RexCommentsSection

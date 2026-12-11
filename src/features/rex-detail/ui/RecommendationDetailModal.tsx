@@ -121,16 +121,6 @@ const RecommendationDetailModal: React.FC<Props> = ({
           onDelete={del.openConfirm}
           onReport={report.openRexReport}
           onAddToWishList={onAddToWishList ? () => onAddToWishList(recommendation) : undefined}
-          onAddYourOwn={
-            onAddYourOwn
-              ? () => onAddYourOwn(buildAddYourOwnRecSource(recommendation, detail.rexDetail))
-              : undefined
-          }
-          onOpenBusinessPage={
-            onOpenBusinessPage && businessRexId
-              ? () => onOpenBusinessPage(businessRexId)
-              : undefined
-          }
           onOpenMaps={detail.placeLocationLine ? detail.openMaps : undefined}
           onOpenWebsite={detail.website.href ? detail.website.open : undefined}
         />
@@ -146,6 +136,16 @@ const RecommendationDetailModal: React.FC<Props> = ({
           scrollToCommentId={scrollToCommentId}
           onUserPress={onUserPress}
           onReportComment={report.openCommentReport}
+          onAddYourOwn={
+            onAddYourOwn
+              ? () => onAddYourOwn(buildAddYourOwnRecSource(recommendation, detail.rexDetail))
+              : undefined
+          }
+          onOpenBusinessPage={
+            onOpenBusinessPage && businessRexId
+              ? () => onOpenBusinessPage(businessRexId)
+              : undefined
+          }
         />
         <DetailOverlays report={report} del={del} save={save} />
       </View>

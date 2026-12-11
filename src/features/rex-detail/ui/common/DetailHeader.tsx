@@ -43,8 +43,6 @@ type Props = {
   onDelete: () => void;
   onReport: () => void;
   onAddToWishList?: (() => void) | undefined;
-  onAddYourOwn?: () => void;
-  onOpenBusinessPage?: () => void;
   onOpenMaps?: () => void;
   onOpenWebsite?: () => void;
 };
@@ -101,8 +99,6 @@ function DetailHeader({
   onDelete,
   onReport,
   onAddToWishList,
-  onAddYourOwn,
-  onOpenBusinessPage,
   onOpenMaps,
   onOpenWebsite,
 }: Props) {
@@ -133,8 +129,6 @@ function DetailHeader({
         onDelete={onDelete}
         onReport={onReport}
         onAddToWishList={onAddToWishList}
-        onAddYourOwn={onAddYourOwn}
-        onOpenBusinessPage={onOpenBusinessPage}
         onOpenMaps={onOpenMaps}
         onOpenWebsite={onOpenWebsite}
       />

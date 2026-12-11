@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Flag, Gift, Link2, MapPin, Pencil, Plus, Store, Trash2 } from 'lucide-react-native';
+import { Flag, Gift, Link2, MapPin, Pencil, Trash2 } from 'lucide-react-native';
 import ActionMenu, { MoreOptionsButton, type ActionMenuItem } from './ActionMenu';
 
 type Props = {
@@ -10,8 +10,6 @@ type Props = {
   onDelete: () => void;
   onReport: () => void;
   onAddToWishList: (() => void) | undefined;
-  onAddYourOwn?: () => void;
-  onOpenBusinessPage?: () => void;
   onOpenMaps?: () => void;
   onOpenWebsite?: () => void;
 };
@@ -24,28 +22,10 @@ function buildItems({
   onDelete,
   onReport,
   onAddToWishList,
-  onAddYourOwn,
-  onOpenBusinessPage,
   onOpenMaps,
   onOpenWebsite,
 }: Props): ActionMenuItem[] {
   const items: ActionMenuItem[] = [];
-  if (onAddYourOwn) {
-    items.push({
-      key: 'add-your-own',
-      icon: Plus,
-      label: 'Add your own rex for this place',
-      onPress: onAddYourOwn,
-    });
-  }
-  if (onOpenBusinessPage) {
-    items.push({
-      key: 'business-page',
-      icon: Store,
-      label: 'View business page',
-      onPress: onOpenBusinessPage,
-    });
-  }
   if (onOpenMaps) {
     items.push({ key: 'maps', icon: MapPin, label: 'Open in Maps', onPress: onOpenMaps });
   }
