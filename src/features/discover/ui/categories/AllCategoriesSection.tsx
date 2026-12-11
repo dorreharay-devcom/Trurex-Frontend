@@ -38,7 +38,7 @@ const AllCategoriesSection = ({
   const showGrid = showAll;
 
   return (
-    <View className="mb-8 w-full">
+    <View className="w-full">
       <View className="flex-row items-center justify-between mb-3">
         <Text className="text-sm font-display font-semibold text-foreground">Categories</Text>
         {!categoriesPending && (

@@ -10,6 +10,7 @@ import Animated, {
 import { useThankRex } from '~/features/rex-detail/hooks/useThankRex';
 import ThankMessageSheet from '~/features/rex-detail/ui/common/ThankMessageSheet';
 import ThankYouSuccessDialog from '~/features/rex-detail/ui/common/thank/ThankYouSuccessDialog';
+import { cn } from '~/shared/lib/ui/styles';
 
 type Props = {
   rexId: string;
@@ -49,11 +50,14 @@ function ThankRexButton({ rexId, initialThanked }: Props) {
           disabled={thanked}
           accessibilityRole="button"
           accessibilityLabel={thanked ? 'You thanked this rex' : 'Send a thank you'}
-          className="flex-row items-center gap-1 rounded-full bg-rating-star px-2.5 py-1.5 active:opacity-90"
+          className={cn(
+            'h-8 flex-row items-center gap-1.5 rounded-full px-3 active:opacity-90',
+            thanked ? 'bg-rating-star/15' : 'bg-border/40',
+          )}
         >
           <Text className="text-sm leading-none">👏</Text>
-          <Text className="text-xs font-semibold text-white">
-            {thanked ? 'Thanked' : 'Send a thank'}
+          <Text className="text-xs font-semibold text-foreground">
+            {thanked ? 'Thanked' : 'Thank'}
           </Text>
         </Pressable>
       </Animated.View>

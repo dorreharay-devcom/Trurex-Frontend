@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { ChevronRight } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { useProfileWishList } from '~/features/wish-list/hooks/useProfileWishList';
@@ -24,25 +24,17 @@ function ProfileWishListSection({ profile, isOwnProfile, onOpenWishList }: Props
   if (!isLoading && items.length === 0) return null;
 
   return (
-    <View className="px-4 pb-1 pt-3">
-      <TouchableOpacity
-        onPress={onOpenWishList}
-        activeOpacity={0.7}
-        accessibilityRole="button"
-        accessibilityLabel="Wishlist"
-        className="flex-row items-center gap-3 rounded-xl border border-border bg-background px-4 py-3.5"
-      >
-        <Text className="text-2xl">🎁</Text>
-        <View className="min-w-0 flex-1 gap-0.5">
-          <Text className="text-sm font-medium text-foreground">Wishlist</Text>
-          <Text className="text-xs text-muted-foreground">Things I got my eye on</Text>
-        </View>
-        <View className="flex-row items-center gap-1">
-          <Text className="text-sm text-foreground">View all</Text>
-          <ChevronRight size={18} color={Theme.colors.muted} />
-        </View>
-      </TouchableOpacity>
-    </View>
+    <Pressable
+      onPress={onOpenWishList}
+      hitSlop={8}
+      accessibilityRole="button"
+      accessibilityLabel={`${items.length} wishlist items`}
+      className="flex-row items-baseline gap-1 active:opacity-70"
+    >
+      <Text className="text-base font-bold text-foreground">🎁 {items.length}</Text>
+      <Text className="text-sm text-muted-foreground">Wishlist</Text>
+      <ChevronRight size={14} color={Theme.colors.muted} style={{ alignSelf: 'center' }} />
+    </Pressable>
   );
 }
 

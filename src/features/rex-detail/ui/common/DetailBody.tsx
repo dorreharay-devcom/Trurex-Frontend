@@ -3,17 +3,11 @@ import { View, ScrollView } from 'react-native';
 import RexCommentsSection from '~/features/rex-detail/ui/comments/RexCommentsSection';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
-import type { SaveRexState } from '~/features/rex-detail/hooks/useSaveRex';
 import type { CommentsScrollState } from '~/features/rex-detail/hooks/comments/useCommentsScroll';
-import {
-  buildAddYourOwnRecSource,
-  type AddYourOwnRecSource,
-} from '~/features/rex-create/lib/addYourOwn';
 import type { Recommendation } from '~/shared/types/recommendation';
-import { authorDisplayName } from '~/shared/lib/recommendation';
+import { authorDisplayName, placeDisplayTitle } from '~/shared/lib/recommendation';
 import { isIos, isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
-import AddYourOwnButton from './AddYourOwnButton';
 import DetailAuthorCard from './DetailAuthorCard';
 import DetailBrandProduct from './DetailBrandProduct';
 import DetailHero from './DetailHero';
@@ -21,38 +15,38 @@ import DetailQuote from './DetailQuote';
 import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
 import DetailTitleBlock from './DetailTitleBlock';
+import DetailPlaceActions from './DetailPlaceActions';
+import DetailBeenHereCard from './DetailBeenHereCard';
 
 type Props = {
   recommendation: Recommendation;
   detail: RexDetailView;
-  save: SaveRexState;
   commentsScroll: CommentsScrollState;
   effectiveAuthorId: string | undefined;
   isOwner: boolean;
   onAuthorPress: () => void;
-  onAddYourOwn?: (source: AddYourOwnRecSource) => void;
   onCommentCountChange?: (total: number) => void;
   scrollToComments?: boolean;
   scrollToCommentId?: string;
   onUserPress?: (userId: string) => void;
   onReportComment: (commentId: string) => void;
-  onOpenBusinessPage?: (rexId: string) => void;
+  onAddYourOwn?: () => void;
+  onOpenBusinessPage?: () => void;
 };
 
 function DetailBody({
   recommendation,
   detail,
-  save,
   commentsScroll,
   effectiveAuthorId,
   isOwner,
   onAuthorPress,
-  onAddYourOwn,
   onCommentCountChange,
   scrollToComments,
   scrollToCommentId,
   onUserPress,
   onReportComment,
+  onAddYourOwn,
   onOpenBusinessPage,
 }: Props) {
   const authorName = authorDisplayName(recommendation.user);
@@ -69,15 +63,11 @@ function DetailBody({
     >
       <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
         <DetailHero recommendation={recommendation} detail={detail} />
-        <DetailTitleBlock
-          recommendation={recommendation}
-          detail={detail}
-          isSaved={save.isSaved}
-          onSavePress={save.openSave}
-          onOpenBusinessPage={onOpenBusinessPage}
-        />
+        <DetailTitleBlock recommendation={recommendation} detail={detail} />
         <DetailAuthorCard
           name={authorName}
+          handle={recommendation.user?.handle}
+          createdAt={detail.rexDetail?.created_at ?? recommendation.createdAt}
           avatar={recommendation.user?.avatar ?? ''}
           authorId={effectiveAuthorId}
           authorTierIcon={detail.rexDetail?.author_tier_icon}
@@ -87,16 +77,23 @@ function DetailBody({
           isThanked={detail.rexDetail?.is_thanked ?? false}
           showThankButton={!isOwner}
         />
+        {onOpenBusinessPage ? (
+          <DetailPlaceActions
+            onOpenBusinessPage={onOpenBusinessPage}
+            onAddYourOwn={isOwner ? undefined : onAddYourOwn}
+          />
+        ) : null}
+        <DetailQuote text={recommendation.description} />
         <DetailBrandProduct
           brandName={detail.rexDetail?.brand_name}
           productName={detail.rexDetail?.product_name}
         />
-        <DetailQuote text={recommendation.description} />
         <DetailRatings ratings={detail.detailRatings} />
         <DetailTags tags={recommendation.tags} />
-        {onAddYourOwn ? (
-          <AddYourOwnButton
-            onPress={() => onAddYourOwn(buildAddYourOwnRecSource(recommendation, detail.rexDetail))}
+        {onAddYourOwn && !isOwner && !onOpenBusinessPage ? (
+          <DetailBeenHereCard
+            placeName={placeDisplayTitle(recommendation.title)}
+            onAddYourOwn={onAddYourOwn}
           />
         ) : null}
 

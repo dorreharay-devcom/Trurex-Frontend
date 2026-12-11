@@ -1,23 +1,18 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, Text, ScrollView, ActivityIndicator, Pressable } from 'react-native';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 import {
-  canRenameCircleDisplayRow,
+  circleSelectionSummary,
   effectiveCirclesAfterLoadError,
-  findRenameableCircleById,
   partitionPublicAndPrivateRings,
 } from '~/features/circles/lib/circlesPicker';
-import { useCircleEditor } from '~/features/circles/hooks/useCircleEditor';
 import { Theme } from '~/shared/theme/Theme';
 import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
-import { cn } from '~/shared/lib/ui/styles';
-import CircleActionChips from './CircleActionChips';
-import CircleRenameRow from './CircleRenameRow';
-import CirclesRingPicker from './CirclesRingPicker';
-import CirclesSelectionSummary from './CirclesSelectionSummary';
-import CreateCircleModal from './CreateCircleModal';
-import PrivateRexToggle from './PrivateRexToggle';
+import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
+import CircleBubbleGrid from './CircleBubbleGrid';
+import { Lock } from 'lucide-react-native';
+import SwitchRow from '~/shared/ui/primitives/SwitchRow';
 
 type Props = {
   circles: CircleDisplayRow[];
@@ -42,32 +37,18 @@ const CirclesPicker: React.FC<Props> = ({
   showPrivateOption = true,
   privateSelected = false,
   onPrivateSelectedChange,
-  subtitle = 'Tap a ring to share with that circle. Smallest = most private.',
+  subtitle = 'Tap the circles you want to share with.',
 }) => {
+  const [showCreate, setShowCreate] = useState(false);
   const visible = useMemo(
     () => effectiveCirclesAfterLoadError(loadError, circles),
     [loadError, circles],
   );
-  const { publicCircle, ringsInnerToBroader } = useMemo(
-    () => partitionPublicAndPrivateRings(visible),
-    [visible],
-  );
-
-  const [highlightId, setHighlightId] = useState(visible[visible.length - 1]?.id ?? '');
-  useEffect(() => {
-    const nextOuter = visible[visible.length - 1]?.id ?? '';
-    setHighlightId((h) => (visible.some((c) => c.id === h) ? h : nextOuter));
+  const ordered = useMemo(() => {
+    const { publicCircle, ringsInnerToBroader } = partitionPublicAndPrivateRings(visible);
+    return publicCircle ? [publicCircle, ...ringsInnerToBroader] : [];
   }, [visible]);
-
-  const editor = useCircleEditor({ onCreated: setHighlightId });
-
-  const displayCircle = visible.find((c) => c.id === highlightId) ?? publicCircle;
-  const renameTarget = findRenameableCircleById(visible, editor.editingId);
-  const showRenameChip =
-    displayCircle != null &&
-    canRenameCircleDisplayRow(displayCircle) &&
-    editor.editingId == null &&
-    !privateSelected;
+  const isPrivate = showPrivateOption && privateSelected;
 
   return (
     <>
@@ -77,16 +58,19 @@ const CirclesPicker: React.FC<Props> = ({
         showsVerticalScrollIndicator={false}
         contentContainerClassName="items-center pb-36"
       >
-        <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
+        <View className={`${CREATE_REC_STEP_INNER} gap-5`}>
           <View className="items-center gap-2">
-            <CreateStepTitle>Choose your circles</CreateStepTitle>
+            <CreateStepTitle>Who can see it?</CreateStepTitle>
             <Text className="text-center text-sm text-muted-foreground">{subtitle}</Text>
           </View>
 
           {showPrivateOption ? (
-            <PrivateRexToggle
-              selected={privateSelected}
-              onChange={onPrivateSelectedChange ?? (() => {})}
+            <SwitchRow
+              icon={Lock}
+              title="Only me"
+              subtitle="Keep this Rex private"
+              value={privateSelected}
+              onChange={(value) => onPrivateSelectedChange?.(value)}
             />
           ) : null}
 
@@ -112,58 +96,29 @@ const CirclesPicker: React.FC<Props> = ({
             </View>
           ) : null}
 
-          {!showFetchSpinner && publicCircle != null ? (
-            <>
-              <CirclesRingPicker
-                publicCircle={publicCircle}
-                ringsInnerToBroader={ringsInnerToBroader}
-                selectedIds={privateSelected ? new Set() : selectedIds}
+          {!showFetchSpinner && ordered.length > 0 ? (
+            <View className="gap-5">
+              <Text className="text-center text-sm font-medium text-foreground">
+                {isPrivate ? 'Only you can see this Rex' : circleSelectionSummary(selectedIds.size)}
+              </Text>
+              <CircleBubbleGrid
+                circles={ordered}
+                selectedIds={selectedIds}
                 onToggle={onToggle}
-                highlightId={highlightId}
-                onHighlightId={setHighlightId}
-                editingId={editor.editingId}
-                disabled={privateSelected}
+                onCreate={() => setShowCreate(true)}
+                disabled={isPrivate}
               />
-
-              <CirclesSelectionSummary
-                privateSelected={privateSelected}
-                selectedCount={selectedIds.size}
-                displayCircle={displayCircle}
-              />
-
-              {renameTarget != null ? (
-                <CircleRenameRow
-                  name={editor.name}
-                  onChangeName={editor.setName}
-                  onSave={() => void editor.submitRename()}
-                  onCancel={editor.cancelRename}
-                  busy={editor.busy}
-                />
-              ) : null}
-
-              <CircleActionChips
-                showAdd={editor.editingId == null && !editor.showCreateModal}
-                addDisabled={editor.busy || loadError || privateSelected}
-                onAdd={editor.openCreateModal}
-                showRename={showRenameChip}
-                onRename={() => displayCircle && editor.startRename(displayCircle)}
-              />
-            </>
+            </View>
           ) : null}
         </View>
       </ScrollView>
 
       <CreateCircleModal
-        visible={editor.showCreateModal}
-        onClose={editor.closeCreateModal}
-        name={editor.name}
-        onChangeName={editor.setName}
-        description={editor.description}
-        onChangeDescription={editor.setDescription}
-        selectedColor={editor.color}
-        onSelectColor={editor.setColor}
-        onCreate={() => void editor.submitCreate()}
-        creating={editor.busy}
+        open={showCreate}
+        onClose={() => setShowCreate(false)}
+        onCreated={(id) => {
+          if (!selectedIds.has(id)) onToggle(id);
+        }}
       />
     </>
   );

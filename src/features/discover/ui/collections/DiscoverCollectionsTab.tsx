@@ -1,36 +1,45 @@
 import React, { type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
-import CollectionCard from '~/features/collections/ui/CollectionCard';
-import ProfileGridCell from '~/features/profile/ui/ProfileGridCell';
-import { ProfileCollectionsSkeleton } from '~/features/profile/ui/skeleton';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
+import CreateCollectionModal from '~/features/collections/ui/CreateCollectionModal';
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
 import { useDiscoverCollectionsGrid } from '~/features/discover/hooks/useDiscoverCollectionsGrid';
-import { mapDiscoverCollectionToUserCollection } from '~/features/discover/lib/mapDiscoverCollection';
 import CollectionsFeedEmptyState from '~/features/discover/ui/collections/CollectionsFeedEmptyState';
-import TabSearchRow from '~/features/discover/ui/search/TabSearchRow';
+import WideCollectionCard from '~/features/collections/ui/WideCollectionCard';
+import TabSearchRow from '~/shared/ui/primitives/TabSearchRow';
+import NewItemButton from '~/shared/ui/primitives/NewItemButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
+
+const LOADING_CARD_COUNT = 3;
 
 type Props = {
   onOpenCollection?: (collectionId: string) => void;
-  headerSlot?: ReactNode;
+  renderTopChrome: (controls: ReactNode) => ReactNode;
 };
 
 function GridEmptyState({
   loading,
   isError,
   hasSearch,
-  gridContentWidth,
   onRetry,
 }: {
   loading: boolean;
   isError: boolean;
   hasSearch: boolean;
-  gridContentWidth: number;
   onRetry: () => void;
 }) {
-  if (loading) return <ProfileCollectionsSkeleton windowWidth={gridContentWidth} />;
+  if (loading) {
+    return (
+      <View className="gap-3">
+        {Array.from({ length: LOADING_CARD_COUNT }, (_, i) => (
+          <Skeleton key={i} className="aspect-video w-full rounded-2xl bg-border/40" />
+        ))}
+      </View>
+    );
+  }
   if (isError) {
     return (
       <QueryErrorState
@@ -42,8 +51,8 @@ function GridEmptyState({
   return <CollectionsFeedEmptyState hasSearch={hasSearch} />;
 }
 
-const DiscoverCollectionsTab = ({ onOpenCollection, headerSlot }: Props) => {
-  const grid = useDiscoverCollectionsGrid();
+const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) => {
+  const grid = useDiscoverCollectionsGrid(onOpenCollection);
 
   return (
     <ScrollView
@@ -51,31 +60,43 @@ const DiscoverCollectionsTab = ({ onOpenCollection, headerSlot }: Props) => {
       showsVerticalScrollIndicator={false}
       scrollEventThrottle={16}
       onScroll={grid.onScroll}
-      contentContainerStyle={[webContainerStyle, { paddingBottom: 96 }]}
+      contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
     >
-      {headerSlot}
-
-      <View style={{ paddingHorizontal: grid.gridPad }}>
-        <View className="pt-4">
+      {renderTopChrome(
+        <View style={{ paddingHorizontal: grid.gridPad }}>
           <TabSearchRow
             value={grid.searchQuery}
             onChangeText={grid.setSearchQuery}
             placeholder="Search collections"
+            trailingSlot={
+              <NewItemButton
+                accessibilityLabel="Create collection"
+                onPress={grid.openCreateCollection}
+              />
+            }
           />
-        </View>
+        </View>,
+      )}
 
-        <View className="mt-4 w-full" onLayout={grid.onGridLayout}>
+      <View style={{ paddingHorizontal: grid.gridPad }}>
+        <View className="w-full" onLayout={grid.onGridLayout}>
           {grid.hasItems ? (
             <>
-              <View className="flex-row flex-wrap" style={{ marginHorizontal: -grid.halfGap }}>
+              <View className="flex-row flex-wrap" style={{ gap: grid.gap }}>
                 {grid.feed.rows.map((item: DiscoverCollectionRow) => (
-                  <ProfileGridCell key={item.id} numColumns={grid.numColumns} gap={grid.gap}>
-                    <CollectionCard
-                      collection={mapDiscoverCollectionToUserCollection(item)}
-                      fill
+                  <View key={item.id} style={{ width: grid.cardWidth }}>
+                    <WideCollectionCard
+                      title={item.display_name}
+                      rexCount={item.rex_count}
+                      imagePath={item.cover_image_path ?? item.first_rex_photo_path}
+                      saved={item.is_saved}
+                      owner={{
+                        name: item.owner_display_name || `@${item.owner_handle}`,
+                        avatarUrl: item.owner_avatar_url,
+                      }}
                       onPress={() => onOpenCollection?.(item.id)}
                     />
-                  </ProfileGridCell>
+                  </View>
                 ))}
               </View>
               <QueryListFooter
@@ -89,12 +110,17 @@ const DiscoverCollectionsTab = ({ onOpenCollection, headerSlot }: Props) => {
               loading={grid.feed.isLoading}
               isError={grid.feed.isError}
               hasSearch={grid.searchQuery.trim().length > 0}
-              gridContentWidth={grid.gridContentWidth}
               onRetry={grid.feed.refetch}
             />
           )}
         </View>
       </View>
+
+      <CreateCollectionModal
+        open={grid.creatingCollection}
+        onClose={grid.closeCreateCollection}
+        onCreated={grid.onCollectionCreated}
+      />
     </ScrollView>
   );
 };

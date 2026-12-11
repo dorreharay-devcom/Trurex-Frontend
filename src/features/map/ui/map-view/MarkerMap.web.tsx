@@ -6,6 +6,8 @@ import { useWebGoogleMap } from '~/features/map/hooks/platform/useWebGoogleMap';
 import { isValidMapCoordinate } from '~/features/map/lib/webMapCamera';
 import type { MarkerMapProps } from '~/features/map/types/markerMap';
 import MapZoomControls from '~/features/map/ui/map-view/MapZoomControls';
+import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
+import { cn } from '~/shared/lib/ui/styles';
 import WebMapLoading from '~/features/map/ui/map-view/WebMapLoading';
 import WebMapMarker from '~/features/map/ui/map-view/WebMapMarker';
 import WebMapMessage from '~/features/map/ui/map-view/WebMapMessage';
@@ -34,6 +36,7 @@ const MarkerMapWithLoader = ({
     preventGoogleFontsLoading: true,
   });
   const { width: windowWidth } = useWindowDimensions();
+  const compact = useCompactLayout();
   const [mapBox, setMapBox] = useState({ w: 0, h: 0 });
   const onMapLayout = useCallback((event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
@@ -43,8 +46,8 @@ const MarkerMapWithLoader = ({
 
   const pixelHeight = mapBox.h > 0 ? mapBox.h : MAP_VIEW_MIN_HEIGHT;
   const containerStyle = useMemo(
-    () => ({ width: '100%', height: pixelHeight, borderRadius: 16 }),
-    [pixelHeight],
+    () => ({ width: '100%', height: pixelHeight, borderRadius: compact ? 0 : 16 }),
+    [pixelHeight, compact],
   );
 
   const validMarkers = useMemo(
@@ -68,7 +71,10 @@ const MarkerMapWithLoader = ({
 
   return (
     <View
-      className="min-h-0 w-full flex-1 self-stretch overflow-hidden rounded-2xl border border-border bg-card"
+      className={cn(
+        'min-h-0 w-full flex-1 self-stretch overflow-hidden bg-card',
+        !compact && 'rounded-2xl border border-border',
+      )}
       style={{ minHeight: MAP_VIEW_MIN_HEIGHT }}
       onLayout={onMapLayout}
     >
@@ -88,7 +94,7 @@ const MarkerMapWithLoader = ({
         ))}
       </GoogleMap>
 
-      <MapZoomControls onZoomIn={() => zoomBy(1)} onZoomOut={() => zoomBy(-1)} />
+      {compact ? null : <MapZoomControls onZoomIn={() => zoomBy(1)} onZoomOut={() => zoomBy(-1)} />}
     </View>
   );
 };

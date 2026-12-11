@@ -18,5 +18,9 @@ export function useCategoryTagFilter() {
     [activeTag, router],
   );
 
-  return { activeTag, toggleTag };
+  const clearTag = useCallback(() => {
+    router.setParams({ tag: searchParam(null) });
+  }, [router]);
+
+  return { activeTag, toggleTag, clearTag };
 }

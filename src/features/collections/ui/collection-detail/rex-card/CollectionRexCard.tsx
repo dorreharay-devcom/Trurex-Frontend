@@ -24,10 +24,10 @@ function CollectionRexCard({ item, isMyCollection, noteEditor, onPress, onRemove
     <View className="px-4 mb-3">
       <View className="bg-card border border-border rounded-xl overflow-hidden">
         <View className="flex-row">
-          <Pressable onPress={onPress} className="flex-1 flex-row gap-3 p-3">
+          <Pressable onPress={onPress} className="flex-1 flex-row gap-3 p-4">
             <RexCoverThumbnail
               rec={entryToRecommendation(item)}
-              className="h-16 w-16 rounded-lg flex-shrink-0"
+              className="h-[72px] w-[72px] rounded-lg flex-shrink-0"
             />
             <RexCardDetails item={item} />
           </Pressable>

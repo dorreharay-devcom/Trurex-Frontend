@@ -8,32 +8,33 @@ import type { ProductBrandRexRow, WishListItemRow } from '~/features/wish-list/a
 
 export type WishListSectionProps = {
   ownList: MyWishListState;
+  ownItems: WishListItemRow[];
   explore: ProductBrandRexesState;
   onOpenItem: (item: WishListItemRow) => void;
   onTriedThis: (item: WishListItemRow) => void;
-  onAddProduct: () => void;
+  onSeeAll: () => void;
   onAddFromExplore: (row: ProductBrandRexRow) => void;
   onOpenExploreRex: (row: ProductBrandRexRow) => void;
 };
 
-// Renders the user's own Wishlist first, then the "inspired by others" discovery
-// feed below it. This ordering is a deliberate product requirement.
 function WishListSection({
   ownList,
+  ownItems,
   explore,
   onOpenItem,
   onTriedThis,
-  onAddProduct,
+  onSeeAll,
   onAddFromExplore,
   onOpenExploreRex,
 }: WishListSectionProps) {
   return (
-    <View className="mb-6">
+    <View className="gap-8 px-4">
       <WishListOwnList
         state={ownList}
+        items={ownItems}
         onOpenItem={onOpenItem}
         onTriedThis={onTriedThis}
-        onAddProduct={onAddProduct}
+        onSeeAll={onSeeAll}
       />
       <ExploreProductsSection
         explore={explore}

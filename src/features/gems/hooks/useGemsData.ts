@@ -13,7 +13,7 @@ export function useGemsData(searchQuery: string) {
   const saved = useMySavedCollections();
   const uncollectedQuery = useSavedRexes({
     uncollected: true,
-    search_term: searchQuery.trim() || null,
+    search_term: null,
   });
 
   const collections = useMemo(() => {

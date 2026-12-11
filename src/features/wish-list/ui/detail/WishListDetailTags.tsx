@@ -11,7 +11,7 @@ function WishListDetailTags({ tags }: { tags: string[] | null | undefined }) {
       </Text>
       <View className="flex-row flex-wrap gap-2">
         {tags.map((tag) => (
-          <View key={tag} className="rounded-full border border-border/80 bg-border/40 px-3 py-1.5">
+          <View key={tag} className="rounded-full bg-border/40 px-3 py-1.5">
             <Text className="text-sm font-medium text-foreground">{wishListTagLabel(tag)}</Text>
           </View>
         ))}

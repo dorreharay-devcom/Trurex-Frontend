@@ -10,7 +10,7 @@ import { useSavedRexActions } from '~/features/collections/hooks/add-to-collecti
 import type { RecSummary } from '~/features/collections/types/recSummary';
 
 const SHEET_MAX_HEIGHT_RATIO = 0.75;
-const SHEET_CHROME_HEIGHT = 220;
+const SHEET_CHROME_HEIGHT = 150;
 const LIST_MIN_HEIGHT = 160;
 
 export type AddToCollectionSheetProps = {
@@ -72,13 +72,14 @@ function AddToCollectionSheet({
         busy={actions.saving}
         onAction={() => void actions.applyChanges()}
       />
-      <CollectionPickerList picker={picker} maxHeight={listMaxHeight} />
-      <SheetFooter
+      <CollectionPickerList
+        picker={picker}
+        maxHeight={listMaxHeight}
         open={open}
-        saved={saved}
         creating={actions.creating}
         onCreateAndAdd={(name) => void actions.createAndAdd(name)}
       />
+      <SheetFooter saved={saved} />
     </BottomSheet>
   );
 }

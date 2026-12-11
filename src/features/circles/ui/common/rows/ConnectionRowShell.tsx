@@ -1,5 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { Text, View } from 'react-native';
+import { cn } from '~/shared/lib/ui/styles';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import ProfileChevronButton from '~/features/circles/ui/common/rows/ProfileChevronButton';
 import ProfileTapArea from '~/features/circles/ui/common/rows/ProfileTapArea';
@@ -12,6 +13,9 @@ type Props = {
   avatarName?: string;
   verified?: boolean;
   onUserPress?: (userId: string) => void;
+  showChevron?: boolean;
+  grouped?: boolean;
+  divider?: boolean;
   children?: ReactNode;
 };
 
@@ -23,12 +27,21 @@ const ConnectionRowShell = ({
   avatarName,
   verified,
   onUserPress,
+  showChevron = true,
+  grouped = false,
+  divider = false,
   children,
 }: Props) => {
   const pressProfile = onUserPress ? () => onUserPress(userId) : undefined;
 
   return (
-    <View className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-3">
+    <View
+      className={cn(
+        'flex-row items-center gap-3',
+        grouped ? 'px-4 py-3' : 'rounded-xl border border-border bg-card p-3',
+        divider && 'border-t border-border',
+      )}
+    >
       <ProfileTapArea label={name} onPress={pressProfile}>
         <SignedUserAvatar
           name={avatarName ?? name}
@@ -48,7 +61,7 @@ const ConnectionRowShell = ({
         </View>
       </ProfileTapArea>
       {children}
-      <ProfileChevronButton label={name} onPress={pressProfile} />
+      {showChevron ? <ProfileChevronButton label={name} onPress={pressProfile} /> : null}
     </View>
   );
 };

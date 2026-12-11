@@ -1,27 +1,27 @@
 import React from 'react';
 import { useRouter } from 'expo-router';
 import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
-import DeepLinkShell from '~/widgets/DeepLinkShell';
 import ReferralsScreen from '~/features/referrals/ui/ReferralsScreen';
+import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import SheetPage from '~/widgets/SheetPage';
 import { TAB } from '~/shared/config/mainTabs';
-import { openMainTab } from '~/shared/lib/mainTab';
-import { openRex } from '~/shared/lib/navigation/createRex';
 import { Routes, toUserRoute } from '~/shared/config/routes';
 
 function ReferralsPage() {
   const router = useRouter();
 
   return (
-    <DeepLinkShell
+    <SheetPage
       currentTab={TAB.profile}
-      onTabChange={(tab) => openMainTab(router, tab)}
-      onRexPress={(rexId, options) => openRex(router, rexId, options)}
+      onClose={() => (router.canGoBack() ? router.back() : router.replace(Routes.Profile))}
     >
-      <ReferralsScreen
-        onBack={() => (router.canGoBack() ? router.back() : router.replace(Routes.Profile))}
-        onUserPress={(userId) => router.push(toUserRoute(userId))}
-      />
-    </DeepLinkShell>
+      {(close) => (
+        <>
+          <DetailTopBar onBack={close} />
+          <ReferralsScreen onUserPress={(userId) => router.push(toUserRoute(userId))} />
+        </>
+      )}
+    </SheetPage>
   );
 }
 

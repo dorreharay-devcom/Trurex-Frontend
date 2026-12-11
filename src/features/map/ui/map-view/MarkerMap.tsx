@@ -6,6 +6,8 @@ import { useNativeMapRecenter } from '~/features/map/hooks/platform/useNativeMap
 import { regionForMarkers, regionToBounds } from '~/features/map/lib/geo';
 import type { MarkerMapProps } from '~/features/map/types/markerMap';
 import MapZoomControls from '~/features/map/ui/map-view/MapZoomControls';
+import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
+import { cn } from '~/shared/lib/ui/styles';
 import NativeMarker from '~/features/map/ui/map-view/NativeMarker';
 import { Theme } from '~/shared/theme/Theme';
 import { isAndroid, isIos } from '~/shared/lib/ui/platform';
@@ -72,6 +74,7 @@ const MarkerMap = ({
     }
   }, [handleAndroidMapReady, onRegionChangeComplete]);
 
+  const compact = useCompactLayout();
   const zoomByFactor = useCallback((factor: number) => {
     const region = regionRef.current;
     mapRef.current?.animateToRegion({
@@ -83,7 +86,10 @@ const MarkerMap = ({
 
   return (
     <View
-      className="min-h-0 w-full flex-1 overflow-hidden rounded-2xl border border-border bg-card"
+      className={cn(
+        'min-h-0 w-full flex-1 overflow-hidden bg-card',
+        !compact && 'rounded-2xl border border-border',
+      )}
       onLayout={handleContainerLayout}
     >
       {mapLayoutReady && (
@@ -124,10 +130,12 @@ const MarkerMap = ({
         </MapView>
       )}
 
-      <MapZoomControls
-        onZoomIn={() => zoomByFactor(ZOOM_IN_FACTOR)}
-        onZoomOut={() => zoomByFactor(ZOOM_OUT_FACTOR)}
-      />
+      {compact ? null : (
+        <MapZoomControls
+          onZoomIn={() => zoomByFactor(ZOOM_IN_FACTOR)}
+          onZoomOut={() => zoomByFactor(ZOOM_OUT_FACTOR)}
+        />
+      )}
     </View>
   );
 };

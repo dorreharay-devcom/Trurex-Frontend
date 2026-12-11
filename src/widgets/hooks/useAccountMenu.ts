@@ -61,6 +61,11 @@ export function useAccountMenu() {
     void startAddAccount().then(() => router.push(Routes.Login));
   }, [startAddAccount, router]);
 
+  const openSettings = useCallback(() => {
+    setOpen(false);
+    router.push(Routes.Settings);
+  }, [router]);
+
   const logOut = useCallback(() => {
     setOpen(false);
     void signOut()
@@ -79,6 +84,7 @@ export function useAccountMenu() {
     canAdd,
     selectRow,
     addAccount,
+    openSettings,
     logOut,
   };
 }

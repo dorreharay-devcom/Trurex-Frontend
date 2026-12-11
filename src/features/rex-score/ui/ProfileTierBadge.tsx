@@ -14,11 +14,19 @@ type Props = {
   tappable: boolean;
 };
 
+function TierLabel({ tier }: { tier: RexScoreTier }) {
+  return (
+    <Text className="text-sm font-medium text-foreground">
+      {tier.icon} {tier.label}
+    </Text>
+  );
+}
+
 function ProfileTierBadge({ tier, isTopTier, tappable }: Props) {
   const [showDetail, setShowDetail] = useState(false);
 
   if (!tappable) {
-    return <TierBadge tier={tier} size="pill" isTopTier={isTopTier} />;
+    return <TierLabel tier={tier} />;
   }
 
   return (
@@ -27,8 +35,9 @@ function ProfileTierBadge({ tier, isTopTier, tappable }: Props) {
         onPress={() => setShowDetail(true)}
         accessibilityRole="button"
         accessibilityLabel={`${tier.label} tier`}
+        hitSlop={6}
       >
-        <TierBadge tier={tier} size="pill" isTopTier={isTopTier} />
+        <TierLabel tier={tier} />
       </Pressable>
 
       <Modal

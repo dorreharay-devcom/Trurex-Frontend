@@ -2,7 +2,9 @@ import React from 'react';
 import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
-import { Button } from '~/shared/ui/primitives/Button';
+import { Link2 } from 'lucide-react-native';
+import { Theme } from '~/shared/theme/Theme';
+import DetailQuote from '~/features/rex-detail/ui/common/DetailQuote';
 import DetailHeader from '~/features/rex-detail/ui/common/DetailHeader';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
@@ -12,6 +14,8 @@ import type { useTriedThis } from '~/features/wish-list/hooks/detail/useTriedThi
 import TriedThisConfirmDialog from '~/features/wish-list/ui/detail/TriedThisConfirmDialog';
 import WishListDetailHero from '~/features/wish-list/ui/detail/WishListDetailHero';
 import WishListDetailTags from '~/features/wish-list/ui/detail/WishListDetailTags';
+import WishListDetailFacts from '~/features/wish-list/ui/detail/WishListDetailFacts';
+import WishListTriedCard from '~/features/wish-list/ui/detail/WishListTriedCard';
 
 const DELETE_WISH_LIST_ITEM_MESSAGE = "This removes it from your Wishlist. This can't be undone.";
 
@@ -69,61 +73,29 @@ function WishListDetailModal({
             showsVerticalScrollIndicator={false}
             contentContainerClassName="items-center pb-8"
           >
-            <View className={`${CREATE_REC_STEP_INNER} gap-5`}>
+            <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
               <WishListDetailHero photoPath={item.photo_path} name={item.brand_name} />
 
-              <View>
-                <Text className="font-display text-2xl font-bold text-foreground">
-                  {item.brand_name}
-                </Text>
+              <View className="gap-1">
+                <Text className="font-display text-2xl text-foreground">{item.brand_name}</Text>
                 {item.product_name ? (
-                  <Text className="mt-1 text-base text-muted-foreground">{item.product_name}</Text>
+                  <Text className="text-base text-muted-foreground">{item.product_name}</Text>
+                ) : null}
+                {item.source_rex_place_name ? (
+                  <View className="mt-1 flex-row items-center gap-1.5">
+                    <Link2 size={14} color={Theme.colors.secondaryText} />
+                    <Text className="min-w-0 shrink text-sm text-muted-foreground">
+                      From your review of {item.source_rex_place_name}
+                    </Text>
+                  </View>
                 ) : null}
               </View>
 
-              {item.size || item.colour ? (
-                <View className="flex-row flex-wrap gap-3">
-                  {item.size ? (
-                    <View className="min-w-[100px] gap-1 rounded-xl border border-border p-3">
-                      <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                        Size
-                      </Text>
-                      <Text className="text-sm text-foreground">{item.size}</Text>
-                    </View>
-                  ) : null}
-                  {item.colour ? (
-                    <View className="min-w-[100px] gap-1 rounded-xl border border-border p-3">
-                      <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                        Colour
-                      </Text>
-                      <Text className="text-sm text-foreground">{item.colour}</Text>
-                    </View>
-                  ) : null}
-                </View>
-              ) : null}
-
-              {item.note ? (
-                <View className="gap-2">
-                  <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                    Personal note
-                  </Text>
-                  <Text className="text-base leading-relaxed text-foreground">{item.note}</Text>
-                </View>
-              ) : null}
-
-              <View className="h-px bg-border" />
-
+              <WishListDetailFacts size={item.size} colour={item.colour} />
+              <DetailQuote text={item.note} />
               <WishListDetailTags tags={item.tags} />
 
-              {item.source_rex_place_name ? (
-                <Text className="text-sm text-muted-foreground">
-                  Added from your review of {item.source_rex_place_name}
-                </Text>
-              ) : null}
-
-              {isOwner && onTriedThis ? (
-                <Button title="I've tried this now" onPress={onTriedThis} className="w-full" />
-              ) : null}
+              {isOwner && onTriedThis ? <WishListTriedCard onPress={onTriedThis} /> : null}
             </View>
           </ScrollView>
         ) : null}

@@ -34,7 +34,15 @@ function SelectableSheetRow({ thumbnail, title, subtitle, selected, onPress }: P
           {subtitle}
         </Text>
       </View>
-      {selected && <Check size={18} color={Theme.colors.foreground} />}
+      <View
+        className="h-6 w-6 items-center justify-center rounded-full border-2"
+        style={{
+          borderColor: selected ? Theme.colors.primaryForeground : Theme.colors.border,
+          backgroundColor: selected ? Theme.colors.primaryForeground : 'transparent',
+        }}
+      >
+        {selected ? <Check size={14} color={Theme.colors.white} strokeWidth={3} /> : null}
+      </View>
     </TouchableOpacity>
   );
 }

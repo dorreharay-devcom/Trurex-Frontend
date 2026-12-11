@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, useWindowDimensions } from 'react-native';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
+import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
@@ -19,7 +20,6 @@ type Props = {
 };
 
 const headerTopPadding = (safeTop: number) => (isWeb ? 12 : safeTop + 6);
-const COMPACT_MAX_WIDTH = 640;
 
 const Header = ({
   onAddPress,
@@ -30,10 +30,9 @@ const Header = ({
   onMyBusinessPagePress,
   isProfileActive,
 }: Props) => {
-  const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { activeProfile } = useAccountMode();
-  const compact = !isWeb || width < COMPACT_MAX_WIDTH;
+  const compact = useCompactLayout();
 
   return (
     <View
@@ -43,16 +42,10 @@ const Header = ({
       <View
         className={cn(
           'w-full flex-row items-center justify-between pb-2',
-          compact ? 'gap-1 pl-1 pr-2' : 'px-4 sm:px-6 lg:px-8',
+          compact ? 'gap-1 pl-4 pr-2' : 'px-4 sm:px-6 lg:px-8',
         )}
       >
-        {compact ? (
-          <View className="w-20 items-center justify-center">
-            <HeaderLogo />
-          </View>
-        ) : (
-          <HeaderLogo />
-        )}
+        <HeaderLogo />
 
         <HeaderActions
           compact={compact}

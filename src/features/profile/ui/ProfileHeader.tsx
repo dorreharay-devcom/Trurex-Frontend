@@ -1,12 +1,14 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { LogOut, Share2 } from 'lucide-react-native';
+import { View } from 'react-native';
+import { Pencil, Share2 } from 'lucide-react-native';
+import ActionButton from '~/shared/ui/primitives/ActionButton';
 import { shareProfile } from '~/features/profile/lib/share';
+import ProfileHeaderAbout from '~/features/profile/ui/header/ProfileHeaderAbout';
 import ProfileHeaderAvatar from '~/features/profile/ui/header/ProfileHeaderAvatar';
 import ProfileHeaderIdentity from '~/features/profile/ui/header/ProfileHeaderIdentity';
 import ProfileHeaderOtherActions from '~/features/profile/ui/header/ProfileHeaderOtherActions';
+import ProfileStats from '~/features/profile/ui/header/ProfileStats';
 import type { ProfileData } from '~/features/profile/types/profile';
-import { Theme } from '~/shared/theme/Theme';
 import { useRexScoreTiers } from '~/features/rex-score/hooks/useRexScoreTiers';
 import ProfileTierBadge from '~/features/rex-score/ui/ProfileTierBadge';
 
@@ -14,7 +16,6 @@ type Props = {
   profile: ProfileData;
   isOwnProfile?: boolean;
   onEditProfile?: () => void;
-  onSignOut?: () => void;
   onAvatarPress?: () => void;
   avatarUploading?: boolean;
   onFollow?: () => void;
@@ -26,13 +27,13 @@ type Props = {
   onUnblockPress?: () => void;
   blockLoading?: boolean;
   avatarEditable?: boolean;
+  statsExtra?: React.ReactNode;
 };
 
 const ProfileHeader = ({
   profile,
   isOwnProfile = false,
   onEditProfile,
-  onSignOut,
   onAvatarPress,
   avatarUploading = false,
   onFollow,
@@ -44,15 +45,16 @@ const ProfileHeader = ({
   onUnblockPress,
   blockLoading = false,
   avatarEditable = isOwnProfile,
+  statsExtra,
 }: Props) => {
   const onShare = () => void shareProfile(profile, isOwnProfile);
   const { getTier, isTopTier } = useRexScoreTiers();
   const tier = getTier(profile.rexTier);
 
   return (
-    <View className="overflow-hidden rounded-t-xl bg-card">
+    <View>
       <View className="px-4 pt-5">
-        <View className="self-start">
+        <View className="flex-row items-center gap-4">
           <ProfileHeaderAvatar
             displayName={profile.displayName}
             avatarUrl={profile.avatarUrl}
@@ -60,58 +62,45 @@ const ProfileHeader = ({
             disabled={!avatarEditable || avatarUploading}
             avatarRefreshKey={avatarRefreshKey}
             onPress={onAvatarPress}
+            tier={tier}
+            isTopTier={tier ? isTopTier(tier.code) : false}
+          />
+          <ProfileHeaderIdentity
+            displayName={profile.displayName}
+            handle={profile.handle}
+            relationshipStatus={profile.relationshipStatus}
             verified={profile.verified}
             business={profile.isBusiness}
+            tierBadge={
+              tier ? (
+                <ProfileTierBadge
+                  tier={tier}
+                  isTopTier={isTopTier(tier.code)}
+                  tappable={isOwnProfile}
+                />
+              ) : null
+            }
           />
         </View>
 
-        <ProfileHeaderIdentity
-          displayName={profile.displayName}
-          handle={profile.handle}
+        <ProfileHeaderAbout
           bio={profile.bio}
           location={profile.location}
-          relationshipStatus={profile.relationshipStatus}
-          tierBadge={
-            tier ? (
-              <ProfileTierBadge
-                tier={tier}
-                isTopTier={isTopTier(tier.code)}
-                tappable={isOwnProfile}
-              />
-            ) : null
-          }
+          currently={profile.currently}
+        />
+        <ProfileStats
+          rexCount={profile.rexCount}
+          followers={profile.followers}
+          following={profile.following}
+          extra={statsExtra}
         />
 
         {isOwnProfile ? (
           <View className="mb-2 mt-4 flex-row gap-2">
             {onEditProfile ? (
-              <TouchableOpacity
-                onPress={onEditProfile}
-                activeOpacity={0.7}
-                className="flex-1 items-center rounded-lg border border-border py-2.5"
-                accessibilityRole="button"
-                accessibilityLabel="Edit Profile"
-              >
-                <Text className="text-sm font-medium text-foreground">Edit Profile</Text>
-              </TouchableOpacity>
+              <ActionButton icon={Pencil} label="Edit profile" onPress={onEditProfile} />
             ) : null}
-            <TouchableOpacity
-              onPress={onShare}
-              activeOpacity={0.7}
-              className="flex-row items-center gap-1.5 rounded-lg border border-border px-4 py-2.5"
-            >
-              <Share2 size={15} color={Theme.colors.foreground} />
-              <Text className="text-sm font-medium text-foreground">Share</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={onSignOut}
-              activeOpacity={0.7}
-              className="items-center justify-center rounded-lg border border-destructive px-3 py-2.5"
-              accessibilityRole="button"
-              accessibilityLabel="Log out"
-            >
-              <LogOut size={16} color={Theme.colors.destructive} />
-            </TouchableOpacity>
+            <ActionButton icon={Share2} label="Share profile" onPress={onShare} />
           </View>
         ) : (
           <ProfileHeaderOtherActions

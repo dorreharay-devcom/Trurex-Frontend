@@ -28,11 +28,16 @@ export function useCategories() {
 
   const pinnedCats = useMemo(() => allCats.filter(isPinned), [allCats, isPinned]);
   const remainingCats = useMemo(() => allCats.filter((c) => !isPinned(c)), [allCats, isPinned]);
+  const pinnedFirstCats = useMemo(
+    () => [...pinnedCats, ...remainingCats],
+    [pinnedCats, remainingCats],
+  );
 
   return {
     allCats,
     pinnedCats,
     remainingCats,
+    pinnedFirstCats,
     isPinned,
     togglePin,
     isTogglingPin,

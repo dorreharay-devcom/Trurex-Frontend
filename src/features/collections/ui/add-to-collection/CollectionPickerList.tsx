@@ -11,6 +11,8 @@ import { AlertCircle } from 'lucide-react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import SelectableSheetRow from '~/features/collections/ui/common/SelectableSheetRow';
+import { COLLECTION_FALLBACK_GRADIENT_COLORS } from '~/features/collections/ui/CollectionCard';
+import NewCollectionRow from '~/features/collections/ui/add-to-collection/NewCollectionRow';
 import type {
   CollectionPickerState,
   CollectionWithCount,
@@ -20,8 +22,6 @@ import { useSignedStorageUrl } from '~/shared/hooks/useSignedStorageUrl';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { Theme } from '~/shared/theme/Theme';
 import { withWebContainer } from '~/shared/lib/ui/styles';
-
-const COLLECTION_FALLBACK_GRADIENT_COLORS = ['#F59B0A', '#B7C7CF'] as const;
 
 function CollectionCoverThumb({ col }: { col: CollectionWithCount }) {
   const backgroundImagePath = col.cover_image_path ?? col.first_rex_photo_path ?? '';
@@ -68,13 +68,6 @@ function ListBody({ picker }: { picker: CollectionPickerState }) {
       </View>
     );
   }
-  if (picker.collections.length === 0 && !picker.error) {
-    return (
-      <Text className="text-sm text-muted-foreground text-center py-4">
-        You have no collections yet
-      </Text>
-    );
-  }
   return (
     <>
       {picker.collections.map((col) => (
@@ -94,9 +87,12 @@ function ListBody({ picker }: { picker: CollectionPickerState }) {
 type Props = {
   picker: CollectionPickerState;
   maxHeight: number;
+  open: boolean;
+  creating: boolean;
+  onCreateAndAdd: (name: string) => void;
 };
 
-function CollectionPickerList({ picker, maxHeight }: Props) {
+function CollectionPickerList({ picker, maxHeight, open, creating, onCreateAndAdd }: Props) {
   return (
     <ScrollView
       style={{ maxHeight }}
@@ -107,6 +103,7 @@ function CollectionPickerList({ picker, maxHeight }: Props) {
       {picker.error ? (
         <LoadErrorRow error={picker.error} onRetry={() => void picker.reload()} />
       ) : null}
+      <NewCollectionRow open={open} creating={creating} onCreateAndAdd={onCreateAndAdd} />
       <ListBody picker={picker} />
     </ScrollView>
   );

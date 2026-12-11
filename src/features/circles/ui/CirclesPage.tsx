@@ -8,6 +8,7 @@ import { useCirclesPageState } from '~/features/circles/hooks/useCirclesPageStat
 import ConnectionsSection from '~/features/circles/ui/ConnectionsSection';
 import MyCirclesSection from '~/features/circles/ui/MyCirclesSection';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
 
 const SHOW_SHARE_PROFILE_CARD = false;
 
@@ -26,8 +27,8 @@ const CirclesPage = ({ isActive, onUserPress, onOpenCircle }: Props) => {
     <>
       <ScrollView
         className="flex-1 w-full"
-        contentContainerStyle={webContainerStyle}
-        contentContainerClassName="w-full p-4 pb-24"
+        contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
+        contentContainerClassName="w-full p-4"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >

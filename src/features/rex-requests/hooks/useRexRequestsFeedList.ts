@@ -21,6 +21,7 @@ export function useRexRequestsFeedList({ enabled, categories }: UseRexRequestsFe
       prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code],
     );
   }, []);
+  const clearCategories = useCallback(() => setCategoryFilter([]), []);
   const debouncedSearchQuery = useDebouncedValue(searchQuery, DEFAULT_SEARCH_DEBOUNCE_MS);
   const circleFilterParams = audienceFiltersToCircleParams(circleFilter) ?? [];
   const categoryIds = useMemo(
@@ -47,6 +48,7 @@ export function useRexRequestsFeedList({ enabled, categories }: UseRexRequestsFe
     setCircleFilter,
     categoryFilter,
     toggleCategory,
+    clearCategories,
     feed,
     rows: feed.rows,
     hasItems: feed.rows.length > 0,

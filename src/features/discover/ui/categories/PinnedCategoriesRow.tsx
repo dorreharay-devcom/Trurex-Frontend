@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { Star } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import PinnedCategoryPill from '~/features/discover/ui/categories/PinnedCategoryPill';
+import FilterSectionLabel from '~/features/discover/ui/filters/FilterSectionLabel';
 import type { Category } from '~/features/discover/types';
 
 type PinnedCategoriesRowProps = {
@@ -31,18 +32,17 @@ const PinnedCategoriesRow = ({
   };
 
   return (
-    <View className="mb-5">
-      <View className="flex-row items-center justify-between mb-3">
-        <View className="flex-row items-center gap-2">
-          <Star size={14} color={Theme.colors.primary} fill={Theme.colors.primary} />
-          <Text className="text-sm font-display font-semibold text-foreground">
-            Your Categories
-          </Text>
-        </View>
-        <TouchableOpacity onPress={() => setEditing((v) => !v)} activeOpacity={0.7}>
-          <Text className="text-xs text-muted-foreground">{editing ? 'Done' : 'Edit'}</Text>
-        </TouchableOpacity>
-      </View>
+    <View>
+      <FilterSectionLabel
+        icon={<Star size={14} color={Theme.colors.primary} fill={Theme.colors.primary} />}
+        trailing={
+          <TouchableOpacity onPress={() => setEditing((v) => !v)} activeOpacity={0.7}>
+            <Text className="text-xs text-muted-foreground">{editing ? 'Done' : 'Edit'}</Text>
+          </TouchableOpacity>
+        }
+      >
+        Your Categories
+      </FilterSectionLabel>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View className="flex-row flex-nowrap gap-2 pb-1">
           {cats.map((cat) => (

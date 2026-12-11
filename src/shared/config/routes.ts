@@ -3,8 +3,8 @@ import type { Href } from 'expo-router';
 export const Routes = {
   Main: '/discover',
   Profile: '/profile',
-  ProfileEdit: '/profile/edit',
-  ProfileBlocked: '/profile/blocked',
+  ProfileEdit: '/edit-profile',
+  ProfileBlocked: '/blocked-users',
   ProfileEditBusiness: '/profile/edit-business',
   MyBusinessPage: '/profile?view=page',
   Gems: '/gems',
@@ -21,10 +21,16 @@ export const Routes = {
   CommunityGuidelines: '/community-guidelines',
   Privacy: '/privacy',
   Referrals: '/referrals',
+  GemsCollections: '/gems-collections',
+  Settings: '/settings',
 } as const satisfies Record<string, Href>;
 
 export function toUserRoute(userId: string): Href {
   return `/user/${userId}`;
+}
+
+export function toProfileItemsRoute(userId: string, section: string): Href {
+  return `/profile-items/${userId}/${section}`;
 }
 
 export function toRexRoute(
@@ -61,7 +67,7 @@ export function toBusinessRoute(rexId: string): Href {
 }
 
 export function toCircleRoute(circleId: string): Href {
-  return `/circles/${circleId}`;
+  return `/circle/${circleId}`;
 }
 
 export function toSignupRoute(options?: { referralCode?: string }): string {

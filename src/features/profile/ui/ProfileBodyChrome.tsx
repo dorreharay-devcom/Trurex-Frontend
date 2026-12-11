@@ -3,10 +3,7 @@ import { View } from 'react-native';
 import BusinessClaimProfileEntry from '~/features/business-account/ui/claim/BusinessClaimProfileEntry';
 import BusinessProfileViewTabs from '~/features/business-account/ui/profile/BusinessProfileViewTabs';
 import type { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
-import CurrentlySection from '~/features/profile/ui/CurrentlySection';
 import ProfileHeader from '~/features/profile/ui/ProfileHeader';
-import ProfileReferralsSection from '~/features/profile/ui/ProfileReferralsSection';
-import ProfileTabs from '~/features/profile/ui/ProfileTabs';
 import ProfileWishListSection from '~/features/wish-list/ui/profile-section/ProfileWishListSection';
 
 type Flow = ReturnType<typeof useProfileScreen>;
@@ -17,7 +14,7 @@ type Props = {
 };
 
 function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
-  const { profile, content, social, avatar, business } = flow;
+  const { profile, social, avatar, business } = flow;
 
   return (
     <View className="pb-3">
@@ -30,7 +27,6 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
           profile={profile}
           isOwnProfile={flow.isOwnProfile}
           onEditProfile={flow.openEdit}
-          onSignOut={flow.signOut}
           onAvatarPress={avatar.handleAvatarPress}
           avatarUploading={avatar.avatarUploading}
           avatarRefreshKey={avatarRefreshKey}
@@ -41,36 +37,17 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
           onBlockPress={social.openBlockConfirm}
           onUnblockPress={social.onUnblock}
           blockLoading={social.blockPending}
+          statsExtra={
+            <ProfileWishListSection
+              profile={profile}
+              isOwnProfile={flow.isOwnProfile}
+              onOpenWishList={flow.openWishList}
+            />
+          }
         />
       ) : null}
 
       {flow.isOwnProfile && business.showContentTabs ? <BusinessClaimProfileEntry /> : null}
-
-      {flow.isOwnProfile && business.showContentTabs ? (
-        <ProfileReferralsSection onPress={flow.openReferrals} />
-      ) : null}
-
-      {profile && business.showContentTabs ? (
-        <ProfileWishListSection
-          profile={profile}
-          isOwnProfile={flow.isOwnProfile}
-          onOpenWishList={flow.openWishList}
-        />
-      ) : null}
-
-      {profile?.currently && business.showContentTabs ? (
-        <CurrentlySection currently={profile.currently} />
-      ) : null}
-
-      {business.showContentTabs ? (
-        <ProfileTabs
-          activeTab={content.activeTab}
-          onChange={content.setActiveTab}
-          rexCount={content.rexTabCount}
-          collectionsCount={content.collectionsTabCount}
-          rexRequestsCount={content.rexRequestsTabCount}
-        />
-      ) : null}
     </View>
   );
 }

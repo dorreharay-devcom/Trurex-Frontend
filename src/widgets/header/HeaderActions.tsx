@@ -41,7 +41,7 @@ const HeaderActions = ({
       compact ? 'justify-end gap-1' : 'gap-1 sm:gap-2',
     )}
   >
-    {onAddPress ? (
+    {onAddPress && !compact ? (
       <TouchableOpacity
         onPress={onAddPress}
         accessibilityRole="button"
@@ -66,7 +66,7 @@ const HeaderActions = ({
       onMyBusinessPagePress={onMyBusinessPagePress}
     />
 
-    <AccountMenu>
+    <AccountMenu compact={compact}>
       <SignedUserAvatar
         name={profileName}
         avatar={avatarPath}

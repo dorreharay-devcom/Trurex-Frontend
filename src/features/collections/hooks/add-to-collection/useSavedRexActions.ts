@@ -66,7 +66,7 @@ export function useSavedRexActions({
     setSavingUncollected(true);
     try {
       await ensureRexSaved();
-      toastSuccess('Saved to uncollected');
+      toastSuccess('Saved');
     } catch (e: unknown) {
       if (isOfflineMutationBlocked(e) || didAccountFrozenMutationToast(e)) return;
       onSaveRexFailed?.();

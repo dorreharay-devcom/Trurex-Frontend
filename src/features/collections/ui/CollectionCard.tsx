@@ -8,7 +8,7 @@ import type { UserCollection } from '~/features/collections/types/collection';
 const CARD_WIDTH = 176;
 const CARD_HEIGHT = 224;
 const COLLECTION_ASPECT = CARD_WIDTH / CARD_HEIGHT;
-const COLLECTION_FALLBACK_GRADIENT_COLORS = ['#F59B0A', '#B7C7CF'] as const;
+export const COLLECTION_FALLBACK_GRADIENT_COLORS = ['#F59B0A', '#B7C7CF'] as const;
 
 type CollectionCardProps = {
   collection: UserCollection;

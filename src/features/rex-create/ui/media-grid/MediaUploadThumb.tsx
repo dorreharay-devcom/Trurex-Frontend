@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { X } from 'lucide-react-native';
 import { SignedRexThumb } from '~/features/rex-create/ui/SignedRexThumb';
 import { VideoBadge } from '~/shared/ui/media/VideoBadge';
@@ -54,6 +54,7 @@ type Props = {
   size: number;
   selected: boolean;
   selectable: boolean;
+  cover?: boolean;
   disabled: boolean;
   onPress: () => void;
   onRemove: () => void;
@@ -66,6 +67,7 @@ function MediaUploadThumb({
   size,
   selected,
   selectable,
+  cover = false,
   disabled,
   onPress,
   onRemove,
@@ -88,6 +90,14 @@ function MediaUploadThumb({
       >
         <SignedRexThumb bucket={bucket} path={rexMediaPreviewPath(item)} size={size} />
         {item.kind === 'video' ? <VideoBadge size={24} /> : null}
+        {cover ? (
+          <View
+            pointerEvents="none"
+            className="absolute bottom-1.5 left-1.5 rounded-full bg-black/55 px-2 py-0.5"
+          >
+            <Text className="text-[10px] font-semibold text-white">Cover</Text>
+          </View>
+        ) : null}
         {selected ? (
           <View
             pointerEvents="none"

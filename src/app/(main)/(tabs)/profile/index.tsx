@@ -2,9 +2,9 @@ import React, { useCallback, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import ProfileView from '~/features/profile/ui/ProfileView';
-import { Routes } from '~/shared/config/routes';
+import { Routes, toProfileItemsRoute } from '~/shared/config/routes';
 import { openRecommendation } from '~/shared/lib/navigation/createRex';
-import { COLLECTION_FROM, openCollection } from '~/shared/lib/navigation/openCollection';
+import { openCollection } from '~/shared/lib/navigation/openCollection';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
 import { openUserWishList } from '~/shared/lib/navigation/wishList';
 import { MY_PROFILES_QUERY_KEY_ROOT } from '~/shared/config/queryKeys';
@@ -26,11 +26,10 @@ export default function ProfileScreen() {
       onRexPress={(rec) => openRecommendation(router, rec)}
       onEditProfile={() => router.push(Routes.ProfileEdit)}
       onOpenReferrals={() => router.push(Routes.Referrals)}
-      onOpenCollection={(collectionId) =>
-        openCollection(router, collectionId, COLLECTION_FROM.profile)
-      }
+      onOpenCollection={(collectionId) => openCollection(router, collectionId)}
       onOpenRexRequest={(requestId) => openRexRequest(router, requestId)}
       onOpenWishList={(userId) => openUserWishList(router, userId)}
+      onOpenAllItems={(userId, section) => router.push(toProfileItemsRoute(userId, section))}
     />
   );
 }

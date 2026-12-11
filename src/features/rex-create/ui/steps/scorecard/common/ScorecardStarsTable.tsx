@@ -4,6 +4,10 @@ import { Star } from 'lucide-react-native';
 import type { CategoryRatingDimension } from '~/features/rex-create/types/categoryCreateConfig';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { isListCollapsible, visibleListItems } from '~/shared/lib/data/collapsibleList';
+import { ShowAllToggle } from '~/shared/ui/primitives/ShowAllToggle';
+
+const COLLAPSED_COUNT = 4;
 
 type Props = {
   sectionTitle?: string;
@@ -19,6 +23,9 @@ function ScorecardStarsTable({
   onStarChange,
 }: Props) {
   const [toggleOverride, setToggleOverride] = useState<Record<string, boolean>>({});
+  const [showAll, setShowAll] = useState(false);
+  const collapsible = isListCollapsible(dimensions, COLLAPSED_COUNT);
+  const visible = visibleListItems(dimensions, showAll, COLLAPSED_COUNT);
 
   const handleToggle = (code: string, enabled: boolean) => {
     setToggleOverride((prev) => ({ ...prev, [code]: enabled }));
@@ -27,13 +34,22 @@ function ScorecardStarsTable({
 
   return (
     <View className="space-y-1 rounded-xl border border-border bg-card p-4">
-      <Text className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-        {sectionTitle}
-      </Text>
+      <View className="mb-3 flex-row items-center justify-between gap-3">
+        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          {sectionTitle}
+        </Text>
+        {collapsible ? (
+          <ShowAllToggle
+            showAll={showAll}
+            total={dimensions.length}
+            onToggle={() => setShowAll((value) => !value)}
+          />
+        ) : null}
+      </View>
       <View>
-        {dimensions.map((dim, index) => {
+        {visible.map((dim, index) => {
           const value = scores[dim.code] ?? 0;
-          const isLast = index === dimensions.length - 1;
+          const isLast = index === visible.length - 1;
           const scaleLeft = dim.scale_left?.trim();
           const scaleRight = dim.scale_right?.trim();
           const hasScaleLabels = Boolean(scaleLeft || scaleRight);

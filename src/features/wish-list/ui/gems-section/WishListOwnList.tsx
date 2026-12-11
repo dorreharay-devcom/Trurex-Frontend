@@ -1,85 +1,62 @@
 import React from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { Plus } from 'lucide-react-native';
-import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
-import QueryListFooter from '~/shared/ui/query/QueryListFooter';
-import WishListItemCard, {
-  WISH_LIST_CARD_WIDTH,
-} from '~/features/wish-list/ui/card/WishListItemCard';
+import { Pressable, Text, View } from 'react-native';
+import { ChevronRight } from 'lucide-react-native';
+import WishListItemRow from '~/features/wish-list/ui/card/WishListItemRow';
 import WishListEmpty from '~/features/wish-list/ui/gems-section/WishListEmpty';
 import type { MyWishListState } from '~/features/wish-list/hooks/useMyWishList';
-import type { WishListItemRow } from '~/features/wish-list/api/types';
+import type { WishListItemRow as WishListItemRowData } from '~/features/wish-list/api/types';
 import { Theme } from '~/shared/theme/Theme';
 
-function WishListSkeleton() {
-  return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mb-3">
-      <View className="flex-row gap-3">
-        {[1, 2, 3].map((i) => (
-          <View
-            key={i}
-            style={{ width: WISH_LIST_CARD_WIDTH, height: 280 }}
-            className="rounded-2xl bg-border/40"
-          />
-        ))}
-      </View>
-    </ScrollView>
-  );
-}
+const PREVIEW_COUNT = 3;
+const SKELETON_KEYS = ['a', 'b', 'c'];
 
 type Props = {
   state: MyWishListState;
-  onOpenItem: (item: WishListItemRow) => void;
-  onTriedThis: (item: WishListItemRow) => void;
-  onAddProduct: () => void;
+  items: WishListItemRowData[];
+  onOpenItem: (item: WishListItemRowData) => void;
+  onTriedThis: (item: WishListItemRowData) => void;
+  onSeeAll: () => void;
 };
 
-function WishListOwnList({ state, onOpenItem, onTriedThis, onAddProduct }: Props) {
-  return (
-    <View className="mb-6">
-      <View className="flex-row items-center justify-between mb-3">
-        <Text className="text-base font-display font-medium text-foreground">Wishlist</Text>
-        <TouchableOpacity
-          onPress={onAddProduct}
-          activeOpacity={0.7}
-          className="flex-row items-center gap-1.5 px-3 py-2 rounded-lg border border-border"
-        >
-          <Plus size={14} color={Theme.colors.foreground} />
-          <Text className="text-xs font-medium text-foreground">Add a Product</Text>
-        </TouchableOpacity>
+function WishListOwnList({ state, items, onOpenItem, onTriedThis, onSeeAll }: Props) {
+  if (state.loading) {
+    return (
+      <View className="gap-2">
+        {SKELETON_KEYS.map((key) => (
+          <View key={key} className="h-16 rounded-xl bg-border/40" />
+        ))}
       </View>
+    );
+  }
 
-      {state.loading ? (
-        <WishListSkeleton />
-      ) : state.items.length === 0 ? (
-        <WishListEmpty isError={state.isError} onRetry={state.retry} />
-      ) : (
-        <>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerClassName="gap-3 pb-1"
-          >
-            {state.items.map((item) => (
-              <WishListItemCard
-                key={item.id}
-                item={item}
-                onPress={() => onOpenItem(item)}
-                onTriedThis={() => onTriedThis(item)}
-              />
-            ))}
-          </ScrollView>
-          {state.isFetchNextPageError ? (
-            <QueryListFooter isError onRetry={state.fetchNextPage} />
-          ) : (
-            <LoadMoreButton
-              visible={state.hasNextPage}
-              loading={state.isFetchingNextPage}
-              onPress={state.fetchNextPage}
-            />
-          )}
-        </>
-      )}
+  if (items.length === 0) return <WishListEmpty isError={state.isError} onRetry={state.retry} />;
+
+  const hasMore = items.length > PREVIEW_COUNT || state.hasNextPage;
+
+  return (
+    <View className="overflow-hidden rounded-xl border border-border bg-card">
+      {items.slice(0, PREVIEW_COUNT).map((item, index) => (
+        <WishListItemRow
+          key={item.id}
+          item={item}
+          grouped
+          divider={index > 0}
+          onPress={() => onOpenItem(item)}
+          onTriedThis={() => onTriedThis(item)}
+        />
+      ))}
+      {hasMore ? (
+        <Pressable
+          onPress={onSeeAll}
+          accessibilityRole="button"
+          className="flex-row items-center justify-center gap-1 border-t border-border py-3 active:opacity-70"
+        >
+          <Text className="text-sm font-semibold text-accent-foreground">
+            {state.hasNextPage ? 'See all' : `See all ${items.length}`}
+          </Text>
+          <ChevronRight size={16} color={Theme.colors.accentForeground} />
+        </Pressable>
+      ) : null}
     </View>
   );
 }

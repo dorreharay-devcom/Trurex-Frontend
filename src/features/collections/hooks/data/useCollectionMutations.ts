@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { CollectionsApi } from '~/features/collections/api/collectionsApi';
 import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
 import type { CreateCollectionInput } from '~/features/collections/types/collection';
@@ -6,6 +6,12 @@ import { mutationErrorToast } from '~/shared/lib/errors/restriction';
 import { withOnlineMutation } from '~/shared/lib/network/assertOnline';
 import { toastSuccess } from '~/shared/lib/appToast';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
+
+function invalidateCollectionLists(queryClient: QueryClient) {
+  void queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
+  void queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedCollections] });
+  void queryClient.invalidateQueries({ queryKey: [...REX_QUERY_KEYS.discoverCollectionsFeed] });
+}
 
 export const useCreateCollection = () => {
   const queryClient = useQueryClient();
@@ -15,9 +21,7 @@ export const useCreateCollection = () => {
 
   return useMutation({
     mutationFn,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
-    },
+    onSuccess: () => invalidateCollectionLists(queryClient),
     onError: mutationErrorToast('Failed to create collection'),
   });
 };
@@ -29,8 +33,8 @@ export const useUpdateCollection = () => {
   return useMutation({
     mutationFn,
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
-      queryClient.invalidateQueries({
+      invalidateCollectionLists(queryClient);
+      void queryClient.invalidateQueries({
         queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail, variables.collection_id],
       });
     },
@@ -45,7 +49,7 @@ export const useDeleteCollection = () => {
   return useMutation({
     mutationFn,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
+      invalidateCollectionLists(queryClient);
       toastSuccess('Collection deleted');
     },
     onError: mutationErrorToast('Failed to delete collection'),

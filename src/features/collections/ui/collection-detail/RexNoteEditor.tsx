@@ -13,7 +13,7 @@ type Props = {
 
 function RexNoteEditor({ rexId, editor }: Props) {
   return (
-    <View className="mx-3 mb-3">
+    <View className="mx-4 mb-4">
       <TextInput
         value={editor.text}
         onChangeText={editor.changeText}

@@ -23,9 +23,7 @@ const MembersSection = ({
 }: Props) => {
   return (
     <>
-      <Text className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Members
-      </Text>
+      <Text className="mb-3 text-base font-semibold text-foreground">Members</Text>
 
       {loading && <SectionSpinner className="mb-6 items-center py-6" />}
 
@@ -36,11 +34,12 @@ const MembersSection = ({
       )}
 
       {!loading && members.length > 0 && (
-        <View className="mb-6 gap-2">
-          {members.map((member) => (
+        <View className="mb-8 rounded-xl border border-border bg-card">
+          {members.map((member, index) => (
             <CircleMemberRow
               key={member.user_id}
               member={member}
+              divider={index > 0}
               onUserPress={onUserPress}
               onRemove={canRemove ? () => onRemove(member.user_id) : undefined}
               removing={removingMemberId === member.user_id}

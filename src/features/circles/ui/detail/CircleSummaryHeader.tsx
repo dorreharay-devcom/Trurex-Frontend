@@ -4,6 +4,9 @@ import type { CircleApiRow } from '~/features/circles/types/circle';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 import { memberCountLabel } from '~/features/circles/lib/labels';
 import { CircleGlyph } from '~/features/circles/ui/CircleGlyph';
+import { rgbaFromHexColor } from '~/shared/lib/ui/color';
+
+const RING_ALPHA = 0.45;
 
 type Props = {
   circle: CircleApiRow;
@@ -15,23 +18,23 @@ const CircleSummaryHeader = ({ circle, displayRow, memberCount }: Props) => {
   const subtitle = circle.description?.trim() || displayRow.subtitle;
 
   return (
-    <View className="mb-6 flex-row items-start gap-3">
-      <CircleGlyph
-        iconKind={displayRow.iconKind}
-        color={displayRow.accent}
-        bg={displayRow.iconBg}
-        size={22}
-        large
-      />
-      <View className="min-w-0 flex-1">
-        <Text className="text-lg font-semibold text-foreground">{circle.name}</Text>
-        {subtitle && <Text className="mt-0.5 text-xs text-muted-foreground">{subtitle}</Text>}
+    <View className="mb-8 items-center gap-2">
+      <View
+        className="mb-1 h-20 w-20 items-center justify-center rounded-full border-[1.5px]"
+        style={{
+          backgroundColor: displayRow.iconBg,
+          borderColor: rgbaFromHexColor(displayRow.accent, RING_ALPHA),
+        }}
+      >
+        <CircleGlyph iconKind={displayRow.iconKind} color={displayRow.accent} size={30} />
       </View>
-      <View className="rounded-full px-2.5 py-1" style={{ backgroundColor: displayRow.iconBg }}>
-        <Text className="text-xs font-semibold" style={{ color: displayRow.accent }}>
-          {memberCountLabel(memberCount)}
-        </Text>
-      </View>
+      <Text className="text-center font-display text-2xl text-foreground">{circle.name}</Text>
+      {subtitle ? (
+        <Text className="max-w-xs text-center text-sm text-muted-foreground">{subtitle}</Text>
+      ) : null}
+      <Text className="text-sm font-semibold text-muted-foreground">
+        {memberCountLabel(memberCount)}
+      </Text>
     </View>
   );
 };

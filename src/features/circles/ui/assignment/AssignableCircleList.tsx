@@ -1,10 +1,14 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import type { AssignmentSheetState } from '~/features/circles/hooks/assignment/useAssignmentSheet';
-import AssignableCircleRow from '~/features/circles/ui/assignment/AssignableCircleRow';
-import CreateAndAssignForm from '~/features/circles/ui/assignment/CreateAndAssignForm';
-import CreateCircleTrigger from '~/features/circles/ui/assignment/CreateCircleTrigger';
+import {
+  circleIconKind,
+  hexToSoftIconBackground,
+  parseCircleAccentHex,
+} from '~/features/circles/lib/display';
+import { CircleBubble, NewCircleBubble } from '~/features/circles/ui/CircleBubble';
 import ScrollBottomFade from '~/features/circles/ui/assignment/ScrollBottomFade';
+import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 
 const LIST_MAX_HEIGHT = isWeb ? 360 : 320;
@@ -18,7 +22,6 @@ const AssignableCircleList = ({ sheet }: Props) => {
       <ScrollView
         ref={sheet.autofocus.scrollRef}
         style={{ maxHeight: LIST_MAX_HEIGHT }}
-        contentContainerStyle={{ paddingBottom: 12 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={SCROLL_EVENT_THROTTLE_MS}
@@ -26,28 +29,29 @@ const AssignableCircleList = ({ sheet }: Props) => {
         onScroll={sheet.scrollFade.onScroll}
         onContentSizeChange={sheet.scrollFade.onContentSizeChange}
       >
-        <View className="gap-2">
-          {sheet.assignableCircles.length === 0 && (
-            <Text className="rounded-xl border border-border bg-background px-4 py-3 text-center text-sm text-foreground">
-              This person is already in all of your circles.
-            </Text>
-          )}
+        {sheet.assignableCircles.length === 0 ? (
+          <Text className="mb-4 text-sm text-muted-foreground">
+            This person is already in all of your circles.
+          </Text>
+        ) : null}
 
-          {sheet.assignableCircles.map((circle) => (
-            <AssignableCircleRow
-              key={circle.id}
-              circle={circle}
-              pending={sheet.pendingCircleId === circle.id}
-              disabled={sheet.inFlight}
-              onPress={() => sheet.assign(circle.id)}
-            />
-          ))}
-
-          {sheet.showCreate ? (
-            <CreateAndAssignForm sheet={sheet} />
-          ) : (
-            <CreateCircleTrigger disabled={sheet.inFlight} onPress={sheet.openCreateForm} />
-          )}
+        <View className="flex-row flex-wrap gap-x-1.5 gap-y-4 pb-2">
+          <NewCircleBubble disabled={sheet.inFlight} onPress={sheet.openCreateForm} />
+          {sheet.assignableCircles.map((circle) => {
+            const accent = parseCircleAccentHex(circle) ?? Theme.colors.primary;
+            return (
+              <CircleBubble
+                key={circle.id}
+                title={circle.name}
+                iconKind={circleIconKind(circle)}
+                accent={accent}
+                iconBg={hexToSoftIconBackground(accent)}
+                pending={sheet.pendingCircleId === circle.id}
+                disabled={sheet.inFlight}
+                onPress={() => sheet.assign(circle.id)}
+              />
+            );
+          })}
         </View>
       </ScrollView>
       <ScrollBottomFade visible={sheet.scrollFade.showBottomFade} />

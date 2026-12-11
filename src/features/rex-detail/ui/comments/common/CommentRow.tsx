@@ -1,13 +1,12 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, Pressable } from 'react-native';
-import { Flag } from 'lucide-react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Flag, Trash2 } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import CollapsibleMentionText from '~/features/mentions/ui/CollapsibleMentionText';
 import { canDeleteRexComment } from '~/features/rex-detail/api/rexCommentsApi';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
-import { Theme } from '~/shared/theme/Theme';
-import { DeleteAction, LikeAction, ReplyAction } from './CommentActions';
+import { CommentCornerAction, LikeAction, ReplyAction } from './CommentActions';
 
 export type CommentRowProps = {
   comment: RexComment;
@@ -61,15 +60,31 @@ const CommentRow: React.FC<CommentRowProps> = ({
         />
       </TouchableOpacity>
       <View className="min-w-0 flex-1">
-        <View className="flex-row flex-wrap items-baseline gap-2">
-          <View className="min-w-0 flex-row items-center gap-1">
-            <TouchableOpacity onPress={goToProfile} activeOpacity={0.7} className="shrink">
-              <Text className="text-sm font-semibold text-foreground">{name}</Text>
-            </TouchableOpacity>
+        <View className="flex-row items-start gap-2">
+          <View className="min-w-0 flex-1 flex-row flex-wrap items-baseline gap-2">
+            <View className="min-w-0 flex-row items-center gap-1">
+              <TouchableOpacity onPress={goToProfile} activeOpacity={0.7} className="shrink">
+                <Text className="text-sm font-semibold text-foreground">{name}</Text>
+              </TouchableOpacity>
+            </View>
+            <Text className="text-[10px] text-muted-foreground">
+              {formatCompactRelativeTime(comment.created_at)}
+            </Text>
           </View>
-          <Text className="text-[10px] text-muted-foreground">
-            {formatCompactRelativeTime(comment.created_at)}
-          </Text>
+          {canDelete ? (
+            <CommentCornerAction
+              icon={Trash2}
+              label="Delete comment"
+              onPress={() => onDelete(comment.id)}
+            />
+          ) : null}
+          {canReport ? (
+            <CommentCornerAction
+              icon={Flag}
+              label="Report comment"
+              onPress={() => onReport?.(comment.id)}
+            />
+          ) : null}
         </View>
         <CollapsibleMentionText
           body={comment.body}
@@ -84,23 +99,7 @@ const CommentRow: React.FC<CommentRowProps> = ({
             disabled={!currentUserId}
             onPress={() => onToggleLike(comment.id, comment.liked_by_me ?? false)}
           />
-          <View className="flex-row flex-wrap items-center gap-1.5">
-            {!isReply ? <ReplyAction onPress={() => onReply(comment.id)} /> : null}
-            {canDelete ? <DeleteAction onPress={() => onDelete(comment.id)} /> : null}
-            {canReport ? (
-              <Pressable
-                onPress={() => onReport?.(comment.id)}
-                className="h-8 w-8 items-center justify-center rounded-md active:opacity-80"
-                hitSlop={10}
-                accessibilityLabel="Report comment"
-                accessibilityRole="button"
-              >
-                <View pointerEvents="none">
-                  <Flag size={13} color={Theme.colors.foreground} strokeWidth={1.5} />
-                </View>
-              </Pressable>
-            ) : null}
-          </View>
+          {!isReply ? <ReplyAction onPress={() => onReply(comment.id)} /> : null}
         </View>
       </View>
     </View>

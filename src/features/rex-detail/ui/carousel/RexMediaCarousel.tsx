@@ -27,7 +27,8 @@ import CarouselDots from './common/CarouselDots';
 import PhotoTapTarget from './common/PhotoTapTarget';
 import CarouselVideoControls from './common/CarouselVideoControls';
 
-const ASPECT = 16 / 9;
+const DEFAULT_ASPECT = 16 / 9;
+export const REX_HERO_ASPECT = 4 / 3;
 const HERO_H_PAD = 40;
 const VIDEO_BADGE_PX = 52;
 
@@ -126,6 +127,7 @@ type Props = {
   className?: string;
   accessibilityLabelBase?: string;
   onItemPress?: (index: number) => void;
+  aspect?: number;
 };
 
 function RexMediaCarousel({
@@ -133,6 +135,7 @@ function RexMediaCarousel({
   className,
   accessibilityLabelBase = 'Photo',
   onItemPress,
+  aspect = DEFAULT_ASPECT,
 }: Props) {
   const { width: winW } = useWindowDimensions();
   const [measuredW, setMeasuredW] = useState(0);
@@ -164,7 +167,7 @@ function RexMediaCarousel({
     return (
       <View
         className={cn('w-full overflow-hidden rounded-xl', className)}
-        style={{ aspectRatio: ASPECT }}
+        style={{ aspectRatio: aspect }}
         accessibilityLabel="No photos"
         accessibilityRole="image"
       >
@@ -184,14 +187,14 @@ function RexMediaCarousel({
           onPhotoPress={onItemPress}
           onPlay={setPlayingIndex}
           className="w-full"
-          style={{ aspectRatio: ASPECT }}
+          style={{ aspectRatio: aspect }}
         />
         {controls}
       </View>
     );
   }
 
-  const itemH = itemWidth / ASPECT;
+  const itemH = itemWidth / aspect;
 
   return (
     <View

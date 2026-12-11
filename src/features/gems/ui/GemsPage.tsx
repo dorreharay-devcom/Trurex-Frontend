@@ -1,12 +1,15 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
-import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
+import ListShowMoreRow from '~/shared/ui/primitives/ListShowMoreRow';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { useGemsData } from '~/features/gems/hooks/useGemsData';
 import { useGemsPageState } from '~/features/gems/hooks/useGemsPageState';
 import { useRemoveUncollected } from '~/features/gems/hooks/useRemoveUncollected';
+import { GEMS_TAB, type GemsTab } from '~/features/gems/config/tabs';
+import CollectionsGrid from '~/features/gems/ui/CollectionsGrid';
 import GemsHeader from '~/features/gems/ui/GemsHeader';
+import SeeAllButton from '~/shared/ui/primitives/SeeAllButton';
 import GemsOverlays from '~/features/gems/ui/GemsOverlays';
 import UncollectedEmpty from '~/features/gems/ui/UncollectedEmpty';
 import UncollectedRexRow from '~/features/gems/ui/uncollected-rex-row/UncollectedRexRow';
@@ -17,18 +20,28 @@ import type { ProductBrandRexRow, WishListItemRow } from '~/features/wish-list/a
 import { useMyWishList } from '~/features/wish-list/hooks/useMyWishList';
 import { useProductBrandRexes } from '~/features/wish-list/hooks/useProductBrandRexes';
 import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
+import WishListSection from '~/features/wish-list/ui/gems-section/WishListSection';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
+
+const COLLECTIONS_PREVIEW = 4;
 
 const ROW_KIND = {
   HEADER: 'header',
+  COLLECTIONS: 'collections',
+  WISHLIST: 'wishlist',
   EMPTY: 'empty',
   ROW: 'row',
+  SHOW_MORE: 'showMore',
 } as const;
 
 type GemsListRow =
   | { kind: typeof ROW_KIND.HEADER }
+  | { kind: typeof ROW_KIND.COLLECTIONS }
+  | { kind: typeof ROW_KIND.WISHLIST }
   | { kind: typeof ROW_KIND.EMPTY }
-  | { kind: typeof ROW_KIND.ROW; item: Recommendation };
+  | { kind: typeof ROW_KIND.ROW; item: Recommendation }
+  | { kind: typeof ROW_KIND.SHOW_MORE };
 
 type GemsPageProps = {
   onRecommendationPress?: (rec: Recommendation, options?: RecommendationOpenOptions) => void;
@@ -37,6 +50,8 @@ type GemsPageProps = {
   onOpenWishListItem?: (item: WishListItemRow, isOwner: boolean) => void;
   onNavigateToCreateRex?: (source: AddYourOwnRecSource) => void;
   onOpenRexId?: (rexId: string) => void;
+  onOpenFullWishList?: () => void;
+  onOpenAllCollections?: () => void;
 };
 
 function GemsPage({
@@ -46,8 +61,12 @@ function GemsPage({
   onOpenWishListItem,
   onNavigateToCreateRex,
   onOpenRexId,
+  onOpenFullWishList,
+  onOpenAllCollections,
 }: GemsPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState<GemsTab>(GEMS_TAB.collections);
+  const searching = searchQuery.trim().length > 0;
   const { collections, uncollected } = useGemsData(searchQuery);
   const page = useGemsPageState({ onOpenCollection });
   const removeUncollected = useRemoveUncollected();
@@ -59,16 +78,19 @@ function GemsPage({
     onOpenWishListWizard: onOpenWishListWizard ?? (() => {}),
   });
 
+  const ownWishItems = myWishList.items;
+
   const wishList = useMemo(
     () => ({
       ownList: myWishList,
+      ownItems: ownWishItems,
       explore: productBrandRexes,
       onOpenItem: (item: WishListItemRow) => onOpenWishListItem?.(item, true),
       onTriedThis: (item: WishListItemRow) => {
         wishListPage.openTriedThis(item);
         wishListPage.triedThis.open();
       },
-      onAddProduct: () => wishListPage.openWizard(null),
+      onSeeAll: () => onOpenFullWishList?.(),
       onAddFromExplore: (row: ProductBrandRexRow) =>
         wishListPage.openWizard({
           kind: 'fromRex',
@@ -79,18 +101,50 @@ function GemsPage({
         }),
       onOpenExploreRex: (row: ProductBrandRexRow) => onOpenRexId?.(row.id),
     }),
-    [myWishList, productBrandRexes, onOpenWishListItem, wishListPage, onOpenRexId],
+    [
+      myWishList,
+      ownWishItems,
+      productBrandRexes,
+      onOpenWishListItem,
+      wishListPage,
+      onOpenRexId,
+      onOpenFullWishList,
+    ],
+  );
+
+  const counts = useMemo<Record<GemsTab, number>>(
+    () => ({
+      collections: collections.items.length,
+      wishlist: ownWishItems.length,
+      saved: uncollected.items.length,
+    }),
+    [collections.items.length, ownWishItems.length, uncollected.items.length],
+  );
+
+  const onCreate = useCallback(
+    (tab: GemsTab) => {
+      if (tab === GEMS_TAB.collections) page.openCreateCollection();
+      if (tab === GEMS_TAB.wishlist) wishListPage.openWizard(null);
+    },
+    [page, wishListPage],
   );
 
   const rows = useMemo<GemsListRow[]>(() => {
+    if (activeTab === GEMS_TAB.collections) {
+      return [{ kind: ROW_KIND.HEADER }, { kind: ROW_KIND.COLLECTIONS }];
+    }
+    if (activeTab === GEMS_TAB.wishlist) {
+      return [{ kind: ROW_KIND.HEADER }, { kind: ROW_KIND.WISHLIST }];
+    }
     if (uncollected.items.length === 0) {
       return [{ kind: ROW_KIND.HEADER }, { kind: ROW_KIND.EMPTY }];
     }
     return [
       { kind: ROW_KIND.HEADER },
       ...uncollected.items.map((item): GemsListRow => ({ kind: ROW_KIND.ROW, item })),
+      ...(uncollected.hasNextPage ? [{ kind: ROW_KIND.SHOW_MORE } as const] : []),
     ];
-  }, [uncollected.items]);
+  }, [activeTab, uncollected.items, uncollected.hasNextPage]);
 
   const keyExtractor = useCallback(
     (row: GemsListRow) => (row.kind === ROW_KIND.ROW ? row.item.id : row.kind),
@@ -100,17 +154,51 @@ function GemsPage({
   const getItemType = useCallback((row: GemsListRow) => row.kind, []);
 
   const renderItem = useCallback(
-    ({ item: row }: { item: GemsListRow }) => {
+    ({ item: row, index }: { item: GemsListRow; index: number }) => {
       if (row.kind === ROW_KIND.HEADER) {
         return (
           <GemsHeader
+            activeTab={activeTab}
+            onChangeTab={setActiveTab}
+            counts={counts}
             searchQuery={searchQuery}
             onChangeSearch={setSearchQuery}
-            collections={collections}
-            onOpenCollection={page.openCollection}
-            onCreateCollection={page.openCreateCollection}
-            wishList={wishList}
+            onCreate={onCreate}
           />
+        );
+      }
+
+      if (row.kind === ROW_KIND.COLLECTIONS) {
+        return (
+          <View className="px-4">
+            <CollectionsGrid
+              collections={collections}
+              onOpenCollection={page.openCollection}
+              onCreateCollection={page.openCreateCollection}
+              limit={searching ? undefined : COLLECTIONS_PREVIEW}
+            />
+            {!searching && collections.items.length > COLLECTIONS_PREVIEW ? (
+              <SeeAllButton
+                label={`See all ${collections.items.length} collections`}
+                onPress={() => onOpenAllCollections?.()}
+              />
+            ) : null}
+          </View>
+        );
+      }
+
+      if (row.kind === ROW_KIND.WISHLIST) return <WishListSection {...wishList} />;
+
+      if (row.kind === ROW_KIND.SHOW_MORE) {
+        return (
+          <View className="px-4">
+            <View className="overflow-hidden rounded-b-xl border-x border-b border-border bg-card">
+              <ListShowMoreRow
+                onPress={uncollected.fetchNextPage}
+                disabled={uncollected.isFetchingNextPage}
+              />
+            </View>
+          </View>
         );
       }
 
@@ -119,7 +207,6 @@ function GemsPage({
           <UncollectedEmpty
             loading={uncollected.loading}
             isError={uncollected.isError}
-            hasSearch={Boolean(searchQuery.trim())}
             onRetry={uncollected.retry}
           />
         );
@@ -128,6 +215,7 @@ function GemsPage({
       return (
         <UncollectedRexRow
           item={row.item}
+          position={{ first: index === 1, last: index === rows.length - 1 }}
           onPress={onRecommendationPress ? () => onRecommendationPress(row.item) : undefined}
           onAdd={() => page.openAddToCollection(row.item)}
           onRemove={() => removeUncollected.setTarget(row.item)}
@@ -135,6 +223,12 @@ function GemsPage({
       );
     },
     [
+      searching,
+      onOpenAllCollections,
+      rows.length,
+      activeTab,
+      counts,
+      onCreate,
       searchQuery,
       collections,
       page,
@@ -154,18 +248,12 @@ function GemsPage({
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[webContainerStyle, { paddingBottom: 96 }]}
+        contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
         ListFooterComponent={
           <View className="px-4">
-            {uncollected.isFetchNextPageError ? (
+            {activeTab === GEMS_TAB.saved && uncollected.isFetchNextPageError ? (
               <QueryListFooter isError onRetry={uncollected.fetchNextPage} />
-            ) : (
-              <LoadMoreButton
-                visible={!uncollected.loading && uncollected.hasNextPage}
-                loading={uncollected.isFetchingNextPage}
-                onPress={uncollected.fetchNextPage}
-              />
-            )}
+            ) : null}
           </View>
         }
         drawDistance={400}

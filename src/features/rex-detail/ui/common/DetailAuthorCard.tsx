@@ -1,12 +1,13 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { ChevronRight } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
-import { Theme } from '~/shared/theme/Theme';
+import { formatRelativeTime } from '~/shared/lib/data/date';
 import ThankRexButton from './ThankRexButton';
 
 type Props = {
   name: string;
+  handle: string | undefined;
+  createdAt: string | null | undefined;
   avatar: string;
   authorId: string | undefined | null;
   authorTierIcon?: string | null;
@@ -19,6 +20,8 @@ type Props = {
 
 function DetailAuthorCard({
   name,
+  handle,
+  createdAt,
   avatar,
   authorId,
   authorTierIcon,
@@ -28,33 +31,33 @@ function DetailAuthorCard({
   isThanked,
   showThankButton,
 }: Props) {
+  const subtitle = [handle?.trim(), formatRelativeTime(createdAt)].filter(Boolean).join(' · ');
+
   return (
-    <View className="flex-row items-center gap-3 rounded-xl bg-border/40 p-4">
+    <View className="flex-row items-center gap-3 py-1">
       <Pressable
         onPress={onPress}
+        disabled={!authorId}
         accessibilityRole="button"
         accessibilityLabel={`View ${name}'s profile`}
-        className="flex-1 flex-row items-center gap-3 active:opacity-90"
+        className="min-w-0 flex-1 flex-row items-center gap-3 active:opacity-90"
       >
-        <SignedUserAvatar name={name} avatar={avatar} verified={verified} className="h-10 w-10" />
-        <View className="flex-1">
-          <Text className="text-sm text-muted-foreground">Recommended by</Text>
-          <View className="min-w-0 flex-row items-center gap-1.5">
-            <Text className="shrink font-semibold text-foreground">{name}</Text>
+        <SignedUserAvatar name={name} avatar={avatar} verified={verified} />
+        <View className="min-w-0 flex-1">
+          <View className="min-w-0 flex-row items-center gap-1">
+            <Text numberOfLines={1} className="shrink text-sm font-semibold text-foreground">
+              {name}
+            </Text>
             {authorTierIcon ? <Text className="text-xs">{authorTierIcon}</Text> : null}
           </View>
+          {subtitle ? (
+            <Text numberOfLines={1} className="text-xs text-muted-foreground">
+              {subtitle}
+            </Text>
+          ) : null}
         </View>
       </Pressable>
-      {showThankButton && <ThankRexButton rexId={rexId} initialThanked={isThanked} />}
-      {authorId && (
-        <Pressable
-          onPress={onPress}
-          accessibilityRole="button"
-          accessibilityLabel={`View ${name}'s profile`}
-        >
-          <ChevronRight size={16} color={Theme.colors.secondaryText} />
-        </Pressable>
-      )}
+      {showThankButton ? <ThankRexButton rexId={rexId} initialThanked={isThanked} /> : null}
     </View>
   );
 }

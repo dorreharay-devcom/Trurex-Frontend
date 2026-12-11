@@ -36,7 +36,7 @@ function CollectionSummaryHeader({ detail, onAddItem }: Props) {
   const rexCount = detail.rexes.length;
 
   return (
-    <View style={webContainerStyle} className="px-4 pt-1">
+    <View style={webContainerStyle} className="px-4 pt-6">
       <Text className="text-xl font-bold text-foreground">{detail.display_name}</Text>
       {detail.description ? (
         <Text className="text-sm text-muted-foreground mt-1">{detail.description}</Text>

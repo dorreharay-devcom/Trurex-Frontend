@@ -12,6 +12,11 @@ import {
 } from '~/shared/lib/media/rexImages';
 import { gridCoverImageTransform } from '~/shared/lib/media/imageTransform';
 
+function formatRating(rating: number | null | undefined): string | null {
+  if (rating == null || rating <= 0) return null;
+  return rating % 1 === 0 ? String(rating) : rating.toFixed(1);
+}
+
 type Props = {
   rec: Recommendation;
   width: number;
@@ -24,53 +29,57 @@ function ProfileRexCard({ rec, width, onPress }: Props) {
   const hasCoverImage = Boolean(coverPath || coverHttp);
   const transform = gridCoverImageTransform(width);
 
+  const ratingLabel = formatRating(rec.rating);
+
   return (
-    <View style={{ width: '100%' }}>
-      <TouchableOpacity
-        activeOpacity={0.8}
-        onPress={onPress}
-        className="overflow-hidden rounded-xl border border-border bg-background shadow-card"
-      >
-        {hasCoverImage ? (
-          <SignedStorageImage
-            bucket={REX_IMAGES_BUCKET}
-            storagePath={coverPath}
-            remoteUri={coverHttp}
-            className="aspect-square w-full"
-            accessibilityLabel={rec.title}
-            imageTransform={transform}
-            recyclingKey={rec.id}
-            priority="low"
-          />
-        ) : (
-          <RexPhotoPlaceholder
-            categoryIcon={rec.categoryIcon}
-            colors={rec.placeholderColors}
-            className="aspect-square w-full"
-            emojiSize={40}
-            accessibilityLabel={rec.title}
-          />
-        )}
-        <View className="p-2.5">
-          <Text className="text-xs font-semibold text-foreground" numberOfLines={1}>
-            {rec.title}
-          </Text>
-          <Text className="text-[11px] text-muted-foreground" numberOfLines={1}>
-            {rec.location || rec.category}
-          </Text>
-          <View className="mt-1 h-4 flex-row items-center gap-1">
-            {rec.rating != null && rec.rating > 0 && (
-              <>
-                <Star size={10} color={Theme.colors.ratingStar} fill={Theme.colors.ratingStar} />
-                <Text className="text-[10px] font-medium text-rating-star">
-                  {rec.rating % 1 === 0 ? String(rec.rating) : rec.rating.toFixed(1)}
-                </Text>
-              </>
-            )}
-          </View>
+    <TouchableOpacity
+      activeOpacity={0.85}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={rec.title}
+      className="aspect-square w-full overflow-hidden rounded-xl bg-muted"
+    >
+      {hasCoverImage ? (
+        <SignedStorageImage
+          bucket={REX_IMAGES_BUCKET}
+          storagePath={coverPath}
+          remoteUri={coverHttp}
+          className="absolute inset-0"
+          accessibilityLabel={rec.title}
+          imageTransform={transform}
+          recyclingKey={rec.id}
+          priority="low"
+        />
+      ) : (
+        <RexPhotoPlaceholder
+          categoryIcon={rec.categoryIcon}
+          colors={rec.placeholderColors}
+          className="absolute inset-0 h-full w-full"
+          emojiSize={40}
+          accessibilityLabel={rec.title}
+        />
+      )}
+      {ratingLabel ? (
+        <View
+          pointerEvents="none"
+          className="absolute right-2 top-2 flex-row items-center gap-1 rounded-full bg-black/55 px-2 py-0.5"
+        >
+          <Star size={11} color={Theme.colors.ratingStar} fill={Theme.colors.ratingStar} />
+          <Text className="text-xs font-semibold text-white">{ratingLabel}</Text>
         </View>
-      </TouchableOpacity>
-    </View>
+      ) : null}
+      <View
+        pointerEvents="none"
+        className="absolute bottom-0 left-0 right-0 bg-black/55 px-2.5 py-2"
+      >
+        <Text className="text-sm font-semibold text-white" numberOfLines={1}>
+          {rec.title}
+        </Text>
+        <Text className="text-xs text-white/80" numberOfLines={1}>
+          {rec.location || rec.category}
+        </Text>
+      </View>
+    </TouchableOpacity>
   );
 }
 

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { useAuth } from '~/features/auth/providers';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
@@ -14,10 +14,12 @@ import {
 } from '~/features/circles/lib/circlePolicy';
 import AddToCircleSection from '~/features/circles/ui/detail/AddToCircleSection';
 import CircleSummaryHeader from '~/features/circles/ui/detail/CircleSummaryHeader';
-import DetailToolbar from '~/features/circles/ui/detail/DetailToolbar';
 import EditCircleModal from '~/features/circles/ui/detail/EditCircleModal';
 import MembersSection from '~/features/circles/ui/detail/MembersSection';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import ActionMenu, { MoreOptionsButton } from '~/features/rex-detail/ui/common/ActionMenu';
+import { Pencil, Trash2 } from 'lucide-react-native';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
 
 type Props = {
@@ -34,6 +36,7 @@ const CircleDetailScreen = ({ circleId, onBack, onUserPress }: Props) => {
   const membership = useCircleMembership(circleId);
   const edit = useEditCircle(circle);
   const remove = useDeleteCircle(circle, onBack);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const memberIds = useMemo(() => new Set(members.map((m) => m.user_id)), [members]);
   const listedMembers = useMemo(
@@ -41,7 +44,7 @@ const CircleDetailScreen = ({ circleId, onBack, onUserPress }: Props) => {
     [members, activeProfileId],
   );
 
-  if (!circle || !displayRow) return null;
+  if (!circle || !displayRow) return <DetailTopBar onBack={onBack} />;
 
   const policy = getCircleUiPolicy(circle);
   const canManage = canEditOrDeleteUserCircle(circle, activeProfileId);
@@ -51,22 +54,32 @@ const CircleDetailScreen = ({ circleId, onBack, onUserPress }: Props) => {
 
   return (
     <>
+      <DetailTopBar onBack={onBack}>
+        {canManage ? (
+          <ActionMenu
+            items={[
+              { key: 'edit', icon: Pencil, label: 'Edit circle', onPress: edit.openForCircle },
+              {
+                key: 'delete',
+                icon: Trash2,
+                label: 'Delete circle',
+                destructive: true,
+                onPress: remove.request,
+              },
+            ]}
+            open={menuOpen}
+            onOpenChange={setMenuOpen}
+            trigger={<MoreOptionsButton onPress={() => setMenuOpen((open) => !open)} />}
+          />
+        ) : null}
+      </DetailTopBar>
       <ScrollView
         className="flex-1 w-full"
         contentContainerStyle={webContainerStyle}
-        contentContainerClassName="w-full p-4 pb-24"
+        contentContainerClassName="w-full px-4 pb-16 pt-6"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <DetailToolbar
-          canManage={canManage}
-          deletePending={remove.pending}
-          deleteModalOpen={remove.confirmOpen}
-          onBack={onBack}
-          onEdit={edit.openForCircle}
-          onDelete={remove.request}
-        />
-
         <CircleSummaryHeader
           circle={circle}
           displayRow={displayRow}
