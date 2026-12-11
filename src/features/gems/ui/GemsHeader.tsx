@@ -64,7 +64,8 @@ function GemsHeader({
 
       {activeTab === GEMS_TAB.saved ? (
         <Text className="-mb-1 text-sm text-muted-foreground">
-          These Rex aren&apos;t in a collection yet. Add them to one to keep things tidy.
+          These Rex aren&apos;t in a collection yet. You can add each one to any of your
+          collections.
         </Text>
       ) : null}
     </View>
