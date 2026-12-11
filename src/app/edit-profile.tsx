@@ -23,12 +23,7 @@ function EditProfileScreen() {
 
   return (
     <SheetPage currentTab={TAB.profile} onClose={onClose}>
-      {(close) => (
-        <EditProfile
-          onClose={close}
-          onOpenBlockedUsers={() => router.push(Routes.ProfileBlocked)}
-        />
-      )}
+      {(close) => <EditProfile onClose={close} />}
     </SheetPage>
   );
 }

@@ -4,22 +4,19 @@ import { useEditProfile } from '~/features/profile/hooks/edit/useEditProfile';
 import EditProfileAvatar from '~/features/profile/ui/edit/EditProfileAvatar';
 import EditProfileBasics from '~/features/profile/ui/edit/EditProfileBasics';
 import EditProfileCurrently from '~/features/profile/ui/edit/EditProfileCurrently';
-import EditProfileDangerZone from '~/features/profile/ui/edit/EditProfileDangerZone';
 import { Theme } from '~/shared/theme/Theme';
 import { KEYBOARD_BEHAVIOR_PADDING_OR_HEIGHT } from '~/shared/config/keyboard';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
 import { Button } from '~/shared/ui/primitives/Button';
-import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
 
 type Props = {
   onClose: () => void;
-  onOpenBlockedUsers: () => void;
 };
 
-const EditProfile = ({ onClose, onOpenBlockedUsers }: Props) => {
+const EditProfile = ({ onClose }: Props) => {
   const form = useEditProfile({ onClose });
-  const { fields, avatar, blocked, account } = form;
+  const { fields, avatar } = form;
 
   const topBar = (
     <DetailTopBar onBack={onClose} title="Edit profile">
@@ -45,8 +42,6 @@ const EditProfile = ({ onClose, onOpenBlockedUsers }: Props) => {
       </>
     );
   }
-
-  const actionsDisabled = form.saving || account.pending;
 
   return (
     <>
@@ -86,26 +81,8 @@ const EditProfile = ({ onClose, onOpenBlockedUsers }: Props) => {
             currently={fields.currently}
             onChangeField={fields.setCurrentlyField}
           />
-
-          <EditProfileDangerZone
-            deleteCopy={account.copy}
-            blockedCount={blocked.count}
-            disabled={actionsDisabled}
-            onOpenBlockedUsers={onOpenBlockedUsers}
-            onDeleteAccount={account.openConfirm}
-          />
         </ScrollView>
       </KeyboardAvoidingView>
-
-      <DestructiveActionConfirmModal
-        visible={account.confirmVisible}
-        title={account.copy.title}
-        message={account.copy.message}
-        confirmLabel={account.copy.action}
-        pending={account.pending}
-        onCancel={account.closeConfirm}
-        onConfirm={() => void account.confirm()}
-      />
     </>
   );
 };

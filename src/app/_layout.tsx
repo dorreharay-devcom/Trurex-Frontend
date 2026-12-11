@@ -192,6 +192,14 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
+                name="settings"
+                options={{
+                  presentation: 'transparentModal',
+                  animation: 'none',
+                  contentStyle: { flex: 1, backgroundColor: 'transparent' },
+                }}
+              />
+              <Stack.Screen
                 name="collection/[id]"
                 options={{
                   presentation: 'transparentModal',

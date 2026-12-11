@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import { ChevronDown, LogOut, Plus, Store, User, UserPlus } from 'lucide-react-native';
+import { ChevronDown, LogOut, Plus, Settings, Store, User, UserPlus } from 'lucide-react-native';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';
@@ -78,6 +78,7 @@ function AccountMenu({ compact, onInviteFriends, children }: Props) {
               }}
             />
           ) : null}
+          <AccountMenuRow icon={Settings} label="Settings" onPress={menu.openSettings} />
           <AccountMenuRow icon={LogOut} label="Log out" destructive onPress={menu.logOut} />
         </View>
       </BottomSheet>
