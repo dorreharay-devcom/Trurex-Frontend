@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { MapPin, Link2, Plus, Store } from 'lucide-react-native';
-import OutlineActionButton from '~/shared/ui/primitives/OutlineActionButton';
+import { MapPin, Link2 } from 'lucide-react-native';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
@@ -34,11 +33,9 @@ function WebsiteLink({ website }: { website: RexDetailView['website'] }) {
 type Props = {
   recommendation: Recommendation;
   detail: RexDetailView;
-  onOpenBusinessPage?: () => void;
-  onAddYourOwn?: () => void;
 };
 
-function DetailTitleBlock({ recommendation, detail, onOpenBusinessPage, onAddYourOwn }: Props) {
+function DetailTitleBlock({ recommendation, detail }: Props) {
   return (
     <View className="gap-1.5">
       <Text className="font-display text-2xl text-foreground">
@@ -63,21 +60,6 @@ function DetailTitleBlock({ recommendation, detail, onOpenBusinessPage, onAddYou
       <WebsiteLink website={detail.website} />
       {detail.onlineLocationText ? (
         <Text className="text-sm text-muted-foreground">{detail.onlineLocationText}</Text>
-      ) : null}
-      {onOpenBusinessPage || onAddYourOwn ? (
-        <View className="mt-3 flex-row gap-2">
-          {onOpenBusinessPage ? (
-            <OutlineActionButton icon={Store} label="Business page" onPress={onOpenBusinessPage} />
-          ) : null}
-          {onAddYourOwn ? (
-            <OutlineActionButton
-              icon={Plus}
-              label="Add your own"
-              accessibilityLabel="Add your own rex for this place"
-              onPress={onAddYourOwn}
-            />
-          ) : null}
-        </View>
       ) : null}
     </View>
   );

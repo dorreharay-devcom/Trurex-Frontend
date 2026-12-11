@@ -15,6 +15,7 @@ import DetailQuote from './DetailQuote';
 import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
 import DetailTitleBlock from './DetailTitleBlock';
+import DetailPlaceActions from './DetailPlaceActions';
 
 type Props = {
   recommendation: Recommendation;
@@ -61,12 +62,7 @@ function DetailBody({
     >
       <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
         <DetailHero recommendation={recommendation} detail={detail} />
-        <DetailTitleBlock
-          recommendation={recommendation}
-          detail={detail}
-          onOpenBusinessPage={onOpenBusinessPage}
-          onAddYourOwn={onAddYourOwn}
-        />
+        <DetailTitleBlock recommendation={recommendation} detail={detail} />
         <DetailAuthorCard
           name={authorName}
           handle={recommendation.user?.handle}
@@ -80,6 +76,7 @@ function DetailBody({
           isThanked={detail.rexDetail?.is_thanked ?? false}
           showThankButton={!isOwner}
         />
+        <DetailPlaceActions onOpenBusinessPage={onOpenBusinessPage} onAddYourOwn={onAddYourOwn} />
         <DetailQuote text={recommendation.description} />
         <DetailBrandProduct
           brandName={detail.rexDetail?.brand_name}
