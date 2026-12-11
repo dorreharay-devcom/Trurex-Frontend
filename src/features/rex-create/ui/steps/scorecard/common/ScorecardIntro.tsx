@@ -24,13 +24,9 @@ function ScorecardIntro({ categoryEmoji, typeStepDisplayName, filledCount, total
         All fields are optional — share as much or as little as you like
       </Text>
 
-      <View className="mt-2 items-center justify-center">
-        <View className="rounded-full border border-border bg-muted/50 px-3 py-2">
-          <Text className="text-xs font-medium text-black">
-            {filledCount} of {totalSlots} ratings filled
-          </Text>
-        </View>
-      </View>
+      <Text className="text-center text-xs font-medium text-accent-foreground">
+        {filledCount} of {totalSlots} ratings filled
+      </Text>
     </View>
   );
 }

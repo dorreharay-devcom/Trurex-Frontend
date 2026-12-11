@@ -26,8 +26,8 @@ function ScorecardStarsTable({
   };
 
   return (
-    <View className="space-y-1 rounded-xl border border-border bg-card p-4">
-      <Text className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+    <View>
+      <Text className="mb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
         {sectionTitle}
       </Text>
       <View>
@@ -41,7 +41,7 @@ function ScorecardStarsTable({
           const ratingVisible = !isConditional || (toggleOverride[dim.code] ?? value > 0);
 
           return (
-            <View key={dim.code} className={cn('py-3', !isLast && 'border-b border-border/50')}>
+            <View key={dim.code} className={cn('py-4', !isLast && 'border-b border-border')}>
               {isConditional ? (
                 <View className="mb-2 flex-row items-center justify-between gap-3">
                   <Text className="min-w-0 flex-1 text-sm text-foreground">
@@ -70,43 +70,43 @@ function ScorecardStarsTable({
 
               {ratingVisible ? (
                 <>
-                  <View className="flex-row items-start justify-between gap-3">
-                    <View className="min-w-0 flex-1">
-                      <Text className="text-sm text-foreground">{dim.display_label}</Text>
-                      {dim.description ? (
-                        <Text className="mt-0.5 text-xs italic text-muted-foreground">
-                          {dim.description}
-                        </Text>
-                      ) : null}
-                    </View>
-                    <View className="shrink-0 flex-row gap-0.5">
-                      {[1, 2, 3, 4, 5].map((star) => {
-                        const active = star <= value;
-                        return (
-                          <Pressable
-                            key={star}
-                            hitSlop={4}
-                            onPress={() => onStarChange(dim.code, star === value ? 0 : star)}
-                            accessibilityRole="button"
-                            accessibilityLabel={`${dim.display_label}: ${active ? star : 'zero'} of 5 stars`}
-                            className="p-0.5 active:opacity-90"
-                          >
-                            <Star
-                              size={20}
-                              color={active ? Theme.colors.ratingStar : Theme.colors.border}
-                              fill={active ? Theme.colors.ratingStar : 'transparent'}
-                            />
-                          </Pressable>
-                        );
-                      })}
-                    </View>
+                  <View>
+                    <Text className="text-[15px] font-semibold text-foreground">
+                      {dim.display_label}
+                    </Text>
+                    {dim.description ? (
+                      <Text className="mt-0.5 text-sm text-muted-foreground">
+                        {dim.description}
+                      </Text>
+                    ) : null}
+                  </View>
+                  <View className="mt-3 w-full flex-row justify-between">
+                    {[1, 2, 3, 4, 5].map((star) => {
+                      const active = star <= value;
+                      return (
+                        <Pressable
+                          key={star}
+                          hitSlop={4}
+                          onPress={() => onStarChange(dim.code, star === value ? 0 : star)}
+                          accessibilityRole="button"
+                          accessibilityLabel={`${dim.display_label}: ${active ? star : 'zero'} of 5 stars`}
+                          className="p-1 active:opacity-90"
+                        >
+                          <Star
+                            size={30}
+                            color={active ? Theme.colors.ratingStar : Theme.colors.border}
+                            fill={active ? Theme.colors.ratingStar : 'transparent'}
+                          />
+                        </Pressable>
+                      );
+                    })}
                   </View>
                   {hasScaleLabels ? (
                     <View className="mt-1 flex-row justify-between gap-3">
-                      <Text className="min-w-0 flex-1 text-[11px] text-muted-foreground opacity-75">
+                      <Text className="min-w-0 flex-1 text-xs text-muted-foreground">
                         {scaleLeft ?? ''}
                       </Text>
-                      <Text className="min-w-0 flex-1 text-right text-[11px] text-muted-foreground opacity-75">
+                      <Text className="min-w-0 flex-1 text-right text-xs text-muted-foreground">
                         {scaleRight ?? ''}
                       </Text>
                     </View>
