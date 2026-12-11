@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Share2 } from 'lucide-react-native';
+import { Pencil, Share2 } from 'lucide-react-native';
 import { shareProfile } from '~/features/profile/lib/share';
 import ProfileHeaderAbout from '~/features/profile/ui/header/ProfileHeaderAbout';
 import ProfileHeaderAvatar from '~/features/profile/ui/header/ProfileHeaderAvatar';
@@ -101,10 +101,11 @@ const ProfileHeader = ({
               <TouchableOpacity
                 onPress={onEditProfile}
                 activeOpacity={0.7}
-                className="flex-1 items-center rounded-lg border border-border py-2.5"
+                className="flex-1 flex-row items-center justify-center gap-1.5 rounded-lg border border-border py-2.5"
                 accessibilityRole="button"
-                accessibilityLabel="Edit Profile"
+                accessibilityLabel="Edit profile"
               >
+                <Pencil size={15} color={Theme.colors.foreground} />
                 <Text className="text-sm font-medium text-foreground">Edit profile</Text>
               </TouchableOpacity>
             ) : null}
