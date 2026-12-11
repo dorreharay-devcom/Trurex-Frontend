@@ -1,7 +1,7 @@
 import React from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { View, Text } from 'react-native';
 import { CREATE_REC_SCORE_CHIPS } from '~/features/rex-create/config/scorecard';
-import { cn } from '~/shared/lib/ui/styles';
+import SelectChip from '~/shared/ui/primitives/SelectChip';
 
 type Props = {
   appliesSelected: Record<string, boolean>;
@@ -18,20 +18,12 @@ function ScorecardAppliesChips({ appliesSelected, onToggleApplies }: Props) {
         {CREATE_REC_SCORE_CHIPS.map((chip) => {
           const on = appliesSelected[chip] === true;
           return (
-            <Pressable
+            <SelectChip
               key={chip}
+              label={chip}
+              selected={on}
               onPress={() => onToggleApplies(chip)}
-              className={cn(
-                'rounded-full border px-3 py-1.5 active:opacity-90',
-                on ? 'border-accent-foreground bg-accent' : 'border-border bg-card',
-              )}
-              accessibilityRole="button"
-              accessibilityState={{ selected: on }}
-            >
-              <Text className={cn('text-sm text-foreground', on ? 'font-semibold' : 'font-medium')}>
-                {chip}
-              </Text>
-            </Pressable>
+            />
           );
         })}
       </View>

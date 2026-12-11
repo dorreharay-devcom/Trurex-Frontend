@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react-native';
 import type { CategoryTagOption } from '~/features/rex-create/types/categoryCreateConfig';
 import { groupTagOptionsByTagGroup } from '~/features/rex-create/lib/configMerge';
 import { Theme } from '~/shared/theme/Theme';
-import { cn } from '~/shared/lib/ui/styles';
+import SelectChip from '~/shared/ui/primitives/SelectChip';
 
 type Props = {
   tagOptions: CategoryTagOption[];
@@ -18,10 +18,6 @@ function groupKey(groupTitle: string): string {
 
 function groupLabel(groupTitle: string): string {
   return groupTitle.trim() ? groupTitle : 'Other';
-}
-
-function isOnlyOnTrurexGroup(groupTitle: string): boolean {
-  return groupTitle.trim().toLowerCase() === 'only on trurex';
 }
 
 function ScorecardTagOptions({ tagOptions, selectedSlugs, onToggle }: Props) {
@@ -52,16 +48,9 @@ function ScorecardTagOptions({ tagOptions, selectedSlugs, onToggle }: Props) {
         const key = groupKey(g.groupTitle);
         const open = openGroups.has(key);
         const selectedInGroup = g.tags.filter((t) => selectedSlugs.includes(t.slug)).length;
-        const emphasize = isOnlyOnTrurexGroup(g.groupTitle);
 
         return (
-          <View
-            key={key}
-            className={cn(
-              'overflow-hidden rounded-xl border',
-              emphasize ? 'border-border bg-primary/20' : 'border-border bg-card',
-            )}
-          >
+          <View key={key} className="overflow-hidden rounded-xl border border-border bg-card">
             <Pressable
               onPress={() => toggleGroup(key)}
               className="flex-row items-center justify-between gap-2 px-3 py-3 active:opacity-90"
@@ -84,20 +73,12 @@ function ScorecardTagOptions({ tagOptions, selectedSlugs, onToggle }: Props) {
                 {g.tags.map((t) => {
                   const on = selectedSlugs.includes(t.slug);
                   return (
-                    <Pressable
+                    <SelectChip
                       key={t.slug}
+                      label={t.label}
+                      selected={on}
                       onPress={() => onToggle(t.slug)}
-                      className={cn(
-                        'rounded-full border px-3 py-1.5 active:opacity-90',
-                        on ? 'border-accent-foreground bg-accent' : 'border-border bg-card',
-                      )}
-                      accessibilityRole="button"
-                      accessibilityState={{ selected: on }}
-                    >
-                      <Text className={cn('text-sm text-foreground', on && 'font-semibold')}>
-                        {t.label}
-                      </Text>
-                    </Pressable>
+                    />
                   );
                 })}
               </View>

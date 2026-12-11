@@ -1,7 +1,7 @@
 import React from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { View, Text } from 'react-native';
 import { isWeb } from '~/shared/lib/ui/platform';
-import { cn } from '~/shared/lib/ui/styles';
+import SelectChip from '~/shared/ui/primitives/SelectChip';
 import { VALUE_FOR_MONEY_LABELS } from '~/shared/lib/recommendation';
 
 type Props = {
@@ -23,21 +23,13 @@ function ScorecardValueForMoney({ value, onChange }: Props) {
           const val = i + 1;
           const selected = value === val;
           return (
-            <Pressable
+            <SelectChip
               key={label}
-              onPress={() => onChange(selected ? null : val)}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
+              label={label}
+              selected={selected}
               accessibilityLabel={`Value for money: ${label}`}
-              className={cn(
-                'rounded-full border px-3 py-2 active:opacity-90',
-                selected ? 'border-accent-foreground bg-accent' : 'border-border bg-card',
-              )}
-            >
-              <Text className={cn('text-sm text-foreground', selected && 'font-semibold')}>
-                {label}
-              </Text>
-            </Pressable>
+              onPress={() => onChange(selected ? null : val)}
+            />
           );
         })}
       </View>
