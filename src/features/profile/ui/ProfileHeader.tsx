@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Pencil, Share2 } from 'lucide-react-native';
-import OutlineActionButton from '~/shared/ui/primitives/OutlineActionButton';
+import ActionButton from '~/shared/ui/primitives/ActionButton';
 import { shareProfile } from '~/features/profile/lib/share';
 import ProfileHeaderAbout from '~/features/profile/ui/header/ProfileHeaderAbout';
 import ProfileHeaderAvatar from '~/features/profile/ui/header/ProfileHeaderAvatar';
@@ -98,9 +98,9 @@ const ProfileHeader = ({
         {isOwnProfile ? (
           <View className="mb-2 mt-4 flex-row gap-2">
             {onEditProfile ? (
-              <OutlineActionButton icon={Pencil} label="Edit profile" onPress={onEditProfile} />
+              <ActionButton icon={Pencil} label="Edit profile" onPress={onEditProfile} />
             ) : null}
-            <OutlineActionButton icon={Share2} label="Share profile" onPress={onShare} />
+            <ActionButton icon={Share2} label="Share profile" onPress={onShare} />
           </View>
         ) : (
           <ProfileHeaderOtherActions

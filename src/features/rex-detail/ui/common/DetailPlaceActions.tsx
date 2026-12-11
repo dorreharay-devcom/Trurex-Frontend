@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { Plus, Store } from 'lucide-react-native';
-import OutlineActionButton from '~/shared/ui/primitives/OutlineActionButton';
+import ActionButton from '~/shared/ui/primitives/ActionButton';
 
 type Props = {
   onOpenBusinessPage?: () => void;
@@ -14,12 +14,13 @@ function DetailPlaceActions({ onOpenBusinessPage, onAddYourOwn }: Props) {
   return (
     <View className="flex-row gap-2">
       {onOpenBusinessPage ? (
-        <OutlineActionButton icon={Store} label="Business page" onPress={onOpenBusinessPage} />
+        <ActionButton icon={Store} label="Business page" onPress={onOpenBusinessPage} />
       ) : null}
       {onAddYourOwn ? (
-        <OutlineActionButton
+        <ActionButton
           icon={Plus}
           label="Add own rex"
+          variant="primary"
           accessibilityLabel="Add your own rex for this place"
           onPress={onAddYourOwn}
         />
