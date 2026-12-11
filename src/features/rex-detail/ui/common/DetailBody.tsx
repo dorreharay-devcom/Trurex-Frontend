@@ -14,6 +14,7 @@ import DetailHero from './DetailHero';
 import DetailQuote from './DetailQuote';
 import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
+import DetailTitleBlock from './DetailTitleBlock';
 
 type Props = {
   recommendation: Recommendation;
@@ -56,6 +57,7 @@ function DetailBody({
     >
       <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
         <DetailHero recommendation={recommendation} detail={detail} />
+        <DetailTitleBlock recommendation={recommendation} detail={detail} />
         <DetailAuthorCard
           name={authorName}
           handle={recommendation.user?.handle}

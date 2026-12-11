@@ -1,4 +1,4 @@
-import React, { useMemo, useState, type ReactNode } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -23,7 +23,7 @@ import { rexMediaItemsKey, rexMediaPreviewPath } from '~/shared/lib/media/rexMed
 import { cn } from '~/shared/lib/ui/styles';
 import type { RexMediaItem } from '~/shared/types/rexMedia';
 import CarouselArrows from './common/CarouselArrows';
-import CarouselDots, { type DotsPlacement } from './common/CarouselDots';
+import CarouselDots from './common/CarouselDots';
 import PhotoTapTarget from './common/PhotoTapTarget';
 import CarouselVideoControls from './common/CarouselVideoControls';
 
@@ -127,8 +127,6 @@ type Props = {
   accessibilityLabelBase?: string;
   onItemPress?: (index: number) => void;
   aspect?: number;
-  dotsPlacement?: DotsPlacement;
-  overlay?: ReactNode;
 };
 
 function RexMediaCarousel({
@@ -137,8 +135,6 @@ function RexMediaCarousel({
   accessibilityLabelBase = 'Photo',
   onItemPress,
   aspect = DEFAULT_ASPECT,
-  dotsPlacement = 'bottom',
-  overlay,
 }: Props) {
   const { width: winW } = useWindowDimensions();
   const [measuredW, setMeasuredW] = useState(0);
@@ -164,7 +160,7 @@ function RexMediaCarousel({
 
   const activeItem = playingIndex === realIndex ? items[realIndex] : undefined;
   const video = useCarouselVideo(activeItem?.kind === 'video' ? activeItem.path : null);
-  const controls = video.ready ? <CarouselVideoControls video={video} /> : overlay;
+  const controls = video.ready ? <CarouselVideoControls video={video} /> : null;
 
   if (items.length === 0) {
     return (
@@ -247,12 +243,7 @@ function RexMediaCarousel({
         onPrev={() => goToReal(realIndex - 1)}
         onNext={() => goToReal(realIndex + 1)}
       />
-      <CarouselDots
-        count={count}
-        activeIndex={realIndex}
-        onSelect={goToReal}
-        placement={dotsPlacement}
-      />
+      <CarouselDots count={count} activeIndex={realIndex} onSelect={goToReal} />
       {controls}
     </View>
   );
