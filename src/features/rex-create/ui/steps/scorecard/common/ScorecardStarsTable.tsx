@@ -5,10 +5,6 @@ import type { CategoryRatingDimension } from '~/features/rex-create/types/catego
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
 
-function scaleLine(left: string | undefined, right: string | undefined): string {
-  return [left ? `1 = ${left}` : null, right ? `5 = ${right}` : null].filter(Boolean).join(' · ');
-}
-
 type Props = {
   sectionTitle?: string;
   dimensions: CategoryRatingDimension[];
@@ -31,13 +27,12 @@ function ScorecardStarsTable({
 
   return (
     <View>
-      <Text className="mb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+      <Text className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
         {sectionTitle}
       </Text>
-      <View>
-        {dimensions.map((dim, index) => {
+      <View className="gap-3">
+        {dimensions.map((dim) => {
           const value = scores[dim.code] ?? 0;
-          const isLast = index === dimensions.length - 1;
           const scaleLeft = dim.scale_left?.trim();
           const scaleRight = dim.scale_right?.trim();
           const hasScaleLabels = Boolean(scaleLeft || scaleRight);
@@ -45,7 +40,7 @@ function ScorecardStarsTable({
           const ratingVisible = !isConditional || (toggleOverride[dim.code] ?? value > 0);
 
           return (
-            <View key={dim.code} className={cn('py-4', !isLast && 'border-b border-border')}>
+            <View key={dim.code} className="rounded-2xl bg-border/30 p-4">
               {isConditional ? (
                 <View className="mb-2 flex-row items-center justify-between gap-3">
                   <Text className="min-w-0 flex-1 text-sm text-foreground">
@@ -84,7 +79,7 @@ function ScorecardStarsTable({
                       </Text>
                     ) : null}
                   </View>
-                  <View className="mt-2.5 flex-row gap-1.5 self-start">
+                  <View className="mt-4 flex-row justify-center gap-4">
                     {[1, 2, 3, 4, 5].map((star) => {
                       const active = star <= value;
                       return (
@@ -97,7 +92,7 @@ function ScorecardStarsTable({
                           className="active:opacity-90"
                         >
                           <Star
-                            size={28}
+                            size={32}
                             color={active ? Theme.colors.ratingStar : Theme.colors.border}
                             fill={active ? Theme.colors.ratingStar : 'transparent'}
                           />
@@ -106,9 +101,14 @@ function ScorecardStarsTable({
                     })}
                   </View>
                   {hasScaleLabels ? (
-                    <Text className="mt-1.5 text-xs text-muted-foreground">
-                      {scaleLine(scaleLeft, scaleRight)}
-                    </Text>
+                    <View className="mt-2 flex-row justify-between gap-3">
+                      <Text className="min-w-0 flex-1 text-xs text-muted-foreground">
+                        {scaleLeft ?? ''}
+                      </Text>
+                      <Text className="min-w-0 flex-1 text-right text-xs text-muted-foreground">
+                        {scaleRight ?? ''}
+                      </Text>
+                    </View>
                   ) : null}
                 </>
               ) : null}
