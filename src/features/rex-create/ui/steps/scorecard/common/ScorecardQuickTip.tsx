@@ -24,16 +24,16 @@ function ScorecardQuickTip({ value, onChangeText, categoryCode, categoryDisplayN
   return (
     <View>
       <View className="mb-2 flex-row flex-wrap items-center gap-2">
-        <Text className="text-xs font-medium uppercase tracking-wider text-black">
+        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
           {copy.label}
         </Text>
-        <Text className="text-[10px] italic text-black opacity-70">optional</Text>
+        <Text className="text-xs text-muted-foreground">optional</Text>
       </View>
-      <Text className="mb-3 text-sm italic text-black opacity-85">{copy.helper}</Text>
+      <Text className="mb-3 text-sm text-muted-foreground">{copy.helper}</Text>
       <TextInput
         value={value}
         onChangeText={onChangeText}
-        placeholder={copy.helper}
+        placeholder="Type it here…"
         placeholderTextColor={Theme.colors.secondaryText}
         maxLength={CREATE_REC_MUST_KNOW_MAX}
         className={`w-full rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm text-foreground ${INPUT_FOCUS_RING_CLASS}`}
@@ -46,7 +46,7 @@ function ScorecardQuickTip({ value, onChangeText, categoryCode, categoryDisplayN
         underlineColorAndroid="transparent"
         selectionColor={Theme.colors.foreground}
       />
-      <Text className="mt-2 text-right text-[10px] text-black opacity-70">
+      <Text className="mt-2 text-right text-xs text-muted-foreground">
         {value.length}/{CREATE_REC_MUST_KNOW_MAX}
       </Text>
     </View>

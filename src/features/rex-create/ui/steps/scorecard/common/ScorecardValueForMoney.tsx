@@ -12,15 +12,11 @@ type Props = {
 function ScorecardValueForMoney({ value, onChange }: Props) {
   return (
     <View className="gap-3" style={isWeb ? undefined : { marginBottom: 8 }}>
-      <View className="flex-row items-center justify-between gap-2">
-        <Text className="text-xs font-medium uppercase tracking-wider text-black">
+      <View className="gap-1">
+        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
           Value for money
         </Text>
-        {value === null ? (
-          <Text className="max-w-[55%] shrink text-right text-[10px] italic text-black opacity-80">
-            Help others plan — how was the value?
-          </Text>
-        ) : null}
+        <Text className="text-sm text-muted-foreground">Help others plan — how was the value?</Text>
       </View>
       <View className="flex-row flex-wrap gap-2">
         {VALUE_FOR_MONEY_LABELS.map((label, i) => {
@@ -35,10 +31,10 @@ function ScorecardValueForMoney({ value, onChange }: Props) {
               accessibilityLabel={`Value for money: ${label}`}
               className={cn(
                 'rounded-full border px-3 py-2 active:opacity-90',
-                selected ? 'border-primary bg-primary' : 'border-border bg-muted/50',
+                selected ? 'border-accent-foreground bg-accent' : 'border-border bg-card',
               )}
             >
-              <Text className={cn('text-sm', selected ? 'text-primary-foreground' : 'text-black')}>
+              <Text className={cn('text-sm text-foreground', selected && 'font-semibold')}>
                 {label}
               </Text>
             </Pressable>

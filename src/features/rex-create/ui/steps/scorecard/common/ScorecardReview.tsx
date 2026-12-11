@@ -23,10 +23,10 @@ function ScorecardReview({
   return (
     <View>
       <View className="mb-2 flex-row flex-wrap items-center gap-x-2 gap-y-1">
-        <Text className="text-xs font-medium uppercase tracking-wider text-black">{title}</Text>
-        {showOptionalHint ? (
-          <Text className="text-[10px] italic text-black opacity-80">optional</Text>
-        ) : null}
+        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          {title}
+        </Text>
+        {showOptionalHint ? <Text className="text-xs text-muted-foreground">optional</Text> : null}
       </View>
       <TextInput
         value={value}

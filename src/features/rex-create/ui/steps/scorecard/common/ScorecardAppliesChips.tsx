@@ -23,17 +23,12 @@ function ScorecardAppliesChips({ appliesSelected, onToggleApplies }: Props) {
               onPress={() => onToggleApplies(chip)}
               className={cn(
                 'rounded-full border px-3 py-1.5 active:opacity-90',
-                on ? 'border-primary bg-primary' : 'border-border bg-muted/50',
+                on ? 'border-accent-foreground bg-accent' : 'border-border bg-card',
               )}
               accessibilityRole="button"
               accessibilityState={{ selected: on }}
             >
-              <Text
-                className={cn(
-                  'text-sm font-medium',
-                  on ? 'text-primary-foreground' : 'text-muted-foreground',
-                )}
-              >
+              <Text className={cn('text-sm text-foreground', on ? 'font-semibold' : 'font-medium')}>
                 {chip}
               </Text>
             </Pressable>

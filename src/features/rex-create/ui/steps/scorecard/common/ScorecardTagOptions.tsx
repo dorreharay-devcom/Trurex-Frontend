@@ -45,7 +45,7 @@ function ScorecardTagOptions({ tagOptions, selectedSlugs, onToggle }: Props) {
 
   return (
     <View className="gap-3">
-      <Text className="text-xs font-semibold uppercase tracking-wider text-foreground">
+      <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
         What applies?
       </Text>
       {groups.map((g) => {
@@ -89,19 +89,12 @@ function ScorecardTagOptions({ tagOptions, selectedSlugs, onToggle }: Props) {
                       onPress={() => onToggle(t.slug)}
                       className={cn(
                         'rounded-full border px-3 py-1.5 active:opacity-90',
-                        on && 'border-primary bg-primary',
-                        !on && emphasize && 'border-border bg-primary/20',
-                        !on && !emphasize && 'border-border bg-muted/50',
+                        on ? 'border-accent-foreground bg-accent' : 'border-border bg-card',
                       )}
                       accessibilityRole="button"
                       accessibilityState={{ selected: on }}
                     >
-                      <Text
-                        className={cn(
-                          'text-sm',
-                          on ? 'text-primary-foreground' : 'text-foreground',
-                        )}
-                      >
+                      <Text className={cn('text-sm text-foreground', on && 'font-semibold')}>
                         {t.label}
                       </Text>
                     </Pressable>

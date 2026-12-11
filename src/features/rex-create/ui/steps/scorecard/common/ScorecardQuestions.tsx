@@ -42,17 +42,14 @@ function QuestionHeader({ q, emphasized }: { q: CategoryQuestion; emphasized: bo
         <Text
           className={cn(
             emphasized
-              ? 'text-xs font-medium uppercase tracking-wider text-black'
+              ? 'text-xs font-medium uppercase tracking-wider text-muted-foreground'
               : 'text-sm font-medium text-foreground',
           )}
         >
           {q.display_label}
         </Text>
         <Text
-          className={cn(
-            'text-[10px] italic',
-            q.is_required ? 'text-destructive' : 'text-black opacity-80',
-          )}
+          className={cn('text-xs', q.is_required ? 'text-destructive' : 'text-muted-foreground')}
         >
           {q.is_required ? 'required' : 'optional'}
         </Text>
@@ -61,9 +58,7 @@ function QuestionHeader({ q, emphasized }: { q: CategoryQuestion; emphasized: bo
         <Text
           className={cn(
             'mt-0.5',
-            emphasized
-              ? 'text-[10px] italic text-black opacity-80'
-              : 'text-xs text-muted-foreground',
+            emphasized ? 'text-sm text-muted-foreground' : 'text-xs text-muted-foreground',
           )}
           style={NATIVE_MT_4}
         >
