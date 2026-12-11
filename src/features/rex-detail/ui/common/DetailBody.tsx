@@ -5,7 +5,7 @@ import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import type { CommentsScrollState } from '~/features/rex-detail/hooks/comments/useCommentsScroll';
 import type { Recommendation } from '~/shared/types/recommendation';
-import { authorDisplayName } from '~/shared/lib/recommendation';
+import { authorDisplayName, placeDisplayTitle } from '~/shared/lib/recommendation';
 import { isIos, isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import DetailAuthorCard from './DetailAuthorCard';
@@ -76,7 +76,6 @@ function DetailBody({
           isThanked={detail.rexDetail?.is_thanked ?? false}
           showThankButton={!isOwner}
         />
-        <DetailPlaceActions onOpenBusinessPage={onOpenBusinessPage} onAddYourOwn={onAddYourOwn} />
         <DetailQuote text={recommendation.description} />
         <DetailBrandProduct
           brandName={detail.rexDetail?.brand_name}
@@ -84,6 +83,11 @@ function DetailBody({
         />
         <DetailRatings ratings={detail.detailRatings} />
         <DetailTags tags={recommendation.tags} />
+        <DetailPlaceActions
+          placeName={placeDisplayTitle(recommendation.title)}
+          onOpenBusinessPage={onOpenBusinessPage}
+          onAddYourOwn={isOwner ? undefined : onAddYourOwn}
+        />
 
         <View ref={commentsScroll.commentsSectionWrapRef} collapsable={false}>
           <RexCommentsSection
