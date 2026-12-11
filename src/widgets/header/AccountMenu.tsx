@@ -1,6 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import { ChevronDown, LogOut, Plus, Settings, Store, User, UserPlus } from 'lucide-react-native';
+import { ChevronDown, LogOut, Plus, Settings, Store, User } from 'lucide-react-native';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';
@@ -27,11 +27,10 @@ const TAB_OPTIONS: readonly PillTabOption<AccountMode>[] = ACCOUNT_MODE_OPTIONS.
 
 type Props = {
   compact: boolean;
-  onInviteFriends?: () => void;
   children: ReactNode;
 };
 
-function AccountMenu({ compact, onInviteFriends, children }: Props) {
+function AccountMenu({ compact, children }: Props) {
   const menu = useAccountMenu();
 
   return (
@@ -67,16 +66,6 @@ function AccountMenu({ compact, onInviteFriends, children }: Props) {
           ))}
           {menu.canAdd ? (
             <AccountMenuRow icon={Plus} label="Add account" onPress={menu.addAccount} />
-          ) : null}
-          {onInviteFriends ? (
-            <AccountMenuRow
-              icon={UserPlus}
-              label="Invite friends"
-              onPress={() => {
-                menu.hide();
-                onInviteFriends();
-              }}
-            />
           ) : null}
           <AccountMenuRow icon={Settings} label="Settings" onPress={menu.openSettings} />
           <AccountMenuRow icon={LogOut} label="Log out" destructive onPress={menu.logOut} />
