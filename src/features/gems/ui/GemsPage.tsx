@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
-import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
+import ListShowMoreRow from '~/shared/ui/primitives/ListShowMoreRow';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { useGemsData } from '~/features/gems/hooks/useGemsData';
 import { useGemsPageState } from '~/features/gems/hooks/useGemsPageState';
@@ -32,6 +32,7 @@ const ROW_KIND = {
   WISHLIST: 'wishlist',
   EMPTY: 'empty',
   ROW: 'row',
+  SHOW_MORE: 'showMore',
 } as const;
 
 type GemsListRow =
@@ -39,7 +40,8 @@ type GemsListRow =
   | { kind: typeof ROW_KIND.COLLECTIONS }
   | { kind: typeof ROW_KIND.WISHLIST }
   | { kind: typeof ROW_KIND.EMPTY }
-  | { kind: typeof ROW_KIND.ROW; item: Recommendation };
+  | { kind: typeof ROW_KIND.ROW; item: Recommendation }
+  | { kind: typeof ROW_KIND.SHOW_MORE };
 
 type GemsPageProps = {
   onRecommendationPress?: (rec: Recommendation, options?: RecommendationOpenOptions) => void;
@@ -140,8 +142,9 @@ function GemsPage({
     return [
       { kind: ROW_KIND.HEADER },
       ...uncollected.items.map((item): GemsListRow => ({ kind: ROW_KIND.ROW, item })),
+      ...(uncollected.hasNextPage ? [{ kind: ROW_KIND.SHOW_MORE } as const] : []),
     ];
-  }, [activeTab, uncollected.items]);
+  }, [activeTab, uncollected.items, uncollected.hasNextPage]);
 
   const keyExtractor = useCallback(
     (row: GemsListRow) => (row.kind === ROW_KIND.ROW ? row.item.id : row.kind),
@@ -185,6 +188,19 @@ function GemsPage({
       }
 
       if (row.kind === ROW_KIND.WISHLIST) return <WishListSection {...wishList} />;
+
+      if (row.kind === ROW_KIND.SHOW_MORE) {
+        return (
+          <View className="px-4">
+            <View className="overflow-hidden rounded-b-xl border-x border-b border-border bg-card">
+              <ListShowMoreRow
+                onPress={uncollected.fetchNextPage}
+                disabled={uncollected.isFetchingNextPage}
+              />
+            </View>
+          </View>
+        );
+      }
 
       if (row.kind === ROW_KIND.EMPTY) {
         return (
@@ -235,15 +251,9 @@ function GemsPage({
         contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
         ListFooterComponent={
           <View className="px-4">
-            {activeTab !== GEMS_TAB.saved ? null : uncollected.isFetchNextPageError ? (
+            {activeTab === GEMS_TAB.saved && uncollected.isFetchNextPageError ? (
               <QueryListFooter isError onRetry={uncollected.fetchNextPage} />
-            ) : (
-              <LoadMoreButton
-                visible={!uncollected.loading && uncollected.hasNextPage}
-                loading={uncollected.isFetchingNextPage}
-                onPress={uncollected.fetchNextPage}
-              />
-            )}
+            ) : null}
           </View>
         }
         drawDistance={400}
