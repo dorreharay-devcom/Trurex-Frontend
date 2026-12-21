@@ -16,7 +16,7 @@ type Props<T extends string> = {
 
 function SegmentedControl<T extends string>({ options, value, onChange }: Props<T>) {
   return (
-    <View accessibilityRole="tablist" className="flex-row rounded-full bg-neutral-200/60 p-1">
+    <View accessibilityRole="tablist" className="flex-row rounded-full bg-neutral-200/60 p-1.5">
       {options.map((option) => {
         const selected = value === option.id;
         return (
