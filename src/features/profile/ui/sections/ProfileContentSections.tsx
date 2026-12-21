@@ -85,7 +85,7 @@ function ProfileContentSections({ flow }: { flow: Flow }) {
   return (
     <>
       <ProfileTabs active={active} onChange={setActive} counts={counts} />
-      <View className="px-4 pt-4">
+      <View className="px-4 pt-6">
         {count > 0 ? (
           <>
             <PreviewBody flow={flow} section={active} />
