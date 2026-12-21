@@ -22,9 +22,7 @@ import { useProductBrandRexes } from '~/features/wish-list/hooks/useProductBrand
 import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
 import WishListSection from '~/features/wish-list/ui/gems-section/WishListSection';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
-import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
-
-const COLLECTIONS_STEP = 4;
+import { FAB_SCROLL_CLEARANCE, SHOW_MORE_STEP } from '~/shared/config/layout';
 
 const ROW_KIND = {
   HEADER: 'header',
@@ -65,7 +63,7 @@ function GemsPage({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<GemsTab>(GEMS_TAB.collections);
   const searching = searchQuery.trim().length > 0;
-  const [collectionsLimit, setCollectionsLimit] = useState(COLLECTIONS_STEP);
+  const [collectionsLimit, setCollectionsLimit] = useState(SHOW_MORE_STEP);
   const { collections, uncollected } = useGemsData(searchQuery);
   const page = useGemsPageState({ onOpenCollection });
   const removeUncollected = useRemoveUncollected();
@@ -153,7 +151,7 @@ function GemsPage({
   const getItemType = useCallback((row: GemsListRow) => row.kind, []);
 
   const showMoreCollections = useCallback(() => {
-    const next = collectionsLimit + COLLECTIONS_STEP;
+    const next = collectionsLimit + SHOW_MORE_STEP;
     setCollectionsLimit(next);
     if (next >= collections.items.length && collections.hasNextPage) collections.fetchNextPage();
   }, [collectionsLimit, collections]);

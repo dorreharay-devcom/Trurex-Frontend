@@ -7,8 +7,7 @@ import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import ProductBrandRexRow from '~/features/wish-list/ui/gems-section/ProductBrandRexRow';
 import type { ProductBrandRexesState } from '~/features/wish-list/hooks/useProductBrandRexes';
 import type { ProductBrandRexRow as ProductBrandRexRowData } from '~/features/wish-list/api/types';
-
-const PAGE_STEP = 5;
+import { SHOW_MORE_STEP } from '~/shared/config/layout';
 
 type Props = {
   explore: ProductBrandRexesState;
@@ -17,12 +16,12 @@ type Props = {
 };
 
 function ExploreProductsSection({ explore, onAddToWishList, onOpenRex }: Props) {
-  const [limit, setLimit] = useState(PAGE_STEP);
+  const [limit, setLimit] = useState(SHOW_MORE_STEP);
   const isInitialLoading = explore.isFetching && explore.rows.length === 0;
   const showEmpty = !isInitialLoading && !explore.isError && explore.rows.length === 0;
 
   const showMore = () => {
-    const next = limit + PAGE_STEP;
+    const next = limit + SHOW_MORE_STEP;
     setLimit(next);
     if (next >= explore.rows.length) explore.fetchNextPage();
   };
