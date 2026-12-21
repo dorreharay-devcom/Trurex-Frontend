@@ -2,10 +2,9 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { cn } from '~/shared/lib/ui/styles';
-import { Theme } from '~/shared/theme/Theme';
 
 const ICON_COLOR = {
-  selected: Theme.colors.primaryForeground,
+  selected: '#1f1f1f',
   idle: '#8a8a8a',
 } as const;
 
@@ -39,8 +38,8 @@ export function PillTabs<T extends string>({ options, value, onChange, disabled 
             disabled={disabled}
             onPress={() => onChange(id)}
             className={cn(
-              'flex-1 flex-row items-center justify-center gap-1.5 rounded-full border px-3 py-2',
-              selected ? 'border-primary bg-primary/60' : 'border-transparent',
+              'flex-1 flex-row items-center justify-center gap-1.5 rounded-full px-3 py-2',
+              selected && 'bg-white shadow-sm',
             )}
           >
             <Icon
@@ -52,7 +51,7 @@ export function PillTabs<T extends string>({ options, value, onChange, disabled 
               numberOfLines={1}
               className={cn(
                 'shrink text-[13px] font-semibold',
-                selected ? 'text-primary-foreground' : 'text-muted-foreground',
+                selected ? 'text-[#1f1f1f]' : 'text-muted-foreground',
               )}
             >
               {label}
