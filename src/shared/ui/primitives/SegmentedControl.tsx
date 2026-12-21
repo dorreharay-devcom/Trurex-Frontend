@@ -25,15 +25,15 @@ function SegmentedControl<T extends string>({ options, value, onChange }: Props<
             onPress={() => onChange(option.id)}
             {...tabA11y(option.label, selected)}
             className={cn(
-              'flex-1 items-center justify-center rounded-full px-2 py-2',
-              selected && 'bg-white shadow-sm',
+              'flex-1 items-center justify-center rounded-full border px-2 py-2',
+              selected ? 'border-primary bg-primary/60' : 'border-transparent',
             )}
           >
             <Text
               numberOfLines={1}
               className={cn(
                 'text-[13px] font-semibold',
-                selected ? 'text-[#1f1f1f]' : 'text-muted-foreground',
+                selected ? 'text-primary-foreground' : 'text-muted-foreground',
               )}
             >
               {option.label}
