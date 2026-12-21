@@ -26,7 +26,7 @@ export function PillTabs<T extends string>({ options, value, onChange, disabled 
   return (
     <View
       accessibilityRole="tablist"
-      className={cn('flex-row rounded-full bg-neutral-200/60 p-1.5', disabled && 'opacity-50')}
+      className={cn('flex-row rounded-full bg-neutral-200/60 p-1', disabled && 'opacity-50')}
     >
       {options.map(({ id, label, icon: Icon }) => {
         const selected = id === value;
