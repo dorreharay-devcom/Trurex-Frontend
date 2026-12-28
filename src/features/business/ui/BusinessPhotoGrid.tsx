@@ -14,6 +14,8 @@ import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
 
+const PHOTO_TILE_TRANSFORM = gridCoverImageTransform(200);
+
 type Props = {
   photoPaths: string[];
   name: string;
@@ -67,8 +69,6 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
     );
   }
 
-  const transform = gridCoverImageTransform(200);
-
   return (
     <View className="gap-1 overflow-hidden rounded-xl">
       {headerPhotoGridRows(photoPaths).map((row, rowIndex) => (
@@ -86,7 +86,7 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
                 storagePath={path}
                 className="h-full w-full"
                 contentFit="cover"
-                imageTransform={transform}
+                imageTransform={PHOTO_TILE_TRANSFORM}
               />
             </PhotoTapTarget>
           ))}

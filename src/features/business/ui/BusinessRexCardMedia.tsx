@@ -5,6 +5,8 @@ import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { listThumbImageTransform } from '~/shared/lib/media/imageTransform';
 
+const CARD_THUMB_TRANSFORM = listThumbImageTransform(260);
+
 type Props = {
   photoPath: string | null;
   categoryIcon?: string | null;
@@ -19,7 +21,7 @@ function BusinessRexCardMedia({ photoPath, categoryIcon }: Props) {
           storagePath={photoPath}
           className="h-full w-full"
           contentFit="cover"
-          imageTransform={listThumbImageTransform(260)}
+          imageTransform={CARD_THUMB_TRANSFORM}
           recyclingKey={photoPath}
         />
       ) : (

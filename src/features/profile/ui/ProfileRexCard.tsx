@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Star } from 'lucide-react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
@@ -27,7 +27,7 @@ function ProfileRexCard({ rec, width, onPress }: Props) {
   const coverPath = rexCoverStoragePathFromRecommendation(rec);
   const coverHttp = rexCoverRemoteHttpUrl(rec);
   const hasCoverImage = Boolean(coverPath || coverHttp);
-  const transform = gridCoverImageTransform(width);
+  const transform = useMemo(() => gridCoverImageTransform(width), [width]);
 
   const ratingLabel = formatRating(rec.rating);
 
