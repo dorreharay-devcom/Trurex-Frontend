@@ -35,13 +35,14 @@ function SelectableSheetRow({ thumbnail, title, subtitle, selected, onPress }: P
         </Text>
       </View>
       <View
-        className="h-6 w-6 items-center justify-center rounded-full border-2"
-        style={{
-          borderColor: selected ? Theme.colors.primaryForeground : Theme.colors.border,
-          backgroundColor: selected ? Theme.colors.primaryForeground : 'transparent',
-        }}
+        className={cn(
+          'h-6 w-6 items-center justify-center rounded-full border-2',
+          selected ? 'border-primary bg-primary' : 'border-border',
+        )}
       >
-        {selected ? <Check size={14} color={Theme.colors.white} strokeWidth={3} /> : null}
+        {selected ? (
+          <Check size={14} color={Theme.colors.primaryForeground} strokeWidth={2.5} />
+        ) : null}
       </View>
     </TouchableOpacity>
   );
