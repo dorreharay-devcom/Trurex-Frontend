@@ -6,7 +6,7 @@ import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 
-const TILE_HEIGHT = 100;
+export const CATEGORY_TILE_HEIGHT = 100;
 const LABEL_LINES = 3;
 
 export type CategoryTileProps = {
@@ -43,7 +43,7 @@ function CategoryTile({
         selected ? 'border-accent-foreground bg-accent' : 'border-border bg-card',
       )}
       style={{
-        height: TILE_HEIGHT,
+        height: CATEGORY_TILE_HEIGHT,
         ...(fixedWidth != null ? { width: fixedWidth, alignSelf: 'stretch' } : null),
       }}
     >

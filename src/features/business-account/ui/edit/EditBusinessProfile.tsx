@@ -1,11 +1,12 @@
 import React from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 import { Lock } from 'lucide-react-native';
 import { EDIT_BUSINESS_STATUS } from '~/features/business-account/config/myBusinessPage';
 import { useEditBusinessProfile } from '~/features/business-account/hooks/useEditBusinessProfile';
 import BusinessPlaceholder from '~/features/business-account/ui/common/BusinessPlaceholder';
 import EditBusinessHeader from '~/features/business-account/ui/edit/EditBusinessHeader';
 import EditBusinessProfileForm from '~/features/business-account/ui/edit/EditBusinessProfileForm';
+import EditBusinessProfileFormSkeleton from '~/features/business-account/ui/edit/EditBusinessProfileFormSkeleton';
 import { Theme } from '~/shared/theme/Theme';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
@@ -18,9 +19,10 @@ type Screen = ReturnType<typeof useEditBusinessProfile>;
 function EditBusinessBody({ screen, onClose }: { screen: Screen } & Props) {
   if (screen.status === EDIT_BUSINESS_STATUS.loading) {
     return (
-      <View className="h-96 items-center justify-center">
-        <ActivityIndicator color={Theme.colors.primary} />
-      </View>
+      <>
+        <EditBusinessHeader onClose={onClose} />
+        <EditBusinessProfileFormSkeleton />
+      </>
     );
   }
   if (screen.status === EDIT_BUSINESS_STATUS.locked) {

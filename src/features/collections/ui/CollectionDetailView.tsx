@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Text, TouchableOpacity, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { ArrowLeft } from 'lucide-react-native';
 import { useCollectionDetail } from '~/features/collections/hooks/data/useCollectionQueries';
@@ -13,6 +7,7 @@ import { useRemoveRexFromCollection } from '~/features/collections/hooks/data/us
 import { useCollectionActions } from '~/features/collections/hooks/collection-detail/useCollectionActions';
 import { useRexNoteEditor } from '~/features/collections/hooks/collection-detail/useRexNoteEditor';
 import CollectionDetailOverlays from '~/features/collections/ui/collection-detail/CollectionDetailOverlays';
+import CollectionDetailSkeleton from '~/features/collections/ui/CollectionDetailSkeleton';
 import CollectionHeaderBar from '~/features/collections/ui/collection-detail/CollectionHeaderBar';
 import CollectionRexCard from '~/features/collections/ui/collection-detail/rex-card/CollectionRexCard';
 import CollectionSummaryHeader from '~/features/collections/ui/collection-detail/CollectionSummaryHeader';
@@ -90,11 +85,7 @@ function CollectionDetailView({
   const noteEditor = useRexNoteEditor(collectionId);
 
   if (isLoading) {
-    return (
-      <View className="px-4 pt-4" style={webContainerStyle}>
-        <ActivityIndicator className="mt-6" color={Theme.colors.primary} />
-      </View>
-    );
+    return <CollectionDetailSkeleton onBack={onBack} />;
   }
 
   if (isError) {
@@ -111,11 +102,7 @@ function CollectionDetailView({
   }
 
   if (!detail) {
-    return (
-      <View className="px-4 pt-4" style={webContainerStyle}>
-        <ActivityIndicator className="mt-6" color={Theme.colors.primary} />
-      </View>
-    );
+    return <CollectionDetailSkeleton onBack={onBack} />;
   }
 
   return (

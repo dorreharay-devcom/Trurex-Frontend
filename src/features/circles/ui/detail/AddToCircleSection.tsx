@@ -3,12 +3,12 @@ import { Text, View } from 'react-native';
 import { CONNECTION_PHASE, CONNECTION_TAB } from '~/features/circles/config/connections';
 import { useScopedConnections } from '~/features/circles/hooks/useScopedConnections';
 import type { ConnectionScopeTab } from '~/features/circles/types/connections';
-import SectionSpinner from '~/features/circles/ui/common/SectionSpinner';
 import CircleConnectionRow from '~/features/circles/ui/common/rows/CircleConnectionRow';
 import ConnectionEmptyState from '~/features/circles/ui/connections/ConnectionEmptyState';
 import ConnectionScopeTabs from '~/features/circles/ui/connections/ConnectionScopeTabs';
 import ConnectionSearchField from '~/features/circles/ui/connections/ConnectionSearchField';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
+import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 
@@ -48,7 +48,7 @@ const AddToCircleSection = ({
       <ConnectionSearchField {...scoped.search} />
 
       {scoped.phase === CONNECTION_PHASE.loading && (
-        <SectionSpinner className="mb-8 items-center py-4" />
+        <RowSkeletonList count={4} className="mb-8 gap-2" />
       )}
 
       {scoped.phase === CONNECTION_PHASE.error && (

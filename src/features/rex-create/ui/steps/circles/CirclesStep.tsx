@@ -13,7 +13,7 @@ function CirclesStep({ flow, circles }: Props) {
   return (
     <CirclesPicker
       circles={circles.displayCircles}
-      showFetchSpinner={circles.showFetchSpinner}
+      loading={circles.loading}
       loadError={circles.loadError}
       onRetry={() => void circles.refetch()}
       selectedIds={share.selectedCircleIds}

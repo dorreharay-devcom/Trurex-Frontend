@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { responsiveGridLayout } from '~/shared/ui/layout/ResponsiveGrid';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 type Props = {
   windowWidth: number;
@@ -21,7 +22,7 @@ export function ProfileRexGridSkeleton({ windowWidth }: Props) {
             marginBottom: gap,
           }}
         >
-          <View style={{ width: '100%', aspectRatio: 1 }} className="rounded-xl bg-border/40" />
+          <Skeleton style={{ width: '100%', aspectRatio: 1 }} className="rounded-xl bg-border/40" />
         </View>
       ))}
     </View>

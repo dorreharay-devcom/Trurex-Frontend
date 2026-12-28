@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import type { CircleMemberProfile } from '~/features/circles/types/circle';
-import SectionSpinner from '~/features/circles/ui/common/SectionSpinner';
 import CircleMemberRow from '~/features/circles/ui/common/rows/CircleMemberRow';
+import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 
 type Props = {
   members: CircleMemberProfile[];
@@ -25,7 +25,7 @@ const MembersSection = ({
     <>
       <Text className="mb-3 text-base font-semibold text-foreground">Members</Text>
 
-      {loading && <SectionSpinner className="mb-6 items-center py-6" />}
+      {loading && <RowSkeletonList count={3} className="mb-8 gap-2" />}
 
       {!loading && members.length === 0 && (
         <Text className="py-8 text-center text-sm text-muted-foreground">

@@ -1,10 +1,10 @@
 import React from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView } from 'react-native';
 import { useEditProfile } from '~/features/profile/hooks/edit/useEditProfile';
 import EditProfileAvatar from '~/features/profile/ui/edit/EditProfileAvatar';
 import EditProfileBasics from '~/features/profile/ui/edit/EditProfileBasics';
 import EditProfileCurrently from '~/features/profile/ui/edit/EditProfileCurrently';
-import { Theme } from '~/shared/theme/Theme';
+import EditProfileSkeleton from '~/features/profile/ui/edit/EditProfileSkeleton';
 import { KEYBOARD_BEHAVIOR_PADDING_OR_HEIGHT } from '~/shared/config/keyboard';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
@@ -36,9 +36,7 @@ const EditProfile = ({ onClose }: Props) => {
     return (
       <>
         {topBar}
-        <View className="h-96 items-center justify-center">
-          <ActivityIndicator color={Theme.colors.primary} />
-        </View>
+        <EditProfileSkeleton />
       </>
     );
   }

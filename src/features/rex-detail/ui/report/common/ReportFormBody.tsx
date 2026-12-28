@@ -1,7 +1,7 @@
 import React from 'react';
-import { View, Text, Pressable, ActivityIndicator } from 'react-native';
-import { Theme } from '~/shared/theme/Theme';
+import { View, Text, Pressable } from 'react-native';
 import type { ContentReportFlow } from '~/features/rex-detail/hooks/report/useContentReportFlow';
+import RadioOptionListSkeleton from '~/features/rex-detail/ui/common/RadioOptionListSkeleton';
 import ReasonRadioGroup from './ReasonRadioGroup';
 import ReportDetailsField from './ReportDetailsField';
 
@@ -27,12 +27,7 @@ function ReportFormBody({ flow, signedIn, onSignedInPrompt }: Props) {
     );
   }
   if (flow.reasonsLoading) {
-    return (
-      <View className="items-center py-8">
-        <ActivityIndicator color={Theme.colors.primary} />
-        <Text className="mt-2 text-sm text-muted-foreground">Loading reasons…</Text>
-      </View>
-    );
+    return <RadioOptionListSkeleton />;
   }
   if (flow.reasonsError) {
     return (

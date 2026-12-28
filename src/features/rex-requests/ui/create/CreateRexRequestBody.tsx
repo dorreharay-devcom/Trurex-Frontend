@@ -1,7 +1,7 @@
 import React from 'react';
-import { ActivityIndicator, View, Animated as RNAnimated } from 'react-native';
-import { Theme } from '~/shared/theme/Theme';
+import { View, Animated as RNAnimated } from 'react-native';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
+import StepSkeleton from '~/features/rex-create/ui/StepSkeleton';
 import type { CreateRexRequestFlow } from '~/features/rex-requests/hooks/create/useCreateRexRequestWizard';
 import DetailsStep from '~/features/rex-requests/ui/create/steps/DetailsStep';
 import CategoryStep from '~/features/rex-requests/ui/create/steps/CategoryStep';
@@ -16,11 +16,7 @@ type Props = {
 
 function CreateRexRequestBody({ flow, stepOpacity }: Props) {
   if (flow.initialLoading) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color={Theme.colors.primary} />
-      </View>
-    );
+    return <StepSkeleton />;
   }
   if (flow.initialLoadError) {
     return (

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import CollectionCard from '~/features/collections/ui/CollectionCard';
 import {
   PROFILE_SECTION,
@@ -9,9 +9,9 @@ import {
 import type { useProfileScreen } from '~/features/profile/hooks/useProfileScreen';
 import ProfileRexCard from '~/features/profile/ui/ProfileRexCard';
 import ProfileTabs from '~/features/profile/ui/ProfileTabs';
+import ProfileSectionSkeleton from '~/features/profile/ui/skeleton/ProfileSectionSkeleton';
 import ResponsiveGrid from '~/shared/ui/layout/ResponsiveGrid';
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
-import { Theme } from '~/shared/theme/Theme';
 import SeeAllButton from '~/shared/ui/primitives/SeeAllButton';
 
 const GRID_PREVIEW = 4;
@@ -97,9 +97,7 @@ function ProfileContentSections({ flow }: { flow: Flow }) {
             ) : null}
           </>
         ) : loading ? (
-          <View className="items-center py-8">
-            <ActivityIndicator color={Theme.colors.muted} />
-          </View>
+          <ProfileSectionSkeleton section={active} />
         ) : (
           <Text className="py-8 text-center text-sm text-muted-foreground">
             {EMPTY_LABELS[active]}

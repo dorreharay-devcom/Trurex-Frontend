@@ -1,12 +1,12 @@
 import React from 'react';
-import { View, Text, ActivityIndicator } from 'react-native';
-import { Theme } from '~/shared/theme/Theme';
+import { Text } from 'react-native';
 import { useActiveCategories } from '~/shared/hooks/useActiveCategories';
 import type { UseRexPlaceSearchResult } from '~/features/rex-create/hooks/useRexPlaceSearch';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import { SEARCH_MODE } from '~/features/rex-create/types/create';
 import type { DbCategoryRow } from '~/shared/api/categories';
 import SearchPlaceRow from './SearchPlaceRow';
+import SearchPlaceRowSkeleton from './SearchPlaceRowSkeleton';
 
 type Props = {
   place: CreateRecFlow['place'];
@@ -22,13 +22,7 @@ function ResultsBody({ place, search, categoryRows }: BodyProps) {
   const { selectedSearchPlace, selectSearchPlace } = place;
 
   if (!canSearch) return null;
-  if (isSearching) {
-    return (
-      <View className="items-center py-8">
-        <ActivityIndicator color={Theme.colors.primary} />
-      </View>
-    );
-  }
+  if (isSearching) return <SearchPlaceRowSkeleton />;
   if (showNoResults) {
     if (selectedSearchPlace) {
       return (

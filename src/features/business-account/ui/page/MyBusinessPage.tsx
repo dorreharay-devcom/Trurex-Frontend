@@ -1,7 +1,8 @@
 import React from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 import { Search, Store } from 'lucide-react-native';
 import BusinessPageContent from '~/features/business/ui/BusinessPageContent';
+import BusinessPageContentSkeleton from '~/features/business/ui/BusinessPageContentSkeleton';
 import { MY_BUSINESS_PAGE_STATE } from '~/features/business-account/config/myBusinessPage';
 import { useMyBusinessPage } from '~/features/business-account/hooks/useMyBusinessPage';
 import BusinessClaimPendingNotice from '~/features/business-account/ui/claim/BusinessClaimPendingNotice';
@@ -14,15 +15,20 @@ import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
 type PageView = ReturnType<typeof useMyBusinessPage>;
 
+function EditPageAction({ onEdit }: { onEdit: () => void }) {
+  return (
+    <View className="gap-4">
+      <Button title="Edit Business Page" variant={ButtonVariant.Secondary} onPress={onEdit} />
+      <View className="h-px bg-border" />
+    </View>
+  );
+}
+
 function ApprovedPageBody({ view }: { view: PageView }) {
   const summary = view.page.summary.data;
 
   if (view.state === MY_BUSINESS_PAGE_STATE.loading) {
-    return (
-      <View className="items-center py-8">
-        <ActivityIndicator color={Theme.colors.muted} />
-      </View>
-    );
+    return <BusinessPageContentSkeleton headerAction={<EditPageAction onEdit={view.openEdit} />} />;
   }
   if (view.state === MY_BUSINESS_PAGE_STATE.error) {
     return <QueryErrorState title="Couldn't load your business page" onRetry={view.retry} />;
@@ -33,16 +39,7 @@ function ApprovedPageBody({ view }: { view: PageView }) {
         summary={summary}
         page={view.page}
         onOpenRex={view.openRex}
-        headerAction={
-          <View className="gap-4">
-            <Button
-              title="Edit Business Page"
-              variant={ButtonVariant.Secondary}
-              onPress={view.openEdit}
-            />
-            <View className="h-px bg-border" />
-          </View>
-        }
+        headerAction={<EditPageAction onEdit={view.openEdit} />}
       />
     );
   }

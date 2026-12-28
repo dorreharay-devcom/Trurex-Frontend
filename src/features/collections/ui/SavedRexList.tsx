@@ -1,10 +1,10 @@
 import React from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { Text } from 'react-native';
 import SelectableSheetRow from '~/features/collections/ui/common/SelectableSheetRow';
+import SelectableSheetRowSkeleton from '~/features/collections/ui/common/SelectableSheetRowSkeleton';
 import type { useSavedRexes } from '~/features/collections/hooks/data/useSavedRexes';
 import { RexCoverThumbnail } from '~/shared/ui/media/RexCoverThumbnail';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
-import { Theme } from '~/shared/theme/Theme';
 
 type SavedRexesState = ReturnType<typeof useSavedRexes>;
 
@@ -18,11 +18,7 @@ function SavedRexList({ list, selected, onToggle }: Props) {
   const { data: savedRexes = [], isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = list;
 
   if (isLoading) {
-    return (
-      <View className="items-center py-8">
-        <ActivityIndicator color={Theme.colors.muted} />
-      </View>
-    );
+    return <SelectableSheetRowSkeleton />;
   }
   if (savedRexes.length === 0) {
     return <Text className="text-sm text-muted-foreground text-center py-6">No saved rex</Text>;

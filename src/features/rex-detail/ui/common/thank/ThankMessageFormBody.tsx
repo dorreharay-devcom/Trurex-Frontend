@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, Pressable, ActivityIndicator } from 'react-native';
-import { Theme } from '~/shared/theme/Theme';
+import { View, Text, Pressable } from 'react-native';
 import type { ThankMessageFlow } from '~/features/rex-detail/hooks/useThankMessageFlow';
 import ThankMessageOptionsRadioGroup from './ThankMessageOptionsRadioGroup';
 import ThankMessageCustomField from './ThankMessageCustomField';
+import RadioOptionListSkeleton from '~/features/rex-detail/ui/common/RadioOptionListSkeleton';
 
 const SUBTEXT = 'Pick a message to send along with your thank you.';
 
@@ -13,12 +13,7 @@ type Props = {
 
 function ThankMessageFormBody({ flow }: Props) {
   if (flow.optionsLoading) {
-    return (
-      <View className="items-center py-8">
-        <ActivityIndicator color={Theme.colors.primary} />
-        <Text className="mt-2 text-sm text-muted-foreground">Loading messages…</Text>
-      </View>
-    );
+    return <RadioOptionListSkeleton />;
   }
   if (flow.optionsError) {
     return (

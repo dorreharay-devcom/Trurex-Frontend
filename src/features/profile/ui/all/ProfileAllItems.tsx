@@ -5,6 +5,7 @@ import CollectionCard from '~/features/collections/ui/CollectionCard';
 import { PROFILE_SECTION, type ProfileSection } from '~/features/profile/config/sections';
 import { useMyRexes } from '~/features/profile/hooks/data/useMyRexes';
 import ProfileRexCard from '~/features/profile/ui/ProfileRexCard';
+import ProfileSectionSkeleton from '~/features/profile/ui/skeleton/ProfileSectionSkeleton';
 import { useMyRexRequests } from '~/features/rex-requests/hooks/useMyRexRequests';
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
 import type { Recommendation } from '~/shared/types/recommendation';
@@ -46,7 +47,10 @@ function shellProps(query: QueryState, count: number, noun: string) {
 function AllRexes({ userId, onRexPress }: Pick<Props, 'userId' | 'onRexPress'>) {
   const query = useMyRexes(userId);
   return (
-    <ProfileAllItemsShell {...shellProps(query, query.data.length, 'rex')}>
+    <ProfileAllItemsShell
+      {...shellProps(query, query.data.length, 'rex')}
+      skeleton={<ProfileSectionSkeleton section={PROFILE_SECTION.recs} />}
+    >
       <ResponsiveGrid
         items={query.data}
         keyOf={(rec) => rec.id}
@@ -61,7 +65,10 @@ function AllRexes({ userId, onRexPress }: Pick<Props, 'userId' | 'onRexPress'>) 
 function AllCollections({ userId, onOpenCollection }: Pick<Props, 'userId' | 'onOpenCollection'>) {
   const query = useMyCollections(userId);
   return (
-    <ProfileAllItemsShell {...shellProps(query, query.data.length, 'collections')}>
+    <ProfileAllItemsShell
+      {...shellProps(query, query.data.length, 'collections')}
+      skeleton={<ProfileSectionSkeleton section={PROFILE_SECTION.collections} />}
+    >
       <ResponsiveGrid
         items={query.data}
         keyOf={(collection) => collection.id}
@@ -84,7 +91,10 @@ function AllRexRequests({
 }: Pick<Props, 'userId' | 'isOwnProfile' | 'onOpenRexRequest'>) {
   const query = useMyRexRequests(userId, isOwnProfile);
   return (
-    <ProfileAllItemsShell {...shellProps(query, query.data.length, 'rex requests')}>
+    <ProfileAllItemsShell
+      {...shellProps(query, query.data.length, 'rex requests')}
+      skeleton={<ProfileSectionSkeleton section={PROFILE_SECTION.rexRequests} />}
+    >
       <View className="gap-3">
         {query.data.map((request) => (
           <RexRequestCard

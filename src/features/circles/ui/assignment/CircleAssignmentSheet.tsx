@@ -5,7 +5,7 @@ import { useAssignmentSheet } from '~/features/circles/hooks/assignment/useAssig
 import AssignableCircleList from '~/features/circles/ui/assignment/AssignableCircleList';
 import AssignmentSheetShell from '~/features/circles/ui/assignment/AssignmentSheetShell';
 import CreateAndAssignForm from '~/features/circles/ui/assignment/CreateAndAssignForm';
-import SectionSpinner from '~/features/circles/ui/common/SectionSpinner';
+import CircleBubbleSkeleton from '~/features/circles/ui/CircleBubbleSkeleton';
 import { Theme } from '~/shared/theme/Theme';
 
 type Props = {
@@ -72,7 +72,7 @@ const CircleAssignmentSheet = ({ open, onClose, memberId, memberName }: Props) =
         <>
           <SheetHeader title="Add to a circle" subtitle={memberName} onClose={onClose} />
           {sheet.circlesLoading ? (
-            <SectionSpinner className="items-center py-8" />
+            <CircleBubbleSkeleton className="pb-2" />
           ) : (
             <AssignableCircleList sheet={sheet} />
           )}

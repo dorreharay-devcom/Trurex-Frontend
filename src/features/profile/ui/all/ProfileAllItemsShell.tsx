@@ -1,15 +1,7 @@
 import React, { useCallback, type ReactNode } from 'react';
-import {
-  ActivityIndicator,
-  ScrollView,
-  Text,
-  View,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-} from 'react-native';
+import { ScrollView, Text, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
-import { Theme } from '~/shared/theme/Theme';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 
 const NEAR_END_PX = 320;
@@ -24,6 +16,7 @@ type Props = {
   fetchNextError: boolean;
   onRetry: () => void;
   onLoadMore: () => void;
+  skeleton: ReactNode;
   children: ReactNode;
 };
 
@@ -37,6 +30,7 @@ function ProfileAllItemsShell({
   fetchNextError,
   onRetry,
   onLoadMore,
+  skeleton,
   children,
 }: Props) {
   const onScroll = useCallback(
@@ -63,9 +57,7 @@ function ProfileAllItemsShell({
           <QueryListFooter loading={fetchingNext} isError={fetchNextError} onRetry={onLoadMore} />
         </>
       ) : loading ? (
-        <View className="items-center py-12">
-          <ActivityIndicator color={Theme.colors.muted} />
-        </View>
+        skeleton
       ) : isError ? (
         <QueryErrorState title={errorTitle} onRetry={onRetry} />
       ) : (

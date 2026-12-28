@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, Pressable } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 import {
@@ -7,8 +7,8 @@ import {
   effectiveCirclesAfterLoadError,
   partitionPublicAndPrivateRings,
 } from '~/features/circles/lib/circlesPicker';
-import { Theme } from '~/shared/theme/Theme';
 import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
+import CircleBubbleSkeleton from '~/features/circles/ui/CircleBubbleSkeleton';
 import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
 import CircleBubbleGrid from './CircleBubbleGrid';
 import { Lock } from 'lucide-react-native';
@@ -16,7 +16,7 @@ import SwitchRow from '~/shared/ui/primitives/SwitchRow';
 
 type Props = {
   circles: CircleDisplayRow[];
-  showFetchSpinner: boolean;
+  loading: boolean;
   loadError: boolean;
   onRetry: () => void;
   selectedIds: Set<string>;
@@ -29,7 +29,7 @@ type Props = {
 
 const CirclesPicker: React.FC<Props> = ({
   circles,
-  showFetchSpinner,
+  loading,
   loadError,
   onRetry,
   selectedIds,
@@ -89,14 +89,9 @@ const CirclesPicker: React.FC<Props> = ({
             </View>
           ) : null}
 
-          {showFetchSpinner ? (
-            <View className="items-center py-8">
-              <ActivityIndicator color={Theme.colors.primary} />
-              <Text className="mt-3 text-sm text-muted-foreground">Loading circles…</Text>
-            </View>
-          ) : null}
+          {loading ? <CircleBubbleSkeleton className="justify-center" withSubtitle /> : null}
 
-          {!showFetchSpinner && ordered.length > 0 ? (
+          {!loading && ordered.length > 0 ? (
             <View className="gap-5">
               <Text className="text-center text-sm font-medium text-foreground">
                 {isPrivate ? 'Only you can see this Rex' : circleSelectionSummary(selectedIds.size)}

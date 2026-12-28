@@ -6,6 +6,7 @@ import WishListEmpty from '~/features/wish-list/ui/gems-section/WishListEmpty';
 import type { MyWishListState } from '~/features/wish-list/hooks/useMyWishList';
 import type { WishListItemRow as WishListItemRowData } from '~/features/wish-list/api/types';
 import { Theme } from '~/shared/theme/Theme';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const PREVIEW_COUNT = 3;
 const SKELETON_KEYS = ['a', 'b', 'c'];
@@ -23,7 +24,7 @@ function WishListOwnList({ state, items, onOpenItem, onTriedThis, onSeeAll }: Pr
     return (
       <View className="gap-2">
         {SKELETON_KEYS.map((key) => (
-          <View key={key} className="h-16 rounded-xl bg-border/40" />
+          <Skeleton key={key} className="h-16 rounded-xl bg-border/40" />
         ))}
       </View>
     );

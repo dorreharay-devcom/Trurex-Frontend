@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Text } from 'react-native';
 import { useMyCircleRows } from '~/features/circles/hooks/data/useMyCircleRows';
-import RowSkeletonList from '~/features/circles/ui/common/RowSkeletonList';
+import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 import CircleList from '~/features/circles/ui/CircleList';
 import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';

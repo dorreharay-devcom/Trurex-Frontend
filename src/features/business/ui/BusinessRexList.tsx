@@ -1,8 +1,12 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import BusinessRexCard, { BUSINESS_REX_CARD_WIDTH } from '~/features/business/ui/BusinessRexCard';
+import BusinessRexCard, {
+  BUSINESS_REX_CARD_HEIGHT,
+  BUSINESS_REX_CARD_WIDTH,
+} from '~/features/business/ui/BusinessRexCard';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
 import type { PlaceRexRow } from '~/features/business/types/placeRex';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const ROW_CONTENT_STYLE = { alignItems: 'flex-start' as const };
 const EMPTY_CARD_HEIGHT = 280;
@@ -19,7 +23,7 @@ function BusinessRexEmptyCard() {
   );
 }
 
-function BusinessRexListSkeleton() {
+export function BusinessRexListSkeleton() {
   return (
     <ScrollView
       horizontal
@@ -27,9 +31,9 @@ function BusinessRexListSkeleton() {
       contentContainerClassName="gap-3 pb-1"
     >
       {Array.from({ length: SKELETON_COUNT }, (_, i) => (
-        <View
+        <Skeleton
           key={i}
-          style={{ width: BUSINESS_REX_CARD_WIDTH, height: EMPTY_CARD_HEIGHT }}
+          style={{ width: BUSINESS_REX_CARD_WIDTH, height: BUSINESS_REX_CARD_HEIGHT }}
           className="rounded-2xl bg-border/40"
         />
       ))}

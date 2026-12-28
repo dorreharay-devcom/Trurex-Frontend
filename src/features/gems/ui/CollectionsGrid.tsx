@@ -1,5 +1,4 @@
 import React from 'react';
-import { View } from 'react-native';
 import CollectionCard from '~/features/collections/ui/CollectionCard';
 import EmptyCollectionsCard from '~/features/gems/ui/EmptyCollectionsCard';
 import type { GemsCollectionsState } from '~/features/gems/hooks/useGemsData';
@@ -7,6 +6,7 @@ import ResponsiveGrid from '~/shared/ui/layout/ResponsiveGrid';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const SKELETON_KEYS = ['a', 'b', 'c', 'd'];
 
@@ -23,7 +23,7 @@ function CollectionsGrid({ collections, onOpenCollection, onCreateCollection, li
       <ResponsiveGrid
         items={SKELETON_KEYS}
         keyOf={(key) => key}
-        renderItem={() => <View className="aspect-square w-full rounded-xl bg-border/40" />}
+        renderItem={() => <Skeleton className="aspect-square w-full rounded-xl bg-border/40" />}
       />
     );
   }

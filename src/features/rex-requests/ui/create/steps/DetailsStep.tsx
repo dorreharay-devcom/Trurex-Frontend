@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { X } from 'lucide-react-native';
 import { Theme, textFieldCaretStyle, textFieldMultilineStyle } from '~/shared/theme/Theme';
 import { webNoOutline } from '~/shared/lib/ui/styles';
@@ -12,6 +12,7 @@ import {
 } from '~/features/rex-create/hooks/useManualPlaceGeotag';
 import SearchQueryField from '~/features/rex-create/ui/steps/search/common/SearchQueryField';
 import SearchPlaceRow from '~/features/rex-create/ui/steps/search/common/SearchPlaceRow';
+import SearchPlaceRowSkeleton from '~/features/rex-create/ui/steps/search/common/SearchPlaceRowSkeleton';
 import TagLocationButton from '~/features/rex-create/ui/steps/search/common/TagLocationButton';
 import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
 import type { CreateRexRequestFlow } from '~/features/rex-requests/hooks/create/useCreateRexRequestWizard';
@@ -33,11 +34,7 @@ type LocationSuggestionsProps = {
 
 function LocationSuggestions({ search, categoryRows, onSelect }: LocationSuggestionsProps) {
   if (search.isSearching) {
-    return (
-      <View className="items-center py-3">
-        <ActivityIndicator size="small" color={Theme.colors.primary} />
-      </View>
-    );
+    return <SearchPlaceRowSkeleton />;
   }
   if (search.showNoResults) {
     return <Text className="py-2 text-xs text-muted-foreground">No matching places found.</Text>;

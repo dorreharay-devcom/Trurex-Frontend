@@ -1,16 +1,10 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { AlertCircle } from 'lucide-react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import SelectableSheetRow from '~/features/collections/ui/common/SelectableSheetRow';
+import SelectableSheetRowSkeleton from '~/features/collections/ui/common/SelectableSheetRowSkeleton';
 import { COLLECTION_FALLBACK_GRADIENT_COLORS } from '~/features/collections/ui/CollectionCard';
 import NewCollectionRow from '~/features/collections/ui/add-to-collection/NewCollectionRow';
 import type {
@@ -62,11 +56,7 @@ function LoadErrorRow({ error, onRetry }: { error: string; onRetry: () => void }
 
 function ListBody({ picker }: { picker: CollectionPickerState }) {
   if (picker.loading) {
-    return (
-      <View className="items-center justify-center py-8">
-        <ActivityIndicator color={Theme.colors.muted} />
-      </View>
-    );
+    return <SelectableSheetRowSkeleton />;
   }
   return (
     <>

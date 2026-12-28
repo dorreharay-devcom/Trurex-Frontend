@@ -1,11 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import SheetHeader from '~/features/collections/ui/common/SheetHeader';
 import SelectableSheetRow from '~/features/collections/ui/common/SelectableSheetRow';
+import SelectableSheetRowSkeleton from '~/features/collections/ui/common/SelectableSheetRowSkeleton';
 import SearchQueryField from '~/features/rex-create/ui/steps/search/common/SearchQueryField';
 import { CLAIM_SEARCH_MIN_LENGTH } from '~/features/business-account/config/claim';
 import { useBusinessClaimSearch } from '~/features/business-account/hooks/useBusinessClaimSearch';
-import { Theme } from '~/shared/theme/Theme';
 import { withWebContainer } from '~/shared/lib/ui/styles';
 import { RexCoverThumbnail } from '~/shared/ui/media/RexCoverThumbnail';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
@@ -27,11 +27,7 @@ function SearchResults({ search, onPick }: { search: Search; onPick: Props['onPi
     );
   }
   if (search.isSearching) {
-    return (
-      <View className="items-center py-6">
-        <ActivityIndicator color={Theme.colors.muted} />
-      </View>
-    );
+    return <SelectableSheetRowSkeleton />;
   }
   if (search.isError) {
     return <QueryErrorState title="Couldn't search" compact onRetry={search.retry} />;

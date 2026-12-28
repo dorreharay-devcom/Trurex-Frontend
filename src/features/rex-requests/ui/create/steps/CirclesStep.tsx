@@ -20,7 +20,7 @@ function CirclesStep({ flow }: Props) {
     <View className="flex-1">
       <CirclesPicker
         circles={circles.displayCircles}
-        showFetchSpinner={circles.showFetchSpinner}
+        loading={circles.loading}
         loadError={circles.loadError}
         onRetry={() => void circles.refetch()}
         selectedIds={selectedCircleIds}

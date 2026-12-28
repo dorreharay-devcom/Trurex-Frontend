@@ -1,8 +1,7 @@
 import React from 'react';
-import { View, ActivityIndicator } from 'react-native';
 import { Image } from 'expo-image';
 import { useSignedStorageUrl } from '~/shared/hooks/useSignedStorageUrl';
-import { Theme } from '~/shared/theme/Theme';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 type Props = {
   bucket: string;
@@ -14,14 +13,7 @@ export function SignedRexThumb({ bucket, path, size }: Props) {
   const { uri, loading } = useSignedStorageUrl(bucket, path);
 
   if (loading || !uri) {
-    return (
-      <View
-        style={{ width: size, height: size }}
-        className="rounded-xl border border-border bg-muted items-center justify-center"
-      >
-        <ActivityIndicator size="small" color={Theme.colors.primary} />
-      </View>
-    );
+    return <Skeleton className="rounded-xl bg-border/40" style={{ width: size, height: size }} />;
   }
 
   return (

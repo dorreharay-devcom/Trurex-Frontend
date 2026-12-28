@@ -1,12 +1,12 @@
 import React, { useCallback } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useAuth } from '~/features/auth/providers';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useCommentComposer } from '~/features/rex-detail/hooks/comments/useCommentComposer';
 import { runCommentMutation } from '~/features/rex-detail/hooks/comments/useCommentActions';
 import CommentComposer from '~/features/rex-detail/ui/comments/common/CommentComposer';
+import CommentRowSkeleton from '~/features/rex-detail/ui/comments/common/CommentRowSkeleton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
-import { Theme } from '~/shared/theme/Theme';
 import { useRexRequestComments } from '~/features/rex-requests/hooks/detail/useRexRequestComments';
 import RexRequestCommentRow from '~/features/rex-requests/ui/detail/RexRequestCommentRow';
 import { useMentionAutocomplete } from '~/features/mentions/hooks/useMentionAutocomplete';
@@ -41,9 +41,7 @@ function RexRequestCommentsSection({ requestId, canComment, onUserPress, onRepor
   return (
     <View className="gap-4 pt-4">
       {loading ? (
-        <View className="items-center py-6">
-          <ActivityIndicator color={Theme.colors.primary} />
-        </View>
+        <CommentRowSkeleton />
       ) : loadError ? (
         <QueryErrorState title="Couldn't load comments" onRetry={() => void refetch()} />
       ) : comments.length === 0 ? (

@@ -31,7 +31,7 @@ export function useDisplayCircles({ visible, onLoaded }: UseDisplayCirclesArgs) 
     [displayCircles],
   );
 
-  const showFetchSpinner = Boolean(visible && isLoading && apiCircles === undefined && !isError);
+  const loading = Boolean(visible && isLoading && apiCircles === undefined && !isError);
 
-  return { displayCircles, circleTitleLookup, showFetchSpinner, loadError: isError, refetch };
+  return { displayCircles, circleTitleLookup, loading, loadError: isError, refetch };
 }

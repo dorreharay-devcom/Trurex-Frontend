@@ -5,6 +5,7 @@ import { formatProfileHandle } from '~/features/profile/lib/handle';
 import type { BlockedUserRow } from '~/features/profile/types/blockedUser';
 import { Theme } from '~/shared/theme/Theme';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
+import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 
 type RowProps = {
   row: BlockedUserRow;
@@ -57,11 +58,7 @@ type Panel = ReturnType<typeof useBlockedUsersPanel>;
 
 function BlockedUsersPanelBody({ panel }: { panel: Panel }) {
   if (panel.isLoading) {
-    return (
-      <View className="items-center justify-center py-16">
-        <ActivityIndicator color={Theme.colors.primary} />
-      </View>
-    );
+    return <RowSkeletonList count={4} className="gap-2 px-4 py-3" />;
   }
 
   if (panel.isError) {

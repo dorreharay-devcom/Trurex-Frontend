@@ -3,7 +3,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { SUGGESTION_RELATIONSHIP } from '~/features/circles/config/peopleSuggestions';
 import { usePeopleSuggestions } from '~/features/circles/hooks/data/usePeopleSuggestions';
 import PeopleYouMayKnowCard from '~/features/circles/ui/people/PeopleYouMayKnowCard';
-import RowSkeletonList from '~/features/circles/ui/common/RowSkeletonList';
+import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { webCardStyle } from '~/shared/lib/ui/styles';
 

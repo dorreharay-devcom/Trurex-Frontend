@@ -9,7 +9,7 @@ import { Theme } from '~/shared/theme/Theme';
 import type { PlaceRexRow } from '~/features/business/types/placeRex';
 
 export const BUSINESS_REX_CARD_WIDTH = 260;
-const BUSINESS_REX_CARD_HEIGHT = 360;
+export const BUSINESS_REX_CARD_HEIGHT = 360;
 
 type Props = {
   row: PlaceRexRow;

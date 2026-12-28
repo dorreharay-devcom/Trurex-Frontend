@@ -1,7 +1,7 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import type { RexRequestPageState } from '~/pages/rex-request/hooks/useRexRequestPage';
-import { Theme } from '~/shared/theme/Theme';
+import RexRequestDetailSkeleton from '~/features/rex-requests/ui/detail/RexRequestDetailSkeleton';
 
 type Props = {
   page: RexRequestPageState;
@@ -31,11 +31,7 @@ function RexRequestPageBody({ page, onGoToDiscover }: Props) {
     return <DiscoverFallback message="Missing request link." onGoToDiscover={onGoToDiscover} />;
   }
   if (isPending) {
-    return (
-      <View className="flex-1 justify-center items-center">
-        <ActivityIndicator size="large" color={Theme.colors.primary} />
-      </View>
-    );
+    return <RexRequestDetailSkeleton />;
   }
   if (isError) {
     return (

@@ -1,8 +1,8 @@
 import React from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
-import { Theme } from '~/shared/theme/Theme';
+import { Text, View } from 'react-native';
 import ReferredUserRow from '~/features/referrals/ui/ReferredUserRow';
 import type { ReferredUser } from '~/features/referrals/types/referral';
+import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 
 type Props = {
   users: ReferredUser[];
@@ -17,9 +17,7 @@ function ReferredUsersList({ users, loading, totalReferrals, onUserPress }: Prop
       <View className="h-px bg-border" />
 
       {loading ? (
-        <View className="items-center py-6">
-          <ActivityIndicator color={Theme.colors.muted} />
-        </View>
+        <RowSkeletonList count={2} />
       ) : users.length === 0 ? (
         <View className="flex-row items-center justify-between">
           <Text className="text-sm font-semibold text-foreground">{totalReferrals} joined</Text>

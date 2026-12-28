@@ -1,7 +1,7 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import type { RexPageState } from '~/pages/rex/hooks/useRexPage';
-import { Theme } from '~/shared/theme/Theme';
+import DetailBodySkeleton from '~/features/rex-detail/ui/common/DetailBodySkeleton';
 
 type Props = {
   page: RexPageState;
@@ -33,11 +33,7 @@ function RexPageBody({ page, onGoToDiscover }: Props) {
     );
   }
   if (isPending) {
-    return (
-      <View className="flex-1 justify-center items-center">
-        <ActivityIndicator size="large" color={Theme.colors.primary} />
-      </View>
-    );
+    return <DetailBodySkeleton />;
   }
   if (isError) {
     return (

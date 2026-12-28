@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import { CONNECTION_PHASE, CONNECTION_TAB } from '~/features/circles/config/connections';
 import { useScopedConnections } from '~/features/circles/hooks/useScopedConnections';
 import type { ConnectionScopeTab } from '~/features/circles/types/connections';
-import RowSkeletonList from '~/features/circles/ui/common/RowSkeletonList';
+import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 import NetworkConnectionRow from '~/features/circles/ui/common/rows/NetworkConnectionRow';
 import ConnectionEmptyState from '~/features/circles/ui/connections/ConnectionEmptyState';
 import ConnectionScopeTabs from '~/features/circles/ui/connections/ConnectionScopeTabs';

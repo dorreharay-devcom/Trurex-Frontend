@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Sparkles } from 'lucide-react-native';
@@ -8,6 +8,7 @@ import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBrid
 import { useSignedStorageUrl } from '~/shared/hooks/useSignedStorageUrl';
 import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { Theme } from '~/shared/theme/Theme';
 
@@ -33,11 +34,7 @@ function HeroMedia({ photoPath }: { photoPath: string | null }) {
   }
 
   if (loading || !uri) {
-    return (
-      <View className="absolute inset-0 items-center justify-center bg-muted">
-        <ActivityIndicator size="small" color={Theme.colors.primary} />
-      </View>
-    );
+    return <Skeleton className="rounded-none bg-border/40" style={StyleSheet.absoluteFillObject} />;
   }
 
   return (

@@ -1,20 +1,14 @@
 import React, { useMemo } from 'react';
-import {
-  View,
-  FlatList,
-  useWindowDimensions,
-  Text,
-  ActivityIndicator,
-  Pressable,
-} from 'react-native';
+import { View, FlatList, useWindowDimensions, Text, Pressable } from 'react-native';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import { categoryRowToPickerTile } from '~/features/rex-create/lib/categories';
 import { useActiveCategories } from '~/shared/hooks/useActiveCategories';
 import { useResolvedColumnWidth } from '~/features/rex-create/hooks/useResolvedColumnWidth';
-import { Theme } from '~/shared/theme/Theme';
 import { getCategoryGridConfig } from '~/features/rex-create/lib/categories';
 import { cn } from '~/shared/lib/ui/styles';
+import CategoryGridSkeleton from '~/features/discover/ui/categories/CategoryGridSkeleton';
 import { CategoryListHeader, CategoryTile } from './common';
+import { CATEGORY_TILE_HEIGHT } from './common/CategoryTile';
 
 type Props = {
   selectedCategoryId: string | null;
@@ -44,10 +38,14 @@ const Category: React.FC<Props> = ({
 
   if (isLoading) {
     return (
-      <CenteredStep>
-        <ActivityIndicator color={Theme.colors.primary} />
-        <Text className="mt-3 text-sm text-muted-foreground">Loading categories…</Text>
-      </CenteredStep>
+      <View className={cn(CREATE_REC_STEP_INNER, 'flex-1')}>
+        <CategoryListHeader suggestion={suggestion} />
+        <CategoryGridSkeleton
+          itemPct={`${100 / grid.numColumns}%`}
+          count={grid.numColumns * 4}
+          tileHeight={CATEGORY_TILE_HEIGHT}
+        />
+      </View>
     );
   }
 

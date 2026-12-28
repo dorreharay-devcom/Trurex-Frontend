@@ -1,18 +1,30 @@
-import React from 'react';
-import { ActivityIndicator, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import React, { type ReactNode } from 'react';
+import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import type { BusinessPageState } from '~/pages/business/hooks/useBusinessPage';
 import BusinessPageHeaderBar from '~/features/business/ui/BusinessPageHeaderBar';
 import BusinessPageContent from '~/features/business/ui/BusinessPageContent';
+import BusinessPageContentSkeleton from '~/features/business/ui/BusinessPageContentSkeleton';
 import PlaceClaimCta from '~/features/business-account/ui/claim/PlaceClaimCta';
-import { Theme } from '~/shared/theme/Theme';
 
 type Props = {
   page: BusinessPageState;
   onBack: () => void;
   onOpenRex: (rexId: string) => void;
 };
+
+function PageScroll({ children }: { children: ReactNode }) {
+  return (
+    <ScrollView
+      className="flex-1 w-full"
+      contentContainerClassName="w-full px-4 py-4"
+      showsVerticalScrollIndicator={false}
+    >
+      {children}
+    </ScrollView>
+  );
+}
 
 function BusinessPageBody({ page, onBack, onOpenRex }: Props) {
   const { ref, summary } = page;
@@ -34,27 +46,23 @@ function BusinessPageBody({ page, onBack, onOpenRex }: Props) {
 
     if (summary.isPending || !summary.data?.is_visible_business_page) {
       return (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={Theme.colors.primary} />
-        </View>
+        <PageScroll>
+          <BusinessPageContentSkeleton />
+        </PageScroll>
       );
     }
 
     const data = summary.data;
 
     return (
-      <ScrollView
-        className="flex-1 w-full"
-        contentContainerClassName="w-full px-4 py-4"
-        showsVerticalScrollIndicator={false}
-      >
+      <PageScroll>
         <BusinessPageContent
           summary={data}
           page={page}
           onOpenRex={onOpenRex}
           footer={<PlaceClaimCta summary={data} />}
         />
-      </ScrollView>
+      </PageScroll>
     );
   })();
 

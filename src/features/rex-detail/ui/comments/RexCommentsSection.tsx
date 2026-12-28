@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
-import { View, Text, ActivityIndicator } from 'react-native';
+import { View, Text } from 'react-native';
 import { MessageCircle } from 'lucide-react-native';
 import { useRexComments } from '~/features/rex-detail/hooks/comments/useRexComments';
 import { useCommentActions } from '~/features/rex-detail/hooks/comments/useCommentActions';
@@ -10,6 +10,7 @@ import { useAccountMode } from '~/features/business-account/hooks/useAccountMode
 import { Theme } from '~/shared/theme/Theme';
 import CommentComposer from './common/CommentComposer';
 import CommentThread from './common/CommentThread';
+import CommentRowSkeleton from './common/CommentRowSkeleton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { totalRexCommentCount } from '~/features/rex-detail/lib/rexCommentTree';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
@@ -45,11 +46,7 @@ function CommentsList({
   ...threadProps
 }: CommentsListProps) {
   if (loading) {
-    return (
-      <View className="items-center py-6">
-        <ActivityIndicator color={Theme.colors.primary} />
-      </View>
-    );
+    return <CommentRowSkeleton />;
   }
   if (loadError) {
     return <QueryErrorState title="Couldn't load comments" onRetry={onRetry} />;

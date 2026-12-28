@@ -1,14 +1,14 @@
 import React from 'react';
-import { View, Text, ScrollView, Pressable, ActivityIndicator } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import CreateStepTitle from '../../../CreateStepTitle';
-import { Theme } from '~/shared/theme/Theme';
 import { isAndroid } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import type { CreateRecSearchPlace } from '~/features/rex-create/types/create';
 import { useActiveCategories } from '~/shared/hooks/useActiveCategories';
 import SearchPlaceRow from './SearchPlaceRow';
+import SearchPlaceRowSkeleton from './SearchPlaceRowSkeleton';
 import SearchTextField from './SearchTextField';
 import TagLocationButton from './TagLocationButton';
 
@@ -26,11 +26,7 @@ function AddressSearchStatus({
   return (
     <>
       {errorMessage ? <Text className="-mt-4 text-sm text-destructive">{errorMessage}</Text> : null}
-      {searching ? (
-        <View className="-mt-4 items-center py-3">
-          <ActivityIndicator color={Theme.colors.primary} />
-        </View>
-      ) : null}
+      {searching ? <SearchPlaceRowSkeleton /> : null}
       {!searching && showNoResults ? (
         <Text className="-mt-4 text-sm text-muted-foreground">
           Choose a valid address from suggestions or tag your current location.
