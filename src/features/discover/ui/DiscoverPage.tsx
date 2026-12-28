@@ -83,6 +83,7 @@ const DiscoverPage = ({
   const [circleFilter, setCircleFilter] = useState<AudienceFilterId[]>([]);
   const [categoryFilter, setCategoryFilter] = useState<string[]>([]);
   const scroll = useScrollTop<DiscoverFeedItem>();
+  const rexRequestScroll = useScrollTop<RexRequestRow>();
   const pendingScrollRestoreRef = useRef<number | null>(null);
   const toggleCategory = useCallback(
     (code: string) => {
@@ -331,17 +332,25 @@ const DiscoverPage = ({
       {activeTab === DISCOVER_TAB.rexRequest ? (
         <View className="flex-1">
           <FlashList
+            ref={rexRequestScroll.listRef}
             data={rexRequests.rows}
             keyExtractor={rexRequestKeyExtractor}
             renderItem={rexRequestRenderItem}
             showsVerticalScrollIndicator={false}
+            onScroll={rexRequestScroll.onScroll}
             onEndReached={rexRequests.feed.loadMore}
             onEndReachedThreshold={0.6}
+            scrollEventThrottle={16}
             contentContainerStyle={contentContainerStyle}
             ListHeaderComponent={rexRequestListHeader}
             ListEmptyComponent={rexRequestListEmpty}
             ListFooterComponent={rexRequestListFooter}
             drawDistance={500}
+          />
+
+          <ScrollTopButton
+            visible={rexRequestScroll.showScrollTop}
+            onPress={rexRequestScroll.scrollToTop}
           />
         </View>
       ) : null}

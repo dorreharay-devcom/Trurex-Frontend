@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 import { useDiscoverCollectionsFeed } from '~/features/discover/hooks/useDiscoverCollectionsFeed';
+import { useScrollViewTop } from '~/features/discover/hooks/useScrollTop';
 import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/useDebouncedValue';
 
 const GRID_PAD = 16;
@@ -18,6 +19,8 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedSearchQuery = useDebouncedValue(searchQuery, DEFAULT_SEARCH_DEBOUNCE_MS);
   const feed = useDiscoverCollectionsFeed({ enabled: true, searchQuery: debouncedSearchQuery });
+  const scrollTop = useScrollViewTop();
+  const { onScroll: trackScrollTop } = scrollTop;
 
   const { width: windowWidth } = useWindowDimensions();
   const [gridContentWidth, setGridContentWidth] = useState(() =>
@@ -48,12 +51,13 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
 
   const onScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      trackScrollTop(event);
       if (!hasItems) return;
       const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
       if (layoutMeasurement.height + contentOffset.y < contentSize.height - NEAR_END_PX) return;
       feed.loadMore();
     },
-    [hasItems, feed],
+    [hasItems, feed, trackScrollTop],
   );
 
   return {
@@ -65,6 +69,7 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
     gap: GRID_GAP,
     onGridLayout,
     onScroll,
+    scrollTop,
     gridPad: GRID_PAD,
     creatingCollection,
     openCreateCollection,

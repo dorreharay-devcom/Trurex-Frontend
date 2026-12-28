@@ -1,11 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
-import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
+import type { NativeScrollEvent, NativeSyntheticEvent, ScrollView } from 'react-native';
 import type { FlashListRef } from '@shopify/flash-list';
 
 const SCROLL_TOP_THRESHOLD = 600;
 
-export function useScrollTop<Item>() {
-  const listRef = useRef<FlashListRef<Item>>(null);
+function useScrollTopVisibility() {
   const offsetRef = useRef(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -16,9 +15,27 @@ export function useScrollTop<Item>() {
     setShowScrollTop((visible) => (visible === shouldShow ? visible : shouldShow));
   }, []);
 
+  return { offsetRef, showScrollTop, onScroll };
+}
+
+export function useScrollTop<Item>() {
+  const listRef = useRef<FlashListRef<Item>>(null);
+  const visibility = useScrollTopVisibility();
+
   const scrollToTop = useCallback(() => {
     listRef.current?.scrollToOffset({ offset: 0, animated: true });
   }, []);
 
-  return { listRef, offsetRef, showScrollTop, onScroll, scrollToTop };
+  return { listRef, ...visibility, scrollToTop };
+}
+
+export function useScrollViewTop() {
+  const scrollRef = useRef<ScrollView>(null);
+  const visibility = useScrollTopVisibility();
+
+  const scrollToTop = useCallback(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: true });
+  }, []);
+
+  return { scrollRef, ...visibility, scrollToTop };
 }
