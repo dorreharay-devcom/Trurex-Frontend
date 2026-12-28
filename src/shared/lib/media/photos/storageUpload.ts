@@ -107,15 +107,6 @@ export async function preparePickerImageForUpload(
   const image = await convertHeicIfNeeded({ uri: imageUri, fileName, mimeType });
 
   try {
-    if (image.converted && image.blob) {
-      assertNonEmptyUploadBody(image.blob);
-      return {
-        body: image.blob,
-        fileName: jpegFileName(image.fileName ?? fileName),
-        contentType: JPEG_CONTENT_TYPE,
-      };
-    }
-
     const resized = await resizeForUpload(image.uri, maxWidth);
 
     if (isNative) {
