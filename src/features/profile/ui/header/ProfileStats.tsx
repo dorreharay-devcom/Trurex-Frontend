@@ -10,11 +10,7 @@ type Props = {
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
-    <View
-      accessible
-      accessibilityLabel={`${value} ${label}`}
-      className="flex-row items-baseline gap-1"
-    >
+    <View accessible accessibilityLabel={`${value} ${label}`} className="flex-1 items-center">
       <Text className="text-base font-bold text-foreground">{value}</Text>
       <Text className="text-sm text-muted-foreground">{label}</Text>
     </View>
@@ -22,7 +18,7 @@ function Stat({ value, label }: { value: number; label: string }) {
 }
 
 const ProfileStats = ({ rexCount, followers, following, extra }: Props) => (
-  <View className="mt-4 flex-row flex-wrap gap-x-5 gap-y-1">
+  <View className="mt-4 flex-row">
     <Stat value={rexCount} label="Rex" />
     <Stat value={followers} label="Followers" />
     <Stat value={following} label="Following" />
