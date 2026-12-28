@@ -1,8 +1,8 @@
 import React from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 import { ONBOARDING_SKIP_LABEL } from '~/features/onboarding/config/slides';
-import { ONBOARDING_WORDMARK_SIZE } from '~/features/onboarding/config/layout';
 import OnboardingProgress from '~/features/onboarding/ui/OnboardingProgress';
+import { BRAND_WORDMARK_SIZE } from '~/shared/config/layout';
 
 const WORDMARK = require('@assets/truRexWordmark.png');
 
@@ -17,7 +17,7 @@ const OnboardingHeader = ({ activeIndex, total, onSkip }: Props) => (
     <View className="flex-row items-center justify-between">
       <Image
         source={WORDMARK}
-        style={ONBOARDING_WORDMARK_SIZE}
+        style={BRAND_WORDMARK_SIZE}
         resizeMode="contain"
         accessibilityLabel="TruRex"
         accessibilityIgnoresInvertColors
