@@ -2,9 +2,12 @@ import { useCallback, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { unblockUser as unblockUserRequest } from '~/features/profile/api/blockUserApi';
-import { blockedUsersQueryKey, useBlockedUsers } from '~/features/profile/hooks/useBlockUser';
+import {
+  blockedUsersQueryKey,
+  invalidateAfterBlockChange,
+  useBlockedUsers,
+} from '~/features/profile/hooks/useBlockUser';
 import type { BlockedUserRow } from '~/features/profile/types/blockedUser';
-import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
 import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
 import { withOnlineMutation } from '~/shared/lib/network/assertOnline';
@@ -27,12 +30,8 @@ export function useBlockedUsersPanel() {
         queryClient.setQueryData<BlockedUserRow[]>(blockedUsersQueryKey(viewerId), (prev) =>
           (prev ?? []).filter((row) => row.user_id !== targetUserId),
         );
-        void queryClient.invalidateQueries({ queryKey: blockedUsersQueryKey(viewerId) });
       }
-      void queryClient.invalidateQueries({
-        queryKey: REX_QUERY_KEYS.discoverFeed,
-        refetchType: 'active',
-      });
+      invalidateAfterBlockChange(queryClient, viewerId);
       toastSuccess('User unblocked');
     },
     onError: (e: unknown) => {

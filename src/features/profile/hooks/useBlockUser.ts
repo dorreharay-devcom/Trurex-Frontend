@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { blockUser, fetchBlockedUsers, unblockUser } from '~/features/profile/api/blockUserApi';
 import type { BlockedUserRow } from '~/features/profile/types/blockedUser';
 import { toastError, toastSuccess } from '~/shared/lib/appToast';
@@ -21,6 +21,19 @@ function blockErrorMessage(error: unknown): string {
     if (code === '42501') return 'Sign in to block users';
   }
   return unknownErrorMessage(error, 'Something went wrong');
+}
+
+export function invalidateAfterBlockChange(queryClient: QueryClient, viewerId: string | undefined) {
+  if (viewerId) {
+    void queryClient.invalidateQueries({ queryKey: blockedUsersQueryKey(viewerId) });
+  }
+  invalidateActiveRexSurfaces(queryClient, { includeCollections: false });
+  void queryClient.invalidateQueries({
+    queryKey: NOTIFICATIONS_QUERY_KEY,
+    refetchType: 'active',
+  });
+  void queryClient.invalidateQueries({ queryKey: REX_REQUEST_QUERY_KEYS.feed });
+  void queryClient.invalidateQueries({ queryKey: CIRCLES_QUERY_KEYS.peopleSuggestions });
 }
 
 export function useBlockedUsers(viewerId: string | undefined) {
@@ -46,18 +59,10 @@ export function useBlockUser(params: {
     return (blockedQuery.data ?? []).some((row) => row.user_id === targetUserId);
   }, [blockedQuery.data, targetUserId, viewerId]);
 
-  const invalidateAfterChange = useCallback(() => {
-    if (viewerId) {
-      void queryClient.invalidateQueries({ queryKey: blockedUsersQueryKey(viewerId) });
-    }
-    invalidateActiveRexSurfaces(queryClient, { includeCollections: false });
-    void queryClient.invalidateQueries({
-      queryKey: NOTIFICATIONS_QUERY_KEY,
-      refetchType: 'active',
-    });
-    void queryClient.invalidateQueries({ queryKey: REX_REQUEST_QUERY_KEYS.feed });
-    void queryClient.invalidateQueries({ queryKey: CIRCLES_QUERY_KEYS.peopleSuggestions });
-  }, [queryClient, viewerId]);
+  const invalidateAfterChange = useCallback(
+    () => invalidateAfterBlockChange(queryClient, viewerId),
+    [queryClient, viewerId],
+  );
 
   const blockFn = withOnlineMutation('Blocking', (_: void) => blockUser(targetUserId));
   const unblockFn = withOnlineMutation('Unblocking', (_: void) => unblockUser(targetUserId));

@@ -4,6 +4,7 @@ import {
   PLACE_SUMMARY_QUERY_KEY_ROOT,
   REX_QUERY_KEYS,
 } from '~/shared/config/queryKeys';
+import { WISH_LIST_QUERY_KEYS } from '~/features/wish-list/config/queryKeys';
 
 const REX_SURFACE_KEYS = [
   REX_QUERY_KEYS.discoverFeed,
@@ -12,6 +13,7 @@ const REX_SURFACE_KEYS = [
   REX_QUERY_KEYS.mySavedRexes,
   REX_QUERY_KEYS.mapRexesInBounds,
   REX_QUERY_KEYS.mapRexPins,
+  WISH_LIST_QUERY_KEYS.productBrandRexesBase,
 ] as const;
 
 export function invalidateActiveRexSurfaces(
