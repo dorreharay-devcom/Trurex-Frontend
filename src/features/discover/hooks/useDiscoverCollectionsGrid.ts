@@ -1,17 +1,23 @@
-import { useCallback, useState } from 'react';
-import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import type { LayoutChangeEvent } from 'react-native';
 import { useWindowDimensions } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
 import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 import { useDiscoverCollectionsFeed } from '~/features/discover/hooks/useDiscoverCollectionsFeed';
-import { useScrollViewTop } from '~/features/discover/hooks/useScrollTop';
+import { useScrollTop } from '~/features/discover/hooks/useScrollTop';
+import type { DiscoverCollectionRow } from '~/features/discover/api/types';
 import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/useDebouncedValue';
 
 const GRID_PAD = 16;
 const GRID_GAP = 12;
 const TWO_COLUMN_MIN_WIDTH = 700;
-const NEAR_END_PX = 320;
+
+function toGridRows<T>(items: readonly T[], columns: number): T[][] {
+  return Array.from({ length: Math.ceil(items.length / columns) }, (_, row) =>
+    items.slice(row * columns, row * columns + columns),
+  );
+}
 
 export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: string) => void) {
   const queryClient = useQueryClient();
@@ -19,8 +25,7 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedSearchQuery = useDebouncedValue(searchQuery, DEFAULT_SEARCH_DEBOUNCE_MS);
   const feed = useDiscoverCollectionsFeed({ enabled: true, searchQuery: debouncedSearchQuery });
-  const scrollTop = useScrollViewTop();
-  const { onScroll: trackScrollTop } = scrollTop;
+  const scrollTop = useScrollTop<DiscoverCollectionRow[]>();
 
   const { width: windowWidth } = useWindowDimensions();
   const [gridContentWidth, setGridContentWidth] = useState(() =>
@@ -28,6 +33,7 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
   );
   const numColumns = gridContentWidth >= TWO_COLUMN_MIN_WIDTH ? 2 : 1;
   const cardWidth = Math.floor((gridContentWidth - GRID_GAP * (numColumns - 1)) / numColumns);
+  const gridRows = useMemo(() => toGridRows(feed.rows, numColumns), [feed.rows, numColumns]);
 
   const onGridLayout = useCallback((event: LayoutChangeEvent) => {
     const next = Math.floor(event.nativeEvent.layout.width);
@@ -49,26 +55,15 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
     [queryClient, onOpenCollection],
   );
 
-  const onScroll = useCallback(
-    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      trackScrollTop(event);
-      if (!hasItems) return;
-      const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
-      if (layoutMeasurement.height + contentOffset.y < contentSize.height - NEAR_END_PX) return;
-      feed.loadMore();
-    },
-    [hasItems, feed, trackScrollTop],
-  );
-
   return {
     searchQuery,
     setSearchQuery,
     feed,
     hasItems,
+    gridRows,
     cardWidth,
     gap: GRID_GAP,
     onGridLayout,
-    onScroll,
     scrollTop,
     gridPad: GRID_PAD,
     creatingCollection,

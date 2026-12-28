@@ -1,5 +1,6 @@
-import React, { type ReactNode } from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import React, { useCallback, type ReactNode } from 'react';
+import { View } from 'react-native';
+import { FlashList, type ListRenderItem } from '@shopify/flash-list';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import CreateCollectionModal from '~/features/collections/ui/CreateCollectionModal';
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
@@ -53,85 +54,111 @@ function GridEmptyState({
   return <CollectionsFeedEmptyState hasSearch={hasSearch} />;
 }
 
+const keyExtractor = (row: DiscoverCollectionRow[]) => row.map((item) => item.id).join(':');
+
 const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) => {
   const grid = useDiscoverCollectionsGrid(onOpenCollection);
   const pull = usePullToRefresh(grid.feed.refresh);
+  const { cardWidth, gap, gridPad, onGridLayout } = grid;
+
+  const renderItem = useCallback<ListRenderItem<DiscoverCollectionRow[]>>(
+    ({ item: row, index }) => (
+      <View style={{ paddingHorizontal: gridPad, marginTop: index === 0 ? 0 : gap }}>
+        <View
+          className="w-full flex-row"
+          style={{ gap }}
+          onLayout={index === 0 ? onGridLayout : undefined}
+        >
+          {row.map((item) => (
+            <View key={item.id} style={{ width: cardWidth }}>
+              <WideCollectionCard
+                title={item.display_name}
+                rexCount={item.rex_count}
+                imagePath={item.cover_image_path ?? item.first_rex_photo_path}
+                saved={item.is_saved}
+                owner={{
+                  name: item.owner_display_name || `@${item.owner_handle}`,
+                  avatarUrl: item.owner_avatar_url,
+                }}
+                onPress={() => onOpenCollection?.(item.id)}
+              />
+            </View>
+          ))}
+        </View>
+      </View>
+    ),
+    [cardWidth, gap, gridPad, onGridLayout, onOpenCollection],
+  );
 
   return (
     <View className="min-h-0 flex-1">
-      <ScrollView
-        ref={grid.scrollTop.scrollRef}
-        className="min-h-0 flex-1"
+      <FlashList
+        ref={grid.scrollTop.listRef}
+        data={grid.gridRows}
+        keyExtractor={keyExtractor}
+        renderItem={renderItem}
         showsVerticalScrollIndicator={false}
+        onScroll={grid.scrollTop.onScroll}
         scrollEventThrottle={16}
-        onScroll={grid.onScroll}
-        refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} />}
+        refreshing={pull.refreshing}
+        onRefresh={pull.onRefresh}
+        onEndReached={grid.feed.loadMore}
+        onEndReachedThreshold={0.6}
         contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
-      >
-        {renderTopChrome(
-          <View style={{ paddingHorizontal: grid.gridPad }}>
-            <TabSearchRow
-              value={grid.searchQuery}
-              onChangeText={grid.setSearchQuery}
-              placeholder="Search collections"
-              trailingSlot={
-                <NewItemButton
-                  accessibilityLabel="Create collection"
-                  onPress={grid.openCreateCollection}
+        ListHeaderComponent={
+          <>
+            {renderTopChrome(
+              <View style={{ paddingHorizontal: gridPad }}>
+                <TabSearchRow
+                  value={grid.searchQuery}
+                  onChangeText={grid.setSearchQuery}
+                  placeholder="Search collections"
+                  trailingSlot={
+                    <NewItemButton
+                      accessibilityLabel="Create collection"
+                      onPress={grid.openCreateCollection}
+                    />
+                  }
                 />
-              }
-            />
-          </View>,
-        )}
-
-        <View style={{ paddingHorizontal: grid.gridPad }}>
-          <View className="w-full" onLayout={grid.onGridLayout}>
-            {grid.hasItems ? (
-              <>
-                <View className="flex-row flex-wrap" style={{ gap: grid.gap }}>
-                  {grid.feed.rows.map((item: DiscoverCollectionRow) => (
-                    <View key={item.id} style={{ width: grid.cardWidth }}>
-                      <WideCollectionCard
-                        title={item.display_name}
-                        rexCount={item.rex_count}
-                        imagePath={item.cover_image_path ?? item.first_rex_photo_path}
-                        saved={item.is_saved}
-                        owner={{
-                          name: item.owner_display_name || `@${item.owner_handle}`,
-                          avatarUrl: item.owner_avatar_url,
-                        }}
-                        onPress={() => onOpenCollection?.(item.id)}
-                      />
-                    </View>
-                  ))}
-                </View>
-                <QueryListFooter
-                  loading={grid.feed.isFetchingNextPage}
-                  isError={grid.feed.isFetchNextPageError}
-                  onRetry={grid.feed.retryNextPage}
-                />
-              </>
-            ) : (
+              </View>,
+            )}
+          </>
+        }
+        ListEmptyComponent={
+          <View style={{ paddingHorizontal: gridPad }}>
+            <View className="w-full" onLayout={onGridLayout}>
               <GridEmptyState
                 loading={grid.feed.isLoading}
                 isError={grid.feed.isError}
                 hasSearch={grid.searchQuery.trim().length > 0}
                 onRetry={grid.feed.refetch}
               />
-            )}
+            </View>
           </View>
-        </View>
-
-        <CreateCollectionModal
-          open={grid.creatingCollection}
-          onClose={grid.closeCreateCollection}
-          onCreated={grid.onCollectionCreated}
-        />
-      </ScrollView>
+        }
+        ListFooterComponent={
+          grid.hasItems ? (
+            <View style={{ paddingHorizontal: gridPad }}>
+              <QueryListFooter
+                loading={grid.feed.isFetchingNextPage}
+                isError={grid.feed.isFetchNextPageError}
+                onRetry={grid.feed.retryNextPage}
+              />
+            </View>
+          ) : null
+        }
+        drawDistance={500}
+      />
 
       <ScrollTopButton
         visible={grid.scrollTop.showScrollTop}
         onPress={grid.scrollTop.scrollToTop}
+      />
+
+      <CreateCollectionModal
+        open={grid.creatingCollection}
+        onClose={grid.closeCreateCollection}
+        onCreated={grid.onCollectionCreated}
       />
     </View>
   );
