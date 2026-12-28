@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
+import { skipToken, useQuery } from '@tanstack/react-query';
 import { ProfileApi } from '~/features/profile/api/profileApi';
+import { PROFILE_QUERY_KEYS, type ProfileQueryKey } from '~/features/profile/config/queryKeys';
 import type { ProfileData } from '~/features/profile/types/profile';
 import { resolveIsOwnProfile, resolveProfileContentUserId } from '~/features/profile/lib/identity';
+
+const MAX_PROFILE_RETRIES = 2;
 
 type Params = {
   propUserId?: string;
@@ -15,50 +19,47 @@ function isNotFoundError(error: unknown): boolean {
   return /not found/i.test(message);
 }
 
+type ProfileQueryOptions = {
+  queryKey: ProfileQueryKey;
+  queryFn: (() => Promise<ProfileData>) | typeof skipToken;
+};
+
+function profileQueryOptions(
+  propHandle: string | undefined,
+  userId: string | null | undefined,
+): ProfileQueryOptions {
+  if (propHandle) {
+    return {
+      queryKey: PROFILE_QUERY_KEYS.byHandle(propHandle),
+      queryFn: () => ProfileApi.getProfile({ handle: propHandle }),
+    };
+  }
+  return {
+    queryKey: PROFILE_QUERY_KEYS.byUserId(userId),
+    queryFn: userId ? () => ProfileApi.getProfile({ userId }) : skipToken,
+  };
+}
+
 export function useProfileData({ propUserId, propHandle, viewerId }: Params) {
-  const [profile, setProfile] = useState<ProfileData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
-  const [isError, setIsError] = useState(false);
+  const targetUserId = propUserId || viewerId;
+  const canFetch = Boolean(propHandle || targetUserId);
+  const query = useQuery({
+    ...profileQueryOptions(propHandle, targetUserId),
+    retry: (failureCount, error) => !isNotFoundError(error) && failureCount < MAX_PROFILE_RETRIES,
+  });
+  const { refetch } = query;
 
   const viewingByHandle = Boolean(propHandle);
   const viewingByUserId = Boolean(propUserId);
+  const errorIsNotFound = query.isError && isNotFoundError(query.error);
+  const profile = !errorIsNotFound && query.data?.userId ? query.data : null;
+  const notFound = errorIsNotFound || (query.isSuccess && profile == null);
+  const isError = query.isError && !errorIsNotFound && profile == null;
+  const loading = query.isPending || (isError && query.isFetching);
 
   const fetchProfile = useCallback(async () => {
-    const targetId = propUserId || viewerId;
-    if (!targetId && !propHandle) return;
-    setIsError(false);
-    try {
-      const data = await ProfileApi.getProfile(
-        propHandle ? { handle: propHandle } : { userId: targetId! },
-      );
-      if (!data.userId) {
-        setNotFound(true);
-        setProfile(null);
-        return;
-      }
-      setProfile(data);
-      setNotFound(false);
-    } catch (error) {
-      setProfile(null);
-      if (isNotFoundError(error)) {
-        setNotFound(true);
-        setIsError(false);
-      } else {
-        setNotFound(false);
-        setIsError(true);
-      }
-    } finally {
-      setLoading(false);
-    }
-  }, [propUserId, propHandle, viewerId]);
-
-  useEffect(() => {
-    setLoading(true);
-    setNotFound(false);
-    setIsError(false);
-    setProfile(null);
-  }, [propUserId, propHandle, viewerId]);
+    if (canFetch) await refetch({ cancelRefetch: false });
+  }, [canFetch, refetch]);
 
   useFocusEffect(
     useCallback(() => {
@@ -92,7 +93,6 @@ export function useProfileData({ propUserId, propHandle, viewerId }: Params) {
     profileContentUserId,
     viewingByUserId,
     fetchProfile,
-    beginLoading: () => setLoading(true),
     followTargetId: profile?.userId ?? propUserId ?? '',
   };
 }

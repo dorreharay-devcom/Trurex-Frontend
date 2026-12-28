@@ -56,7 +56,7 @@ export function useProfileScreen({
   const { data: collectionsData, isLoading: collectionsLoading } = collections;
   const collectionsList = collectionsData ?? [];
   const { data: rexRequestsData, isLoading: rexRequestsLoading } = rexRequests;
-  const { beginLoading, fetchProfile } = profileData;
+  const { fetchProfile } = profileData;
 
   const avatar = useProfileAvatarUpload({
     userId: authUser?.id,
@@ -120,10 +120,7 @@ export function useProfileScreen({
     loading: profileData.loading,
     notFound: profileData.notFound,
     isError: profileData.isError,
-    retryProfile: () => {
-      beginLoading();
-      void fetchProfile();
-    },
+    retryProfile: () => void fetchProfile(),
     awaitingHandleProfile: profileData.awaitingHandleProfile,
     isOwnProfile: profileData.isOwnProfile,
     signOut,

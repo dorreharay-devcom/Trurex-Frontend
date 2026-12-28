@@ -17,6 +17,7 @@ import { mapApiCirclesToDisplayRows } from '~/features/circles/lib/display';
 import { needByLabel as needByLabelFor } from '~/features/rex-requests/config/needBy';
 import type { CreateRexRequestFlow } from '~/features/rex-requests/hooks/create/useCreateRexRequestWizard';
 import ConfirmPreviewCard from './common/ConfirmPreviewCard';
+import { PROFILE_QUERY_KEYS } from '~/features/profile/config/queryKeys';
 
 const DYNO_IMAGE_SOURCE = require('@assets/dyno.svg');
 
@@ -28,7 +29,7 @@ function ConfirmStep({ flow }: Props) {
   const { user } = useAuth();
   const { activeProfileId } = useAccountMode();
   const { data: meProfile } = useQuery({
-    queryKey: ['getUserProfile', 'confirmPreview', activeProfileId],
+    queryKey: PROFILE_QUERY_KEYS.byUserId(activeProfileId),
     queryFn: () => ProfileApi.getProfile({ userId: activeProfileId! }),
     enabled: !!activeProfileId,
   });

@@ -17,6 +17,7 @@ import {
 import type { CreateRecSearchPlace, SearchEntryMode } from '~/features/rex-create/types/create';
 import type { CategoryTagOption } from '~/features/rex-create/types/categoryCreateConfig';
 import { ConfirmPreviewCard, ConfirmSharingLine } from './common';
+import { PROFILE_QUERY_KEYS } from '~/features/profile/config/queryKeys';
 
 const DYNO_IMAGE_SOURCE = require('@assets/dyno.svg');
 
@@ -68,7 +69,7 @@ const Confirm: React.FC<Props> = ({
   const { user } = useAuth();
   const { activeProfileId } = useAccountMode();
   const { data: meProfile } = useQuery({
-    queryKey: ['getUserProfile', 'confirmPreview', activeProfileId],
+    queryKey: PROFILE_QUERY_KEYS.byUserId(activeProfileId),
     queryFn: () => ProfileApi.getProfile({ userId: activeProfileId! }),
     enabled: !!activeProfileId,
   });

@@ -5,11 +5,11 @@ import { useQuery } from '@tanstack/react-query';
 import * as Clipboard from 'expo-clipboard';
 import { ProfileApi } from '~/features/profile/api/profileApi';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
-import { CIRCLES_QUERY_KEYS } from '~/features/circles/config/queryKeys';
 import { Theme } from '~/shared/theme/Theme';
 import { toastSuccess } from '~/shared/lib/appToast';
 import { buildProfileShareUrl, profileShareSlug } from '~/features/profile/lib/share';
 import { cn } from '~/shared/lib/ui/styles';
+import { PROFILE_QUERY_KEYS } from '~/features/profile/config/queryKeys';
 
 const COPIED_RESET_MS = 2000;
 
@@ -20,7 +20,7 @@ const ShareProfileCard = ({ isActive }: Props) => {
   const [copied, setCopied] = useState(false);
 
   const { data: profileData } = useQuery({
-    queryKey: [CIRCLES_QUERY_KEYS.profileShare, activeProfileId],
+    queryKey: PROFILE_QUERY_KEYS.byUserId(activeProfileId),
     queryFn: () => ProfileApi.getProfile({ userId: activeProfileId! }),
     enabled: !!activeProfileId && isActive,
   });

@@ -6,7 +6,6 @@ export const CIRCLES_QUERY_KEYS = {
   circleMembers: 'circleMembers',
   peopleSuggestions: ['people_suggestions'],
   connectionSearch: 'scopedConnectionUsers',
-  profileShare: 'profileShare',
 } as const;
 
 export const CONNECTION_QUERY_KEY_BY_TAB: Record<ConnectionScopeTab, string> = {
