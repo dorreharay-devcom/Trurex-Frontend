@@ -4,6 +4,7 @@ import { fetchUserConfig } from '~/shared/api/userConfigApi';
 import { useAuth } from '~/features/auth/providers';
 import { pinCategory, unpinCategory } from '~/features/discover/api/pinnedCategoriesApi';
 import { withOnlineMutation } from '~/shared/lib/network/assertOnline';
+import { mutationErrorToast } from '~/shared/lib/errors/restriction';
 
 const queryKey = (userId: string) => ['user_config', 'pinned_category_ids', userId] as const;
 
@@ -33,10 +34,12 @@ export function usePinnedCategoryIds() {
   const pinMut = useMutation({
     mutationFn: pinMutFn,
     onSuccess: setPinned,
+    onError: mutationErrorToast('Could not pin category'),
   });
   const unpinMut = useMutation({
     mutationFn: unpinMutFn,
     onSuccess: setPinned,
+    onError: mutationErrorToast('Could not unpin category'),
   });
 
   const togglePin = useCallback(
