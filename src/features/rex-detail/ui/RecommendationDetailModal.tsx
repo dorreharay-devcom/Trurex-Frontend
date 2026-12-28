@@ -96,8 +96,10 @@ const RecommendationDetailModal: React.FC<Props> = ({
     contentTranslateY: sheetTranslateY,
   };
 
-  if (!recommendation) {
-    if (!loading) return null;
+  if (!recommendation && !loading) return null;
+
+  const placeLoading = onOpenBusinessPage != null && detail.businessPageLoading;
+  if (!recommendation || placeLoading) {
     return (
       <OverlayModal {...sheet}>
         <View className="flex-1 min-h-0 flex-col">
@@ -164,7 +166,6 @@ const RecommendationDetailModal: React.FC<Props> = ({
               ? () => onOpenBusinessPage(businessRexId)
               : undefined
           }
-          placeActionsLoading={onOpenBusinessPage != null && detail.businessPageLoading}
         />
         <DetailOverlays report={report} del={del} save={save} />
       </View>

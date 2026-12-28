@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { fetchRexDetail } from '~/features/rex-detail/api/rexDetailApi';
+import { usePlaceSummary } from '~/features/business/hooks/usePlaceSummary';
+import { rexPlaceRef } from '~/features/business/lib/placeRef';
 import { rexDetailRowToRecommendation } from '~/features/rex-detail/lib/rexDetailToRecommendation';
 import { firstRouteParam, parseOptionalRouteId } from '~/shared/lib/navigation/routeIds';
 
@@ -21,6 +23,8 @@ export function useRexPage() {
     queryFn: () => fetchRexDetail(rexId),
     enabled: rexId.length > 0,
   });
+
+  usePlaceSummary(rexPlaceRef(rexId));
 
   const recommendation = useMemo(() => (data ? rexDetailRowToRecommendation(data) : null), [data]);
 

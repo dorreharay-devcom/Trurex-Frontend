@@ -16,7 +16,6 @@ import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
 import DetailTitleBlock from './DetailTitleBlock';
 import DetailPlaceActions from './DetailPlaceActions';
-import DetailPlaceActionsSkeleton from './DetailPlaceActionsSkeleton';
 import DetailBeenHereCard from './DetailBeenHereCard';
 
 type Props = {
@@ -33,7 +32,6 @@ type Props = {
   onReportComment: (commentId: string) => void;
   onAddYourOwn?: () => void;
   onOpenBusinessPage?: () => void;
-  placeActionsLoading?: boolean;
 };
 
 function DetailBody({
@@ -50,7 +48,6 @@ function DetailBody({
   onReportComment,
   onAddYourOwn,
   onOpenBusinessPage,
-  placeActionsLoading = false,
 }: Props) {
   const authorName = authorDisplayName(recommendation.user);
   return (
@@ -80,9 +77,7 @@ function DetailBody({
           isThanked={detail.rexDetail?.is_thanked ?? false}
           showThankButton={!isOwner}
         />
-        {placeActionsLoading ? (
-          <DetailPlaceActionsSkeleton withAddOwn={!isOwner && onAddYourOwn != null} />
-        ) : onOpenBusinessPage ? (
+        {onOpenBusinessPage ? (
           <DetailPlaceActions
             onOpenBusinessPage={onOpenBusinessPage}
             onAddYourOwn={isOwner ? undefined : onAddYourOwn}
@@ -95,7 +90,7 @@ function DetailBody({
         />
         <DetailRatings ratings={detail.detailRatings} />
         <DetailTags tags={recommendation.tags} />
-        {onAddYourOwn && !isOwner && !onOpenBusinessPage && !placeActionsLoading ? (
+        {onAddYourOwn && !isOwner && !onOpenBusinessPage ? (
           <DetailBeenHereCard
             placeName={placeDisplayTitle(recommendation.title)}
             onAddYourOwn={onAddYourOwn}
