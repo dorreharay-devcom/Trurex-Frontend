@@ -5,6 +5,7 @@ import { MediaUploadGrid } from '~/features/rex-create/ui/MediaUploadGrid';
 import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
+import { WISH_LIST_MAX_MEDIA } from '~/features/wish-list/config/media';
 
 type Props = {
   flow: WishListWizardFlow;
@@ -20,18 +21,19 @@ function PhotoStep({ flow }: Props) {
     >
       <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
         <View className="items-center gap-2">
-          <CreateStepTitle>Add a photo</CreateStepTitle>
+          <CreateStepTitle>Add photos or videos</CreateStepTitle>
           <Text className="text-center text-sm text-muted-foreground">
-            Optional, but it helps you remember exactly what you want.
+            Optional, up to {WISH_LIST_MAX_MEDIA}. They help you remember exactly what you want.
           </Text>
         </View>
 
         <MediaUploadGrid
           bucket={REX_IMAGES_BUCKET}
-          maxItems={1}
+          maxItems={WISH_LIST_MAX_MEDIA}
           photos={flow.photoPaths}
           onPhotosChange={flow.setPhotoPaths}
-          uploads={flow.photoUploads}
+          videos={{ items: flow.videos, onChange: flow.setVideos }}
+          uploads={flow.mediaUploads}
         />
       </View>
     </ScrollView>

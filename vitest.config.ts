@@ -64,6 +64,8 @@ const pureInclude = [
   'src/features/identity-verification/lib/runIdentityVerification.ts',
   'src/features/identity-verification/lib/verificationFeedback.ts',
   'src/features/identity-verification/lib/verificationState.ts',
+  'src/features/wish-list/lib/wishListItemRow.ts',
+  'src/features/wish-list/lib/wishListMedia.ts',
 ];
 
 export default defineConfig({

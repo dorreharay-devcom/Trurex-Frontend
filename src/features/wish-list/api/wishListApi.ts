@@ -9,10 +9,11 @@ import type {
   WishListItemRow,
   WishListListParams,
 } from '~/features/wish-list/api/types';
+import { toWishListItems } from '~/features/wish-list/lib/wishListItemRow';
 
 export const WishListApi = {
-  addToWishList: async (params: AddToWishListParams): Promise<WishListItemRow> => {
-    return unwrap(
+  addToWishList: async (params: AddToWishListParams): Promise<void> => {
+    throwRpcIfFailed(
       await Backend.rpc('add_to_wish_list', {
         p_brand_name: params.brandName,
         p_product_name: params.productName ?? null,
@@ -20,14 +21,15 @@ export const WishListApi = {
         p_colour: params.colour ?? null,
         p_note: params.note ?? null,
         p_tags: params.tags ?? [],
-        p_photo_path: params.photoPath ?? null,
+        p_photo_paths: params.photoPaths ?? [],
+        p_videos: params.videos ?? [],
         p_source_rex_id: params.sourceRexId ?? null,
       }),
     );
   },
 
-  updateWishListItem: async (params: UpdateWishListItemParams): Promise<WishListItemRow> => {
-    return unwrap(
+  updateWishListItem: async (params: UpdateWishListItemParams): Promise<void> => {
+    throwRpcIfFailed(
       await Backend.rpc('update_wish_list_item', {
         p_id: params.id,
         p_brand_name: params.brandName,
@@ -36,7 +38,8 @@ export const WishListApi = {
         p_colour: params.colour,
         p_note: params.note,
         p_tags: params.tags,
-        p_photo_path: params.photoPath,
+        p_photo_paths: params.photoPaths,
+        p_videos: params.videos,
       }),
     );
   },
@@ -52,7 +55,7 @@ export const WishListApi = {
         p_offset: params.offset ?? 0,
       }),
     );
-    return Array.isArray(data) ? (data as WishListItemRow[]) : [];
+    return toWishListItems(data);
   },
 
   getUserWishList: async (
@@ -66,7 +69,7 @@ export const WishListApi = {
         p_offset: params.offset ?? 0,
       }),
     );
-    return Array.isArray(data) ? (data as WishListItemRow[]) : [];
+    return toWishListItems(data);
   },
 
   getProductBrandRexes: async (

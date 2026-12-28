@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ImageStyle } from 'expo-image';
 import type { StorageImageTransform } from '~/shared/lib/media/imageTransform';
 
@@ -19,4 +20,5 @@ export type SignedStorageImageProps = {
   imageTransform?: StorageImageTransform | null;
   recyclingKey?: string | null;
   priority?: 'low' | 'normal' | 'high' | null;
+  fallback?: ReactNode;
 };

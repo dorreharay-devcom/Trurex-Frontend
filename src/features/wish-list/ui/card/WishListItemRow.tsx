@@ -9,6 +9,7 @@ import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
 import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBridge';
 import type { WishListItemRow as WishListItemRowData } from '~/features/wish-list/api/types';
+import { wishListCoverPath, wishListItemMedia } from '~/features/wish-list/lib/wishListMedia';
 
 type Props = {
   item: WishListItemRowData;
@@ -20,6 +21,14 @@ type Props = {
 
 function WishListItemRow({ item, onPress, onTriedThis, grouped = false, divider = false }: Props) {
   const categoryIcon = useCategoryIcon(PRODUCT_BRAND_CATEGORY_CODE);
+  const coverPath = wishListCoverPath(wishListItemMedia(item));
+  const placeholder = (
+    <RexPhotoPlaceholder
+      categoryIcon={categoryIcon}
+      className="h-full w-full"
+      accessibilityLabel={item.brand_name}
+    />
+  );
 
   return (
     <Pressable
@@ -31,21 +40,18 @@ function WishListItemRow({ item, onPress, onTriedThis, grouped = false, divider 
       )}
     >
       <View className="h-12 w-12 shrink-0 overflow-hidden rounded-lg">
-        {item.photo_path ? (
+        {coverPath ? (
           <SignedStorageImage
             bucket={REX_IMAGES_BUCKET}
-            storagePath={item.photo_path}
+            storagePath={coverPath}
             className="h-full w-full"
             contentFit="cover"
             skeletonUntilLoaded
             accessibilityLabel={item.brand_name}
+            fallback={placeholder}
           />
         ) : (
-          <RexPhotoPlaceholder
-            categoryIcon={categoryIcon}
-            className="h-full w-full"
-            accessibilityLabel={item.brand_name}
-          />
+          placeholder
         )}
       </View>
 

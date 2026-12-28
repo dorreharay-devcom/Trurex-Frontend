@@ -15,6 +15,7 @@ import {
   type AddYourOwnRecSource,
 } from '~/features/rex-create/lib/addYourOwn';
 import type { Recommendation } from '~/shared/types/recommendation';
+import type { RexDetailRow } from '~/features/rex-detail/types/rexDetail';
 import { isIos } from '~/shared/lib/ui/platform';
 import { canOfferAddToWishList } from '~/features/wish-list/lib/feedGating';
 import { REX_VISIBILITY } from '~/features/rex-create/lib/sharing';
@@ -29,7 +30,7 @@ type Props = {
   onClose: () => void;
   onDismiss?: () => void;
   onAddYourOwn?: (source: AddYourOwnRecSource) => void;
-  onAddToWishList?: (rec: Recommendation) => void;
+  onAddToWishList?: (rec: Recommendation, rexDetail: RexDetailRow | null) => void;
   onCommentCountChange?: (total: number) => void;
   scrollToComments?: boolean;
   scrollToCommentId?: string;
@@ -120,7 +121,11 @@ const RecommendationDetailModal: React.FC<Props> = ({
           onEdit={onEditRex ? () => onEditRex(recommendation.id) : undefined}
           onDelete={del.openConfirm}
           onReport={report.openRexReport}
-          onAddToWishList={onAddToWishList ? () => onAddToWishList(recommendation) : undefined}
+          onAddToWishList={
+            onAddToWishList
+              ? () => onAddToWishList(recommendation, detail.rexDetail ?? null)
+              : undefined
+          }
           onOpenMaps={detail.placeLocationLine ? detail.openMaps : undefined}
           onOpenWebsite={detail.website.href ? detail.website.open : undefined}
         />

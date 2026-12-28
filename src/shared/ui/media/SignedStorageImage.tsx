@@ -22,6 +22,7 @@ type Display =
   | { kind: 'bundled' }
   | { kind: 'remote'; uri: string; cacheKey: string }
   | { kind: 'pending' }
+  | { kind: 'failed' }
   | { kind: 'empty' };
 
 function resolveHttpUri(remoteUri: string | null | undefined): string | null {
@@ -36,6 +37,7 @@ function resolveDisplay(params: {
   signedUri: string | null;
   signedCacheKey: string;
   loading: boolean;
+  failed: boolean;
 }): Display {
   if (params.bundled) return { kind: 'bundled' };
   if (params.http) return { kind: 'remote', uri: params.http, cacheKey: params.http };
@@ -47,6 +49,7 @@ function resolveDisplay(params: {
     };
   }
   if (params.loading) return { kind: 'pending' };
+  if (params.failed) return { kind: 'failed' };
   return { kind: 'empty' };
 }
 
@@ -70,6 +73,7 @@ function SignedStorageImage({
   imageTransform,
   recyclingKey,
   priority,
+  fallback,
 }: SignedStorageImageProps) {
   const http = resolveHttpUri(remoteUri);
   const path = storagePath?.trim() ?? '';
@@ -77,7 +81,7 @@ function SignedStorageImage({
   const signedPath = http || bundled ? '' : path;
   const activeTransform = http || bundled ? null : (imageTransform ?? null);
 
-  const { uri, loading, cacheKey } = useSignedStorageUrl(
+  const { uri, loading, failed, cacheKey } = useSignedStorageUrl(
     bucket,
     signedPath,
     SIGNED_URL_TTL_SECONDS,
@@ -91,6 +95,7 @@ function SignedStorageImage({
     signedUri: uri,
     signedCacheKey: cacheKey,
     loading,
+    failed,
   });
 
   const sourceKey = display.kind === 'remote' ? display.cacheKey : display.kind;
@@ -145,6 +150,8 @@ function SignedStorageImage({
           onError={() => markDecoded()}
         />
       ) : null}
+
+      {display.kind === 'failed' ? fallback : null}
 
       {showSkeleton ? (
         <View className="absolute inset-0 z-[1]" pointerEvents="none">

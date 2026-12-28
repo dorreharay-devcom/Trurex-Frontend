@@ -32,7 +32,7 @@ function ConfirmStep({ flow }: Props) {
           size={flow.size}
           colour={flow.colour}
           note={flow.note}
-          photoPath={flow.photoPath}
+          photoPath={flow.coverPath}
           tagSlugs={[...flow.tags.selected]}
         />
       </View>

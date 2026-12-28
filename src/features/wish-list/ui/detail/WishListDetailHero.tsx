@@ -1,23 +1,28 @@
-import React, { useState } from 'react';
-import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
+import React, { useMemo, useState } from 'react';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
-import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
+import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBridge';
-import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
+import type { RexVideo } from '~/shared/types/rexMedia';
+import { viewerPhotosFromPaths } from '~/features/rex-detail/lib/photoViewer';
 import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
-import { REX_HERO_ASPECT } from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
+import RexMediaCarousel, {
+  REX_HERO_ASPECT,
+} from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
 
 type Props = {
-  photoPath: string | null;
+  photoPaths: string[];
+  videos: RexVideo[];
   name: string;
 };
 
-function WishListDetailHero({ photoPath, name }: Props) {
+function WishListDetailHero({ photoPaths, videos, name }: Props) {
   const categoryIcon = useCategoryIcon(PRODUCT_BRAND_CATEGORY_CODE);
-  const [viewerOpen, setViewerOpen] = useState(false);
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const carouselItems = useMemo(() => rexMediaItems(photoPaths, videos), [photoPaths, videos]);
+  const viewerPhotos = useMemo(() => viewerPhotosFromPaths(photoPaths), [photoPaths]);
 
-  if (!photoPath) {
+  if (carouselItems.length === 0) {
     return (
       <RexPhotoPlaceholder
         categoryIcon={categoryIcon}
@@ -31,30 +36,28 @@ function WishListDetailHero({ photoPath, name }: Props) {
 
   return (
     <>
-      <PhotoTapTarget
-        index={0}
-        onPress={() => setViewerOpen(true)}
-        accessibilityLabel={name}
-        className="w-full overflow-hidden rounded-xl"
-        style={{ aspectRatio: REX_HERO_ASPECT }}
-      >
-        <SignedStorageImage
-          bucket={REX_IMAGES_BUCKET}
-          storagePath={photoPath}
-          className="h-full w-full"
-          contentFit="cover"
-          skeletonUntilLoaded
-          accessibilityLabel={name}
-        />
-      </PhotoTapTarget>
-      {viewerOpen ? (
+      <RexMediaCarousel
+        items={carouselItems}
+        aspect={REX_HERO_ASPECT}
+        accessibilityLabelBase={name}
+        onItemPress={setViewerIndex}
+        photoFallback={
+          <RexPhotoPlaceholder
+            categoryIcon={categoryIcon}
+            className="h-full w-full"
+            emojiSize={54}
+            accessibilityLabel={name}
+          />
+        }
+      />
+      {viewerIndex == null ? null : (
         <RexPhotoViewer
-          photos={[{ storagePath: photoPath }]}
-          initialIndex={0}
+          photos={viewerPhotos}
+          initialIndex={viewerIndex}
           accessibilityLabelBase={name}
-          onClose={() => setViewerOpen(false)}
+          onClose={() => setViewerIndex(null)}
         />
-      ) : null}
+      )}
     </>
   );
 }

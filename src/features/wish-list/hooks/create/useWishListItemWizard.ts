@@ -1,9 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { useAuth } from '~/features/auth/providers';
 import { useSelectionSet } from '~/features/collections/hooks/common/useSelectionSet';
 import { WishListApi } from '~/features/wish-list/api/wishListApi';
+import { WishListMediaApi } from '~/features/wish-list/api/wishListMediaApi';
 import { WISH_LIST_QUERY_KEYS } from '~/features/wish-list/config/queryKeys';
+import {
+  NO_WISH_LIST_MEDIA,
+  replacedOwnFiles,
+  wishListCoverPath,
+  wishListItemMedia,
+} from '~/features/wish-list/lib/wishListMedia';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
+import type { RexVideo } from '~/shared/types/rexMedia';
 import { toastError } from '~/shared/lib/appToast';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
@@ -15,6 +24,8 @@ export type WishListStepId = (typeof WISH_LIST_STEP_ORDER)[number];
 export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
   const isEditMode = prefill?.kind === 'edit';
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const userId = user?.id;
 
   const [stepIndex, setStepIndex] = useState(0);
   const stepId = WISH_LIST_STEP_ORDER[stepIndex];
@@ -36,17 +47,20 @@ export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
   const [size, setSize] = useState(prefill?.kind === 'edit' ? (prefill.item.size ?? '') : '');
   const [colour, setColour] = useState(prefill?.kind === 'edit' ? (prefill.item.colour ?? '') : '');
   const [note, setNote] = useState(prefill?.kind === 'edit' ? (prefill.item.note ?? '') : '');
-  const [photoPaths, setPhotoPaths] = useState<string[]>(() => {
-    const initial =
-      prefill?.kind === 'edit'
-        ? prefill.item.photo_path
-        : prefill?.kind === 'fromRex'
-          ? prefill.photoPath
-          : null;
-    return initial ? [initial] : [];
+  const initialMedia =
+    prefill?.kind === 'edit'
+      ? wishListItemMedia(prefill.item)
+      : prefill?.kind === 'fromRex'
+        ? prefill.media
+        : NO_WISH_LIST_MEDIA;
+  const [photoPaths, setPhotoPaths] = useState<string[]>(initialMedia.photoPaths);
+  const [videos, setVideos] = useState<RexVideo[]>(initialMedia.videos);
+  const coverPath = wishListCoverPath({ photoPaths, videos });
+  const mediaUploads = useMediaUploadQueue({
+    bucket: REX_IMAGES_BUCKET,
+    setPhotos: setPhotoPaths,
+    setVideos,
   });
-  const photoPath = photoPaths[0] ?? null;
-  const photoUploads = useMediaUploadQueue({ bucket: REX_IMAGES_BUCKET, setPhotos: setPhotoPaths });
 
   const tags = useSelectionSet();
   const { replace: replaceTags } = tags;
@@ -63,9 +77,9 @@ export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
         return brandName.trim().length > 0;
       case 'photo':
       case 'confirm':
-        return true;
+        return !mediaUploads.uploading;
     }
-  }, [stepId, brandName]);
+  }, [stepId, brandName, mediaUploads.uploading]);
 
   const isFirstStep = stepIndex === 0;
   const isLastStep = stepIndex === WISH_LIST_STEP_ORDER.length - 1;
@@ -79,31 +93,30 @@ export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
   const submit = async (): Promise<boolean> => {
     setSubmitting(true);
     try {
+      if (!userId) throw new Error('Sign in to save your Wishlist.');
+      const media = await WishListMediaApi.copyToUserFolder({ photoPaths, videos }, userId);
+      const fields = {
+        brandName: brandName.trim(),
+        productName: productName.trim() || null,
+        size: size.trim() || null,
+        colour: colour.trim() || null,
+        note: note.trim() || null,
+        tags: [...tags.selected],
+        photoPaths: media.photoPaths,
+        videos: media.videos,
+      };
       if (prefill?.kind === 'edit') {
-        await WishListApi.updateWishListItem({
-          id: prefill.item.id,
-          brandName: brandName.trim(),
-          productName: productName.trim() || null,
-          size: size.trim() || null,
-          colour: colour.trim() || null,
-          note: note.trim() || null,
-          tags: [...tags.selected],
-          photoPath,
-        });
+        await WishListApi.updateWishListItem({ id: prefill.item.id, ...fields });
+        void WishListMediaApi.removeFiles(
+          replacedOwnFiles(wishListItemMedia(prefill.item), media, userId),
+        );
       } else {
         await WishListApi.addToWishList({
-          brandName: brandName.trim(),
-          productName: productName.trim() || null,
-          size: size.trim() || null,
-          colour: colour.trim() || null,
-          note: note.trim() || null,
-          tags: [...tags.selected],
-          photoPath,
+          ...fields,
           sourceRexId: prefill?.kind === 'fromRex' ? prefill.sourceRexId : null,
         });
       }
       void queryClient.invalidateQueries({ queryKey: WISH_LIST_QUERY_KEYS.mine });
-      void queryClient.invalidateQueries({ queryKey: WISH_LIST_QUERY_KEYS.profilePreviewBase });
       return true;
     } catch (e) {
       toastError(
@@ -138,10 +151,12 @@ export function useWishListItemWizard(prefill: WishListWizardPrefill | null) {
     note,
     setNote,
     tags,
-    photoPath,
+    coverPath,
     photoPaths,
     setPhotoPaths,
-    photoUploads,
+    videos,
+    setVideos,
+    mediaUploads,
   };
 }
 

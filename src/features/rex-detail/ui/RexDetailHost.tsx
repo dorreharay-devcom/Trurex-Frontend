@@ -2,6 +2,7 @@ import React from 'react';
 import RecommendationDetailModal from '~/features/rex-detail/ui/RecommendationDetailModal';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
 import type { Recommendation, RecommendationOpenOptions } from '~/shared/types/recommendation';
+import type { RexDetailRow } from '~/features/rex-detail/types/rexDetail';
 
 type Props = {
   visible: boolean;
@@ -10,7 +11,7 @@ type Props = {
   onClose: () => void;
   onDismiss?: () => void;
   onAddYourOwn?: (source: AddYourOwnRecSource) => void;
-  onAddToWishList?: (rec: Recommendation) => void;
+  onAddToWishList?: (rec: Recommendation, rexDetail: RexDetailRow | null) => void;
   onCommentCountChange?: (total: number) => void;
   scrollToComments?: boolean;
   scrollToCommentId?: string;

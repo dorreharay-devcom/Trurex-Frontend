@@ -24,44 +24,52 @@ function authorLabel(item: ProductBrandRexRowData): string {
 function ProductBrandRexRow({ item, divider, onPress, onAddToWishList }: Props) {
   const photoPath = item.photo_paths[0] ?? null;
   const categoryIcon = useCategoryIcon(PRODUCT_BRAND_CATEGORY_CODE);
+  const placeholder = (
+    <RexPhotoPlaceholder
+      categoryIcon={categoryIcon}
+      className="h-full w-full"
+      emojiSize={20}
+      accessibilityLabel={item.brand_name}
+    />
+  );
 
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={item.brand_name}
+    <View
       className={cn(
-        'min-w-0 flex-row items-center gap-3 px-4 py-3 active:opacity-90',
+        'min-w-0 flex-row items-center gap-3 px-4 py-3',
         divider && 'border-t border-border',
       )}
     >
-      <View className="h-12 w-12 shrink-0 overflow-hidden rounded-lg">
-        {photoPath ? (
-          <SignedStorageImage
-            bucket={REX_IMAGES_BUCKET}
-            storagePath={photoPath}
-            className="h-full w-full"
-            contentFit="cover"
-            accessibilityLabel={item.brand_name}
-          />
-        ) : (
-          <RexPhotoPlaceholder
-            categoryIcon={categoryIcon}
-            className="h-full w-full"
-            emojiSize={20}
-            accessibilityLabel={item.brand_name}
-          />
-        )}
-      </View>
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={item.brand_name}
+        className="min-w-0 flex-1 flex-row items-center gap-3 active:opacity-90"
+      >
+        <View className="h-12 w-12 shrink-0 overflow-hidden rounded-lg">
+          {photoPath ? (
+            <SignedStorageImage
+              bucket={REX_IMAGES_BUCKET}
+              storagePath={photoPath}
+              className="h-full w-full"
+              contentFit="cover"
+              accessibilityLabel={item.brand_name}
+              fallback={placeholder}
+            />
+          ) : (
+            placeholder
+          )}
+        </View>
 
-      <View className="min-w-0 flex-1">
-        <Text className="text-[15px] font-semibold text-foreground" numberOfLines={1}>
-          {item.brand_name}
-        </Text>
-        <Text className="mt-0.5 text-xs text-muted-foreground" numberOfLines={1}>
-          {authorLabel(item)}
-        </Text>
-      </View>
+        <View className="min-w-0 flex-1">
+          <Text className="text-[15px] font-semibold text-foreground" numberOfLines={1}>
+            {item.brand_name}
+          </Text>
+          <Text className="mt-0.5 text-xs text-muted-foreground" numberOfLines={1}>
+            {authorLabel(item)}
+          </Text>
+        </View>
+      </Pressable>
 
       <RowActionPill
         icon={Plus}
@@ -69,7 +77,7 @@ function ProductBrandRexRow({ item, divider, onPress, onAddToWishList }: Props) 
         accessibilityLabel={`Add ${item.brand_name} to your wishlist`}
         onPress={onAddToWishList}
       />
-    </Pressable>
+    </View>
   );
 }
 

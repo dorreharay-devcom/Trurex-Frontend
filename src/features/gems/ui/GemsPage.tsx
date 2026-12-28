@@ -22,6 +22,7 @@ import { useProductBrandRexes } from '~/features/wish-list/hooks/useProductBrand
 import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
 import WishListSection from '~/features/wish-list/ui/gems-section/WishListSection';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
+import { limitWishListMedia } from '~/features/wish-list/lib/wishListMedia';
 import { FAB_SCROLL_CLEARANCE, SHOW_MORE_STEP } from '~/shared/config/layout';
 
 const ROW_KIND = {
@@ -94,7 +95,7 @@ function GemsPage({
           sourceRexId: row.id,
           brandName: row.brand_name,
           productName: row.product_name,
-          photoPath: row.photo_paths[0] ?? null,
+          media: limitWishListMedia({ photoPaths: row.photo_paths, videos: [] }),
         }),
       onOpenExploreRex: (row: ProductBrandRexRow) => onOpenRexId?.(row.id),
     }),

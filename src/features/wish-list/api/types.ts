@@ -1,3 +1,5 @@
+import type { RexVideo } from '~/shared/types/rexMedia';
+
 export type WishListItemRow = {
   id: string;
   brand_name: string;
@@ -6,7 +8,8 @@ export type WishListItemRow = {
   colour: string | null;
   note: string | null;
   tags: string[];
-  photo_path: string | null;
+  photo_paths: string[];
+  videos: RexVideo[];
   source_rex_id: string | null;
   source_rex_place_name?: string | null;
   source_rex_review?: string | null;
@@ -21,7 +24,8 @@ export type AddToWishListParams = {
   colour?: string | null;
   note?: string | null;
   tags?: string[];
-  photoPath?: string | null;
+  photoPaths?: string[];
+  videos?: RexVideo[];
   sourceRexId?: string | null;
 };
 
@@ -33,7 +37,8 @@ export type UpdateWishListItemParams = {
   colour: string | null;
   note: string | null;
   tags: string[];
-  photoPath: string | null;
+  photoPaths: string[];
+  videos?: RexVideo[];
 };
 
 export type WishListListParams = {

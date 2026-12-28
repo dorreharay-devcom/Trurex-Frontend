@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -63,6 +63,7 @@ type SlideProps = {
   video: CarouselVideo | null;
   onPhotoPress?: (index: number) => void;
   onPlay: (index: number) => void;
+  photoFallback?: ReactNode;
   className?: string;
   style?: StyleProp<ViewStyle>;
 };
@@ -74,6 +75,7 @@ function MediaSlide({
   video,
   onPhotoPress,
   onPlay,
+  photoFallback,
   className,
   style,
 }: SlideProps) {
@@ -116,6 +118,7 @@ function MediaSlide({
         contentFit="cover"
         skeletonUntilLoaded
         accessibilityLabel={label}
+        fallback={photoFallback}
       />
       {isVideo ? <VideoStatus video={video} /> : null}
     </PhotoTapTarget>
@@ -128,6 +131,7 @@ type Props = {
   accessibilityLabelBase?: string;
   onItemPress?: (index: number) => void;
   aspect?: number;
+  photoFallback?: ReactNode;
 };
 
 function RexMediaCarousel({
@@ -136,6 +140,7 @@ function RexMediaCarousel({
   accessibilityLabelBase = 'Photo',
   onItemPress,
   aspect = DEFAULT_ASPECT,
+  photoFallback,
 }: Props) {
   const { width: winW } = useWindowDimensions();
   const [measuredW, setMeasuredW] = useState(0);
@@ -186,6 +191,7 @@ function RexMediaCarousel({
           video={video.path ? video : null}
           onPhotoPress={onItemPress}
           onPlay={setPlayingIndex}
+          photoFallback={photoFallback}
           className="w-full"
           style={{ aspectRatio: aspect }}
         />
@@ -232,6 +238,7 @@ function RexMediaCarousel({
                 video={!isClone && itemIndex === realIndex && video.path ? video : null}
                 onPhotoPress={onItemPress}
                 onPlay={setPlayingIndex}
+                photoFallback={photoFallback}
                 className="overflow-hidden"
                 style={{ width: itemWidth, height: itemH }}
               />

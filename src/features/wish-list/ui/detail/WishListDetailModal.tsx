@@ -74,14 +74,18 @@ function WishListDetailModal({
             contentContainerClassName="items-center pb-8"
           >
             <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
-              <WishListDetailHero photoPath={item.photo_path} name={item.brand_name} />
+              <WishListDetailHero
+                photoPaths={item.photo_paths}
+                videos={item.videos}
+                name={item.brand_name}
+              />
 
               <View className="gap-1">
                 <Text className="font-display text-2xl text-foreground">{item.brand_name}</Text>
                 {item.product_name ? (
                   <Text className="text-base text-muted-foreground">{item.product_name}</Text>
                 ) : null}
-                {item.source_rex_place_name ? (
+                {item.source_rex_id && item.source_rex_place_name ? (
                   <View className="mt-1 flex-row items-center gap-1.5">
                     <Link2 size={14} color={Theme.colors.secondaryText} />
                     <Text className="min-w-0 shrink text-sm text-muted-foreground">
