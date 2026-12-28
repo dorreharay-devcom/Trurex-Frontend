@@ -25,7 +25,6 @@ export function useTriedThis({ item, onNavigateToCreateRex, onConfirm, onDeleted
     mutationFn,
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: WISH_LIST_QUERY_KEYS.mine });
-      void queryClient.invalidateQueries({ queryKey: WISH_LIST_QUERY_KEYS.profilePreviewBase });
       onDeleted();
     },
     onError: (err: unknown) => {

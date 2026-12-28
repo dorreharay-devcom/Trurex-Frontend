@@ -1,5 +1,5 @@
 import type { ProfileData, ProfileUserRow } from '~/features/profile/types/profile';
-import { parseRelationshipStatus } from '~/shared/lib/data/guards';
+import { optionalFiniteNumber, parseRelationshipStatus } from '~/shared/lib/data/guards';
 
 function formatHandle(raw: string): string {
   if (!raw) return '';
@@ -24,6 +24,7 @@ export function toProfileData(row: ProfileUserRow): ProfileData {
     relationshipStatus: parseRelationshipStatus(row.relationship_status),
     verified: Boolean(row.verified),
     isBusiness: row.is_business_account === true,
+    wishListCount: optionalFiniteNumber(row, 'wish_list_count') ?? null,
     currently: {
       binging: row.currently_binging || undefined,
       listening: row.currently_listening_to || undefined,

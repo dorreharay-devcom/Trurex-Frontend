@@ -32,6 +32,7 @@ export type ProfileData = {
   currently?: CurrentlyData;
   verified: boolean;
   isBusiness: boolean;
+  wishListCount: number | null;
 };
 
 export type ProfileUserRow = {
@@ -55,6 +56,7 @@ export type ProfileUserRow = {
   user_id?: string;
   verified?: boolean | null;
   is_business_account?: boolean | null;
+  wish_list_count?: number | null;
 };
 
 export type UpdateProfileInput = {
