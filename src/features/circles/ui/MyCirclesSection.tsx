@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Text } from 'react-native';
 import { useMyCircleRows } from '~/features/circles/hooks/data/useMyCircleRows';
-import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
+import CircleBubbleSkeleton from '~/features/circles/ui/CircleBubbleSkeleton';
 import CircleList from '~/features/circles/ui/CircleList';
 import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
@@ -21,7 +21,9 @@ const MyCirclesSection = ({ enabled, onOpenCircle }: Props) => {
 
       <CreateCircleModal open={showCreate} onClose={() => setShowCreate(false)} />
 
-      {isLoading && <RowSkeletonList count={1} className="gap-3" />}
+      {isLoading && (
+        <CircleBubbleSkeleton withSubtitle className="flex-nowrap gap-x-3 overflow-hidden" />
+      )}
 
       {isError && <QueryErrorState title="Couldn't load circles" onRetry={retry} />}
 

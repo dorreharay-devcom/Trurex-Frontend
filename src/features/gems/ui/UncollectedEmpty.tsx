@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { PackageOpen } from 'lucide-react-native';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { Theme } from '~/shared/theme/Theme';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 type Props = {
   loading: boolean;
@@ -15,7 +16,7 @@ function UncollectedEmpty({ loading, isError, onRetry }: Props) {
     return (
       <View className="gap-3 px-4">
         {[1, 2].map((i) => (
-          <View key={i} className="h-16 rounded-xl bg-border/40" />
+          <Skeleton key={i} className="h-16 rounded-xl bg-border/40" />
         ))}
       </View>
     );

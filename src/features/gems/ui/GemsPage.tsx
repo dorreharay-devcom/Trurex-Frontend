@@ -110,13 +110,20 @@ function GemsPage({
     ],
   );
 
-  const counts = useMemo<Record<GemsTab, number>>(
+  const counts = useMemo<Record<GemsTab, number | null>>(
     () => ({
-      collections: collections.items.length,
-      wishlist: ownWishItems.length,
-      saved: uncollected.items.length,
+      collections: collections.loading ? null : collections.items.length,
+      wishlist: myWishList.loading ? null : ownWishItems.length,
+      saved: uncollected.loading ? null : uncollected.items.length,
     }),
-    [collections.items.length, ownWishItems.length, uncollected.items.length],
+    [
+      collections.loading,
+      collections.items.length,
+      myWishList.loading,
+      ownWishItems.length,
+      uncollected.loading,
+      uncollected.items.length,
+    ],
   );
 
   const onCreate = useCallback(

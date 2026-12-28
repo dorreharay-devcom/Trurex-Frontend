@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 import { Bell } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import NotificationRow from '~/widgets/notifications/NotificationRow';
+import NotificationListSkeleton from '~/widgets/notifications/NotificationListSkeleton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import type { AppNotification } from '~/shared/types/appNotification';
 
@@ -30,11 +31,7 @@ const NotificationList = ({
   onFollow,
 }: Props) => {
   if (loading && notifications.length === 0) {
-    return (
-      <View className="p-6">
-        <Text className="text-center text-sm text-muted-foreground">Loading…</Text>
-      </View>
-    );
+    return <NotificationListSkeleton />;
   }
 
   if (isError && notifications.length === 0) {

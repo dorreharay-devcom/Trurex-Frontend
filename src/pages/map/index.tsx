@@ -71,6 +71,9 @@ const MapPage = ({ onRecommendationPress, onRexSheetOpenChange }: Props) => {
           <MapListView
             visible={flow.listView}
             rows={page.sortedList}
+            loading={flow.isLoading}
+            isError={flow.isPinsError}
+            onRetry={flow.refetch}
             selectedRecId={flow.selectedRecId}
             onPress={flow.focusOnRecommendation}
           />

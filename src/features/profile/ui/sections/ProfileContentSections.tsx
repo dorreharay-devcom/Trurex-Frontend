@@ -13,6 +13,7 @@ import ProfileSectionSkeleton from '~/features/profile/ui/skeleton/ProfileSectio
 import ResponsiveGrid from '~/shared/ui/layout/ResponsiveGrid';
 import RexRequestCard from '~/features/rex-requests/ui/feed/RexRequestCard';
 import SeeAllButton from '~/shared/ui/primitives/SeeAllButton';
+import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
 const GRID_PREVIEW = 4;
 const REQUEST_PREVIEW = 3;
@@ -74,10 +75,22 @@ function ProfileContentSections({ flow }: { flow: Flow }) {
     collections: content.collectionsCount,
     rexRequests: content.rexRequestsCount,
   };
-  const loading = {
-    recs: content.rexesLoading,
-    collections: content.collectionsLoading,
-    rexRequests: content.rexRequestsLoading,
+  const status = {
+    recs: {
+      loading: content.rexesLoading,
+      isError: content.rexesError,
+      retry: content.retryRexes,
+    },
+    collections: {
+      loading: content.collectionsLoading,
+      isError: content.collectionsError,
+      retry: content.retryCollections,
+    },
+    rexRequests: {
+      loading: content.rexRequestsLoading,
+      isError: content.rexRequestsError,
+      retry: content.retryRexRequests,
+    },
   }[active];
   const preview = active === PROFILE_SECTION.rexRequests ? REQUEST_PREVIEW : GRID_PREVIEW;
   const count = counts[active];
@@ -96,8 +109,13 @@ function ProfileContentSections({ flow }: { flow: Flow }) {
               />
             ) : null}
           </>
-        ) : loading ? (
+        ) : status.loading ? (
           <ProfileSectionSkeleton section={active} />
+        ) : status.isError ? (
+          <QueryErrorState
+            title={`Couldn't load ${PROFILE_SECTION_TITLES[active].toLowerCase()}`}
+            onRetry={() => void status.retry()}
+          />
         ) : (
           <Text className="py-8 text-center text-sm text-muted-foreground">
             {EMPTY_LABELS[active]}

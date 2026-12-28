@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useAuth } from '~/features/auth/providers';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useCircleDetail } from '~/features/circles/hooks/detail/useCircleDetail';
@@ -13,6 +13,7 @@ import {
   getCircleUiPolicy,
 } from '~/features/circles/lib/circlePolicy';
 import AddToCircleSection from '~/features/circles/ui/detail/AddToCircleSection';
+import CircleDetailSkeleton from '~/features/circles/ui/detail/CircleDetailSkeleton';
 import CircleSummaryHeader from '~/features/circles/ui/detail/CircleSummaryHeader';
 import EditCircleModal from '~/features/circles/ui/detail/EditCircleModal';
 import MembersSection from '~/features/circles/ui/detail/MembersSection';
@@ -21,6 +22,7 @@ import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
 import ActionMenu, { MoreOptionsButton } from '~/features/rex-detail/ui/common/ActionMenu';
 import { Pencil, Trash2 } from 'lucide-react-native';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
+import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
 type Props = {
   circleId: string;
@@ -31,7 +33,8 @@ type Props = {
 const CircleDetailScreen = ({ circleId, onBack, onUserPress }: Props) => {
   const { user } = useAuth();
   const { activeProfileId } = useAccountMode();
-  const { circle, displayRow } = useCircleDetail(circleId, Boolean(user), onBack);
+  const detail = useCircleDetail(circleId, Boolean(user), onBack);
+  const { circle, displayRow } = detail;
   const { members, loading: membersLoading } = useCircleMembers(circleId, Boolean(user));
   const membership = useCircleMembership(circleId);
   const edit = useEditCircle(circle);
@@ -44,7 +47,19 @@ const CircleDetailScreen = ({ circleId, onBack, onUserPress }: Props) => {
     [members, activeProfileId],
   );
 
-  if (!circle || !displayRow) return <DetailTopBar onBack={onBack} />;
+  if (!circle || !displayRow) {
+    return (
+      <>
+        <DetailTopBar onBack={onBack} />
+        {detail.isLoading ? <CircleDetailSkeleton /> : null}
+        {detail.isError ? (
+          <View className="px-4 pt-6">
+            <QueryErrorState title="Couldn't load circle" onRetry={detail.retry} />
+          </View>
+        ) : null}
+      </>
+    );
+  }
 
   const policy = getCircleUiPolicy(circle);
   const canManage = canEditOrDeleteUserCircle(circle, activeProfileId);
@@ -83,7 +98,7 @@ const CircleDetailScreen = ({ circleId, onBack, onUserPress }: Props) => {
         <CircleSummaryHeader
           circle={circle}
           displayRow={displayRow}
-          memberCount={listedMembers.length}
+          memberCount={membersLoading ? null : listedMembers.length}
         />
 
         <MembersSection

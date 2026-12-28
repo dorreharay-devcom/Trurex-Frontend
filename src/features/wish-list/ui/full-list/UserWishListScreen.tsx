@@ -5,6 +5,7 @@ import { Theme } from '~/shared/theme/Theme';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
+import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 import { useUserWishList } from '~/features/wish-list/hooks/useUserWishList';
 import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
 import WishListItemRow from '~/features/wish-list/ui/card/WishListItemRow';
@@ -52,7 +53,9 @@ function UserWishListScreen({
         </Text>
       </View>
 
-      {list.loading ? null : list.items.length === 0 ? (
+      {list.loading ? (
+        <RowSkeletonList />
+      ) : list.items.length === 0 ? (
         <WishListEmpty isError={list.isError} onRetry={list.retry} />
       ) : (
         <>

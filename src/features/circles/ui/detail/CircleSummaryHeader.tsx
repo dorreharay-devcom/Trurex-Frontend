@@ -5,13 +5,14 @@ import type { CircleDisplayRow } from '~/shared/types/circles';
 import { memberCountLabel } from '~/features/circles/lib/labels';
 import { CircleGlyph } from '~/features/circles/ui/CircleGlyph';
 import { rgbaFromHexColor } from '~/shared/lib/ui/color';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const RING_ALPHA = 0.45;
 
 type Props = {
   circle: CircleApiRow;
   displayRow: CircleDisplayRow;
-  memberCount: number;
+  memberCount: number | null;
 };
 
 const CircleSummaryHeader = ({ circle, displayRow, memberCount }: Props) => {
@@ -32,9 +33,13 @@ const CircleSummaryHeader = ({ circle, displayRow, memberCount }: Props) => {
       {subtitle ? (
         <Text className="max-w-xs text-center text-sm text-muted-foreground">{subtitle}</Text>
       ) : null}
-      <Text className="text-sm font-semibold text-muted-foreground">
-        {memberCountLabel(memberCount)}
-      </Text>
+      {memberCount == null ? (
+        <Skeleton className="my-0.5 h-4 w-20 rounded bg-border/40" />
+      ) : (
+        <Text className="text-sm font-semibold text-muted-foreground">
+          {memberCountLabel(memberCount)}
+        </Text>
+      )}
     </View>
   );
 };

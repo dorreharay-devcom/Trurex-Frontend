@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Check, Copy, Share2 } from 'lucide-react-native';
 import * as Clipboard from 'expo-clipboard';
 import PrimaryActionButton from '~/shared/ui/primitives/PrimaryActionButton';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { Theme } from '~/shared/theme/Theme';
 import { toastSuccess } from '~/shared/lib/appToast';
 
@@ -26,7 +27,12 @@ function ReferralCodeCard({ code, loading, onShare }: Props) {
   };
 
   if (!code) {
-    return loading ? null : (
+    return loading ? (
+      <View className="gap-3">
+        <Skeleton className="h-[120px] rounded-2xl bg-border/40" />
+        <Skeleton className="h-12 rounded-xl bg-border/40" />
+      </View>
+    ) : (
       <Text className="text-center text-sm text-muted-foreground">
         Your code is being set up — check back soon.
       </Text>

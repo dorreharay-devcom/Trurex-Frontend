@@ -13,7 +13,7 @@ import {
 type Props = {
   activeTab: GemsTab;
   onChangeTab: (tab: GemsTab) => void;
-  counts: Record<GemsTab, number>;
+  counts: Record<GemsTab, number | null>;
   searchQuery: string;
   onChangeSearch: (value: string) => void;
   onCreate: (tab: GemsTab) => void;
@@ -32,7 +32,8 @@ function GemsHeader({
       <SegmentedControl
         options={GEMS_TAB_ORDER.map((id) => ({
           id,
-          label: `${GEMS_TAB_TITLES[id]} · ${counts[id]}`,
+          label:
+            counts[id] == null ? GEMS_TAB_TITLES[id] : `${GEMS_TAB_TITLES[id]} · ${counts[id]}`,
         }))}
         value={activeTab}
         onChange={onChangeTab}

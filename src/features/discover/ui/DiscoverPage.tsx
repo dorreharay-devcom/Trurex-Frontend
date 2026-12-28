@@ -31,6 +31,7 @@ import {
   type AudienceFilterId,
 } from '~/features/discover/config/audienceFilters';
 import RexRequestEmptyState from '~/features/discover/ui/rex-request/RexRequestEmptyState';
+import RexRequestFeedSkeleton from '~/features/discover/ui/rex-request/RexRequestFeedSkeleton';
 import DiscoverCollectionsTab from '~/features/discover/ui/collections/DiscoverCollectionsTab';
 import EmptyState from '~/features/discover/ui/feed/EmptyState';
 import FeedFooterSpinner from '~/features/discover/ui/feed/FeedFooterSpinner';
@@ -276,7 +277,7 @@ const DiscoverPage = ({
         <QueryErrorState title="Couldn't load Rex Requests" onRetry={rexRequests.feed.refetch} />
       );
     }
-    if (rexRequests.feed.isLoading) return null;
+    if (rexRequests.feed.isLoading) return <RexRequestFeedSkeleton />;
     return <RexRequestEmptyState onCreatePress={onCreateRexRequest} />;
   }, [
     rexRequests.feed.isError,

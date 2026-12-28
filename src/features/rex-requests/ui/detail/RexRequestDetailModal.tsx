@@ -7,6 +7,7 @@ import { useAuth } from '~/features/auth/providers';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import DetailHeader from '~/features/rex-detail/ui/common/DetailHeader';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { isIos } from '~/shared/lib/ui/platform';
 import { Theme } from '~/shared/theme/Theme';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
 import { useDeleteRexRequest } from '~/features/rex-requests/hooks/detail/useDeleteRexRequest';
@@ -109,6 +110,8 @@ function RexRequestDetailModal({
         />
         <ScrollView
           className="flex-1"
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode={isIos ? 'interactive' : 'none'}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[webContainerStyle, { padding: 16, gap: 20 }]}
         >

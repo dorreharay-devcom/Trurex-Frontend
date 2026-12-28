@@ -5,6 +5,7 @@ import TabSearchRow from '~/shared/ui/primitives/TabSearchRow';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import ProductBrandRexRow from '~/features/wish-list/ui/gems-section/ProductBrandRexRow';
+import ProductBrandRexListSkeleton from '~/features/wish-list/ui/gems-section/ProductBrandRexListSkeleton';
 import type { ProductBrandRexesState } from '~/features/wish-list/hooks/useProductBrandRexes';
 import type { ProductBrandRexRow as ProductBrandRexRowData } from '~/features/wish-list/api/types';
 import { SHOW_MORE_STEP } from '~/shared/config/layout';
@@ -38,6 +39,8 @@ function ExploreProductsSection({ explore, onAddToWishList, onOpenRex }: Props) 
           placeholder="Search products and brands..."
         />
       </View>
+
+      {isInitialLoading ? <ProductBrandRexListSkeleton /> : null}
 
       {explore.isError && explore.rows.length === 0 ? (
         <QueryErrorState compact title="Couldn't load" onRetry={explore.retry} />

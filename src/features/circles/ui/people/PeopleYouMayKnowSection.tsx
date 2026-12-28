@@ -3,7 +3,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { SUGGESTION_RELATIONSHIP } from '~/features/circles/config/peopleSuggestions';
 import { usePeopleSuggestions } from '~/features/circles/hooks/data/usePeopleSuggestions';
 import PeopleYouMayKnowCard from '~/features/circles/ui/people/PeopleYouMayKnowCard';
-import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
+import PeopleYouMayKnowSkeleton from '~/features/circles/ui/people/PeopleYouMayKnowSkeleton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { webCardStyle } from '~/shared/lib/ui/styles';
 
@@ -40,7 +40,7 @@ const PeopleYouMayKnowSection = ({ enabled, onUserPress, embedInFeed = false }: 
         />
       ) : null}
 
-      {!people.isError && showSkeleton && <RowSkeletonList count={3} className="gap-2" />}
+      {!people.isError && showSkeleton && <PeopleYouMayKnowSkeleton cardStyle={CARD_STYLE} />}
 
       {!people.isError && isEmpty && (
         <Text className="text-center text-sm text-muted-foreground">No suggestions right now.</Text>
