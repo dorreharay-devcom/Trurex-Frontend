@@ -38,7 +38,9 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
     refetchOnMount: true,
   });
 
-  const { data: placeSummary } = usePlaceSummary(visible ? rexPlaceRef(recommendation?.id) : null);
+  const { data: placeSummary, isLoading: businessPageLoading } = usePlaceSummary(
+    visible ? rexPlaceRef(recommendation?.id) : null,
+  );
 
   const businessPage = useMemo(() => {
     if (!recommendation || !placeSummary?.is_visible_business_page) return null;
@@ -130,6 +132,7 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
     viewerPhotos,
     showHeroLoading,
     businessPage,
+    businessPageLoading,
   };
 }
 

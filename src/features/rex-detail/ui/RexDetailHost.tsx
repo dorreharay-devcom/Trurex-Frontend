@@ -8,6 +8,7 @@ type Props = {
   visible: boolean;
   embedded?: boolean;
   recommendation: Recommendation | null;
+  loading?: boolean;
   onClose: () => void;
   onDismiss?: () => void;
   onAddYourOwn?: (source: AddYourOwnRecSource) => void;
@@ -25,17 +26,19 @@ function RexDetailHost({
   visible,
   embedded = false,
   recommendation,
+  loading = false,
   onClose,
   onDismiss,
   ...rest
 }: Props) {
-  if (!recommendation) return null;
+  if (!recommendation && !loading) return null;
 
   return (
     <RecommendationDetailModal
       visible={visible}
       embedded={embedded}
       recommendation={recommendation}
+      loading={loading}
       onClose={onClose}
       onDismiss={onDismiss}
       {...rest}

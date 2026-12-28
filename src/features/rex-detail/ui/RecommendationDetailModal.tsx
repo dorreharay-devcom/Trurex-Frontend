@@ -20,13 +20,15 @@ import { isIos } from '~/shared/lib/ui/platform';
 import { canOfferAddToWishList } from '~/features/wish-list/lib/feedGating';
 import { REX_VISIBILITY } from '~/features/rex-create/lib/sharing';
 import DetailBody from './common/DetailBody';
-import DetailHeader from './common/DetailHeader';
+import DetailBodySkeleton from './common/DetailBodySkeleton';
+import DetailHeader, { DetailTopBar } from './common/DetailHeader';
 import DetailOverlays from './common/DetailOverlays';
 
 type Props = {
   visible: boolean;
   embedded?: boolean;
   recommendation: Recommendation | null;
+  loading?: boolean;
   onClose: () => void;
   onDismiss?: () => void;
   onAddYourOwn?: (source: AddYourOwnRecSource) => void;
@@ -44,6 +46,7 @@ const RecommendationDetailModal: React.FC<Props> = ({
   visible,
   embedded = false,
   recommendation,
+  loading = false,
   onClose,
   onDismiss,
   onAddYourOwn,
@@ -62,7 +65,7 @@ const RecommendationDetailModal: React.FC<Props> = ({
   const recommendationId = recommendation?.id;
 
   const { sheetTranslateY, handleClose } = useOverlaySheetPresentation({
-    visible: visible && recommendation != null,
+    visible: visible && (recommendation != null || loading),
     windowHeight,
     onClose,
   });
@@ -85,8 +88,24 @@ const RecommendationDetailModal: React.FC<Props> = ({
     onDismiss?.();
   }, [visible, recommendation, onDismiss]);
 
+  const sheet = {
+    embedded,
+    visible,
+    onRequestClose: handleClose,
+    onDismiss,
+    contentTranslateY: sheetTranslateY,
+  };
+
   if (!recommendation) {
-    return null;
+    if (!loading) return null;
+    return (
+      <OverlayModal {...sheet}>
+        <View className="flex-1 min-h-0 flex-col">
+          <DetailTopBar onBack={handleClose} />
+          <DetailBodySkeleton />
+        </View>
+      </OverlayModal>
+    );
   }
 
   const effectiveAuthorId = recommendation.authorId ?? detail.rexDetail?.author_id;
@@ -103,13 +122,7 @@ const RecommendationDetailModal: React.FC<Props> = ({
   const businessRexId = detail.businessPage?.rexId;
 
   return (
-    <OverlayModal
-      embedded={embedded}
-      visible={visible}
-      onRequestClose={handleClose}
-      onDismiss={onDismiss}
-      contentTranslateY={sheetTranslateY}
-    >
+    <OverlayModal {...sheet}>
       <View className="flex-1 min-h-0 flex-col">
         <DetailHeader
           isOwner={isOwner}
@@ -151,6 +164,7 @@ const RecommendationDetailModal: React.FC<Props> = ({
               ? () => onOpenBusinessPage(businessRexId)
               : undefined
           }
+          placeActionsLoading={onOpenBusinessPage != null && detail.businessPageLoading}
         />
         <DetailOverlays report={report} del={del} save={save} />
       </View>

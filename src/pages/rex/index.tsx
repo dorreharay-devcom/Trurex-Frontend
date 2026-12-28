@@ -53,8 +53,9 @@ function RexPage() {
       </DeepLinkShell>
       <RexDetailHost
         embedded
-        visible={page.recommendation != null}
+        visible={page.recommendation != null || page.isLoading}
         recommendation={page.recommendation}
+        loading={page.isLoading}
         onClose={nav.closeRex}
         onAuthorPress={nav.openAuthor}
         onUserPress={nav.openUser}

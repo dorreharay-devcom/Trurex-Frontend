@@ -1,7 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { RexPageState } from '~/pages/rex/hooks/useRexPage';
-import DetailBodySkeleton from '~/features/rex-detail/ui/common/DetailBodySkeleton';
 
 type Props = {
   page: RexPageState;
@@ -32,9 +31,6 @@ function RexPageBody({ page, onGoToDiscover }: Props) {
       <DiscoverFallback message="Missing recommendation link." onGoToDiscover={onGoToDiscover} />
     );
   }
-  if (isPending) {
-    return <DetailBodySkeleton />;
-  }
   if (isError) {
     return (
       <DiscoverFallback
@@ -43,7 +39,7 @@ function RexPageBody({ page, onGoToDiscover }: Props) {
       />
     );
   }
-  if (recommendation == null) {
+  if (!isPending && recommendation == null) {
     return <DiscoverFallback message="Recommendation not found." onGoToDiscover={onGoToDiscover} />;
   }
   return <View className="flex-1" />;

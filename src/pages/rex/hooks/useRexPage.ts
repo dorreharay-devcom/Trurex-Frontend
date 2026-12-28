@@ -16,7 +16,7 @@ export function useRexPage() {
   const scrollToCommentId = parseOptionalRouteId(raw.commentId) ?? undefined;
   const scrollToComments = !scrollToCommentId && (comments === '1' || comments === 'true');
 
-  const { data, isPending, isError } = useQuery({
+  const { data, isPending, isLoading, isError } = useQuery({
     queryKey: ['rexDetail', rexId],
     queryFn: () => fetchRexDetail(rexId),
     enabled: rexId.length > 0,
@@ -24,7 +24,15 @@ export function useRexPage() {
 
   const recommendation = useMemo(() => (data ? rexDetailRowToRecommendation(data) : null), [data]);
 
-  return { rexId, scrollToCommentId, scrollToComments, recommendation, isPending, isError };
+  return {
+    rexId,
+    scrollToCommentId,
+    scrollToComments,
+    recommendation,
+    isPending,
+    isLoading,
+    isError,
+  };
 }
 
 export type RexPageState = ReturnType<typeof useRexPage>;
