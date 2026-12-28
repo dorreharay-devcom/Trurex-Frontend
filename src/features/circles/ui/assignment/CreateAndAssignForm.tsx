@@ -9,11 +9,7 @@ type Props = { sheet: AssignmentSheetState };
 const CreateAndAssignForm = ({ sheet }: Props) => {
   return (
     <View className="gap-3" onLayout={sheet.autofocus.onFormLayout}>
-      <CircleFormFields
-        form={sheet.form}
-        fieldBg="bg-search-field"
-        nameInputRef={sheet.autofocus.nameInputRef}
-      />
+      <CircleFormFields form={sheet.form} nameInputRef={sheet.autofocus.nameInputRef} />
 
       <CircleSubmitButton
         label="Create & add"
