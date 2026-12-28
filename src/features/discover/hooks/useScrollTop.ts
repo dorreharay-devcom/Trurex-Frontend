@@ -15,7 +15,9 @@ function useScrollTopVisibility() {
     setShowScrollTop((visible) => (visible === shouldShow ? visible : shouldShow));
   }, []);
 
-  return { offsetRef, showScrollTop, onScroll };
+  const hideScrollTop = useCallback(() => setShowScrollTop(false), []);
+
+  return { offsetRef, showScrollTop, onScroll, hideScrollTop };
 }
 
 export function useScrollTop<Item>() {

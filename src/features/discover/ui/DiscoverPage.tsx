@@ -86,6 +86,16 @@ const DiscoverPage = ({
   const [categoryFilter, setCategoryFilter] = useState<string[]>([]);
   const scroll = useScrollTop<DiscoverFeedItem>();
   const rexRequestScroll = useScrollTop<RexRequestRow>();
+  const { hideScrollTop: hideLatestRexScrollTop } = scroll;
+  const { hideScrollTop: hideRexRequestScrollTop } = rexRequestScroll;
+  const changeTab = useCallback(
+    (tab: DiscoverTab) => {
+      hideLatestRexScrollTop();
+      hideRexRequestScrollTop();
+      setActiveTab(tab);
+    },
+    [hideLatestRexScrollTop, hideRexRequestScrollTop],
+  );
   const pendingScrollRestoreRef = useRef<number | null>(null);
   const toggleCategory = useCallback(
     (code: string) => {
@@ -164,7 +174,7 @@ const DiscoverPage = ({
   const listHeader = useMemo(
     () => (
       <>
-        <DiscoverTopChrome activeTab={activeTab} onChangeTab={setActiveTab}>
+        <DiscoverTopChrome activeTab={activeTab} onChangeTab={changeTab}>
           <DiscoverBrowseControls
             searchValue={latestRexSearch}
             onSearchChange={setLatestRexSearch}
@@ -191,6 +201,7 @@ const DiscoverPage = ({
     ),
     [
       activeTab,
+      changeTab,
       search.hasSearch,
       categories,
       categoryFilter,
@@ -241,7 +252,7 @@ const DiscoverPage = ({
 
   const rexRequestListHeader = useMemo(
     () => (
-      <DiscoverTopChrome activeTab={activeTab} onChangeTab={setActiveTab}>
+      <DiscoverTopChrome activeTab={activeTab} onChangeTab={changeTab}>
         <DiscoverBrowseControls
           searchValue={rexRequests.searchQuery}
           onSearchChange={rexRequests.setSearchQuery}
@@ -262,6 +273,7 @@ const DiscoverPage = ({
     ),
     [
       activeTab,
+      changeTab,
       categories,
       rexRequests.categoryFilter,
       rexRequests.toggleCategory,
@@ -367,7 +379,7 @@ const DiscoverPage = ({
         <DiscoverCollectionsTab
           onOpenCollection={onOpenCollection}
           renderTopChrome={(controls) => (
-            <DiscoverTopChrome activeTab={activeTab} onChangeTab={setActiveTab}>
+            <DiscoverTopChrome activeTab={activeTab} onChangeTab={changeTab}>
               {controls}
             </DiscoverTopChrome>
           )}
