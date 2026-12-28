@@ -30,7 +30,7 @@ export function ProfileStat({ value, label, accessibilityLabel, onPress }: StatP
       hitSlop={6}
       accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityLabel={accessibilityLabel}
-      className="flex-1 items-center active:opacity-70"
+      className="items-center active:opacity-70"
     >
       <Text className="text-base font-bold text-foreground">{value}</Text>
       <Text className="text-sm text-muted-foreground">{label}</Text>
@@ -39,7 +39,7 @@ export function ProfileStat({ value, label, accessibilityLabel, onPress }: StatP
 }
 
 const ProfileStats = ({ rexCount, followers, following, actions, extra }: Props) => (
-  <View className="mt-4 flex-row">
+  <View className="mt-4 flex-row justify-between">
     <ProfileStat
       value={rexCount}
       label="Rex"
