@@ -98,6 +98,15 @@ export async function fetchUriAsBlob(uri: string): Promise<Blob> {
   return response.blob();
 }
 
+function base64UploadBody(base64: string | undefined): ArrayBuffer {
+  if (!base64) throw new Error('Could not read image data.');
+  return base64ToArrayBuffer(base64);
+}
+
+async function resizedUploadBody(resized: { uri: string; base64?: string }): Promise<UploadBody> {
+  return isNative ? base64UploadBody(resized.base64) : fetchUriAsBlob(resized.uri);
+}
+
 export async function preparePickerImageForUpload(
   imageUri: string,
   fileName?: string | null,
@@ -107,24 +116,10 @@ export async function preparePickerImageForUpload(
   const image = await convertHeicIfNeeded({ uri: imageUri, fileName, mimeType });
 
   try {
-    const resized = await resizeForUpload(image.uri, maxWidth);
-
-    if (isNative) {
-      if (!resized.base64) throw new Error('Could not read image data.');
-      const body = base64ToArrayBuffer(resized.base64);
-      assertNonEmptyUploadBody(body);
-      return {
-        body,
-        fileName: jpegFileName(image.fileName ?? fileName),
-        contentType: JPEG_CONTENT_TYPE,
-      };
-    }
-
-    const blob = await fetchUriAsBlob(resized.uri);
-    assertNonEmptyUploadBody(blob);
-
+    const body = await resizedUploadBody(await resizeForUpload(image.uri, maxWidth));
+    assertNonEmptyUploadBody(body);
     return {
-      body: blob,
+      body,
       fileName: jpegFileName(image.fileName ?? fileName),
       contentType: JPEG_CONTENT_TYPE,
     };
