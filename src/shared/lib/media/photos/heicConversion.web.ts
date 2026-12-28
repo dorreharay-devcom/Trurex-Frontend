@@ -1,4 +1,3 @@
-import heic2any from 'heic2any';
 import type { HeicConversionResult, MaybeHeicImage } from './heicConversion';
 
 const HEIC_MIME_TYPES = new Set([
@@ -51,6 +50,7 @@ export async function convertHeicIfNeeded(image: MaybeHeicImage): Promise<HeicCo
   }
 
   const sourceBlob: Blob = source ?? (await fetch(image.uri).then((response) => response.blob()));
+  const { default: heic2any } = await import('heic2any');
   const converted = await heic2any({
     blob: sourceBlob,
     toType: 'image/jpeg',
