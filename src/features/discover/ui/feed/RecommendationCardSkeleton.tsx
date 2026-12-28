@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const RecommendationCardSkeleton: React.FC = () => (
-  <View className="mb-4 overflow-hidden rounded-xl border border-border bg-card">
+  <View className="mb-4">
     <View className="flex-row items-center gap-3 p-4 pb-2">
       <Skeleton className="h-10 w-10 rounded-full bg-border/40" />
       <View className="min-w-0 flex-1 gap-1.5">

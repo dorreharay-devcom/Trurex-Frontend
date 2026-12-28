@@ -6,7 +6,7 @@ import { webContainerStyle } from '~/shared/lib/ui/styles';
 const RESPONSE_WIDTHS = ['68%', '52%'] as const;
 
 const SummaryCardSkeleton = () => (
-  <View className="gap-3 rounded-2xl border border-border bg-card p-4 shadow-card">
+  <View className="gap-3 p-4">
     <View className="flex-row items-center gap-2">
       <Skeleton className="h-7 w-7 rounded-full bg-border/40" />
       <Skeleton className="h-3.5 w-40 rounded bg-border/40" />
@@ -30,10 +30,7 @@ const RexRequestDetailSkeleton = () => (
       <Skeleton className="h-12 w-full rounded-full bg-border/40" />
       <View className="gap-2">
         {RESPONSE_WIDTHS.map((width) => (
-          <View
-            key={width}
-            className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-3"
-          >
+          <View key={width} className="flex-row items-center gap-3 p-3">
             <Skeleton className="h-9 w-9 rounded-full bg-border/40" />
             <View className="min-w-0 flex-1 gap-1.5">
               <Skeleton className="h-3 w-32 rounded bg-border/40" />

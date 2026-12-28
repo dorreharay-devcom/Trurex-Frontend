@@ -5,7 +5,7 @@ import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 function ScoreCardSkeleton() {
   return (
-    <View className="flex-1 gap-2 rounded-xl border border-border bg-card px-5 py-3">
+    <View className="flex-1 gap-2 px-5 py-3">
       <Skeleton className="h-5 w-20 rounded-md bg-border/40" />
       <Skeleton className="h-3.5 w-24 rounded-md bg-border/40" />
       <Skeleton className="h-3 w-32 rounded-md bg-border/40" />

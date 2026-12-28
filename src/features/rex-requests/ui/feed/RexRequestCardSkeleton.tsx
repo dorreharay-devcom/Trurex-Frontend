@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const RexRequestCardSkeleton = () => (
-  <View className="rounded-xl border border-border bg-card p-4">
+  <View className="p-4">
     <View className="flex-row items-center gap-2">
       <View className="min-w-0 flex-1 flex-row items-center gap-2">
         <Skeleton className="h-7 w-7 rounded-full bg-border/40" />

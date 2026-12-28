@@ -11,10 +11,7 @@ const ROWS = [
 const SearchPlaceRowSkeleton = () => (
   <View className="w-full">
     {ROWS.map((row, index) => (
-      <View
-        key={index}
-        className="mb-2 w-full flex-row items-start gap-3 rounded-xl border-2 border-border bg-card p-4"
-      >
+      <View key={index} className="mb-2 w-full flex-row items-start gap-3 p-4">
         <Skeleton className="mt-0.5 h-5 w-5 rounded-full bg-border/40" />
         <View className="min-w-0 flex-1 gap-2.5">
           <Skeleton className="h-4 rounded bg-border/40" style={{ width: row.title }} />
