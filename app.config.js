@@ -7,6 +7,10 @@ const easProjectId = 'f032cbbd-67b0-4ced-8cfb-a196c47e0a1b';
 
 const PHOTO_LIBRARY_USAGE_DESCRIPTION =
   'TruRex uses your photo library so you can choose images for your profile photo, recommendations, and collection covers. For example, when you create a recommendation, you can select a photo of the restaurant or place you are sharing.';
+const CAMERA_USAGE_DESCRIPTION =
+  'TruRex uses your camera when you verify your identity, to scan your ID document and take a selfie for the liveness check.';
+const MICROPHONE_USAGE_DESCRIPTION =
+  'TruRex may use your microphone during the identity verification liveness check.';
 
 module.exports = {
   expo: {
@@ -70,12 +74,13 @@ module.exports = {
       'expo-updates',
       'expo-video',
       'react-native-compressor',
+      ['@didit-protocol/sdk-react-native', { iosVariant: 'core', androidVariant: 'core' }],
       [
         'expo-image-picker',
         {
           photosPermission: PHOTO_LIBRARY_USAGE_DESCRIPTION,
-          cameraPermission: false,
-          microphonePermission: false,
+          cameraPermission: CAMERA_USAGE_DESCRIPTION,
+          microphonePermission: MICROPHONE_USAGE_DESCRIPTION,
         },
       ],
       [

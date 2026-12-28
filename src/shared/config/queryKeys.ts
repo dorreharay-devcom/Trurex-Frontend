@@ -39,6 +39,8 @@ export const MY_PROFILES_QUERY_KEY_ROOT = ['myProfiles'] as const;
 
 export const ACCOUNT_MODE_QUERY_KEY_ROOT = ['accountMode'] as const;
 
+export const IDENTITY_VERIFICATION_QUERY_KEY_ROOT = ['identityVerification'] as const;
+
 export const BUSINESS_ACCOUNT_REFRESH_KEYS = [
   USER_CONFIG_QUERY_KEY_ROOT,
   BUSINESS_PROFILE_QUERY_KEY_ROOT,
@@ -50,4 +52,5 @@ export const LOGIN_SCOPED_QUERY_ROOTS: readonly string[] = [
   MY_PROFILES_QUERY_KEY_ROOT[0],
   BUSINESS_PROFILE_QUERY_KEY_ROOT[0],
   REX_SCORE_TIERS_QUERY_KEY[0],
+  IDENTITY_VERIFICATION_QUERY_KEY_ROOT[0],
 ];

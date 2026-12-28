@@ -7,6 +7,7 @@ import { useAccountDeletion } from '~/features/profile/hooks/edit/useAccountDele
 import { useBlockedUsers } from '~/features/profile/hooks/useBlockUser';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import IdentityVerificationRow from './IdentityVerificationRow';
 import SettingsGroup from './SettingsGroup';
 import SettingsRow from './SettingsRow';
 
@@ -44,6 +45,7 @@ function SettingsScreen({
       >
         <SettingsGroup title="Account">
           <SettingsRow icon={UserPen} label="Edit profile" onPress={onOpenEditProfile} />
+          <IdentityVerificationRow divider />
           <SettingsRow
             icon={ShieldBan}
             label="Blocked users"

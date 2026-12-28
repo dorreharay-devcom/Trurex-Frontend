@@ -57,6 +57,13 @@ const pureInclude = [
   'src/features/onboarding/lib/freshAccount.ts',
   'src/shared/lib/notification/refresh.ts',
   'src/shared/lib/query/invalidateBusinessAccount.ts',
+  'src/features/identity-verification/lib/diditSession.ts',
+  'src/features/identity-verification/lib/diditOutcome.ts',
+  'src/features/identity-verification/lib/diditSessionError.ts',
+  'src/features/identity-verification/lib/waitForVerified.ts',
+  'src/features/identity-verification/lib/runIdentityVerification.ts',
+  'src/features/identity-verification/lib/verificationFeedback.ts',
+  'src/features/identity-verification/lib/verificationState.ts',
 ];
 
 export default defineConfig({

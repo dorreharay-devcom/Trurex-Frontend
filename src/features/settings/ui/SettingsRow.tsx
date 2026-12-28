@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { ChevronRight, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
@@ -10,22 +10,25 @@ type Props = {
   hint?: string;
   divider?: boolean;
   disabled?: boolean;
-  onPress: () => void;
+  trailing?: ReactNode;
+  onPress?: () => void;
 };
 
-function SettingsRow({ icon: Icon, label, hint, divider = false, disabled, onPress }: Props) {
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      activeOpacity={0.7}
-      disabled={disabled}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      className={cn(
-        'flex-row items-center gap-3 px-4 py-3.5 disabled:opacity-50',
-        divider && 'border-t border-border',
-      )}
-    >
+function SettingsRow({
+  icon: Icon,
+  label,
+  hint,
+  divider = false,
+  disabled,
+  trailing,
+  onPress,
+}: Props) {
+  const rowClassName = cn(
+    'flex-row items-center gap-3 px-4 py-3.5',
+    divider && 'border-t border-border',
+  );
+  const content = (
+    <>
       <View className="h-9 w-9 items-center justify-center rounded-full bg-accent">
         <Icon size={17} color={Theme.colors.accentForeground} />
       </View>
@@ -33,7 +36,28 @@ function SettingsRow({ icon: Icon, label, hint, divider = false, disabled, onPre
         <Text className="text-[15px] font-medium text-foreground">{label}</Text>
         {hint ? <Text className="text-xs text-muted-foreground">{hint}</Text> : null}
       </View>
-      <ChevronRight size={18} color={Theme.colors.muted} />
+      {trailing ?? (onPress ? <ChevronRight size={18} color={Theme.colors.muted} /> : null)}
+    </>
+  );
+
+  if (!onPress) {
+    return (
+      <View accessible accessibilityLabel={label} className={rowClassName}>
+        {content}
+      </View>
+    );
+  }
+
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.7}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      className={cn(rowClassName, 'disabled:opacity-50')}
+    >
+      {content}
     </TouchableOpacity>
   );
 }

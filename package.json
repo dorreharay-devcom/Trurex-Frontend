@@ -37,6 +37,8 @@
     "clean": "rm -rf node_modules pnpm-lock.yaml && pnpm install"
   },
   "dependencies": {
+    "@didit-protocol/sdk-react-native": "^4.16.2",
+    "@didit-protocol/sdk-web": "^0.7.0",
     "@expo/metro-runtime": "~6.1.2",
     "@react-google-maps/api": "^2.20.8",
     "@react-native-async-storage/async-storage": "^2.2.0",
