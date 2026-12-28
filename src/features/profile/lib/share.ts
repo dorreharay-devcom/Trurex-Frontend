@@ -1,8 +1,6 @@
-import * as Clipboard from 'expo-clipboard';
 import type { ProfileData } from '~/features/profile/types/profile';
-import { isWeb } from '~/shared/lib/ui/platform';
-import { toastSuccess } from '~/shared/lib/appToast';
-import { shareMobileLink, buildShareUrl } from '~/shared/lib/share';
+import { buildShareUrl, shareOrCopyLink } from '~/shared/lib/share';
+
 export function normalizeProfileHandleSlug(handle: string | null | undefined): string | null {
   if (!handle?.trim()) return null;
   const slug = handle.trim().replace(/^@/, '');
@@ -24,25 +22,12 @@ export function buildProfileShareUrl(slug: string): string {
   return buildShareUrl(`/user/${slug}`);
 }
 
-export async function shareProfile(
+export function shareProfile(
   profile: Pick<ProfileData, 'handle' | 'userId' | 'displayName'>,
   isOwnProfile: boolean,
 ): Promise<void> {
-  const slug = profileShareSlug(profile);
-  const url = buildProfileShareUrl(slug);
-  const name = profile.displayName || 'someone';
-  const whose = isOwnProfile ? 'my' : `${name}'s`;
-
-  try {
-    if (isWeb) {
-      await Clipboard.setStringAsync(url);
-      toastSuccess('Link copied!');
-      return;
-    }
-    await shareMobileLink({
-      title: 'TruRex Profile',
-      message: `Check out ${whose} profile on TruRex`,
-      url,
-    });
-  } catch {}
+  const url = buildProfileShareUrl(profileShareSlug(profile));
+  const whose = isOwnProfile ? 'my' : `${profile.displayName || 'someone'}'s`;
+  const message = `Check out ${whose} profile on TruRex`;
+  return shareOrCopyLink({ title: 'TruRex Profile', message, mobileMessage: message, url });
 }
