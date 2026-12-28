@@ -40,6 +40,7 @@ export function useGemsData(searchQuery: string) {
         void mine.refetch();
         void saved.refetch();
       },
+      refresh: () => Promise.all([mine.refetch(), saved.refetch()]),
     },
     uncollected: {
       items: uncollectedLoading ? [] : uncollectedItems,
@@ -50,6 +51,7 @@ export function useGemsData(searchQuery: string) {
       isFetchNextPageError: uncollectedQuery.isFetchNextPageError,
       fetchNextPage: uncollectedQuery.fetchNextPage,
       retry: () => void uncollectedQuery.refetch(),
+      refresh: uncollectedQuery.refetch,
     },
   };
 }

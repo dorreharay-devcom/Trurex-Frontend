@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { RefreshControl, ScrollView } from 'react-native';
 import { useAuth } from '~/features/auth/providers';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import CircleAssignmentSheet from '~/features/circles/ui/assignment/CircleAssignmentSheet';
@@ -9,6 +9,7 @@ import ConnectionsSection from '~/features/circles/ui/ConnectionsSection';
 import MyCirclesSection from '~/features/circles/ui/MyCirclesSection';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
+import { usePullToRefresh } from '~/shared/hooks/usePullToRefresh';
 
 const SHOW_SHARE_PROFILE_CARD = false;
 
@@ -22,6 +23,7 @@ const CirclesPage = ({ isActive, onUserPress, onOpenCircle }: Props) => {
   const { user } = useAuth();
   const { activeProfileId } = useAccountMode();
   const page = useCirclesPageState();
+  const pull = usePullToRefresh(page.refresh);
 
   return (
     <>
@@ -31,6 +33,7 @@ const CirclesPage = ({ isActive, onUserPress, onOpenCircle }: Props) => {
         contentContainerClassName="w-full p-4"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} />}
       >
         {SHOW_SHARE_PROFILE_CARD && <ShareProfileCard isActive={isActive} />}
 

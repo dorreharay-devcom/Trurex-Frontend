@@ -48,5 +48,6 @@ export function useSearch({ searchQuery, activeCategory, filters }: UseSearchArg
     isLoading,
     isError: isError && rows.length === 0,
     refetch,
+    refresh: refetchQuery,
   };
 }

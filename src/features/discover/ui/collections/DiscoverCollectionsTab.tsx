@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import CreateCollectionModal from '~/features/collections/ui/CreateCollectionModal';
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
@@ -13,6 +13,7 @@ import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
+import { usePullToRefresh } from '~/shared/hooks/usePullToRefresh';
 
 const LOADING_CARD_COUNT = 3;
 
@@ -54,6 +55,7 @@ function GridEmptyState({
 
 const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) => {
   const grid = useDiscoverCollectionsGrid(onOpenCollection);
+  const pull = usePullToRefresh(grid.feed.refresh);
 
   return (
     <View className="min-h-0 flex-1">
@@ -63,6 +65,7 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
         onScroll={grid.onScroll}
+        refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} />}
         contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
       >
         {renderTopChrome(

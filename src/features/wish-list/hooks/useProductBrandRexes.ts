@@ -45,6 +45,7 @@ export function useProductBrandRexes() {
     isFetchNextPageError: result.isFetchNextPageError,
     fetchNextPage,
     retry: () => void result.refetch(),
+    refresh: result.refetch,
   };
 }
 

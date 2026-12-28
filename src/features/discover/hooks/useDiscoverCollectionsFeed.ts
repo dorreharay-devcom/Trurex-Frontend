@@ -77,6 +77,7 @@ export function useDiscoverCollectionsFeed({
     loadMore,
     isFetchingNextPage,
     refetch,
+    refresh: refetchQuery,
     retryNextPage,
   };
 }

@@ -87,6 +87,7 @@ export function useFeed({
     loadMore,
     isFetchingNextPage,
     refetch,
+    refresh: refetchQuery,
     retryNextPage,
   };
 }

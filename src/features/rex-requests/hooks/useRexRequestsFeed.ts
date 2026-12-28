@@ -74,6 +74,7 @@ export function useRexRequestsFeed({
     loadMore,
     isFetchingNextPage,
     refetch,
+    refresh: refetchQuery,
     retryNextPage,
   };
 }

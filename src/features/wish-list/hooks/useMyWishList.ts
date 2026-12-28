@@ -35,6 +35,7 @@ export function useMyWishList() {
     isFetchNextPageError: query.isFetchNextPageError,
     fetchNextPage,
     retry: () => void query.refetch(),
+    refresh: query.refetch,
   };
 }
 

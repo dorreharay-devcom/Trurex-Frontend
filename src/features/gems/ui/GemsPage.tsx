@@ -24,6 +24,7 @@ import WishListSection from '~/features/wish-list/ui/gems-section/WishListSectio
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
 import { limitWishListMedia } from '~/features/wish-list/lib/wishListMedia';
 import { FAB_SCROLL_CLEARANCE, SHOW_MORE_STEP } from '~/shared/config/layout';
+import { usePullToRefresh } from '~/shared/hooks/usePullToRefresh';
 
 const ROW_KIND = {
   HEADER: 'header',
@@ -77,6 +78,15 @@ function GemsPage({
   });
 
   const ownWishItems = myWishList.items;
+
+  const refreshActiveTab = useCallback(() => {
+    if (activeTab === GEMS_TAB.collections) return collections.refresh();
+    if (activeTab === GEMS_TAB.wishlist) {
+      return Promise.all([myWishList.refresh(), productBrandRexes.refresh()]);
+    }
+    return uncollected.refresh();
+  }, [activeTab, collections, myWishList, productBrandRexes, uncollected]);
+  const pull = usePullToRefresh(refreshActiveTab);
 
   const wishList = useMemo(
     () => ({
@@ -258,6 +268,8 @@ function GemsPage({
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        refreshing={pull.refreshing}
+        onRefresh={pull.onRefresh}
         contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
         ListFooterComponent={
           <View className="px-4">

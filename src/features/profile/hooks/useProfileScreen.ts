@@ -70,6 +70,12 @@ export function useProfileScreen({
     onBlocked: onBack,
   });
 
+  const refresh = useCallback(
+    () =>
+      Promise.all([fetchProfile(), rexes.refetch(), collections.refetch(), rexRequests.refetch()]),
+    [fetchProfile, rexes, collections, rexRequests],
+  );
+
   const openEdit = useCallback(() => {
     onEditProfile?.();
   }, [onEditProfile]);
@@ -106,6 +112,7 @@ export function useProfileScreen({
   );
 
   return {
+    refresh,
     openEdit,
     openReferrals,
     openWishList,

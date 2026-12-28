@@ -20,6 +20,7 @@ import { useScrollTop } from '~/features/discover/hooks/useScrollTop';
 import { useSearch } from '~/features/discover/hooks/useSearch';
 import { useSearchFilters } from '~/features/discover/hooks/useSearchFilters';
 import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/useDebouncedValue';
+import { usePullToRefresh } from '~/shared/hooks/usePullToRefresh';
 import { webCardStyle } from '~/shared/lib/ui/styles';
 import { DISCOVER_TAB, type DiscoverTab } from '~/features/discover/config/tabs';
 import DiscoverTopChrome from '~/features/discover/ui/DiscoverTopChrome';
@@ -123,6 +124,8 @@ const DiscoverPage = ({
   const save = useSaveToCollection();
 
   const source = search.hasSearch ? search : feed;
+  const latestRexPull = usePullToRefresh(source.refresh);
+  const rexRequestPull = usePullToRefresh(rexRequests.feed.refresh);
   const isLoading = source.isLoading;
   const isError = source.isError;
   const rows = useMemo(
@@ -315,6 +318,8 @@ const DiscoverPage = ({
             renderItem={renderItem}
             showsVerticalScrollIndicator={false}
             onScroll={scroll.onScroll}
+            refreshing={latestRexPull.refreshing}
+            onRefresh={latestRexPull.onRefresh}
             onEndReached={feed.loadMore}
             onEndReachedThreshold={0.6}
             scrollEventThrottle={16}
@@ -339,6 +344,8 @@ const DiscoverPage = ({
             renderItem={rexRequestRenderItem}
             showsVerticalScrollIndicator={false}
             onScroll={rexRequestScroll.onScroll}
+            refreshing={rexRequestPull.refreshing}
+            onRefresh={rexRequestPull.onRefresh}
             onEndReached={rexRequests.feed.loadMore}
             onEndReachedThreshold={0.6}
             scrollEventThrottle={16}
