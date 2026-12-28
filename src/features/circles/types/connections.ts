@@ -11,6 +11,7 @@ export type ConnectionListState = {
   isFetchNextPageError: boolean;
   fetchNextPage: () => void;
   retry: () => void;
+  refresh: () => Promise<unknown>;
 };
 
 export type ConnectionsByTab = Record<ConnectionScopeTab, ConnectionListState>;

@@ -32,6 +32,10 @@ export function toProfileItemsRoute(userId: string, section: string): Href {
   return `/profile-items/${userId}/${section}`;
 }
 
+export function toConnectionsRoute(userId: string, tab: string): Href {
+  return `/connections/${userId}/${tab}`;
+}
+
 export function toRexRoute(
   rexId: string,
   options?: { scrollToCommentId?: string; scrollToComments?: boolean },

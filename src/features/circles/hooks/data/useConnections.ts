@@ -60,6 +60,7 @@ export function useConnectionUsers(
     isFetchNextPageError: query.isFetchNextPageError,
     fetchNextPage,
     retry: () => void query.refetch(),
+    refresh: query.refetch,
   };
 }
 

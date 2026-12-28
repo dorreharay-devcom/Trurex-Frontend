@@ -1,27 +1,63 @@
 import React, { type ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+
+export type ProfileStatsActions = {
+  onOpenRex?: () => void;
+  onOpenFollowers?: () => void;
+  onOpenFollowing?: () => void;
+};
 
 type Props = {
   rexCount: number;
   followers: number;
   following: number;
+  actions?: ProfileStatsActions;
   extra?: ReactNode;
 };
 
-function Stat({ value, label }: { value: number; label: string }) {
+type StatProps = {
+  value: ReactNode;
+  label: string;
+  accessibilityLabel: string;
+  onPress?: () => void;
+};
+
+export function ProfileStat({ value, label, accessibilityLabel, onPress }: StatProps) {
   return (
-    <View accessible accessibilityLabel={`${value} ${label}`} className="flex-1 items-center">
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      hitSlop={6}
+      accessibilityRole={onPress ? 'button' : 'text'}
+      accessibilityLabel={accessibilityLabel}
+      className="flex-1 items-center active:opacity-70"
+    >
       <Text className="text-base font-bold text-foreground">{value}</Text>
       <Text className="text-sm text-muted-foreground">{label}</Text>
-    </View>
+    </Pressable>
   );
 }
 
-const ProfileStats = ({ rexCount, followers, following, extra }: Props) => (
+const ProfileStats = ({ rexCount, followers, following, actions, extra }: Props) => (
   <View className="mt-4 flex-row">
-    <Stat value={rexCount} label="Rex" />
-    <Stat value={followers} label="Followers" />
-    <Stat value={following} label="Following" />
+    <ProfileStat
+      value={rexCount}
+      label="Rex"
+      accessibilityLabel={`${rexCount} Rex`}
+      onPress={actions?.onOpenRex}
+    />
+    <ProfileStat
+      value={followers}
+      label="Followers"
+      accessibilityLabel={`${followers} Followers`}
+      onPress={actions?.onOpenFollowers}
+    />
+    <ProfileStat
+      value={following}
+      label="Following"
+      accessibilityLabel={`${following} Following`}
+      onPress={actions?.onOpenFollowing}
+    />
     {extra}
   </View>
 );

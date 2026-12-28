@@ -1,8 +1,9 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useAuth } from '~/features/auth/providers';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useMyCollections } from '~/features/collections/hooks/data/useCollectionQueries';
-import type { ProfileSection } from '~/features/profile/config/sections';
+import { PROFILE_SECTION, type ProfileSection } from '~/features/profile/config/sections';
+import type { UserConnectionTab } from '~/features/circles/config/connections';
 import { useMyRexes } from '~/features/profile/hooks/data/useMyRexes';
 import { useMyRexRequests } from '~/features/rex-requests/hooks/useMyRexRequests';
 import { useProfileData } from '~/features/profile/hooks/data/useProfileData';
@@ -23,6 +24,7 @@ type Params = {
   onOpenReferrals?: () => void;
   onOpenWishList?: (userId: string) => void;
   onOpenAllItems?: (userId: string, section: ProfileSection) => void;
+  onOpenConnections?: (userId: string, tab: UserConnectionTab) => void;
 };
 
 export function useProfileScreen({
@@ -37,6 +39,7 @@ export function useProfileScreen({
   onOpenReferrals,
   onOpenWishList,
   onOpenAllItems,
+  onOpenConnections,
 }: Params) {
   const { user: authUser, signOut } = useAuth();
   const { activeProfileId } = useAccountMode();
@@ -97,6 +100,23 @@ export function useProfileScreen({
     [onOpenAllItems, profileData.profileContentUserId],
   );
 
+  const openConnections = useCallback(
+    (tab: UserConnectionTab) => {
+      if (!profileData.profileContentUserId) return;
+      onOpenConnections?.(profileData.profileContentUserId, tab);
+    },
+    [onOpenConnections, profileData.profileContentUserId],
+  );
+
+  const statsActions = useMemo(
+    () => ({
+      onOpenRex: () => openAllItems(PROFILE_SECTION.recs),
+      onOpenFollowers: () => openConnections('followers'),
+      onOpenFollowing: () => openConnections('following'),
+    }),
+    [openAllItems, openConnections],
+  );
+
   const openCollection = useCallback(
     (collectionId: string) => {
       onOpenCollection?.(collectionId);
@@ -128,6 +148,7 @@ export function useProfileScreen({
     onRexPress,
     onBack,
     openAllItems,
+    statsActions,
     openCollection,
     openRexRequest,
     content: {

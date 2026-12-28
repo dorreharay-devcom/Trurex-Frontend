@@ -8,6 +8,7 @@ import ProfileNotFound from '~/features/profile/ui/ProfileNotFound';
 import ProfileLoadError from '~/features/profile/ui/ProfileLoadError';
 import { ProfileCardSkeleton } from '~/features/profile/ui/skeleton';
 import type { Recommendation } from '~/shared/types/recommendation';
+import type { UserConnectionTab } from '~/features/circles/config/connections';
 
 type Props = {
   userId?: string;
@@ -22,6 +23,7 @@ type Props = {
   onOpenReferrals?: () => void;
   onOpenWishList?: (userId: string) => void;
   onOpenAllItems?: (userId: string, section: ProfileSection) => void;
+  onOpenConnections?: (userId: string, tab: UserConnectionTab) => void;
 };
 
 const ProfileView = ({
@@ -37,6 +39,7 @@ const ProfileView = ({
   onOpenReferrals,
   onOpenWishList,
   onOpenAllItems,
+  onOpenConnections,
 }: Props) => {
   const { width: windowWidth } = useWindowDimensions();
   const flow = useProfileScreen({
@@ -51,6 +54,7 @@ const ProfileView = ({
     onOpenReferrals,
     onOpenWishList,
     onOpenAllItems,
+    onOpenConnections,
   });
   const { social } = flow;
 

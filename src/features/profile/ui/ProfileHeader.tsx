@@ -7,7 +7,7 @@ import ProfileHeaderAbout from '~/features/profile/ui/header/ProfileHeaderAbout'
 import ProfileHeaderAvatar from '~/features/profile/ui/header/ProfileHeaderAvatar';
 import ProfileHeaderIdentity from '~/features/profile/ui/header/ProfileHeaderIdentity';
 import ProfileHeaderOtherActions from '~/features/profile/ui/header/ProfileHeaderOtherActions';
-import ProfileStats from '~/features/profile/ui/header/ProfileStats';
+import ProfileStats, { type ProfileStatsActions } from '~/features/profile/ui/header/ProfileStats';
 import type { ProfileData } from '~/features/profile/types/profile';
 import { useRexScoreTiers } from '~/features/rex-score/hooks/useRexScoreTiers';
 import ProfileTierBadge from '~/features/rex-score/ui/ProfileTierBadge';
@@ -28,6 +28,7 @@ type Props = {
   blockLoading?: boolean;
   avatarEditable?: boolean;
   statsExtra?: React.ReactNode;
+  statsActions?: ProfileStatsActions;
 };
 
 const ProfileHeader = ({
@@ -46,6 +47,7 @@ const ProfileHeader = ({
   blockLoading = false,
   avatarEditable = isOwnProfile,
   statsExtra,
+  statsActions,
 }: Props) => {
   const onShare = () => void shareProfile(profile, isOwnProfile);
   const { getTier, isTopTier } = useRexScoreTiers();
@@ -92,6 +94,7 @@ const ProfileHeader = ({
           rexCount={profile.rexCount}
           followers={profile.followers}
           following={profile.following}
+          actions={statsActions}
           extra={statsExtra}
         />
 

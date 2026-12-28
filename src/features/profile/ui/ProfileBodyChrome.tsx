@@ -37,6 +37,7 @@ function ProfileBodyChrome({ flow, avatarRefreshKey }: Props) {
           onBlockPress={social.openBlockConfirm}
           onUnblockPress={social.onUnblock}
           blockLoading={social.blockPending}
+          statsActions={flow.statsActions}
           statsExtra={
             <ProfileWishListSection
               count={profile.wishListCount}
