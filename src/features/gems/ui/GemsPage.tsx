@@ -22,9 +22,7 @@ import { useProductBrandRexes } from '~/features/wish-list/hooks/useProductBrand
 import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
 import WishListSection from '~/features/wish-list/ui/gems-section/WishListSection';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
-import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
-
-const COLLECTIONS_PREVIEW = 4;
+import { FAB_SCROLL_CLEARANCE, SHOW_MORE_STEP } from '~/shared/config/layout';
 
 const ROW_KIND = {
   HEADER: 'header',
@@ -51,7 +49,6 @@ type GemsPageProps = {
   onNavigateToCreateRex?: (source: AddYourOwnRecSource) => void;
   onOpenRexId?: (rexId: string) => void;
   onOpenFullWishList?: () => void;
-  onOpenAllCollections?: () => void;
 };
 
 function GemsPage({
@@ -62,11 +59,11 @@ function GemsPage({
   onNavigateToCreateRex,
   onOpenRexId,
   onOpenFullWishList,
-  onOpenAllCollections,
 }: GemsPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<GemsTab>(GEMS_TAB.collections);
   const searching = searchQuery.trim().length > 0;
+  const [collectionsLimit, setCollectionsLimit] = useState(SHOW_MORE_STEP);
   const { collections, uncollected } = useGemsData(searchQuery);
   const page = useGemsPageState({ onOpenCollection });
   const removeUncollected = useRemoveUncollected();
@@ -153,6 +150,12 @@ function GemsPage({
 
   const getItemType = useCallback((row: GemsListRow) => row.kind, []);
 
+  const showMoreCollections = useCallback(() => {
+    const next = collectionsLimit + SHOW_MORE_STEP;
+    setCollectionsLimit(next);
+    if (next >= collections.items.length && collections.hasNextPage) collections.fetchNextPage();
+  }, [collectionsLimit, collections]);
+
   const renderItem = useCallback(
     ({ item: row, index }: { item: GemsListRow; index: number }) => {
       if (row.kind === ROW_KIND.HEADER) {
@@ -175,13 +178,11 @@ function GemsPage({
               collections={collections}
               onOpenCollection={page.openCollection}
               onCreateCollection={page.openCreateCollection}
-              limit={searching ? undefined : COLLECTIONS_PREVIEW}
+              limit={searching ? undefined : collectionsLimit}
             />
-            {!searching && collections.items.length > COLLECTIONS_PREVIEW ? (
-              <SeeAllButton
-                label={`See all ${collections.items.length} collections`}
-                onPress={() => onOpenAllCollections?.()}
-              />
+            {!searching &&
+            (collections.items.length > collectionsLimit || collections.hasNextPage) ? (
+              <SeeAllButton label="Show more" chevron="down" onPress={showMoreCollections} />
             ) : null}
           </View>
         );
@@ -224,7 +225,8 @@ function GemsPage({
     },
     [
       searching,
-      onOpenAllCollections,
+      collectionsLimit,
+      showMoreCollections,
       rows.length,
       activeTab,
       counts,

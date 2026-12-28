@@ -68,7 +68,7 @@ export function CircleBubble({
         ) : null}
       </View>
       <View className="w-full items-center">
-        <Text className="text-xs font-semibold text-foreground" numberOfLines={1}>
+        <Text className="text-center text-xs font-semibold text-foreground" numberOfLines={2}>
           {title}
         </Text>
         {subtitle ? (

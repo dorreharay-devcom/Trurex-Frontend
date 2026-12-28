@@ -21,7 +21,7 @@ function ProfileWishListSection({ profile, isOwnProfile, onOpenWishList }: Props
   });
 
   if (!canView) return null;
-  if (!isLoading && items.length === 0) return null;
+  if (isLoading || items.length === 0) return null;
 
   return (
     <Pressable

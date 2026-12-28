@@ -21,7 +21,6 @@ export const Routes = {
   CommunityGuidelines: '/community-guidelines',
   Privacy: '/privacy',
   Referrals: '/referrals',
-  GemsCollections: '/gems-collections',
   Settings: '/settings',
 } as const satisfies Record<string, Href>;
 
