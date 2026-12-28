@@ -7,14 +7,15 @@ import {
   type StorageImageTransform,
 } from '~/shared/lib/media/imageTransform';
 import { StorageService } from '~/shared/lib/storage/kv';
+import { createSignedUrlBatcher } from '~/shared/lib/storage/signedUrlBatch';
 
 export type ResolvedSignedUrl = { url: string; cacheUntil: number };
 
 type CacheEntry = { url: string; expiresAt: number };
 
-const STORAGE_KEY = 'trurex_signed_url_cache_v2';
+const STORAGE_KEY = 'trurex_signed_url_cache_v3';
+const LEGACY_STORAGE_KEY = 'trurex_signed_url_cache_v2';
 const EXPIRY_BUFFER_MS = 60_000;
-const PUBLIC_URL_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 280;
 const PERSIST_DEBOUNCE_MS = 400;
 
@@ -40,6 +41,7 @@ function evictIfNeeded(): void {
 }
 
 const hydratePromise = (async () => {
+  void StorageService.removeItem(LEGACY_STORAGE_KEY).catch(() => {});
   try {
     const raw = await StorageService.getItem(STORAGE_KEY);
     if (!raw) return;
@@ -126,10 +128,37 @@ async function trySignedUrl(
   return { url: signedUrl, cacheUntil: Date.now() + expiresInSec * 1000 };
 }
 
-function tryPublicUrl(bucket: string, path: string): ResolvedSignedUrl | null {
-  const { data: publicData } = Backend.storage.from(bucket).getPublicUrl(path);
-  if (!publicData?.publicUrl) return null;
-  return { url: publicData.publicUrl, cacheUntil: Date.now() + PUBLIC_URL_TTL_MS };
+async function signPaths(
+  bucket: string,
+  paths: readonly string[],
+  expiresInSec: number,
+): Promise<ReadonlyMap<string, string>> {
+  const { data, error } = await Backend.storage
+    .from(bucket)
+    .createSignedUrls([...paths], expiresInSec);
+
+  if (error) {
+    terminateIfUnauthorizedRequestError(error);
+    return new Map();
+  }
+
+  return new Map(
+    data.flatMap((item, index) => {
+      const path = item.path ?? paths[index];
+      return path && item.signedUrl && !item.error ? [[path, item.signedUrl] as const] : [];
+    }),
+  );
+}
+
+const signBatched = createSignedUrlBatcher(signPaths);
+
+async function trySignedUrlBatched(
+  bucket: string,
+  path: string,
+  expiresInSec: number,
+): Promise<ResolvedSignedUrl | null> {
+  const url = await signBatched(bucket, path, expiresInSec);
+  return url ? { url, cacheUntil: Date.now() + expiresInSec * 1000 } : null;
 }
 
 async function resolveUrl(
@@ -140,12 +169,10 @@ async function resolveUrl(
 ): Promise<ResolvedSignedUrl | null> {
   const effective = effectiveImageTransform(transform);
   try {
-    if (effective) {
-      const transformed = await trySignedUrl(bucket, path, expiresInSec, effective);
-      if (transformed) return transformed;
-    }
-
-    return (await trySignedUrl(bucket, path, expiresInSec, null)) ?? tryPublicUrl(bucket, path);
+    const transformed = effective
+      ? await trySignedUrl(bucket, path, expiresInSec, effective)
+      : null;
+    return transformed ?? (await trySignedUrlBatched(bucket, path, expiresInSec));
   } catch {
     return null;
   }
