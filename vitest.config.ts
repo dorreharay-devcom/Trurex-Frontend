@@ -66,6 +66,10 @@ const pureInclude = [
   'src/features/identity-verification/lib/verificationState.ts',
   'src/features/wish-list/lib/wishListItemRow.ts',
   'src/features/wish-list/lib/wishListMedia.ts',
+  'src/shared/lib/notification/helpers.ts',
+  'src/features/mentions/lib/mentionText.ts',
+  'src/features/rex-create/lib/submit.ts',
+  'src/shared/lib/storage/signedUrlBatch.ts',
 ];
 
 export default defineConfig({
