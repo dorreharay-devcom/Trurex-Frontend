@@ -20,7 +20,14 @@ function CardActions({ rec, onTap, onSave }: Props) {
   return (
     <View className="flex-row items-center justify-between px-4 py-3 mt-1">
       <View className="flex-row items-center gap-5">
-        <TouchableOpacity onPress={toggleLike} className="flex-row items-center gap-1.5">
+        <TouchableOpacity
+          onPress={toggleLike}
+          hitSlop={10}
+          accessibilityRole="button"
+          accessibilityLabel={liked ? 'Unlike' : 'Like'}
+          accessibilityState={{ selected: liked }}
+          className="flex-row items-center gap-1.5"
+        >
           <Heart
             size={20}
             color={liked ? Theme.colors.destructive : Theme.colors.muted}
@@ -32,6 +39,7 @@ function CardActions({ rec, onTap, onSave }: Props) {
         <TouchableOpacity
           onPress={() => onTap?.(rec, { scrollToComments: true })}
           disabled={!onTap}
+          hitSlop={10}
           accessibilityRole="button"
           accessibilityLabel="View comments"
           className="flex-row items-center gap-1.5"
@@ -42,6 +50,7 @@ function CardActions({ rec, onTap, onSave }: Props) {
 
         <TouchableOpacity
           onPress={() => void shareRecommendation(rec)}
+          hitSlop={10}
           accessibilityRole="button"
           accessibilityLabel="Share recommendation"
         >
@@ -49,7 +58,12 @@ function CardActions({ rec, onTap, onSave }: Props) {
         </TouchableOpacity>
       </View>
 
-      <TouchableOpacity onPress={() => onSave?.(rec)}>
+      <TouchableOpacity
+        onPress={() => onSave?.(rec)}
+        hitSlop={10}
+        accessibilityRole="button"
+        accessibilityLabel={saved ? 'Saved' : 'Save recommendation'}
+      >
         <Bookmark
           size={20}
           color={saved ? Theme.colors.primary : Theme.colors.muted}

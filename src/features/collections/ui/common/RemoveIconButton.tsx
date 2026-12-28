@@ -9,11 +9,22 @@ type PressableInteraction = { hovered?: boolean; pressed?: boolean };
 type Props = {
   onPress: () => void;
   idleColor?: string;
+  accessibilityLabel?: string;
 };
 
-function RemoveIconButton({ onPress, idleColor = Theme.colors.muted }: Props) {
+function RemoveIconButton({
+  onPress,
+  idleColor = Theme.colors.muted,
+  accessibilityLabel = 'Remove',
+}: Props) {
   return (
-    <Pressable onPress={onPress} className="p-0.5">
+    <Pressable
+      onPress={onPress}
+      hitSlop={4}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      className="p-0.5"
+    >
       {({ hovered, pressed }: PressableInteraction) => {
         const active = hovered || pressed;
         return (

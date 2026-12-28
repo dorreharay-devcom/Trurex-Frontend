@@ -80,6 +80,8 @@ const ProfileHeaderOtherActions = ({
       <TouchableOpacity
         onPress={onShare}
         activeOpacity={0.7}
+        accessibilityRole="button"
+        accessibilityLabel="Share profile"
         className="flex-row items-center gap-1.5 rounded-lg border border-border px-4 py-2.5"
       >
         <Share2 size={15} color={Theme.colors.foreground} />

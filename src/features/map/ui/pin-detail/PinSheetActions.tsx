@@ -31,6 +31,7 @@ const PinSheetActions = ({ pin, onViewFullRex, canSave, onSave }: Props) => {
           onPress={onSave}
           className="rounded-xl border border-border p-2.5 active:bg-muted/30"
           accessibilityRole="button"
+          accessibilityLabel={pin.isSaved ? 'Saved' : 'Save recommendation'}
         >
           <Bookmark
             size={16}
@@ -43,6 +44,8 @@ const PinSheetActions = ({ pin, onViewFullRex, canSave, onSave }: Props) => {
       <Pressable
         onPress={() => void Linking.openURL(mapDirectionsUrl(pin.location ?? pin.title))}
         className="rounded-xl border border-border p-2.5 active:bg-muted/30"
+        accessibilityRole="button"
+        accessibilityLabel="Get directions"
       >
         <Navigation size={16} color={Theme.colors.foreground} />
       </Pressable>

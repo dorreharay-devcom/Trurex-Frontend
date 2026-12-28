@@ -18,7 +18,13 @@ function OwnerActions({ visible, hasNote, onEditNote, onRemove }: Props) {
 
   return (
     <View className="flex-col items-center justify-center px-2 gap-2">
-      <Pressable onPress={onEditNote} className="p-1">
+      <Pressable
+        onPress={onEditNote}
+        hitSlop={4}
+        accessibilityRole="button"
+        accessibilityLabel={hasNote ? 'Edit note' : 'Add note'}
+        className="p-1"
+      >
         <StickyNote
           size={15}
           color={noteColor}

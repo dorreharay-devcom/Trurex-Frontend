@@ -81,7 +81,13 @@ const CollectionModalShell = ({
             >
               <View className="flex-row items-center justify-between border-b border-border bg-card p-4">
                 <Text className="font-display text-lg font-bold text-foreground">{title}</Text>
-                <TouchableOpacity onPress={onClose} className="p-1">
+                <TouchableOpacity
+                  onPress={onClose}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel="Close"
+                  className="p-1"
+                >
                   <X size={20} color={Theme.colors.muted} />
                 </TouchableOpacity>
               </View>

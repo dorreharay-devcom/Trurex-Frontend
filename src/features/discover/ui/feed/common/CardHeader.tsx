@@ -43,6 +43,9 @@ function CardHeader({ rec, onRemove }: Props) {
       {onRemove && (
         <TouchableOpacity
           onPress={onRemove}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel="Remove"
           className="w-7 h-7 rounded-full bg-destructive items-center justify-center"
         >
           <X size={13} color="white" />
