@@ -5,6 +5,8 @@ import { RELATIONSHIP_STATUS } from '~/shared/config/relationshipStatus';
 import { Theme } from '~/shared/theme/Theme';
 import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';
 
+const NAME_BADGE_GAP = '\u00A0';
+
 type Props = {
   displayName: string;
   handle: string;
@@ -45,18 +47,23 @@ const ProfileHeaderIdentity = ({
   tierBadge,
 }: Props) => (
   <View className="min-w-0 flex-1 gap-0.5">
-    <View className="flex-row flex-wrap items-center gap-1.5">
-      <Text className="shrink text-xl font-bold text-foreground" numberOfLines={2}>
-        {displayName}
-      </Text>
-      {verified ? <VerifiedBadge size={18} business={business} /> : null}
+    <Text className="text-xl font-bold text-foreground" numberOfLines={2}>
+      {displayName}
+      {verified ? (
+        <Text>
+          {NAME_BADGE_GAP}
+          <VerifiedBadge size={18} business={business} />
+        </Text>
+      ) : null}
+    </Text>
+    <View className="flex-row items-center gap-1.5">
+      {handle ? (
+        <Text className="shrink text-sm text-muted-foreground" numberOfLines={1}>
+          {handle}
+        </Text>
+      ) : null}
       <RelationshipBadge status={relationshipStatus} />
     </View>
-    {handle ? (
-      <Text className="text-sm text-muted-foreground" numberOfLines={1}>
-        {handle}
-      </Text>
-    ) : null}
     {tierBadge ? <View className="mt-1 self-start">{tierBadge}</View> : null}
   </View>
 );
