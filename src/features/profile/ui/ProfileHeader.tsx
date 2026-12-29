@@ -1,8 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Pencil, Share2 } from 'lucide-react-native';
+import { Pencil } from 'lucide-react-native';
 import ActionButton from '~/shared/ui/primitives/ActionButton';
 import { shareProfile } from '~/features/profile/lib/share';
+import OwnProfileShareButton from '~/features/profile/ui/share/OwnProfileShareButton';
 import ProfileHeaderAbout from '~/features/profile/ui/header/ProfileHeaderAbout';
 import ProfileHeaderAvatar from '~/features/profile/ui/header/ProfileHeaderAvatar';
 import ProfileHeaderIdentity from '~/features/profile/ui/header/ProfileHeaderIdentity';
@@ -103,7 +104,7 @@ const ProfileHeader = ({
             {onEditProfile ? (
               <ActionButton icon={Pencil} label="Edit profile" onPress={onEditProfile} />
             ) : null}
-            <ActionButton icon={Share2} label="Share profile" onPress={onShare} />
+            <OwnProfileShareButton profile={profile} tier={tier} />
           </View>
         ) : (
           <ProfileHeaderOtherActions

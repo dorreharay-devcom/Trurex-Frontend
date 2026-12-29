@@ -48,7 +48,7 @@ export type ShareLinkContent = {
   url: string;
 };
 
-async function copyLink(text: string): Promise<void> {
+export async function copyLink(text: string): Promise<void> {
   if (!text) return;
   await Clipboard.setStringAsync(text);
   toastSuccess('Link copied!');

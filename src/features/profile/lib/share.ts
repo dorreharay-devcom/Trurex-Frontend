@@ -1,6 +1,8 @@
 import type { ProfileData } from '~/features/profile/types/profile';
 import { buildShareUrl, shareOrCopyLink } from '~/shared/lib/share';
 
+export const PROFILE_SHARE_TITLE = 'TruRex Profile';
+
 export function normalizeProfileHandleSlug(handle: string | null | undefined): string | null {
   if (!handle?.trim()) return null;
   const slug = handle.trim().replace(/^@/, '');
@@ -29,5 +31,5 @@ export function shareProfile(
   const url = buildProfileShareUrl(profileShareSlug(profile));
   const whose = isOwnProfile ? 'my' : `${profile.displayName || 'someone'}'s`;
   const message = `Check out ${whose} profile on TruRex`;
-  return shareOrCopyLink({ title: 'TruRex Profile', message, mobileMessage: message, url });
+  return shareOrCopyLink({ title: PROFILE_SHARE_TITLE, message, mobileMessage: message, url });
 }
