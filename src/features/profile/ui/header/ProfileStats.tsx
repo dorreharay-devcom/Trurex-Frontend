@@ -39,7 +39,7 @@ export function ProfileStat({ value, label, accessibilityLabel, onPress }: StatP
 }
 
 const ProfileStats = ({ rexCount, followers, following, actions, extra }: Props) => (
-  <View className="mt-4 flex-row justify-between">
+  <View className="mt-4 w-full max-w-[400px] flex-row justify-between">
     <ProfileStat
       value={rexCount}
       label="Rex"
