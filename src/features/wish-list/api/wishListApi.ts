@@ -86,6 +86,7 @@ export const WishListApi = {
     return (data as ProductBrandRexRow[]).map((row) => ({
       ...row,
       brand_name: row.brand_name?.trim() || 'Untitled item',
+      author_verified: row.author_verified === true,
       photo_paths: coerceStringList(row.photo_paths),
     }));
   },

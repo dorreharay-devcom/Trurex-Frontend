@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import RowActionPill from '~/shared/ui/primitives/RowActionPill';
+import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
 import { cn } from '~/shared/lib/ui/styles';
@@ -65,9 +66,12 @@ function ProductBrandRexRow({ item, divider, onPress, onAddToWishList }: Props) 
           <Text className="text-[15px] font-semibold text-foreground" numberOfLines={1}>
             {item.brand_name}
           </Text>
-          <Text className="mt-0.5 text-xs text-muted-foreground" numberOfLines={1}>
-            {authorLabel(item)}
-          </Text>
+          <View className="mt-0.5 min-w-0 flex-row items-center gap-1">
+            <Text className="shrink text-xs text-muted-foreground" numberOfLines={1}>
+              {authorLabel(item)}
+            </Text>
+            {item.author_verified ? <VerifiedBadge size={12} /> : null}
+          </View>
         </View>
       </Pressable>
 

@@ -52,12 +52,12 @@ export type ProductBrandRexRow = {
   author_handle: string | null;
   author_display_name: string;
   author_avatar_url: string | null;
+  author_verified: boolean;
   brand_name: string;
   product_name: string | null;
   review: string | null;
   score_value_for_money: number | null;
   question_answers: Record<string, unknown>;
-  tags: string[];
   photo_paths: string[];
   created_at: string;
 };
