@@ -27,23 +27,28 @@ export function ProfileStat({ value, label, accessibilityLabel, onPress }: StatP
     <Pressable
       onPress={onPress}
       disabled={!onPress}
-      hitSlop={6}
+      hitSlop={10}
       accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityLabel={accessibilityLabel}
-      className="flex-1 items-center py-2.5 active:opacity-70"
+      className="active:opacity-70"
     >
-      <Text className="text-base font-bold text-foreground">{value}</Text>
-      <Text className="text-sm text-muted-foreground">{label}</Text>
+      <Text className="text-sm text-muted-foreground">
+        <Text className="font-bold text-foreground">{value}</Text> {label}
+      </Text>
     </Pressable>
   );
 }
 
 export function ProfileStatDivider() {
-  return <View className="my-2.5 w-px self-stretch bg-border" />;
+  return (
+    <Text className="text-sm text-muted-foreground" aria-hidden>
+      ·
+    </Text>
+  );
 }
 
 const ProfileStats = ({ rexCount, followers, following, actions, extra }: Props) => (
-  <View className="mt-4 w-full max-w-[400px] flex-row rounded-lg border border-border">
+  <View className="mt-4 flex-row flex-wrap items-center gap-x-2 gap-y-1">
     <ProfileStat
       value={rexCount}
       label="Rex"
