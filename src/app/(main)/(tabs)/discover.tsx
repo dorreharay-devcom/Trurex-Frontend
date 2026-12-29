@@ -1,6 +1,7 @@
 import React from 'react';
 import { useRouter } from 'expo-router';
 import DiscoverPage from '~/features/discover/ui/DiscoverPage';
+import { TAB } from '~/shared/config/mainTabs';
 import { toUserRoute } from '~/shared/config/routes';
 import { openCreateRex, openRecommendation } from '~/shared/lib/navigation/createRex';
 import { openCreateRexRequest, openRexRequest } from '~/shared/lib/navigation/rexRequest';
@@ -19,7 +20,7 @@ export default function DiscoverScreen() {
       onCreateRex={() => openCreateRex(router)}
       onCreateRexRequest={() => openCreateRexRequest(router)}
       onOpenRexRequest={(requestId) => openRexRequest(router, requestId)}
-      onOpenCollection={(collectionId) => openCollection(router, collectionId)}
+      onOpenCollection={(collectionId) => openCollection(router, collectionId, TAB.discover)}
     />
   );
 }

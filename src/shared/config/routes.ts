@@ -85,10 +85,10 @@ export function toCreateWishListItemRoute(): Href {
   return '/create-wish-list-item';
 }
 
-export function toUserWishListRoute(userId: string, tab?: Tab): Href {
-  return tab ? `/wish-list/${userId}?tab=${tab}` : `/wish-list/${userId}`;
+export function toUserWishListRoute(userId: string, tab: Tab): Href {
+  return `/wish-list/${userId}?tab=${tab}`;
 }
 
-export function toWishListItemRoute(itemId: string): Href {
-  return `/wish-list-item/${itemId}`;
+export function toWishListItemRoute(itemId: string, tab: Tab): Href {
+  return `/wish-list-item/${itemId}?tab=${tab}`;
 }

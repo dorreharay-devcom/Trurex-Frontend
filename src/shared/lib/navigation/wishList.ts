@@ -19,11 +19,16 @@ export function openWishListWizard(router: Router, prefill?: WishListWizardPrefi
   router.push(toCreateWishListItemRoute());
 }
 
-export function openUserWishList(router: Router, userId: string, tab?: Tab): void {
+export function openUserWishList(router: Router, userId: string, tab: Tab): void {
   router.push(toUserWishListRoute(userId, tab));
 }
 
-export function openWishListItem(router: Router, item: WishListItemRow, isOwner: boolean): void {
+export function openWishListItem(
+  router: Router,
+  item: WishListItemRow,
+  isOwner: boolean,
+  tab: Tab,
+): void {
   setWishListItemDetail({ item, isOwner });
-  router.push(toWishListItemRoute(item.id));
+  router.push(toWishListItemRoute(item.id, tab));
 }

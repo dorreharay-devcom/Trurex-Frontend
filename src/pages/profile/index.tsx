@@ -24,9 +24,9 @@ function ProfilePage() {
         onBack={page.goBack}
         onRexPress={page.openRecommendation}
         onEditProfile={onEditProfile}
-        onOpenCollection={(collectionId) => openCollection(page.router, collectionId)}
+        onOpenCollection={(collectionId) => openCollection(page.router, collectionId, TAB.profile)}
         onOpenRexRequest={(requestId) => openRexRequest(page.router, requestId)}
-        onOpenWishList={(userId) => openUserWishList(page.router, userId)}
+        onOpenWishList={(userId) => openUserWishList(page.router, userId, TAB.profile)}
         onOpenAllItems={(userId, section) => page.router.push(toProfileItemsRoute(userId, section))}
         onOpenConnections={(userId, tab) => page.router.push(toConnectionsRoute(userId, tab))}
         onOpenReferrals={() => page.router.push(Routes.Referrals)}

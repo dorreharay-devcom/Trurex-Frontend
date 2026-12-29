@@ -8,7 +8,6 @@ import { useTriedThis } from '~/features/wish-list/hooks/detail/useTriedThis';
 import { useWishListItemPage } from '~/pages/wish-list-item/hooks/useWishListItemPage';
 import { useWishListItemPageNav } from '~/pages/wish-list-item/hooks/useWishListItemPageNav';
 import WishListItemPageBody from '~/pages/wish-list-item/ui/WishListItemPageBody';
-import { TAB } from '~/shared/config/mainTabs';
 import { openCreateRex } from '~/shared/lib/navigation/createRex';
 import { openWishListWizard } from '~/shared/lib/navigation/wishList';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
@@ -43,7 +42,11 @@ function WishListItemPage() {
 
   return (
     <View className="flex-1">
-      <DeepLinkShell currentTab={TAB.faves} onTabChange={nav.changeTab} onRexPress={nav.openRex}>
+      <DeepLinkShell
+        currentTab={nav.currentTab}
+        onTabChange={nav.changeTab}
+        onRexPress={nav.openRex}
+      >
         <WishListItemPageBody page={page} onGoToGems={nav.goToGems} />
       </DeepLinkShell>
       <WishListItemDetailHost

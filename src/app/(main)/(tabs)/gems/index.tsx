@@ -17,9 +17,9 @@ export default function GemsScreen() {
   return (
     <GemsPage
       onRecommendationPress={(rec, options) => openRecommendation(router, rec, options)}
-      onOpenCollection={(collectionId) => openCollection(router, collectionId)}
+      onOpenCollection={(collectionId) => openCollection(router, collectionId, TAB.faves)}
       onOpenWishListWizard={(prefill) => openWishListWizard(router, prefill)}
-      onOpenWishListItem={(item, isOwner) => openWishListItem(router, item, isOwner)}
+      onOpenWishListItem={(item, isOwner) => openWishListItem(router, item, isOwner, TAB.faves)}
       onNavigateToCreateRex={(source) => openCreateRex(router, { prefill: source })}
       onOpenRexId={(rexId) => openRex(router, rexId)}
       onOpenFullWishList={() => {

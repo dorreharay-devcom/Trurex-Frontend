@@ -8,6 +8,7 @@ import { openCollection } from '~/shared/lib/navigation/openCollection';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
 import { openUserWishList } from '~/shared/lib/navigation/wishList';
 import { MY_PROFILES_QUERY_KEY_ROOT } from '~/shared/config/queryKeys';
+import { TAB } from '~/shared/config/mainTabs';
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -26,9 +27,9 @@ export default function ProfileScreen() {
       onRexPress={(rec) => openRecommendation(router, rec)}
       onEditProfile={() => router.push(Routes.ProfileEdit)}
       onOpenReferrals={() => router.push(Routes.Referrals)}
-      onOpenCollection={(collectionId) => openCollection(router, collectionId)}
+      onOpenCollection={(collectionId) => openCollection(router, collectionId, TAB.profile)}
       onOpenRexRequest={(requestId) => openRexRequest(router, requestId)}
-      onOpenWishList={(userId) => openUserWishList(router, userId)}
+      onOpenWishList={(userId) => openUserWishList(router, userId, TAB.profile)}
       onOpenAllItems={(userId, section) => router.push(toProfileItemsRoute(userId, section))}
       onOpenConnections={(userId, tab) => router.push(toConnectionsRoute(userId, tab))}
     />

@@ -7,7 +7,8 @@ import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys'
 import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
-import { Routes } from '~/shared/config/routes';
+import { MAIN_TAB_HREF, TAB } from '~/shared/config/mainTabs';
+import { useOriginTab } from '~/shared/hooks/useOriginTab';
 import { openRecommendation } from '~/shared/lib/navigation/createRex';
 import { parseOptionalRouteId } from '~/shared/lib/navigation/routeIds';
 
@@ -37,6 +38,7 @@ export default function CollectionDetailRoute() {
   const { height: windowHeight } = useWindowDimensions();
   const raw = useLocalSearchParams<{ id?: string | string[] }>();
   const collectionId = parseOptionalRouteId(raw.id);
+  const originTab = useOriginTab(TAB.faves);
 
   const close = useCallback(() => {
     QUERIES_TO_REFRESH_ON_CLOSE.forEach((key) => {
@@ -46,8 +48,8 @@ export default function CollectionDetailRoute() {
       router.back();
       return;
     }
-    router.replace(Routes.Gems);
-  }, [queryClient, router]);
+    router.replace(MAIN_TAB_HREF[originTab]);
+  }, [queryClient, router, originTab]);
 
   const { sheetTranslateY, handleClose } = useOverlaySheetPresentation({
     visible: true,

@@ -4,14 +4,15 @@ import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import UserWishListScreen from '~/features/wish-list/ui/full-list/UserWishListScreen';
 import DeepLinkShell from '~/widgets/DeepLinkShell';
-import { MAIN_TAB_HREF, TAB, isTab } from '~/shared/config/mainTabs';
+import { MAIN_TAB_HREF, TAB } from '~/shared/config/mainTabs';
+import { useOriginTab } from '~/shared/hooks/useOriginTab';
 import { openMainTab } from '~/shared/lib/mainTab';
 import { openCreateRex, openRex } from '~/shared/lib/navigation/createRex';
 import { openWishListItem } from '~/shared/lib/navigation/wishList';
 
 function WishListPage() {
-  const { userId, tab } = useLocalSearchParams<{ userId: string; tab?: string }>();
-  const currentTab = isTab(tab) ? tab : TAB.profile;
+  const { userId } = useLocalSearchParams<{ userId: string }>();
+  const currentTab = useOriginTab(TAB.profile);
   const router = useRouter();
   const { activeProfileId } = useAccountMode();
   const isOwnProfile = activeProfileId === userId;
@@ -35,7 +36,7 @@ function WishListPage() {
         isOwnProfile={isOwnProfile}
         onBack={onBack}
         onNavigateToCreateRex={(source) => openCreateRex(router, { prefill: source })}
-        onOpenWishListItem={(item, isOwner) => openWishListItem(router, item, isOwner)}
+        onOpenWishListItem={(item, isOwner) => openWishListItem(router, item, isOwner, currentTab)}
       />
     </DeepLinkShell>
   );

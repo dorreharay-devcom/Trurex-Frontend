@@ -40,7 +40,7 @@ function ProfileItemsPage() {
               userId={userId}
               isOwnProfile={userId === activeProfileId}
               onRexPress={(rec) => openRecommendation(router, rec)}
-              onOpenCollection={(collectionId) => openCollection(router, collectionId)}
+              onOpenCollection={(collectionId) => openCollection(router, collectionId, TAB.profile)}
               onOpenRexRequest={(requestId) => openRexRequest(router, requestId)}
             />
           ) : null}
