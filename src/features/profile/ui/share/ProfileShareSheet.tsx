@@ -1,7 +1,7 @@
 import React, { type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Download, Share2, X } from 'lucide-react-native';
+import { Download, Share2 } from 'lucide-react-native';
 import { useProfileShareCard } from '~/features/profile/hooks/share/useProfileShareCard';
 import { useShareCardAvatar } from '~/features/profile/hooks/share/useShareCardAvatar';
 import {
@@ -13,14 +13,14 @@ import {
 import type { ProfileData } from '~/features/profile/types/profile';
 import ProfileShareCard from '~/features/profile/ui/share/ProfileShareCard';
 import type { RexScoreTier } from '~/features/rex-score/types/rexScoreTier';
-import { isWeb } from '~/shared/lib/ui/platform';
-import { cn } from '~/shared/lib/ui/styles';
+import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
+import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';
-import BottomSheet from '~/shared/ui/overlay/BottomSheet';
+import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { Button, ButtonVariant } from '~/shared/ui/primitives/Button';
 
 const ACTION_ICON_SIZE = 16;
-const MIN_BOTTOM_PADDING = 16;
 
 function ShareCardFrame({ width, children }: { width: number; children: ReactNode }) {
   return (
@@ -49,29 +49,16 @@ function ProfileShareSheetBody({ profile, tier, onClose }: BodyProps) {
   const actionsDisabled = !avatar.ready || card.saving || card.sharing;
 
   return (
-    <View
-      className={cn('px-5', isWeb && 'pt-5')}
-      style={{ paddingBottom: Math.max(insets.bottom, MIN_BOTTOM_PADDING) }}
-    >
-      <View className="flex-row items-start gap-3">
-        <View className="min-w-0 flex-1">
-          <Text className="font-hk-semibold text-[11px] uppercase tracking-[1.5px] text-muted-foreground">
-            The good word, on the go
-          </Text>
-          <Text className="mt-1 font-hk-medium text-2xl text-foreground">Share your profile</Text>
-        </View>
-        <Pressable
-          onPress={onClose}
-          accessibilityRole="button"
-          accessibilityLabel="Close"
-          hitSlop={8}
-          className="-mr-1.5 rounded-lg p-1.5 active:bg-muted/30"
-        >
-          <X size={20} color={Theme.colors.foreground} />
-        </Pressable>
-      </View>
-
-      <View className="mt-4 items-center rounded-2xl bg-background py-5">
+    <View className="min-h-0 flex-1">
+      <DetailTopBar onBack={onClose} title="Share profile" />
+      <ScrollView
+        className="flex-1"
+        showsVerticalScrollIndicator={false}
+        contentContainerClassName="grow items-center justify-center gap-4 px-5 py-6"
+      >
+        <Text className="font-hk-semibold text-[11px] uppercase tracking-[1.5px] text-muted-foreground">
+          The good word, on the go
+        </Text>
         <ShareCardFrame width={shareCardPreviewWidth(window, insets)}>
           <ProfileShareCard
             ref={card.cardRef}
@@ -81,9 +68,8 @@ function ProfileShareSheetBody({ profile, tier, onClose }: BodyProps) {
             linkLabel={card.linkLabel}
           />
         </ShareCardFrame>
-      </View>
-
-      <View className="mt-4 flex-row gap-3">
+      </ScrollView>
+      <View className="flex-row gap-3 border-t border-border px-5 py-3" style={webContainerStyle}>
         <Button
           variant={ButtonVariant.Outline}
           title="Save image"
@@ -107,13 +93,20 @@ function ProfileShareSheetBody({ profile, tier, onClose }: BodyProps) {
   );
 }
 
-type Props = BodyProps & { open: boolean };
+type Props = Omit<BodyProps, 'onClose'> & { open: boolean; onClose: () => void };
 
 function ProfileShareSheet({ open, profile, tier, onClose }: Props) {
+  const { height: windowHeight } = useWindowDimensions();
+  const { sheetTranslateY, handleClose } = useOverlaySheetPresentation({
+    visible: open,
+    windowHeight,
+    onClose,
+  });
+
   return (
-    <BottomSheet open={open} onClose={onClose}>
-      <ProfileShareSheetBody profile={profile} tier={tier} onClose={onClose} />
-    </BottomSheet>
+    <OverlayModal visible={open} onRequestClose={handleClose} contentTranslateY={sheetTranslateY}>
+      {open ? <ProfileShareSheetBody profile={profile} tier={tier} onClose={handleClose} /> : null}
+    </OverlayModal>
   );
 }
 

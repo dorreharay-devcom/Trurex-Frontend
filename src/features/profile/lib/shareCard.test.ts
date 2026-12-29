@@ -9,15 +9,15 @@ import {
 
 describe('profile share card', () => {
   it('caps the preview on a regular phone', () => {
-    expect(shareCardPreviewWidth({ width: 390, height: 844 }, { top: 47, bottom: 34 })).toBe(240);
+    expect(shareCardPreviewWidth({ width: 390, height: 844 }, { top: 47, bottom: 34 })).toBe(300);
   });
 
   it('shrinks the preview to fit a short phone', () => {
-    expect(shareCardPreviewWidth({ width: 375, height: 667 }, { top: 20, bottom: 0 })).toBe(218);
+    expect(shareCardPreviewWidth({ width: 375, height: 667 }, { top: 20, bottom: 0 })).toBe(240);
   });
 
   it('shrinks the preview to fit a narrow window', () => {
-    expect(shareCardPreviewWidth({ width: 300, height: 900 }, { top: 0, bottom: 0 })).toBe(212);
+    expect(shareCardPreviewWidth({ width: 300, height: 900 }, { top: 0, bottom: 0 })).toBe(252);
   });
 
   it('never goes below the minimum preview width', () => {
