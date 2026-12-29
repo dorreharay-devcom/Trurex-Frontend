@@ -6,24 +6,17 @@ type Props = {
   visible: boolean;
   embedded?: boolean;
   request: RexRequestRow | null;
+  loading?: boolean;
   onClose: () => void;
   onUserPress?: (userId: string) => void;
   onEditRequest?: (requestId: string) => void;
   onOpenRex?: (rexId: string) => void;
 };
 
-function RexRequestDetailHost({ visible, embedded = false, request, onClose, ...rest }: Props) {
-  if (!request) return null;
+function RexRequestDetailHost({ loading = false, ...rest }: Props) {
+  if (!rest.request && !loading) return null;
 
-  return (
-    <RexRequestDetailModal
-      visible={visible}
-      embedded={embedded}
-      request={request}
-      onClose={onClose}
-      {...rest}
-    />
-  );
+  return <RexRequestDetailModal {...rest} />;
 }
 
 export default RexRequestDetailHost;

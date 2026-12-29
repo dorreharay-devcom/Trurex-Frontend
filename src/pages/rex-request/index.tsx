@@ -22,8 +22,9 @@ function RexRequestPage() {
       </DeepLinkShell>
       <RexRequestDetailHost
         embedded
-        visible={page.request != null}
+        visible={page.request != null || page.isLoading}
         request={page.request}
+        loading={page.isLoading}
         onClose={nav.closeRexRequest}
         onUserPress={nav.openUser}
         onEditRequest={nav.openEditRexRequest}

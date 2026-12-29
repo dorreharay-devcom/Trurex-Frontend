@@ -1,7 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { RexRequestPageState } from '~/pages/rex-request/hooks/useRexRequestPage';
-import RexRequestDetailSkeleton from '~/features/rex-requests/ui/detail/RexRequestDetailSkeleton';
 
 type Props = {
   page: RexRequestPageState;
@@ -30,15 +29,12 @@ function RexRequestPageBody({ page, onGoToDiscover }: Props) {
   if (!requestId) {
     return <DiscoverFallback message="Missing request link." onGoToDiscover={onGoToDiscover} />;
   }
-  if (isPending) {
-    return <RexRequestDetailSkeleton />;
-  }
   if (isError) {
     return (
       <DiscoverFallback message="Couldn't open this request." onGoToDiscover={onGoToDiscover} />
     );
   }
-  if (request == null) {
+  if (!isPending && request == null) {
     return <DiscoverFallback message="Request not found." onGoToDiscover={onGoToDiscover} />;
   }
   return <View className="flex-1" />;
