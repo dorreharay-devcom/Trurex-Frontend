@@ -129,7 +129,9 @@ const RecommendationDetailModal: React.FC<Props> = ({
         <DetailHeader
           isOwner={isOwner}
           showReport={showReport}
-          canAddToWishList={canOfferAddToWishList(recommendation)}
+          canAddToWishList={canOfferAddToWishList(
+            detail.rexDetail?.subcategory_code ?? recommendation.subcategoryCode,
+          )}
           save={{ isSaved: save.isSaved, onPress: save.openSave }}
           onBack={handleClose}
           onShare={isPrivate ? undefined : () => void shareRecommendation(recommendation)}
