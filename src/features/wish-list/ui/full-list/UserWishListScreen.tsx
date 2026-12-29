@@ -10,6 +10,7 @@ import { useUserWishList } from '~/features/wish-list/hooks/useUserWishList';
 import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
 import WishListItemRow from '~/features/wish-list/ui/card/WishListItemRow';
 import WishListEmpty from '~/features/wish-list/ui/gems-section/WishListEmpty';
+import WishListPrivateNotice from '~/features/wish-list/ui/full-list/WishListPrivateNotice';
 import TriedThisConfirmDialog from '~/features/wish-list/ui/detail/TriedThisConfirmDialog';
 import { shareWishList } from '~/features/wish-list/lib/share';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
@@ -67,6 +68,8 @@ function UserWishListScreen({
 
       {list.loading ? (
         <RowSkeletonList />
+      ) : list.isPrivate ? (
+        <WishListPrivateNotice />
       ) : list.items.length === 0 ? (
         <WishListEmpty isError={list.isError} onRetry={list.retry} />
       ) : (

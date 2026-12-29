@@ -4,6 +4,7 @@ import {
   didAccountFrozenMutationToast,
   isAccountSuspendedRpcError,
   isAccountSuspendedStatus,
+  isPermissionDeniedRpcError,
   isUnauthorizedRequestError,
   mutationErrorToast,
   notifyReadOnlyRestriction,
@@ -107,6 +108,22 @@ describe('isUnauthorizedRequestError', () => {
     expect(isUnauthorizedRequestError({ code: '42501', message: 401 })).toBe(false);
     expect(isUnauthorizedRequestError('401')).toBe(false);
     expect(isUnauthorizedRequestError(undefined)).toBe(false);
+  });
+});
+
+describe('isPermissionDeniedRpcError', () => {
+  it('matches a caller that is signed in but not allowed', () => {
+    expect(isPermissionDeniedRpcError({ code: '42501', message: 'permission denied' })).toBe(true);
+    expect(isPermissionDeniedRpcError(errorWith({ code: '42501' }))).toBe(true);
+  });
+
+  it('leaves signed-out and other failures alone', () => {
+    expect(isPermissionDeniedRpcError({ code: '42501', message: 'Authentication required' })).toBe(
+      false,
+    );
+    expect(isPermissionDeniedRpcError({ code: '42501', status: 401 })).toBe(false);
+    expect(isPermissionDeniedRpcError({ code: 'P0001' })).toBe(false);
+    expect(isPermissionDeniedRpcError(undefined)).toBe(false);
   });
 });
 

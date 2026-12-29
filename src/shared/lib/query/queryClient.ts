@@ -2,6 +2,10 @@ import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persi
 import { onlineManager, QueryClient } from '@tanstack/react-query';
 import { StorageService } from '~/shared/lib/storage/kv';
 
+export function retryWhileOnline(failureCount: number): boolean {
+  return onlineManager.isOnline() && failureCount < 2;
+}
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -10,7 +14,7 @@ export const queryClient = new QueryClient({
       refetchOnWindowFocus: false,
       refetchOnReconnect: true,
       networkMode: 'offlineFirst',
-      retry: (failureCount) => onlineManager.isOnline() && failureCount < 2,
+      retry: retryWhileOnline,
     },
     mutations: {
       retry: 0,

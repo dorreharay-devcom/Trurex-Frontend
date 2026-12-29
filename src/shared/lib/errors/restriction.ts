@@ -6,7 +6,7 @@ import { onlineManager } from '@tanstack/react-query';
 
 export const ACCOUNT_SUSPENDED_RPC_CODE = 'CSUS1';
 export const ACCOUNT_SUSPENDED_STATUS = 'suspended';
-export const AUTHENTICATION_REQUIRED_RPC_CODE = '42501';
+export const INSUFFICIENT_PRIVILEGE_RPC_CODE = '42501';
 export const ACCOUNT_FROZEN_RPC_CODE = 'CFRZ1';
 export const BUSINESS_PROFILE_MISSING_RPC_CODE = 'BIZ04';
 
@@ -74,8 +74,14 @@ export function isAccountSuspendedRpcError(error: unknown): boolean {
 export function isUnauthorizedRequestError(error: unknown): boolean {
   if (httpStatus(error) === 401) return true;
   return (
-    rpcErrorCode(error) === AUTHENTICATION_REQUIRED_RPC_CODE &&
+    rpcErrorCode(error) === INSUFFICIENT_PRIVILEGE_RPC_CODE &&
     (rpcErrorMessage(error) ?? '').toLowerCase().includes('authentication required')
+  );
+}
+
+export function isPermissionDeniedRpcError(error: unknown): boolean {
+  return (
+    rpcErrorCode(error) === INSUFFICIENT_PRIVILEGE_RPC_CODE && !isUnauthorizedRequestError(error)
   );
 }
 

@@ -11,7 +11,7 @@ type Props = {
 
 function WishListEmpty({ isError, onRetry }: Props) {
   if (isError) {
-    return <QueryErrorState compact title="Couldn't load your Wishlist" onRetry={onRetry} />;
+    return <QueryErrorState compact title="Couldn't load this Wishlist" onRetry={onRetry} />;
   }
 
   return (
