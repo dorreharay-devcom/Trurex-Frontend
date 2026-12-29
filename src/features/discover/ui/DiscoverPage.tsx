@@ -256,7 +256,7 @@ const DiscoverPage = ({
         <DiscoverBrowseControls
           searchValue={rexRequests.searchQuery}
           onSearchChange={rexRequests.setSearchQuery}
-          searchPlaceholder="Search rex requests"
+          searchPlaceholder="Search rex requests..."
           audienceOptions={AUDIENCE_FILTER_OPTIONS_NO_PRIVATE}
           audienceSelected={rexRequests.circleFilter}
           onAudienceChange={rexRequests.setCircleFilter}

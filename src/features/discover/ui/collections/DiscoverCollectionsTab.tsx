@@ -112,7 +112,7 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
                 <TabSearchRow
                   value={grid.searchQuery}
                   onChangeText={grid.setSearchQuery}
-                  placeholder="Search collections"
+                  placeholder="Search collections..."
                   trailingSlot={
                     <NewItemButton
                       accessibilityLabel="Create collection"
