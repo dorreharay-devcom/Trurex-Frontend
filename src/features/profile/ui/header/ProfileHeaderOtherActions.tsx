@@ -52,7 +52,7 @@ const ProfileHeaderOtherActions = ({
   };
 
   return (
-    <View className="mb-2 mt-4 flex-row gap-2">
+    <View className="mb-2 mt-4 w-full max-w-[400px] flex-row gap-2">
       <TouchableOpacity
         onPress={onFollowPress}
         disabled={actionsBusy}

@@ -99,7 +99,7 @@ const ProfileHeader = ({
         />
 
         {isOwnProfile ? (
-          <View className="mb-2 mt-4 flex-row gap-2">
+          <View className="mb-2 mt-4 w-full max-w-[400px] flex-row gap-2">
             {onEditProfile ? (
               <ActionButton icon={Pencil} label="Edit profile" onPress={onEditProfile} />
             ) : null}
