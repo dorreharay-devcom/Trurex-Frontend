@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { ArrowLeft } from 'lucide-react-native';
+import { ArrowLeft, Share2 } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
@@ -11,6 +11,7 @@ import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishLis
 import WishListItemRow from '~/features/wish-list/ui/card/WishListItemRow';
 import WishListEmpty from '~/features/wish-list/ui/gems-section/WishListEmpty';
 import TriedThisConfirmDialog from '~/features/wish-list/ui/detail/TriedThisConfirmDialog';
+import { shareWishList } from '~/features/wish-list/lib/share';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
 import type { WishListItemRow as WishListItemRowData } from '~/features/wish-list/api/types';
 
@@ -48,9 +49,20 @@ function UserWishListScreen({
         >
           <ArrowLeft size={20} color={Theme.colors.foreground} />
         </TouchableOpacity>
-        <Text className="text-lg font-bold text-foreground" numberOfLines={1}>
+        <Text className="flex-1 text-lg font-bold text-foreground" numberOfLines={1}>
           Wishlist
         </Text>
+        {list.items.length > 0 ? (
+          <TouchableOpacity
+            onPress={() => void shareWishList(userId, isOwnProfile)}
+            activeOpacity={0.7}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            accessibilityRole="button"
+            accessibilityLabel="Share wishlist"
+          >
+            <Share2 size={20} color={Theme.colors.foreground} />
+          </TouchableOpacity>
+        ) : null}
       </View>
 
       {list.loading ? (
