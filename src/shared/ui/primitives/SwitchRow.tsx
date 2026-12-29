@@ -29,10 +29,8 @@ function SwitchRow({ icon: Icon, title, subtitle, value, onChange }: Props) {
         <Text className="text-xs text-muted-foreground">{subtitle}</Text>
       </View>
       <View
-        className={cn(
-          'h-7 w-12 justify-center rounded-full px-0.5',
-          value ? 'bg-accent-foreground' : 'bg-border',
-        )}
+        className="h-7 w-12 justify-center rounded-full px-0.5"
+        style={{ backgroundColor: value ? Theme.brand.colorDark : Theme.colors.border }}
       >
         <View
           className={cn(
