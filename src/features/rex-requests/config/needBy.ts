@@ -7,6 +7,8 @@ export const NEED_BY_OPTIONS = [
 
 export type NeedBy = (typeof NEED_BY_OPTIONS)[number]['id'];
 
+export const DEFAULT_NEED_BY: NeedBy = 'no_rush';
+
 const NEED_BY_LABEL_LOOKUP: Record<NeedBy, string> = Object.fromEntries(
   NEED_BY_OPTIONS.map((option) => [option.id, option.label]),
 ) as Record<NeedBy, string>;

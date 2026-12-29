@@ -1,7 +1,7 @@
 import { NOTIFICATION_TYPE } from '~/shared/config/notificationTypes';
 import type { AppNotification } from '~/shared/types/appNotification';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
-import { formatCompactRelativeTime } from '~/shared/lib/data/date';
+import { compactTime } from '~/shared/lib/data/date';
 
 const REX_TYPES = new Set<string>([
   NOTIFICATION_TYPE.comment,
@@ -167,8 +167,8 @@ export function notificationDescription(n: AppNotification): string {
 }
 
 export function notificationRelativeTime(iso: string): string {
-  const compact = formatCompactRelativeTime(iso);
-  if (!compact) return '';
-  if (compact === 'now') return 'just now';
-  return `${compact} ago`;
+  const time = compactTime(iso);
+  if (!time) return '';
+  if (time.text === 'now') return 'just now';
+  return time.relative ? `${time.text} ago` : time.text;
 }

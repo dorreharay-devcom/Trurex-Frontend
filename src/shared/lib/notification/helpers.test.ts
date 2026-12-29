@@ -315,6 +315,8 @@ describe('notificationRelativeTime', () => {
     expect(notificationRelativeTime('2026-12-28T11:55:00.000Z')).toBe('5m ago');
     expect(notificationRelativeTime('2026-12-28T09:00:00.000Z')).toBe('3h ago');
     expect(notificationRelativeTime('2026-12-26T12:00:00.000Z')).toBe('2d ago');
+    expect(notificationRelativeTime('2026-12-14T12:00:00.000Z')).toBe('2w ago');
+    expect(notificationRelativeTime('2026-09-05T12:00:00.000Z')).toBe('Sep 5');
   });
 
   it('is empty for an invalid date', () => {

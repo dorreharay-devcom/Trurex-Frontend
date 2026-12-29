@@ -1,10 +1,10 @@
 import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Check, MapPin, MessageCircle, Tag, type LucideIcon } from 'lucide-react-native';
-import { Theme } from '~/shared/theme/Theme';
+import { Check, MapPin } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
+import { formatRequestLocation } from '~/features/rex-requests/lib/location';
 import {
   RequestAskedLine,
   RequestMetaItem,
@@ -16,13 +16,9 @@ type Props = {
   onPress?: () => void;
 };
 
-function Count({ icon: Icon, value }: { icon: LucideIcon; value: number }) {
-  return (
-    <View className="flex-row items-center gap-1">
-      <Icon size={13} color={Theme.colors.secondaryText} />
-      <Text className="text-xs text-muted-foreground">{value}</Text>
-    </View>
-  );
+function countsLabel(request: RexRequestRow): string {
+  const comments = request.comment_count === 1 ? 'comment' : 'comments';
+  return `${request.response_count} Rex · ${request.comment_count} ${comments}`;
 }
 
 const RESOLVED_GREEN = '#15803D';
@@ -71,6 +67,7 @@ function categoryLabel(categories: RexRequestRow['categories']) {
 const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props) {
   const resolved = request.status === 'resolved';
   const category = categoryLabel(request.categories);
+  const location = formatRequestLocation(request.location_text);
 
   return (
     <TouchableOpacity
@@ -84,10 +81,7 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
           <RequesterLine request={request} />
           {resolved ? <ResolvedStatus /> : null}
         </View>
-        <View className="flex-row items-center gap-3">
-          <Count icon={Tag} value={request.response_count} />
-          <Count icon={MessageCircle} value={request.comment_count} />
-        </View>
+        <Text className="shrink-0 text-xs text-muted-foreground">{countsLabel(request)}</Text>
       </View>
 
       <Text className="mt-2.5 font-display text-lg leading-snug text-foreground" numberOfLines={3}>
@@ -95,16 +89,14 @@ const RexRequestCard = memo(function RexRequestCard({ request, onPress }: Props)
       </Text>
 
       <View className="mt-3 gap-1">
-        {request.location_text ? (
-          <RequestMetaItem icon={MapPin} label={request.location_text} truncate />
-        ) : null}
+        {location ? <RequestMetaItem icon={MapPin} label={location} truncate /> : null}
         <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
           {category ? (
             <Text className="text-xs font-medium text-foreground" numberOfLines={1}>
               {category}
             </Text>
           ) : null}
-          <RequestTimingAndAudience request={request} />
+          <RequestTimingAndAudience request={request} showDefaults={false} />
         </View>
       </View>
     </TouchableOpacity>

@@ -4,7 +4,7 @@ import { CalendarClock, Globe, Users, type LucideIcon } from 'lucide-react-nativ
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
-import { needByLabel } from '~/features/rex-requests/config/needBy';
+import { DEFAULT_NEED_BY, needByLabel } from '~/features/rex-requests/config/needBy';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
 
 type MetaItemProps = {
@@ -34,22 +34,28 @@ type AskedLineProps = {
 
 export function RequestAskedLine({ name, createdAt }: AskedLineProps) {
   return (
-    <Text
-      className="min-w-0 shrink text-[11px] font-semibold text-accent-foreground"
-      numberOfLines={1}
-    >
-      <Text className="uppercase tracking-[1.5px]">{name} asked</Text>
-      <Text className="font-medium"> · {formatCompactRelativeTime(createdAt)}</Text>
+    <Text className="min-w-0 shrink text-xs text-muted-foreground" numberOfLines={1}>
+      <Text className="font-semibold text-foreground">{name}</Text>
+      {` asked · ${formatCompactRelativeTime(createdAt)}`}
     </Text>
   );
 }
 
-export function RequestTimingAndAudience({ request }: { request: RexRequestRow }) {
+type TimingAndAudienceProps = {
+  request: RexRequestRow;
+  showDefaults?: boolean;
+};
+
+export function RequestTimingAndAudience({ request, showDefaults = true }: TimingAndAudienceProps) {
   const circles = (request.circle_names ?? []).join(', ');
+  const showNeedBy = showDefaults || request.need_by !== DEFAULT_NEED_BY;
+  const showPublic = showDefaults && request.is_public;
   return (
     <>
-      <RequestMetaItem icon={CalendarClock} label={needByLabel(request.need_by)} />
-      {request.is_public ? <RequestMetaItem icon={Globe} label="Public" /> : null}
+      {showNeedBy ? (
+        <RequestMetaItem icon={CalendarClock} label={needByLabel(request.need_by)} />
+      ) : null}
+      {showPublic ? <RequestMetaItem icon={Globe} label="Public" /> : null}
       {circles ? <RequestMetaItem icon={Users} label={circles} /> : null}
     </>
   );

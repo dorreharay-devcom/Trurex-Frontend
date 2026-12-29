@@ -5,6 +5,7 @@ import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { Theme } from '~/shared/theme/Theme';
 import DetailQuote from '~/features/rex-detail/ui/common/DetailQuote';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
+import { formatRequestLocation } from '~/features/rex-requests/lib/location';
 import {
   RequestAskedLine,
   RequestMetaItem,
@@ -62,6 +63,7 @@ function RexRequestSummaryCard({
   onResolvePress,
 }: Props) {
   const name = request.requester_display_name ?? 'Member';
+  const location = formatRequestLocation(request.location_text);
 
   return (
     <View className="gap-3 rounded-2xl border border-border bg-card p-4 shadow-card">
@@ -108,9 +110,7 @@ function RexRequestSummaryCard({
       ) : null}
 
       <View className="gap-1.5">
-        {request.location_text ? (
-          <RequestMetaItem icon={MapPin} label={request.location_text} truncate />
-        ) : null}
+        {location ? <RequestMetaItem icon={MapPin} label={location} truncate /> : null}
         <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1">
           <RequestTimingAndAudience request={request} />
         </View>
