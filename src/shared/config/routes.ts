@@ -1,4 +1,5 @@
 import type { Href } from 'expo-router';
+import type { Tab } from '~/shared/config/mainTabs';
 
 export const Routes = {
   Main: '/discover',
@@ -84,8 +85,8 @@ export function toCreateWishListItemRoute(): Href {
   return '/create-wish-list-item';
 }
 
-export function toUserWishListRoute(userId: string): Href {
-  return `/wish-list/${userId}`;
+export function toUserWishListRoute(userId: string, tab?: Tab): Href {
+  return tab ? `/wish-list/${userId}?tab=${tab}` : `/wish-list/${userId}`;
 }
 
 export function toWishListItemRoute(itemId: string): Href {

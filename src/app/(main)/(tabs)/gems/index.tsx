@@ -1,6 +1,7 @@
 import React from 'react';
 import { useRouter } from 'expo-router';
 import GemsPage from '~/features/gems/ui/GemsPage';
+import { TAB } from '~/shared/config/mainTabs';
 import { openCreateRex, openRecommendation, openRex } from '~/shared/lib/navigation/createRex';
 import { openCollection } from '~/shared/lib/navigation/openCollection';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
@@ -22,7 +23,7 @@ export default function GemsScreen() {
       onNavigateToCreateRex={(source) => openCreateRex(router, { prefill: source })}
       onOpenRexId={(rexId) => openRex(router, rexId)}
       onOpenFullWishList={() => {
-        if (activeProfileId) openUserWishList(router, activeProfileId);
+        if (activeProfileId) openUserWishList(router, activeProfileId, TAB.faves);
       }}
     />
   );

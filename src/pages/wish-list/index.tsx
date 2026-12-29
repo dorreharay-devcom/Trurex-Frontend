@@ -4,14 +4,14 @@ import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import UserWishListScreen from '~/features/wish-list/ui/full-list/UserWishListScreen';
 import DeepLinkShell from '~/widgets/DeepLinkShell';
-import { TAB } from '~/shared/config/mainTabs';
-import { Routes } from '~/shared/config/routes';
+import { MAIN_TAB_HREF, TAB, isTab } from '~/shared/config/mainTabs';
 import { openMainTab } from '~/shared/lib/mainTab';
 import { openCreateRex, openRex } from '~/shared/lib/navigation/createRex';
 import { openWishListItem } from '~/shared/lib/navigation/wishList';
 
 function WishListPage() {
-  const { userId } = useLocalSearchParams<{ userId: string }>();
+  const { userId, tab } = useLocalSearchParams<{ userId: string; tab?: string }>();
+  const currentTab = isTab(tab) ? tab : TAB.profile;
   const router = useRouter();
   const { activeProfileId } = useAccountMode();
   const isOwnProfile = activeProfileId === userId;
@@ -21,13 +21,13 @@ function WishListPage() {
       router.back();
       return;
     }
-    router.replace(Routes.Profile);
-  }, [router]);
+    router.replace(MAIN_TAB_HREF[currentTab]);
+  }, [router, currentTab]);
 
   return (
     <DeepLinkShell
-      currentTab={TAB.profile}
-      onTabChange={(tab) => openMainTab(router, tab)}
+      currentTab={currentTab}
+      onTabChange={(nextTab) => openMainTab(router, nextTab)}
       onRexPress={(rexId, options) => openRex(router, rexId, options)}
     >
       <UserWishListScreen
