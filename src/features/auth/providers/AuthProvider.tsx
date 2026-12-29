@@ -148,6 +148,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       try {
         await releaseDevicePushToken();
         await restoreSavedSession(target);
+        await claimDeviceForUser(targetUserId).catch(() => undefined);
       } catch (error) {
         await forgetAccount(targetUserId);
         void registerCurrentDevicePushToken();
