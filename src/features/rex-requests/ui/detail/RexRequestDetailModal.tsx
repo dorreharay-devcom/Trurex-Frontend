@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ScrollView, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
-import { Tag } from 'lucide-react-native';
+import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import { useAuth } from '~/features/auth/providers';
@@ -8,7 +7,6 @@ import { useAccountMode } from '~/features/business-account/hooks/useAccountMode
 import DetailHeader from '~/features/rex-detail/ui/common/DetailHeader';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { isIos } from '~/shared/lib/ui/platform';
-import { Theme } from '~/shared/theme/Theme';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
 import { useDeleteRexRequest } from '~/features/rex-requests/hooks/detail/useDeleteRexRequest';
 import { useResolveRexRequest } from '~/features/rex-requests/hooks/detail/useResolveRexRequest';
@@ -17,27 +15,13 @@ import { useRexRequestReportTarget } from '~/features/rex-requests/hooks/detail/
 import { useRexRequestResponses } from '~/features/rex-requests/hooks/detail/useRexRequestResponses';
 import { useShareRexRequest } from '~/features/rex-requests/hooks/detail/useShareRexRequest';
 import RexRequestSummaryCard from '~/features/rex-requests/ui/detail/RexRequestSummaryCard';
-import RexRequestResponseCard from '~/features/rex-requests/ui/detail/RexRequestResponseCard';
+import RexRequestResponsesSection from '~/features/rex-requests/ui/detail/RexRequestResponsesSection';
 import RexRequestCommentsSection from '~/features/rex-requests/ui/detail/RexRequestCommentsSection';
 import RexRequestDetailTabs, {
   type RexRequestDetailTab,
 } from '~/features/rex-requests/ui/detail/RexRequestDetailTabs';
 import MyRexPickerSheet from '~/features/rex-requests/ui/detail/MyRexPickerSheet';
 import RexRequestDetailOverlays from '~/features/rex-requests/ui/detail/RexRequestDetailOverlays';
-
-function TagRexButton({ onPress }: { onPress: () => void }) {
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel="Tag a Rex"
-      className="flex-row items-center gap-1.5 rounded-full bg-primary px-4 py-2"
-    >
-      <Tag size={14} color={Theme.colors.primaryForeground} />
-      <Text className="text-sm font-semibold text-primary-foreground">Tag a Rex</Text>
-    </TouchableOpacity>
-  );
-}
 
 type Props = {
   visible: boolean;
@@ -84,8 +68,10 @@ function RexRequestDetailModal({
   const isOwner = activeProfileId === request.requester_id;
   const showReport = authUser != null && activeProfileId !== request.requester_id;
   const openRequester = onUserPress ? () => onUserPress(request.requester_id) : undefined;
-  const tagButton =
-    request.status === 'open' ? <TagRexButton onPress={() => setPickerOpen(true)} /> : null;
+  const responseCount =
+    responses.isLoading || responses.isError ? request.response_count : responses.responses.length;
+  const share = () =>
+    void shareRexRequest({ id: request.id, lookingForText: request.looking_for_text });
 
   return (
     <OverlayModal
@@ -98,9 +84,7 @@ function RexRequestDetailModal({
         <DetailHeader
           isOwner={isOwner}
           showReport={showReport}
-          onShare={() =>
-            void shareRexRequest({ id: request.id, lookingForText: request.looking_for_text })
-          }
+          onShare={share}
           onBack={handleClose}
           onEdit={
             isOwner && request.status === 'open' ? () => onEditRequest?.(request.id) : undefined
@@ -126,35 +110,21 @@ function RexRequestDetailModal({
           <RexRequestDetailTabs
             active={activeTab}
             onChange={setActiveTab}
-            responseCount={responses.responses.length}
+            responseCount={responseCount}
             commentCount={request.comment_count}
           />
 
           {activeTab === 'responses' ? (
-            <View className="gap-3">
-              {responses.responses.length === 0 ? (
-                <View className="items-center gap-3 py-4">
-                  <Text className="text-center text-sm text-muted-foreground">
-                    No recommended Rex yet.
-                  </Text>
-                  {tagButton}
-                </View>
-              ) : (
-                <View className="gap-2">
-                  {tagButton ? <View className="items-end">{tagButton}</View> : null}
-                  {responses.responses.map((r) => (
-                    <RexRequestResponseCard
-                      key={r.response_id}
-                      response={r}
-                      onPress={() => onOpenRex?.(r.rex_id)}
-                      canUntag={activeProfileId === r.responder_id}
-                      untagging={untagRex.isPending(r.rex_id)}
-                      onUntag={() => untagRex.untag(r.rex_id)}
-                    />
-                  ))}
-                </View>
-              )}
-            </View>
+            <RexRequestResponsesSection
+              request={request}
+              isOwner={isOwner}
+              viewerId={activeProfileId}
+              responses={responses}
+              untag={untagRex}
+              onTagRex={() => setPickerOpen(true)}
+              onShare={share}
+              onOpenRex={onOpenRex}
+            />
           ) : (
             <RexRequestCommentsSection
               requestId={request.id}
