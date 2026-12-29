@@ -16,7 +16,6 @@ type Props = {
   onRexRequestPress?: (requestId: string) => void;
   onReferralsPress?: () => void;
   onMyBusinessPagePress?: () => void;
-  isProfileActive?: boolean;
 };
 
 const headerTopPadding = (safeTop: number) => (isWeb ? 12 : safeTop + 6);
@@ -28,7 +27,6 @@ const Header = ({
   onRexRequestPress,
   onReferralsPress,
   onMyBusinessPagePress,
-  isProfileActive,
 }: Props) => {
   const insets = useSafeAreaInsets();
   const { activeProfile } = useAccountMode();
@@ -49,7 +47,6 @@ const Header = ({
 
         <HeaderActions
           compact={compact}
-          profileActive={isProfileActive}
           profileName={activeProfile?.displayName || 'You'}
           avatarPath={activeProfile?.avatarUrl ?? null}
           onAddPress={onAddPress}

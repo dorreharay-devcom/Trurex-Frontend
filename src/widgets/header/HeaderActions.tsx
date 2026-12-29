@@ -12,7 +12,6 @@ const REX_ICON = require('@assets/truRexIcon.png');
 
 type Props = {
   compact: boolean;
-  profileActive?: boolean;
   profileName: string;
   avatarPath: string | null;
   onAddPress?: () => void;
@@ -25,7 +24,6 @@ type Props = {
 
 const HeaderActions = ({
   compact,
-  profileActive,
   profileName,
   avatarPath,
   onAddPress,
@@ -67,11 +65,7 @@ const HeaderActions = ({
     />
 
     <AccountMenu compact={compact}>
-      <SignedUserAvatar
-        name={profileName}
-        avatar={avatarPath}
-        className={profileActive ? 'border-primary' : undefined}
-      />
+      <SignedUserAvatar name={profileName} avatar={avatarPath} />
     </AccountMenu>
   </View>
 );

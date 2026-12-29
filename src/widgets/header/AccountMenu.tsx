@@ -48,7 +48,11 @@ function AccountMenu({ compact, children }: Props) {
         )}
       >
         {children}
-        {compact ? null : (
+        {compact ? (
+          <View className="absolute bottom-0.5 right-0.5 h-4 w-4 items-center justify-center rounded-full border border-border bg-background">
+            <ChevronDown size={10} strokeWidth={2.5} color={Theme.colors.foreground} />
+          </View>
+        ) : (
           <View className="items-center justify-center p-1">
             <ChevronDown size={16} color={Theme.colors.foreground} />
           </View>
