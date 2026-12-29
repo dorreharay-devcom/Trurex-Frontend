@@ -6,6 +6,7 @@ import { cn } from '~/shared/lib/ui/styles';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import { DEFAULT_NEED_BY, needByLabel } from '~/features/rex-requests/config/needBy';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
+import { isNeedByCurrent } from '~/features/rex-requests/lib/needByWindow';
 
 type MetaItemProps = {
   icon: LucideIcon;
@@ -48,7 +49,9 @@ type TimingAndAudienceProps = {
 
 export function RequestTimingAndAudience({ request, showDefaults = true }: TimingAndAudienceProps) {
   const circles = (request.circle_names ?? []).join(', ');
-  const showNeedBy = showDefaults || request.need_by !== DEFAULT_NEED_BY;
+  const showNeedBy =
+    showDefaults ||
+    (request.need_by !== DEFAULT_NEED_BY && isNeedByCurrent(request.need_by, request.created_at));
   const showPublic = showDefaults && request.is_public;
   return (
     <>

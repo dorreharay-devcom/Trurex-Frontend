@@ -6,6 +6,7 @@ const pureInclude = [
   'src/shared/lib/data/collapsibleList.ts',
   'src/shared/lib/data/date.ts',
   'src/features/rex-requests/lib/location.ts',
+  'src/features/rex-requests/lib/needByWindow.ts',
   'src/shared/lib/errors/network.ts',
   'src/shared/lib/navigation/routeIds.ts',
   'src/shared/lib/a11y.ts',
