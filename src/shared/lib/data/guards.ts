@@ -178,10 +178,13 @@ export function isHttpUrl(s: string): boolean {
   return /^https?:\/\//i.test(s.trim());
 }
 
+const URL_WITH_SCHEME_RE = /^[a-z][a-z\d+\-.]*:\/\//i;
+
 export function normalizeWebsiteUrl(raw: string): string | null {
   const trimmed = raw.trim();
   if (!trimmed) return null;
-  if (/^[a-z][a-z\d+\-.]*:\/\//i.test(trimmed)) return trimmed;
+  if (isHttpUrl(trimmed)) return trimmed;
+  if (URL_WITH_SCHEME_RE.test(trimmed)) return null;
   return `https://${trimmed}`;
 }
 

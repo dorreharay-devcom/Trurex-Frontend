@@ -51,8 +51,17 @@ describe('guards helpers', () => {
     expect(normalizeWebsiteUrl('')).toBeNull();
     expect(normalizeWebsiteUrl('example.com')).toBe('https://example.com');
     expect(normalizeWebsiteUrl('https://example.com')).toBe('https://example.com');
+    expect(normalizeWebsiteUrl(' HTTP://Example.com ')).toBe('HTTP://Example.com');
+    expect(normalizeWebsiteUrl('javascript:alert(1)')).toBe('https://javascript:alert(1)');
     expect(isHttpUrl('https://x.com')).toBe(true);
     expect(isHttpUrl('ftp://x.com')).toBe(false);
+  });
+
+  it('drops website urls that would open another app or a local file', () => {
+    expect(normalizeWebsiteUrl('trurex://auth/callback#access_token=x')).toBeNull();
+    expect(normalizeWebsiteUrl('intent://scan/#Intent;scheme=zxing;end')).toBeNull();
+    expect(normalizeWebsiteUrl('file:///etc/passwd')).toBeNull();
+    expect(normalizeWebsiteUrl('ftp://example.com')).toBeNull();
   });
 
   it('extracts unknown error messages', () => {
