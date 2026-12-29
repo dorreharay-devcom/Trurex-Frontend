@@ -1,6 +1,6 @@
-import LegalDocumentScreen from '~/features/auth/ui/legal/LegalDocumentScreen';
+import LegalDocumentPage from '~/pages/legal';
 import { COMMUNITY_GUIDELINES } from '~/features/auth/config/legalDocuments';
 
 export default function CommunityGuidelinesRoute() {
-  return <LegalDocumentScreen document={COMMUNITY_GUIDELINES} />;
+  return <LegalDocumentPage document={COMMUNITY_GUIDELINES} />;
 }

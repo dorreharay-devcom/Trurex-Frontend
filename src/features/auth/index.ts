@@ -10,7 +10,7 @@ export { default as AuthTrustDeviceField } from './ui/fields/AuthTrustDeviceFiel
 export { default as GoogleGMark } from './ui/oauth/GoogleGMark';
 export { default as AppleLogoMark } from './ui/oauth/AppleLogoMark';
 export { default as ResetPasswordExpiredState } from './ui/password/ResetPasswordExpiredState';
-export { default as LegalDocumentScreen } from './ui/legal/LegalDocumentScreen';
+export { default as LegalDocumentBody } from './ui/legal/LegalDocumentBody';
 
 export { AuthProvider, useAuth } from './providers';
 
