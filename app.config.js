@@ -19,7 +19,7 @@ module.exports = {
     name: isProduction ? 'truRex' : 'truRex Dev',
     slug: 'trurex',
     scheme: appScheme,
-    version: '1.4.0',
+    version: '2.0.0',
     orientation: 'portrait',
     icon: './assets/truRexIcon.png',
     userInterfaceStyle: 'light',
