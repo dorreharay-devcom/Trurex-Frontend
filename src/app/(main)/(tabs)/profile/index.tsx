@@ -24,11 +24,11 @@ export default function ProfileScreen() {
     <ProfileView
       onAvatarUpdated={onAvatarUpdated}
       avatarRefreshKey={avatarRefreshKey}
-      onRexPress={(rec) => openRecommendation(router, rec)}
+      onRexPress={(rec) => openRecommendation(router, rec, TAB.profile)}
       onEditProfile={() => router.push(Routes.ProfileEdit)}
       onOpenReferrals={() => router.push(Routes.Referrals)}
       onOpenCollection={(collectionId) => openCollection(router, collectionId, TAB.profile)}
-      onOpenRexRequest={(requestId) => openRexRequest(router, requestId)}
+      onOpenRexRequest={(requestId) => openRexRequest(router, requestId, TAB.profile)}
       onOpenWishList={(userId) => openUserWishList(router, userId, TAB.profile)}
       onOpenAllItems={(userId, section) => router.push(toProfileItemsRoute(userId, section))}
       onOpenConnections={(userId, tab) => router.push(toConnectionsRoute(userId, tab))}

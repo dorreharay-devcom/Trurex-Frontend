@@ -5,6 +5,7 @@ import { useAccountMode } from '~/features/business-account/hooks/useAccountMode
 import { TAB, type Tab } from '~/shared/config/mainTabs';
 import { Routes, toBusinessRoute, toRexRoute, toUserRoute } from '~/shared/config/routes';
 import { openMainTab } from '~/shared/lib/mainTab';
+import { useOriginTab } from '~/shared/hooks/useOriginTab';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
 
 function isPreviousRouteUserProfile(state: NavigationState | undefined, userId: string): boolean {
@@ -15,6 +16,7 @@ function isPreviousRouteUserProfile(state: NavigationState | undefined, userId: 
 
 export function useRexPageNav() {
   const router = useRouter();
+  const currentTab = useOriginTab(TAB.discover);
   const navigation = useNavigation();
   const { activeProfileId: currentUserId } = useAccountMode();
 
@@ -23,8 +25,8 @@ export function useRexPageNav() {
       router.back();
       return;
     }
-    openMainTab(router, TAB.discover);
-  }, [router]);
+    openMainTab(router, currentTab);
+  }, [router, currentTab]);
 
   const goToDiscover = useCallback(() => {
     openMainTab(router, TAB.discover);
@@ -63,20 +65,21 @@ export function useRexPageNav() {
 
   const openRex = useCallback(
     (rexId: string, options?: RecommendationOpenOptions) => {
-      router.push(toRexRoute(rexId, options));
+      router.push(toRexRoute(rexId, { ...options, tab: currentTab }));
     },
-    [router],
+    [router, currentTab],
   );
 
   const openBusinessPage = useCallback(
     (rexId: string) => {
-      router.push(toBusinessRoute(rexId));
+      router.push(toBusinessRoute(rexId, currentTab));
     },
-    [router],
+    [router, currentTab],
   );
 
   return {
     router,
+    currentTab,
     closeRex,
     goToDiscover,
     changeTab,

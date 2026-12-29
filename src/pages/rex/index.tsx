@@ -6,7 +6,6 @@ import RexDetailHost from '~/features/rex-detail/ui/RexDetailHost';
 import { useRexPage } from '~/pages/rex/hooks/useRexPage';
 import { useRexPageNav } from '~/pages/rex/hooks/useRexPageNav';
 import RexPageBody from '~/pages/rex/ui/RexPageBody';
-import { TAB } from '~/shared/config/mainTabs';
 import { openCreateRex } from '~/shared/lib/navigation/createRex';
 import { openWishListWizard } from '~/shared/lib/navigation/wishList';
 import { wishListMediaFromRex } from '~/features/wish-list/lib/wishListMedia';
@@ -48,7 +47,11 @@ function RexPage() {
 
   return (
     <View className="flex-1">
-      <DeepLinkShell currentTab={TAB.discover} onTabChange={nav.changeTab} onRexPress={nav.openRex}>
+      <DeepLinkShell
+        currentTab={nav.currentTab}
+        onTabChange={nav.changeTab}
+        onRexPress={nav.openRex}
+      >
         <RexPageBody page={page} onGoToDiscover={nav.goToDiscover} />
       </DeepLinkShell>
       <RexDetailHost

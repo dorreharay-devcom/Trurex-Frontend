@@ -36,14 +36,14 @@ export function useProfilePage() {
 
   const handleOpenRex = useCallback(
     (rexId: string, options?: RecommendationOpenOptions) => {
-      openRex(router, rexId, options);
+      openRex(router, rexId, TAB.profile, options);
     },
     [router],
   );
 
   const handleOpenRecommendation = useCallback(
     (rec: Recommendation, options?: RecommendationOpenOptions) => {
-      openRecommendation(router, rec, options);
+      openRecommendation(router, rec, TAB.profile, options);
     },
     [router],
   );

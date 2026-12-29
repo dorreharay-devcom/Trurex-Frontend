@@ -16,12 +16,12 @@ export default function GemsScreen() {
   const { activeProfileId } = useAccountMode();
   return (
     <GemsPage
-      onRecommendationPress={(rec, options) => openRecommendation(router, rec, options)}
+      onRecommendationPress={(rec, options) => openRecommendation(router, rec, TAB.faves, options)}
       onOpenCollection={(collectionId) => openCollection(router, collectionId, TAB.faves)}
       onOpenWishListWizard={(prefill) => openWishListWizard(router, prefill)}
       onOpenWishListItem={(item, isOwner) => openWishListItem(router, item, isOwner, TAB.faves)}
       onNavigateToCreateRex={(source) => openCreateRex(router, { prefill: source })}
-      onOpenRexId={(rexId) => openRex(router, rexId)}
+      onOpenRexId={(rexId) => openRex(router, rexId, TAB.faves)}
       onOpenFullWishList={() => {
         if (activeProfileId) openUserWishList(router, activeProfileId, TAB.faves);
       }}

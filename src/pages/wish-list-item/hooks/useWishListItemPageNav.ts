@@ -31,9 +31,9 @@ export function useWishListItemPageNav() {
 
   const openRex = useCallback(
     (rexId: string, options?: RecommendationOpenOptions) => {
-      router.push(toRexRoute(rexId, options));
+      router.push(toRexRoute(rexId, { ...options, tab: currentTab }));
     },
-    [router],
+    [router, currentTab],
   );
 
   return { router, currentTab, closeItem, goToGems, changeTab, openRex };

@@ -36,9 +36,9 @@ function MainTabsChrome() {
 
   const onRexPress = useCallback(
     (rexId: string, options?: RecommendationOpenOptions) => {
-      openRex(router, rexId, options);
+      openRex(router, rexId, currentTab, options);
     },
-    [router],
+    [router, currentTab],
   );
 
   const onUserPress = useCallback(
@@ -50,9 +50,9 @@ function MainTabsChrome() {
 
   const onRexRequestPress = useCallback(
     (requestId: string) => {
-      openRexRequest(router, requestId);
+      openRexRequest(router, requestId, currentTab);
     },
-    [router],
+    [router, currentTab],
   );
 
   const onAddPress = useCallback(() => {

@@ -18,7 +18,7 @@ function CollectionPage() {
       <DeepLinkShell
         currentTab={currentTab}
         onTabChange={(tab) => openMainTab(router, tab)}
-        onRexPress={(rexId, options) => openRex(router, rexId, options)}
+        onRexPress={(rexId, options) => openRex(router, rexId, currentTab, options)}
       >
         <View className="flex-1" />
       </DeepLinkShell>

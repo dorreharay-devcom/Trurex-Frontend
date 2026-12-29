@@ -63,7 +63,9 @@ export default function CollectionDetailRoute() {
         <CollectionDetailScreen
           collectionId={collectionId}
           onBack={handleClose}
-          onRecommendationPress={(rec, options) => openRecommendation(router, rec, options)}
+          onRecommendationPress={(rec, options) =>
+            openRecommendation(router, rec, originTab, options)
+          }
         />
       ) : (
         <CollectionLinkInvalid onBack={handleClose} />

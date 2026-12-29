@@ -3,19 +3,21 @@ import { useRouter } from 'expo-router';
 import { TAB, type Tab } from '~/shared/config/mainTabs';
 import { toRexRoute, toUserRoute } from '~/shared/config/routes';
 import { openMainTab } from '~/shared/lib/mainTab';
+import { useOriginTab } from '~/shared/hooks/useOriginTab';
 import { openCreateRexRequest } from '~/shared/lib/navigation/rexRequest';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
 
 export function useRexRequestPageNav() {
   const router = useRouter();
+  const currentTab = useOriginTab(TAB.discover);
 
   const closeRexRequest = useCallback(() => {
     if (router.canGoBack()) {
       router.back();
       return;
     }
-    openMainTab(router, TAB.discover);
-  }, [router]);
+    openMainTab(router, currentTab);
+  }, [router, currentTab]);
 
   const goToDiscover = useCallback(() => {
     openMainTab(router, TAB.discover);
@@ -37,9 +39,9 @@ export function useRexRequestPageNav() {
 
   const openRex = useCallback(
     (rexId: string, options?: RecommendationOpenOptions) => {
-      router.push(toRexRoute(rexId, options));
+      router.push(toRexRoute(rexId, { ...options, tab: currentTab }));
     },
-    [router],
+    [router, currentTab],
   );
 
   const openEditRexRequest = useCallback(
@@ -51,6 +53,7 @@ export function useRexRequestPageNav() {
 
   return {
     router,
+    currentTab,
     closeRexRequest,
     goToDiscover,
     changeTab,

@@ -6,6 +6,7 @@ import { useBusinessAccount } from '~/features/business-account/hooks/useBusines
 import { useBusinessClaimFlow } from '~/features/business-account/hooks/useBusinessClaimFlow';
 import { useBusinessProfile } from '~/features/business-account/hooks/useBusinessProfile';
 import { resolveMyBusinessPageState } from '~/features/business-account/lib/businessPageState';
+import { TAB } from '~/shared/config/mainTabs';
 import { Routes, toRexRoute } from '~/shared/config/routes';
 
 export function useMyBusinessPage() {
@@ -31,7 +32,7 @@ export function useMyBusinessPage() {
 
   const openRex = useCallback(
     (rexId: string) => {
-      router.push(toRexRoute(rexId));
+      router.push(toRexRoute(rexId, { tab: TAB.profile }));
     },
     [router],
   );

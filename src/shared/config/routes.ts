@@ -39,11 +39,12 @@ export function toConnectionsRoute(userId: string, tab: string): Href {
 
 export function toRexRoute(
   rexId: string,
-  options?: { scrollToCommentId?: string; scrollToComments?: boolean },
+  options?: { scrollToCommentId?: string; scrollToComments?: boolean; tab?: Tab },
 ): Href {
   const params = new URLSearchParams();
   if (options?.scrollToCommentId) params.set('commentId', options.scrollToCommentId);
   else if (options?.scrollToComments) params.set('comments', '1');
+  if (options?.tab) params.set('tab', options.tab);
   const qs = params.toString();
   return `/rex/${rexId}${qs ? `?${qs}` : ''}`;
 }
@@ -62,12 +63,12 @@ export function toCreateRexRequestRoute(options?: { editRequestId?: string }): H
   return `/create-rex-request${qs ? `?${qs}` : ''}`;
 }
 
-export function toRexRequestRoute(requestId: string): Href {
-  return `/rex-request/${requestId}`;
+export function toRexRequestRoute(requestId: string, tab?: Tab): Href {
+  return tab ? `/rex-request/${requestId}?tab=${tab}` : `/rex-request/${requestId}`;
 }
 
-export function toBusinessRoute(rexId: string): Href {
-  return `/business/${rexId}`;
+export function toBusinessRoute(rexId: string, tab: Tab): Href {
+  return `/business/${rexId}?tab=${tab}`;
 }
 
 export function toCircleRoute(circleId: string): Href {

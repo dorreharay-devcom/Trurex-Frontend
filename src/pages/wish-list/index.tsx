@@ -29,7 +29,7 @@ function WishListPage() {
     <DeepLinkShell
       currentTab={currentTab}
       onTabChange={(nextTab) => openMainTab(router, nextTab)}
-      onRexPress={(rexId, options) => openRex(router, rexId, options)}
+      onRexPress={(rexId, options) => openRex(router, rexId, currentTab, options)}
     >
       <UserWishListScreen
         userId={userId}

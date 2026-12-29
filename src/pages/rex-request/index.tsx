@@ -6,7 +6,6 @@ import RexRequestDetailHost from '~/features/rex-requests/ui/detail/RexRequestDe
 import { useRexRequestPage } from '~/pages/rex-request/hooks/useRexRequestPage';
 import { useRexRequestPageNav } from '~/pages/rex-request/hooks/useRexRequestPageNav';
 import RexRequestPageBody from '~/pages/rex-request/ui/RexRequestPageBody';
-import { TAB } from '~/shared/config/mainTabs';
 
 function RexRequestPage() {
   const nav = useRexRequestPageNav();
@@ -14,7 +13,11 @@ function RexRequestPage() {
 
   return (
     <View className="flex-1">
-      <DeepLinkShell currentTab={TAB.discover} onTabChange={nav.changeTab} onRexPress={nav.openRex}>
+      <DeepLinkShell
+        currentTab={nav.currentTab}
+        onTabChange={nav.changeTab}
+        onRexPress={nav.openRex}
+      >
         <RexRequestPageBody page={page} onGoToDiscover={nav.goToDiscover} />
       </DeepLinkShell>
       <RexRequestDetailHost

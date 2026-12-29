@@ -14,12 +14,12 @@ export default function DiscoverScreen() {
   return (
     <DiscoverPage
       onRecommendationPress={(rec: Recommendation, options?: RecommendationOpenOptions) => {
-        openRecommendation(router, rec, options);
+        openRecommendation(router, rec, TAB.discover, options);
       }}
       onUserPress={(userId) => router.push(toUserRoute(userId))}
       onCreateRex={() => openCreateRex(router)}
       onCreateRexRequest={() => openCreateRexRequest(router)}
-      onOpenRexRequest={(requestId) => openRexRequest(router, requestId)}
+      onOpenRexRequest={(requestId) => openRexRequest(router, requestId, TAB.discover)}
       onOpenCollection={(collectionId) => openCollection(router, collectionId, TAB.discover)}
     />
   );

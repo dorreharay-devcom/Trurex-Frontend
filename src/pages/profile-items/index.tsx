@@ -39,9 +39,9 @@ function ProfileItemsPage() {
               section={section}
               userId={userId}
               isOwnProfile={userId === activeProfileId}
-              onRexPress={(rec) => openRecommendation(router, rec)}
+              onRexPress={(rec) => openRecommendation(router, rec, TAB.profile)}
               onOpenCollection={(collectionId) => openCollection(router, collectionId, TAB.profile)}
-              onOpenRexRequest={(requestId) => openRexRequest(router, requestId)}
+              onOpenRexRequest={(requestId) => openRexRequest(router, requestId, TAB.profile)}
             />
           ) : null}
         </>
