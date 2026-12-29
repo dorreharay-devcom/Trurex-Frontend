@@ -25,7 +25,7 @@ module.exports = {
     userInterfaceStyle: 'light',
     newArchEnabled: true,
     runtimeVersion: {
-      policy: 'appVersion',
+      policy: 'fingerprint',
     },
     updates: {
       url: `https://u.expo.dev/${easProjectId}`,
