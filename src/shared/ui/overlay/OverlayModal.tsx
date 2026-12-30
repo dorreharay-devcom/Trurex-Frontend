@@ -1,5 +1,13 @@
 import React from 'react';
-import { Animated, Modal, View, KeyboardAvoidingView, Pressable, StyleSheet } from 'react-native';
+import {
+  Animated,
+  Modal,
+  View,
+  KeyboardAvoidingView,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardVisible } from '~/shared/hooks/useKeyboardVisible';
 import type { OverlayModalProps } from '~/shared/types/overlayModal';
@@ -43,16 +51,24 @@ export function OverlayModal({
 }: OverlayModalProps) {
   const insets = useSafeAreaInsets();
   const keyboardVisible = useKeyboardVisible();
+  const { height: windowHeight } = useWindowDimensions();
+  const backdropOpacity = contentTranslateY.interpolate({
+    inputRange: [0, Math.max(windowHeight, 1)],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  });
 
   const body = (
     <View style={styles.root}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Close dialog"
-        onPress={onRequestClose}
-        style={[styles.backdrop, { backgroundColor: backdropBackground }]}
-        className={cn(isWeb && 'backdrop-blur-sm')}
-      />
+      <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Close dialog"
+          onPress={onRequestClose}
+          style={[StyleSheet.absoluteFill, { backgroundColor: backdropBackground }]}
+          className={cn(isWeb && 'backdrop-blur-sm')}
+        />
+      </Animated.View>
 
       <KeyboardAvoidingView
         behavior={KEYBOARD_BEHAVIOR_PADDING_OR_HEIGHT}
