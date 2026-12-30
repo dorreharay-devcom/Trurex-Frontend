@@ -44,7 +44,6 @@ export function buildLibraryPickerOptions(
     allowsMultipleSelection: n > 1,
     selectionLimit: n,
     quality: 0.85,
-    presentationStyle: ImagePicker.UIImagePickerPresentationStyle.FULL_SCREEN,
     preferredAssetRepresentationMode:
       ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
   };
