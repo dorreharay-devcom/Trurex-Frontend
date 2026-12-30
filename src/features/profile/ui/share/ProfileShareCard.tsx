@@ -1,5 +1,6 @@
 import React, { type Ref } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ShareCardAvatar } from '~/features/profile/hooks/share/useShareCardAvatar';
 import { SHARE_CARD_SIZE } from '~/features/profile/lib/shareCard';
@@ -30,9 +31,12 @@ function ShareCardAvatarImage({ displayName, avatar, ringColor }: AvatarProps) {
         <Text className="font-hk-semibold text-5xl text-white/70">{initial}</Text>
         {avatar.uri ? (
           <Image
-            source={{ uri: avatar.uri }}
+            source={{ uri: avatar.uri, cacheKey: avatar.cacheKey }}
             style={StyleSheet.absoluteFill}
-            onLoadEnd={avatar.onSettled}
+            cachePolicy="memory-disk"
+            transition={0}
+            onLoad={avatar.onSettled}
+            onError={avatar.onSettled}
           />
         ) : null}
         {avatar.ready ? null : <Skeleton className="absolute inset-0 rounded-full bg-white/15" />}
@@ -55,7 +59,7 @@ function ProfileShareCard({ ref, profile, tier, avatar, linkLabel }: Props) {
       <LinearGradient colors={CARD_GRADIENT} style={StyleSheet.absoluteFill} />
 
       <View className="items-center pt-14">
-        <Image source={WORDMARK} style={styles.wordmark} resizeMode="contain" />
+        <Image source={WORDMARK} style={styles.wordmark} contentFit="contain" transition={0} />
       </View>
 
       <View className="flex-1 items-center justify-center px-8">

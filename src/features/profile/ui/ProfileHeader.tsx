@@ -104,7 +104,11 @@ const ProfileHeader = ({
             {onEditProfile ? (
               <ActionButton icon={Pencil} label="Edit profile" onPress={onEditProfile} />
             ) : null}
-            <OwnProfileShareButton profile={profile} tier={tier} />
+            <OwnProfileShareButton
+              profile={profile}
+              tier={tier}
+              avatarRefreshKey={avatarRefreshKey}
+            />
           </View>
         ) : (
           <ProfileHeaderOtherActions

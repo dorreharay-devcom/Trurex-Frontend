@@ -8,15 +8,22 @@ import ActionButton from '~/shared/ui/primitives/ActionButton';
 type Props = {
   profile: ProfileData;
   tier: RexScoreTier | null;
+  avatarRefreshKey?: number;
 };
 
-function OwnProfileShareButton({ profile, tier }: Props) {
+function OwnProfileShareButton({ profile, tier, avatarRefreshKey }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <ActionButton icon={Share2} label="Share profile" onPress={() => setOpen(true)} />
-      <ProfileShareSheet open={open} profile={profile} tier={tier} onClose={() => setOpen(false)} />
+      <ProfileShareSheet
+        open={open}
+        profile={profile}
+        tier={tier}
+        avatarRefreshKey={avatarRefreshKey}
+        onClose={() => setOpen(false)}
+      />
     </>
   );
 }

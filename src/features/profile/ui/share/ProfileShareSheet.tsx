@@ -38,13 +38,14 @@ function ShareCardFrame({ width, children }: { width: number; children: ReactNod
 type BodyProps = {
   profile: ProfileData;
   tier: RexScoreTier | null;
+  avatarRefreshKey?: number;
   onClose: () => void;
 };
 
-function ProfileShareSheetBody({ profile, tier, onClose }: BodyProps) {
+function ProfileShareSheetBody({ profile, tier, avatarRefreshKey, onClose }: BodyProps) {
   const window = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const avatar = useShareCardAvatar(profile.avatarUrl);
+  const avatar = useShareCardAvatar(profile.avatarUrl, avatarRefreshKey);
   const card = useProfileShareCard(profile);
   const actionsDisabled = !avatar.ready || card.saving || card.sharing;
 
@@ -95,7 +96,7 @@ function ProfileShareSheetBody({ profile, tier, onClose }: BodyProps) {
 
 type Props = Omit<BodyProps, 'onClose'> & { open: boolean; onClose: () => void };
 
-function ProfileShareSheet({ open, profile, tier, onClose }: Props) {
+function ProfileShareSheet({ open, profile, tier, avatarRefreshKey, onClose }: Props) {
   const { height: windowHeight } = useWindowDimensions();
   const { sheetTranslateY, handleClose } = useOverlaySheetPresentation({
     visible: open,
@@ -105,7 +106,14 @@ function ProfileShareSheet({ open, profile, tier, onClose }: Props) {
 
   return (
     <OverlayModal visible={open} onRequestClose={handleClose} contentTranslateY={sheetTranslateY}>
-      {open ? <ProfileShareSheetBody profile={profile} tier={tier} onClose={handleClose} /> : null}
+      {open ? (
+        <ProfileShareSheetBody
+          profile={profile}
+          tier={tier}
+          avatarRefreshKey={avatarRefreshKey}
+          onClose={handleClose}
+        />
+      ) : null}
     </OverlayModal>
   );
 }
