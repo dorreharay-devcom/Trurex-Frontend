@@ -15,5 +15,14 @@ module.exports = {
   rules: {
     'prettier/prettier': 'error',
     '@typescript-eslint/no-explicit-any': 'error',
+    'no-restricted-syntax': [
+      'error',
+      {
+        selector:
+          "CallExpression[callee.name=/^(cssInterop|remapProps)$/][arguments.0.object.name='Animated']",
+        message:
+          'Register NativeWind interop on a dedicated Animated.createAnimatedComponent(View), never on a shared Animated component: the interop is global and strips the static styles from every Reanimated view that mixes them with an animated style.',
+      },
+    ],
   },
 };
