@@ -13,6 +13,7 @@ import {
 } from '~/features/discover/lib/buildDiscoverFeedItems';
 import { useCategories } from '~/features/discover/hooks/useCategories';
 import { useCategoryTagFilter } from '~/features/discover/hooks/useCategoryTagFilter';
+import { useTrendingTags } from '~/features/discover/hooks/useTrendingTags';
 import { useFeed } from '~/features/discover/hooks/useFeed';
 import { ALL_CATEGORIES } from '~/features/discover/types';
 import { useSaveToCollection } from '~/features/discover/hooks/useSaveToCollection';
@@ -118,9 +119,16 @@ const DiscoverPage = ({
   });
 
   const { activeTag, toggleTag, clearTag } = useCategoryTagFilter();
+  const { data: trendingTags, isPending: trendingTagsPending } = useTrendingTags();
   const trending = useMemo(
-    () => ({ activeTag, onToggleTag: toggleTag, onClearTag: clearTag }),
-    [activeTag, toggleTag, clearTag],
+    () => ({
+      tags: trendingTags,
+      tagsPending: trendingTagsPending,
+      activeTag,
+      onToggleTag: toggleTag,
+      onClearTag: clearTag,
+    }),
+    [trendingTags, trendingTagsPending, activeTag, toggleTag, clearTag],
   );
 
   const filters = useSearchFilters();

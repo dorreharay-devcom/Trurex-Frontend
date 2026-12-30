@@ -9,10 +9,13 @@ import PinnedCategoriesRow from '~/features/discover/ui/categories/PinnedCategor
 import AllCategoriesSection from '~/features/discover/ui/categories/AllCategoriesSection';
 import TrendingTags from '~/features/discover/ui/feed/TrendingTags';
 import type { CategoriesState } from '~/features/discover/hooks/useCategories';
+import type { TagRow } from '~/features/discover/api/tagsApi';
 
 const SCROLL_MAX_HEIGHT_RATIO = 0.6;
 
 export type TrendingFilter = {
+  tags: readonly TagRow[] | undefined;
+  tagsPending: boolean;
   activeTag: string | null;
   onToggleTag: (slug: string) => void;
   onClearTag: () => void;
@@ -55,7 +58,12 @@ function DiscoverFiltersSheet<T extends string>({
         showsVerticalScrollIndicator={false}
       >
         {trending ? (
-          <TrendingTags activeTag={trending.activeTag} onToggleTag={trending.onToggleTag} />
+          <TrendingTags
+            tags={trending.tags}
+            pending={trending.tagsPending}
+            activeTag={trending.activeTag}
+            onToggleTag={trending.onToggleTag}
+          />
         ) : null}
         {categories.pinnedCats.length > 0 ? (
           <PinnedCategoriesRow
