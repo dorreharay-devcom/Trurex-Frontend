@@ -38,7 +38,7 @@ const CreateRexRequestFooter = ({
           }
           accessibilityState={{ disabled }}
           className={cn(
-            'flex h-12 w-full flex-row items-center justify-center gap-2 rounded-xl px-4 py-2',
+            'flex min-h-12 w-full flex-row items-center justify-center gap-2 rounded-xl px-4 py-2',
             disabled && isWeb && 'cursor-not-allowed bg-primary/40 opacity-50',
             disabled && !isWeb && 'bg-accent',
             !disabled && 'bg-primary',

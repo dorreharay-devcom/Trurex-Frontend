@@ -18,7 +18,7 @@ function CategoryChip({ label, emoji, active, onPress }: ChipProps) {
       onPress={onPress}
       activeOpacity={0.8}
       className={cn(
-        'h-9 flex-row items-center gap-1.5 rounded-full border px-3.5',
+        'min-h-9 flex-row items-center gap-1.5 rounded-full border px-3.5',
         active ? 'border-primary bg-primary' : 'border-border bg-card',
       )}
       {...buttonA11y(label, { selected: active })}

@@ -15,7 +15,7 @@ function NewItemButton({ accessibilityLabel, onPress }: Props) {
       activeOpacity={0.85}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      className="h-10 flex-row items-center gap-1.5 rounded-xl bg-primary px-3"
+      className="min-h-10 flex-row items-center gap-1.5 rounded-xl bg-primary px-3"
     >
       <Plus size={16} color={Theme.colors.primaryForeground} />
       <Text className="text-sm font-semibold text-primary-foreground">New</Text>

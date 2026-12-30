@@ -15,7 +15,7 @@ function PrimaryActionButton({ icon: Icon, label, onPress }: Props) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      className="h-12 w-full flex-row items-center justify-center gap-2 rounded-xl bg-primary px-4 active:bg-primary/90"
+      className="min-h-12 w-full flex-row items-center justify-center gap-2 rounded-xl bg-primary px-4 active:bg-primary/90"
     >
       <Icon size={20} color={Theme.colors.primaryForeground} />
       <Text className="text-base font-semibold text-primary-foreground">{label}</Text>

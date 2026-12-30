@@ -54,7 +54,7 @@ const TrendingTags = ({ tags = [], pending, activeTag, onToggleTag }: TrendingTa
                 onPress={() => onToggleTag(tag.slug)}
                 activeOpacity={0.7}
                 className={cn(
-                  'h-8 justify-center rounded-full border px-3',
+                  'min-h-8 justify-center rounded-full border px-3',
                   active ? 'border-primary bg-primary' : 'border-border bg-card',
                 )}
                 {...buttonA11y(`#${tag.label}`, { selected: active })}

@@ -40,7 +40,7 @@ const EditProfileBasics = ({
     <Input
       label="Handle"
       labelClassName={FIELD_LABEL_CLASS}
-      inputClassName="h-12 rounded-xl bg-background"
+      inputClassName="min-h-12 rounded-xl bg-background"
       prefix="@"
       value={handle}
       onChangeText={onHandleChange}

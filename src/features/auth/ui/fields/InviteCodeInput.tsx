@@ -48,7 +48,7 @@ const InviteCodeInput = forwardRef<InviteCodeInputRef, Props>(({ value, onChange
               <View
                 key={index}
                 className={cn(
-                  'h-12 flex-1 items-center justify-center rounded-lg border bg-card',
+                  'min-h-12 flex-1 items-center justify-center rounded-lg border bg-card',
                   digitBorderClass(hasError, active, filled),
                 )}
               >

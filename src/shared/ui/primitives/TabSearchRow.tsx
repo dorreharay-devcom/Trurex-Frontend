@@ -28,7 +28,7 @@ const TabSearchRow = ({
       placeholderTextColor={Theme.colors.muted}
       containerClassName="flex-1"
       inputClassName={cn(
-        'h-10 rounded-xl border border-border bg-card pl-9 pr-9 text-sm text-foreground',
+        'min-h-10 rounded-xl border border-border bg-card pl-9 pr-9 text-sm text-foreground',
         INPUT_FOCUS_RING_CLASS,
       )}
       inputStyle={[webNoOutline, textFieldCaretStyle]}

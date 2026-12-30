@@ -51,7 +51,7 @@ function CollectionSummaryHeader({ detail, onAddItem }: Props) {
           onPress={onAddItem}
           accessibilityRole="button"
           accessibilityLabel="Add to collection"
-          className="my-4 h-12 w-full flex-row items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border active:opacity-80"
+          className="my-4 min-h-12 w-full flex-row items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border active:opacity-80"
         >
           <View pointerEvents="none" className="flex-row items-center justify-center gap-2">
             <Plus size={16} color={Theme.colors.muted} />
