@@ -47,7 +47,12 @@ const CreateRexRequestScreen = ({ onClose, editRequestId = null }: Props) => {
   };
 
   return (
-    <OverlayModal embedded onRequestClose={handleClose} contentTranslateY={sheetTranslateY}>
+    <OverlayModal
+      embedded
+      swipeToClose={false}
+      onRequestClose={handleClose}
+      contentTranslateY={sheetTranslateY}
+    >
       <CreateRexRequestHeader
         isFirstStep={flow.isFirstStep}
         isEditMode={flow.isEditMode}

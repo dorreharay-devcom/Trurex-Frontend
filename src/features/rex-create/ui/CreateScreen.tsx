@@ -75,6 +75,7 @@ const CreateScreen: React.FC<Props> = ({ onClose, addYourOwnPrefill = null, edit
   return (
     <OverlayModal
       embedded
+      swipeToClose={false}
       onRequestClose={abandonDraftAndClose}
       contentTranslateY={sheetTranslateY}
     >

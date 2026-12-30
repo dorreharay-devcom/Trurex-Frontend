@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Animated,
   Modal,
   View,
   KeyboardAvoidingView,
@@ -8,6 +7,16 @@ import {
   StyleSheet,
   useWindowDimensions,
 } from 'react-native';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+import Animated, {
+  Easing,
+  Extrapolation,
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardVisible } from '~/shared/hooks/useKeyboardVisible';
 import type { OverlayModalProps } from '~/shared/types/overlayModal';
@@ -18,6 +27,11 @@ import { isWeb } from '~/shared/lib/ui/platform';
 import { androidElevation, cn } from '~/shared/lib/ui/styles';
 
 export type { OverlayModalProps } from '~/shared/types/overlayModal';
+
+const TOP_BAR_DRAG_HEIGHT = 64;
+const DISMISS_DISTANCE = 120;
+const DISMISS_VELOCITY = 900;
+const SNAP_BACK_MS = 200;
 
 const styles = StyleSheet.create({
   root: {
@@ -43,6 +57,7 @@ const styles = StyleSheet.create({
 export function OverlayModal({
   visible = true,
   embedded = false,
+  swipeToClose = true,
   onRequestClose,
   onDismiss,
   contentTranslateY,
@@ -52,15 +67,46 @@ export function OverlayModal({
   const insets = useSafeAreaInsets();
   const keyboardVisible = useKeyboardVisible();
   const { height: windowHeight } = useWindowDimensions();
-  const backdropOpacity = contentTranslateY.interpolate({
-    inputRange: [0, Math.max(windowHeight, 1)],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  });
+  const dragStart = useSharedValue(0);
+
+  const backdropStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(
+      contentTranslateY.value,
+      [0, Math.max(windowHeight, 1)],
+      [1, 0],
+      Extrapolation.CLAMP,
+    ),
+  }));
+
+  const sheetStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: contentTranslateY.value }],
+  }));
+
+  const swipeDown = Gesture.Pan()
+    .enabled(swipeToClose && !isWeb)
+    .hitSlop({ top: 0, height: insets.top + TOP_BAR_DRAG_HEIGHT })
+    .activeOffsetY(10)
+    .failOffsetX([-20, 20])
+    .onStart(() => {
+      dragStart.value = contentTranslateY.value;
+    })
+    .onUpdate((e) => {
+      contentTranslateY.value = Math.max(0, dragStart.value + e.translationY);
+    })
+    .onEnd((e) => {
+      if (e.translationY > DISMISS_DISTANCE || e.velocityY > DISMISS_VELOCITY) {
+        scheduleOnRN(onRequestClose);
+        return;
+      }
+      contentTranslateY.value = withTiming(0, {
+        duration: SNAP_BACK_MS,
+        easing: Easing.out(Easing.cubic),
+      });
+    });
 
   const body = (
-    <View style={styles.root}>
-      <Animated.View style={[styles.backdrop, { opacity: backdropOpacity }]}>
+    <GestureHandlerRootView style={styles.root}>
+      <Animated.View style={[styles.backdrop, backdropStyle]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Close dialog"
@@ -75,22 +121,22 @@ export function OverlayModal({
         pointerEvents="box-none"
         style={styles.sheetLayer}
       >
-        <Animated.View
-          style={[styles.sheetMotion, { transform: [{ translateY: contentTranslateY }] }]}
-        >
-          <View
-            className="absolute inset-0 flex-col overflow-hidden bg-card sm:inset-4 sm:top-8 sm:rounded-2xl sm:shadow-elevated"
-            style={[
-              { paddingTop: insets.top, paddingBottom: keyboardVisible ? 0 : insets.bottom },
-              androidElevation(12),
-            ]}
-          >
-            {children}
-          </View>
-        </Animated.View>
+        <GestureDetector gesture={swipeDown}>
+          <Animated.View style={[styles.sheetMotion, sheetStyle]}>
+            <View
+              className="absolute inset-0 flex-col overflow-hidden bg-card sm:inset-4 sm:top-8 sm:rounded-2xl sm:shadow-elevated"
+              style={[
+                { paddingTop: insets.top, paddingBottom: keyboardVisible ? 0 : insets.bottom },
+                androidElevation(12),
+              ]}
+            >
+              {children}
+            </View>
+          </Animated.View>
+        </GestureDetector>
       </KeyboardAvoidingView>
       <ModalToastLayer />
-    </View>
+    </GestureHandlerRootView>
   );
 
   if (embedded) {

@@ -39,7 +39,12 @@ const WishListWizardScreen = ({ onClose, prefill }: Props) => {
   };
 
   return (
-    <OverlayModal embedded onRequestClose={handleClose} contentTranslateY={sheetTranslateY}>
+    <OverlayModal
+      embedded
+      swipeToClose={false}
+      onRequestClose={handleClose}
+      contentTranslateY={sheetTranslateY}
+    >
       <WishListWizardHeader
         isFirstStep={flow.isFirstStep}
         isEditMode={flow.isEditMode}
