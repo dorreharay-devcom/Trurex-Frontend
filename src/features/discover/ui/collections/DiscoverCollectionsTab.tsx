@@ -1,27 +1,25 @@
-import React, { useCallback, type ReactNode } from 'react';
+import React, { useCallback } from 'react';
 import { View } from 'react-native';
 import type { ListRenderItem } from '@shopify/flash-list';
-import { FeedList } from '~/shared/ui/layout/FeedList';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import CreateCollectionModal from '~/features/collections/ui/CreateCollectionModal';
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
+import { DISCOVER_TAB, type DiscoverTab } from '~/features/discover/config/tabs';
 import { useDiscoverCollectionsGrid } from '~/features/discover/hooks/useDiscoverCollectionsGrid';
+import DiscoverFeedList from '~/features/discover/ui/DiscoverFeedList';
+import DiscoverTopChrome from '~/features/discover/ui/DiscoverTopChrome';
 import CollectionsFeedEmptyState from '~/features/discover/ui/collections/CollectionsFeedEmptyState';
-import ScrollTopButton from '~/features/discover/ui/feed/ScrollTopButton';
 import WideCollectionCard from '~/features/collections/ui/WideCollectionCard';
 import TabSearchRow from '~/shared/ui/primitives/TabSearchRow';
 import NewItemButton from '~/shared/ui/primitives/NewItemButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
-import { webContainerStyle } from '~/shared/lib/ui/styles';
-import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
-import { usePullToRefresh } from '~/shared/hooks/usePullToRefresh';
 
 const LOADING_CARD_COUNT = 3;
 
 type Props = {
+  onChangeTab: (tab: DiscoverTab) => void;
   onOpenCollection?: (collectionId: string) => void;
-  renderTopChrome: (controls: ReactNode) => ReactNode;
 };
 
 function GridEmptyState({
@@ -57,9 +55,8 @@ function GridEmptyState({
 
 const keyExtractor = (row: DiscoverCollectionRow[]) => row.map((item) => item.id).join(':');
 
-const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) => {
+const DiscoverCollectionsTab = ({ onChangeTab, onOpenCollection }: Props) => {
   const grid = useDiscoverCollectionsGrid(onOpenCollection);
-  const pull = usePullToRefresh(grid.feed.refresh);
   const { cardWidth, gap, gridPad, onGridLayout } = grid;
 
   const renderItem = useCallback<ListRenderItem<DiscoverCollectionRow[]>>(
@@ -92,37 +89,29 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
   );
 
   return (
-    <View className="min-h-0 flex-1">
-      <FeedList
-        ref={grid.scrollTop.listRef}
+    <>
+      <DiscoverFeedList
         data={grid.gridRows}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        onScroll={grid.scrollTop.onScroll}
-        scrollEventThrottle={16}
-        refreshing={pull.refreshing}
-        onRefresh={pull.onRefresh}
+        refresh={grid.feed.refresh}
         onEndReached={grid.feed.loadMore}
-        onEndReachedThreshold={0.6}
-        contentContainerStyle={[webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }]}
         ListHeaderComponent={
-          <>
-            {renderTopChrome(
-              <View style={{ paddingHorizontal: gridPad }}>
-                <TabSearchRow
-                  value={grid.searchQuery}
-                  onChangeText={grid.setSearchQuery}
-                  placeholder="Search collections..."
-                  trailingSlot={
-                    <NewItemButton
-                      accessibilityLabel="Create collection"
-                      onPress={grid.openCreateCollection}
-                    />
-                  }
-                />
-              </View>,
-            )}
-          </>
+          <DiscoverTopChrome activeTab={DISCOVER_TAB.collections} onChangeTab={onChangeTab}>
+            <View style={{ paddingHorizontal: gridPad }}>
+              <TabSearchRow
+                value={grid.searchQuery}
+                onChangeText={grid.setSearchQuery}
+                placeholder="Search collections..."
+                trailingSlot={
+                  <NewItemButton
+                    accessibilityLabel="Create collection"
+                    onPress={grid.openCreateCollection}
+                  />
+                }
+              />
+            </View>
+          </DiscoverTopChrome>
         }
         ListEmptyComponent={
           <View style={{ paddingHorizontal: gridPad }}>
@@ -147,12 +136,6 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
             </View>
           ) : null
         }
-        drawDistance={500}
-      />
-
-      <ScrollTopButton
-        visible={grid.scrollTop.showScrollTop}
-        onPress={grid.scrollTop.scrollToTop}
       />
 
       <CreateCollectionModal
@@ -160,7 +143,7 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
         onClose={grid.closeCreateCollection}
         onCreated={grid.onCollectionCreated}
       />
-    </View>
+    </>
   );
 };
 

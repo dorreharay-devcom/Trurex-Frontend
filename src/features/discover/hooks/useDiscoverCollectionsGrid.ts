@@ -5,8 +5,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 import { useDiscoverCollectionsFeed } from '~/features/discover/hooks/useDiscoverCollectionsFeed';
-import { useScrollTop } from '~/features/discover/hooks/useScrollTop';
-import type { DiscoverCollectionRow } from '~/features/discover/api/types';
 import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/useDebouncedValue';
 
 const GRID_PAD = 16;
@@ -25,7 +23,6 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedSearchQuery = useDebouncedValue(searchQuery, DEFAULT_SEARCH_DEBOUNCE_MS);
   const feed = useDiscoverCollectionsFeed({ enabled: true, searchQuery: debouncedSearchQuery });
-  const scrollTop = useScrollTop<DiscoverCollectionRow[]>();
 
   const { width: windowWidth } = useWindowDimensions();
   const [gridContentWidth, setGridContentWidth] = useState(() =>
@@ -64,7 +61,6 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
     cardWidth,
     gap: GRID_GAP,
     onGridLayout,
-    scrollTop,
     gridPad: GRID_PAD,
     creatingCollection,
     openCreateCollection,
