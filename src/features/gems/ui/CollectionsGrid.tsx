@@ -49,7 +49,7 @@ function CollectionsGrid({ collections, onOpenCollection, onCreateCollection }: 
         )}
       />
       {collections.isFetchNextPageError ? (
-        <QueryListFooter isError onRetry={collections.fetchNextPage} />
+        <QueryListFooter isError onRetry={collections.retryNextPage} />
       ) : (
         <LoadMoreButton
           visible={collections.hasNextPage}
