@@ -9,6 +9,11 @@ import type {
 } from '~/features/collections/types/collection';
 import { throwRpcIfFailed } from '~/shared/lib/errors/restriction';
 
+export type CollectionPageParams = {
+  result_limit: number;
+  result_offset: number;
+};
+
 export const CollectionsApi = {
   createCollection: async (params: CreateCollectionInput): Promise<UserCollection> => {
     return unwrap(
@@ -54,10 +59,7 @@ export const CollectionsApi = {
 
   userCollections: async (
     userId: string,
-    params: {
-      result_limit?: number;
-      result_offset?: number;
-    } = {},
+    params: Partial<CollectionPageParams> = {},
   ): Promise<UserCollection[]> => {
     return unwrap(
       await Backend.rpc('user_collections', {
@@ -76,8 +78,8 @@ export const CollectionsApi = {
     unwrap(await Backend.rpc('unsave_collection', { input_collection_id: collectionId }));
   },
 
-  mySavedCollections: async (): Promise<UserCollection[]> => {
-    return unwrap(await Backend.rpc('my_saved_collections'));
+  mySavedCollections: async (params: CollectionPageParams): Promise<UserCollection[]> => {
+    return unwrap(await Backend.rpc('my_saved_collections', params));
   },
 
   myCollectionIdsForRex: async (rexId: string): Promise<string[]> => {

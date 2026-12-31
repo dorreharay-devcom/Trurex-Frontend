@@ -9,7 +9,6 @@ import { useRemoveUncollected } from '~/features/gems/hooks/useRemoveUncollected
 import { GEMS_TAB, type GemsTab } from '~/features/gems/config/tabs';
 import CollectionsGrid from '~/features/gems/ui/CollectionsGrid';
 import GemsHeader from '~/features/gems/ui/GemsHeader';
-import SeeAllButton from '~/shared/ui/primitives/SeeAllButton';
 import GemsOverlays from '~/features/gems/ui/GemsOverlays';
 import UncollectedEmpty from '~/features/gems/ui/UncollectedEmpty';
 import UncollectedRexRow from '~/features/gems/ui/uncollected-rex-row/UncollectedRexRow';
@@ -23,7 +22,7 @@ import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishLis
 import WishListSection from '~/features/wish-list/ui/gems-section/WishListSection';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
 import { limitWishListMedia } from '~/features/wish-list/lib/wishListMedia';
-import { FAB_SCROLL_CLEARANCE, SHOW_MORE_STEP } from '~/shared/config/layout';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
 import { usePullToRefresh } from '~/shared/hooks/usePullToRefresh';
 
 const ROW_KIND = {
@@ -64,8 +63,6 @@ function GemsPage({
 }: GemsPageProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<GemsTab>(GEMS_TAB.collections);
-  const searching = searchQuery.trim().length > 0;
-  const [collectionsLimit, setCollectionsLimit] = useState(SHOW_MORE_STEP);
   const { collections, uncollected } = useGemsData(searchQuery);
   const page = useGemsPageState({ onOpenCollection });
   const removeUncollected = useRemoveUncollected();
@@ -122,13 +119,13 @@ function GemsPage({
 
   const counts = useMemo<Record<GemsTab, number | null>>(
     () => ({
-      collections: collections.loading ? null : collections.items.length,
+      collections: collections.loading ? null : collections.total,
       wishlist: myWishList.loading ? null : ownWishItems.length,
       saved: uncollected.loading ? null : uncollected.items.length,
     }),
     [
       collections.loading,
-      collections.items.length,
+      collections.total,
       myWishList.loading,
       ownWishItems.length,
       uncollected.loading,
@@ -168,12 +165,6 @@ function GemsPage({
 
   const getItemType = useCallback((row: GemsListRow) => row.kind, []);
 
-  const showMoreCollections = useCallback(() => {
-    const next = collectionsLimit + SHOW_MORE_STEP;
-    setCollectionsLimit(next);
-    if (next >= collections.items.length && collections.hasNextPage) collections.fetchNextPage();
-  }, [collectionsLimit, collections]);
-
   const renderItem = useCallback(
     ({ item: row, index }: { item: GemsListRow; index: number }) => {
       if (row.kind === ROW_KIND.HEADER) {
@@ -196,12 +187,7 @@ function GemsPage({
               collections={collections}
               onOpenCollection={page.openCollection}
               onCreateCollection={page.openCreateCollection}
-              limit={searching ? undefined : collectionsLimit}
             />
-            {!searching &&
-            (collections.items.length > collectionsLimit || collections.hasNextPage) ? (
-              <SeeAllButton label="Show more" chevron="down" onPress={showMoreCollections} />
-            ) : null}
           </View>
         );
       }
@@ -242,9 +228,6 @@ function GemsPage({
       );
     },
     [
-      searching,
-      collectionsLimit,
-      showMoreCollections,
       rows.length,
       activeTab,
       counts,

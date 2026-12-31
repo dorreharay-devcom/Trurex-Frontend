@@ -1,60 +1,76 @@
 import { useCallback, useMemo } from 'react';
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { CollectionsApi } from '~/features/collections/api/collectionsApi';
+import { useInfiniteQuery, useQuery, type QueryKey } from '@tanstack/react-query';
+import {
+  CollectionsApi,
+  type CollectionPageParams,
+} from '~/features/collections/api/collectionsApi';
 import type { CollectionDetailRow, UserCollection } from '~/features/collections/types/collection';
 import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
 
 const USER_COLLECTIONS_PAGE_LIMIT = 50;
 
-function hasMoreCollections(lastPage: UserCollection[], nextOffset: number): boolean {
+function hasMoreCollections(lastPage: UserCollection[], nextOffset: number, pageSize: number) {
   const totalCount = lastPage[0]?.total_count;
   if (totalCount != null) return nextOffset < totalCount;
-  return lastPage.length === USER_COLLECTIONS_PAGE_LIMIT;
+  return lastPage.length === pageSize;
 }
 
-function nextCollectionsOffset(
-  lastPage: UserCollection[],
-  allPages: UserCollection[][],
-): number | undefined {
-  const nextOffset = allPages.length * USER_COLLECTIONS_PAGE_LIMIT;
-  if (!hasMoreCollections(lastPage, nextOffset)) return undefined;
-  return nextOffset;
-}
+type CollectionPagesOptions = {
+  queryKey: QueryKey;
+  fetchPage: (params: CollectionPageParams) => Promise<UserCollection[]>;
+  pageSize: number;
+  enabled?: boolean;
+};
 
-export const useMyCollections = (userId?: string) => {
+function useCollectionPages({
+  queryKey,
+  fetchPage,
+  pageSize,
+  enabled = true,
+}: CollectionPagesOptions) {
   const query = useInfiniteQuery({
-    queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections, userId, USER_COLLECTIONS_PAGE_LIMIT],
-    queryFn: ({ pageParam }) =>
-      CollectionsApi.userCollections(userId!, {
-        result_limit: USER_COLLECTIONS_PAGE_LIMIT,
-        result_offset: Number(pageParam ?? 0),
-      }),
+    queryKey,
+    queryFn: ({ pageParam }) => fetchPage({ result_limit: pageSize, result_offset: pageParam }),
     initialPageParam: 0,
-    getNextPageParam: nextCollectionsOffset,
-    enabled: !!userId,
+    getNextPageParam: (lastPage, allPages) => {
+      const nextOffset = allPages.length * pageSize;
+      return hasMoreCollections(lastPage, nextOffset, pageSize) ? nextOffset : undefined;
+    },
+    enabled,
   });
 
   const rows = useMemo(() => query.data?.pages.flat() ?? [], [query.data?.pages]);
+  const hasNextPage = Boolean(query.hasNextPage);
+  const { isFetchingNextPage, fetchNextPage: fetchNext } = query;
   const fetchNextPage = useCallback(() => {
-    if (!query.hasNextPage || query.isFetchingNextPage) return;
-    void query.fetchNextPage();
-  }, [query]);
+    if (!hasNextPage || isFetchingNextPage) return;
+    void fetchNext();
+  }, [hasNextPage, isFetchingNextPage, fetchNext]);
 
   return {
     ...query,
     data: rows,
-    hasNextPage: Boolean(query.hasNextPage),
-    isFetchingNextPage: query.isFetchingNextPage,
+    total: rows[0]?.total_count ?? rows.length,
+    hasNextPage,
+    isFetchingNextPage,
     fetchNextPage,
   };
-};
+}
 
-export const useMySavedCollections = () => {
-  return useQuery<UserCollection[]>({
-    queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedCollections],
-    queryFn: () => CollectionsApi.mySavedCollections(),
+export const useMyCollections = (userId?: string, pageSize = USER_COLLECTIONS_PAGE_LIMIT) =>
+  useCollectionPages({
+    queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections, userId, pageSize],
+    fetchPage: (params) => CollectionsApi.userCollections(userId!, params),
+    pageSize,
+    enabled: !!userId,
   });
-};
+
+export const useMySavedCollections = (pageSize = USER_COLLECTIONS_PAGE_LIMIT) =>
+  useCollectionPages({
+    queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedCollections, pageSize],
+    fetchPage: CollectionsApi.mySavedCollections,
+    pageSize,
+  });
 
 export const useCollectionDetail = (collectionId: string) => {
   return useQuery<CollectionDetailRow>({

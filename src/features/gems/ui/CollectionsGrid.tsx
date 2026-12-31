@@ -14,10 +14,9 @@ type Props = {
   collections: GemsCollectionsState;
   onOpenCollection: (id: string) => void;
   onCreateCollection: () => void;
-  limit?: number;
 };
 
-function CollectionsGrid({ collections, onOpenCollection, onCreateCollection, limit }: Props) {
+function CollectionsGrid({ collections, onOpenCollection, onCreateCollection }: Props) {
   if (collections.loading) {
     return (
       <ResponsiveGrid
@@ -39,7 +38,7 @@ function CollectionsGrid({ collections, onOpenCollection, onCreateCollection, li
   return (
     <>
       <ResponsiveGrid
-        items={limit == null ? collections.items : collections.items.slice(0, limit)}
+        items={collections.items}
         keyOf={(collection) => collection.id}
         renderItem={(collection) => (
           <CollectionCard
@@ -49,7 +48,7 @@ function CollectionsGrid({ collections, onOpenCollection, onCreateCollection, li
           />
         )}
       />
-      {limit != null ? null : collections.isFetchNextPageError ? (
+      {collections.isFetchNextPageError ? (
         <QueryListFooter isError onRetry={collections.fetchNextPage} />
       ) : (
         <LoadMoreButton
