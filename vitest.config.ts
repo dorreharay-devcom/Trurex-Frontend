@@ -1,84 +1,23 @@
 import { defineConfig } from 'vitest/config';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
-const pureInclude = [
-  'src/shared/lib/data/guards.ts',
-  'src/shared/lib/data/collapsibleList.ts',
-  'src/shared/lib/data/date.ts',
-  'src/shared/lib/data/chunk.ts',
-  'src/shared/lib/data/compactCount.ts',
-  'src/shared/lib/data/soleItem.ts',
-  'src/features/rex-requests/lib/location.ts',
-  'src/features/rex-requests/lib/needByWindow.ts',
-  'src/shared/lib/errors/network.ts',
-  'src/shared/lib/navigation/routeIds.ts',
-  'src/shared/lib/navigation/handoff.ts',
-  'src/shared/lib/a11y.ts',
-  'src/shared/lib/analytics/track.ts',
-  'src/shared/lib/ui/color.ts',
-  'src/shared/lib/recommendation/mapApiRow.ts',
-  'src/shared/lib/query/patchRecommendationList.ts',
-  'src/shared/lib/query/invalidateAfterRexWrite.ts',
-  'src/shared/api/fetchWithTimeout.ts',
-  'src/features/auth/lib/errors.ts',
-  'src/features/auth/lib/oauthCallback.ts',
-  'src/features/auth/lib/credentials.ts',
-  'src/shared/lib/errors/authSession.ts',
-  'src/features/circles/lib/connectionPhase.ts',
-  'src/features/circles/lib/labels.ts',
-  'src/features/circles/lib/networkUserRow.ts',
-  'src/features/circles/lib/circlePolicy.ts',
-  'src/features/circles/lib/display.ts',
-  'src/features/business/lib/placeScorecard.ts',
-  'src/features/map/lib/geo.ts',
-  'src/features/map/lib/clusterMarkers.ts',
-  'src/features/map/lib/pinTypes.ts',
-  'src/features/discover/lib/searchParams.ts',
-  'src/features/discover/lib/filterChips.ts',
-  'src/features/profile/lib/handle.ts',
-  'src/features/profile/lib/editProfilePayload.ts',
-  'src/features/profile/lib/shareCard.ts',
-  'src/features/rex-create/lib/steps.ts',
-  'src/features/rex-create/lib/sharing.ts',
-  'src/features/rex-create/lib/parseCreatedRexId.ts',
-  'src/features/rex-create/lib/photoGrid.ts',
-  'src/features/rex-detail/lib/rexCommentTree.ts',
-  'src/shared/lib/media/photoViewer.ts',
-  'src/features/auth/config/signupAccountType.ts',
-  'src/features/auth/lib/businessSignup.ts',
-  'src/features/business/lib/placeRef.ts',
-  'src/features/business/lib/placePhotos.ts',
-  'src/features/business-account/config/accountKind.ts',
-  'src/features/business-account/config/accountMode.ts',
-  'src/features/business-account/config/businessProfileView.ts',
-  'src/features/business-account/config/claimStatus.ts',
-  'src/features/business-account/lib/accountKind.ts',
-  'src/features/business-account/lib/businessPageState.ts',
-  'src/features/business-account/lib/businessProfileForm.ts',
-  'src/features/business-account/lib/businessProfileRow.ts',
-  'src/features/business-account/lib/claimEligibility.ts',
-  'src/features/business-account/lib/claimErrors.ts',
-  'src/features/business-account/lib/claimFlow.ts',
-  'src/features/business-account/lib/claimTarget.ts',
-  'src/features/business-account/lib/profileFace.ts',
-  'src/features/profile/lib/profileFace.ts',
-  'src/features/onboarding/lib/progress.ts',
-  'src/features/onboarding/lib/freshAccount.ts',
-  'src/shared/lib/notification/refresh.ts',
-  'src/shared/lib/query/invalidateBusinessAccount.ts',
-  'src/features/identity-verification/lib/diditSession.ts',
-  'src/features/identity-verification/lib/diditOutcome.ts',
-  'src/features/identity-verification/lib/diditSessionError.ts',
-  'src/features/identity-verification/lib/waitForVerified.ts',
-  'src/features/identity-verification/lib/runIdentityVerification.ts',
-  'src/features/identity-verification/lib/verificationFeedback.ts',
-  'src/features/identity-verification/lib/verificationState.ts',
-  'src/features/wish-list/lib/wishListItemRow.ts',
-  'src/features/wish-list/lib/wishListMedia.ts',
-  'src/shared/lib/notification/helpers.ts',
-  'src/features/mentions/lib/mentionText.ts',
-  'src/features/rex-create/lib/submit.ts',
-  'src/shared/lib/storage/signedUrlBatch.ts',
+const TEST_FILE_SUFFIX = /\.test\.ts$/;
+
+function testedSource(testFile: string): string | undefined {
+  const base = testFile.replace(TEST_FILE_SUFFIX, '');
+  return [`${base}.ts`, `${base.replace(/\.[\w-]+$/, '')}.ts`].find((source) =>
+    existsSync(path.resolve(__dirname, source)),
+  );
+}
+
+const testedSources = [
+  ...new Set(
+    readdirSync(path.resolve(__dirname, 'src'), { recursive: true, encoding: 'utf8' })
+      .filter((file) => TEST_FILE_SUFFIX.test(file))
+      .map((file) => testedSource(`src/${file}`))
+      .filter((source) => source !== undefined),
+  ),
 ];
 
 export default defineConfig({
@@ -89,7 +28,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'text-summary'],
-      include: pureInclude,
+      include: testedSources,
       thresholds: {
         lines: 95,
         functions: 95,
