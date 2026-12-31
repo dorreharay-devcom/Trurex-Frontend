@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import {
-  imageTransformCacheSuffix,
-  type StorageImageTransform,
-} from '~/shared/lib/media/imageTransform';
+import { trimmedString } from '~/shared/lib/data/guards';
+import type { StorageImageTransform } from '~/shared/lib/media/imageTransform';
 import {
   cacheSignedUrl,
   getCachedSignedUrl,
@@ -12,11 +10,24 @@ import {
 
 const DEFAULT_EXPIRES_IN_SEC = 3600;
 
+type SignedUrlEntry = { key: string; uri: string | null; failed: boolean };
+
+export type SignedStorageUrl = {
+  uri: string | null;
+  loading: boolean;
+  failed: boolean;
+  cacheKey: string;
+};
+
 function normalizeObjectPath(bucket: string, objectPath: string): string {
-  const raw = (objectPath ?? '').trim().replace(/^\/+/, '');
+  const raw = trimmedString(objectPath).replace(/^\/+/, '');
   const bucketPrefix = `${bucket}/`;
-  if (raw.startsWith(bucketPrefix)) return raw.slice(bucketPrefix.length);
-  return raw;
+  return raw.startsWith(bucketPrefix) ? raw.slice(bucketPrefix.length) : raw;
+}
+
+function cachedEntry(key: string): SignedUrlEntry | null {
+  const uri = key ? getCachedSignedUrl(key) : null;
+  return uri ? { key, uri, failed: false } : null;
 }
 
 export function useSignedStorageUrl(
@@ -25,49 +36,36 @@ export function useSignedStorageUrl(
   expiresInSec = DEFAULT_EXPIRES_IN_SEC,
   cacheVersion?: string | number,
   transform?: StorageImageTransform | null,
-): { uri: string | null; loading: boolean; failed: boolean; cacheKey: string } {
+): SignedStorageUrl {
   const path = normalizeObjectPath(bucket, objectPath);
-  const transformKey = imageTransformCacheSuffix(transform);
   const cacheKey = path ? signedUrlCacheKey(bucket, path, transform, cacheVersion) : '';
-
-  const [uri, setUri] = useState<string | null>(() =>
-    cacheKey ? getCachedSignedUrl(cacheKey) : null,
-  );
-  const [loading, setLoading] = useState(
-    () => Boolean(cacheKey) && getCachedSignedUrl(cacheKey) == null,
-  );
-  const [failedKey, setFailedKey] = useState<string | null>(null);
+  const [entry, setEntry] = useState(() => cachedEntry(cacheKey));
+  const current = entry?.key === cacheKey ? entry : cachedEntry(cacheKey);
 
   useEffect(() => {
-    if (!cacheKey) {
-      setUri(null);
-      setLoading(false);
+    if (!cacheKey) return;
+    const cached = cachedEntry(cacheKey);
+    if (cached) {
+      setEntry((previous) =>
+        previous?.key === cached.key && previous.uri === cached.uri ? previous : cached,
+      );
       return;
     }
-
-    const hit = getCachedSignedUrl(cacheKey);
-    if (hit) {
-      setUri(hit);
-      setLoading(false);
-      return;
-    }
-
-    setUri(null);
-    setLoading(true);
     let active = true;
-    void (async () => {
-      const resolved = await resolveSignedUrlOnce(cacheKey, bucket, path, expiresInSec, transform);
+    void resolveSignedUrlOnce(cacheKey, bucket, path, expiresInSec, transform).then((resolved) => {
       if (!active) return;
       if (resolved) cacheSignedUrl(cacheKey, resolved);
-      setFailedKey(resolved ? null : cacheKey);
-      setUri(resolved?.url ?? null);
-      setLoading(false);
-    })();
-
+      setEntry({ key: cacheKey, uri: resolved?.url ?? null, failed: resolved == null });
+    });
     return () => {
       active = false;
     };
-  }, [bucket, path, cacheKey, expiresInSec, transformKey, transform]);
+  }, [cacheKey, bucket, path, expiresInSec, transform]);
 
-  return { uri, loading, failed: Boolean(cacheKey) && failedKey === cacheKey, cacheKey };
+  return {
+    uri: current?.uri ?? null,
+    loading: Boolean(cacheKey) && current == null,
+    failed: current?.failed ?? false,
+    cacheKey,
+  };
 }
