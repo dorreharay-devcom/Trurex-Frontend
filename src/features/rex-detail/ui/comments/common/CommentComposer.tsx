@@ -75,6 +75,7 @@ const CommentComposer: React.FC<CommentComposerProps> = ({
               void post();
             }}
             disabled={!canSubmit}
+            hitSlop={{ top: 6, bottom: 6, right: 6 }}
             accessibilityRole="button"
             accessibilityLabel="Send comment"
             accessibilityState={{ disabled: !canSubmit }}

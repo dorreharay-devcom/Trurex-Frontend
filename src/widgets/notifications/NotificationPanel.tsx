@@ -30,7 +30,9 @@ type Props = {
 
 const PanelHeader = ({ onMarkAllRead }: { onMarkAllRead: () => void }) => (
   <View className="flex-row items-center justify-between border-b border-border px-4 py-3">
-    <Text className="text-sm font-semibold text-foreground">Notifications</Text>
+    <Text accessibilityRole="header" className="text-sm font-semibold text-foreground">
+      Notifications
+    </Text>
     <Pressable
       onPress={onMarkAllRead}
       className="flex-row items-center gap-1 active:opacity-70"

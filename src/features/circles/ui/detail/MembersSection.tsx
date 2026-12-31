@@ -23,7 +23,9 @@ const MembersSection = ({
 }: Props) => {
   return (
     <>
-      <Text className="mb-3 text-base font-semibold text-foreground">Members</Text>
+      <Text accessibilityRole="header" className="mb-3 text-base font-semibold text-foreground">
+        Members
+      </Text>
 
       {loading && <RowSkeletonList count={3} className="mb-8 gap-2" />}
 

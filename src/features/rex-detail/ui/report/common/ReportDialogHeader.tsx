@@ -13,7 +13,11 @@ function ReportDialogHeader({ heading, onClose }: Props) {
     <View className="flex-row items-center justify-between px-4 pb-3 pt-3">
       <View className="min-w-0 flex-1 flex-row items-center gap-2 pr-2">
         <ShieldAlert size={20} color={Theme.colors.secondaryText} />
-        <Text className="text-lg font-semibold text-foreground" numberOfLines={2}>
+        <Text
+          accessibilityRole="header"
+          className="text-lg font-semibold text-foreground"
+          numberOfLines={2}
+        >
           {heading}
         </Text>
       </View>

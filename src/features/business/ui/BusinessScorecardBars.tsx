@@ -14,7 +14,10 @@ function BusinessScorecardBars({ rows }: { rows: DetailRatingRow[] }) {
   return (
     <View className="gap-3">
       <View className="flex-row items-center justify-between">
-        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <Text
+          accessibilityRole="header"
+          className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+        >
           Scorecard breakdown
         </Text>
         {isListCollapsible(rows, SCORECARD_COLLAPSED_COUNT) ? (

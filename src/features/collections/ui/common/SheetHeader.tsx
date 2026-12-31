@@ -22,7 +22,12 @@ function SheetHeader({ title, actionLabel, busy, onAction, className }: Props) {
           className,
         )}
       >
-        <Text className="text-base font-display font-medium text-foreground">{title}</Text>
+        <Text
+          accessibilityRole="header"
+          className="text-base font-display font-medium text-foreground"
+        >
+          {title}
+        </Text>
         <TouchableOpacity onPress={onAction} activeOpacity={0.7} disabled={busy}>
           {busy ? (
             <ActivityIndicator size="small" color={Theme.colors.primary} />

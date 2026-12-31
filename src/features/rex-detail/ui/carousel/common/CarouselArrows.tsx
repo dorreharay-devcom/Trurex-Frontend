@@ -14,6 +14,7 @@ function ArrowButton({ icon: Icon, accessibilityLabel, onPress }: ArrowButtonPro
   return (
     <Pressable
       onPress={onPress}
+      hitSlop={6}
       className="h-10 w-10 items-center justify-center rounded-full bg-black/50 active:bg-black/65"
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}

@@ -27,7 +27,7 @@ export function MoreOptionsButton({ onPress }: { onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
-      hitSlop={isWeb ? 8 : undefined}
+      hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel="More options"
       className="h-9 w-9 items-center justify-center rounded-full active:opacity-80"

@@ -26,7 +26,11 @@ const PinSheetHeader = ({ pin, distanceLabel, onClose }: Props) => {
             {pin.category}
           </Text>
         </View>
-        <Text className="font-display text-base font-bold text-foreground" numberOfLines={2}>
+        <Text
+          accessibilityRole="header"
+          className="font-display text-base font-bold text-foreground"
+          numberOfLines={2}
+        >
           {pin.title}
         </Text>
         {pin.location && (

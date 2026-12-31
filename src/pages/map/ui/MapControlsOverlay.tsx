@@ -29,6 +29,7 @@ const MapControlsOverlay = ({ visible, layers, onLayersChange, onLocateMe }: Pro
 
       <Pressable
         onPress={() => void onLocateMe()}
+        hitSlop={4}
         className="absolute z-[1100] h-10 w-10 items-center justify-center rounded-xl border border-border bg-card shadow-md"
         style={[
           {

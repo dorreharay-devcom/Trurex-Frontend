@@ -118,7 +118,10 @@ const RexCommentsSection: React.FC<RexCommentsSectionProps> = ({
     <View className="gap-4 pt-2">
       <View className="flex-row items-center gap-1.5">
         <MessageCircle size={14} color={Theme.colors.secondaryText} />
-        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <Text
+          accessibilityRole="header"
+          className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+        >
           Comments & Questions ({total})
         </Text>
       </View>

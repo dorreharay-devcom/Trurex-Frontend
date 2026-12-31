@@ -24,7 +24,9 @@ const CircleSheetHeader = ({ title, subtitle, onBack, onClose }: Props) => (
       </Pressable>
     ) : null}
     <View className="min-w-0 flex-1">
-      <Text className="font-display text-lg text-foreground">{title}</Text>
+      <Text accessibilityRole="header" className="font-display text-lg text-foreground">
+        {title}
+      </Text>
       {subtitle ? (
         <Text className="text-sm text-muted-foreground" numberOfLines={1}>
           {subtitle}

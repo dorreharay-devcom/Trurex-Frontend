@@ -55,7 +55,9 @@ function GemsHeader({
 
       {activeTab === GEMS_TAB.wishlist ? (
         <View className="flex-row items-center justify-between">
-          <Text className="font-display text-lg text-foreground">My wishlist</Text>
+          <Text accessibilityRole="header" className="font-display text-lg text-foreground">
+            My wishlist
+          </Text>
           <NewItemButton
             accessibilityLabel="Add a product to your wishlist"
             onPress={() => onCreate(GEMS_TAB.wishlist)}

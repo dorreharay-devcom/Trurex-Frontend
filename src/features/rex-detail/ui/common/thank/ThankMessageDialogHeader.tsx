@@ -12,7 +12,11 @@ function ThankMessageDialogHeader({ onClose }: Props) {
     <View className="flex-row items-center justify-between px-4 pb-3 pt-3">
       <View className="min-w-0 flex-1 flex-row items-center gap-2 pr-2">
         <Text className="text-xl leading-none">🎁</Text>
-        <Text className="text-lg font-semibold text-foreground" numberOfLines={2}>
+        <Text
+          accessibilityRole="header"
+          className="text-lg font-semibold text-foreground"
+          numberOfLines={2}
+        >
           Send a thank you
         </Text>
       </View>

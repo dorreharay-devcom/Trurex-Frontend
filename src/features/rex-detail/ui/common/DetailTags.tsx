@@ -12,7 +12,10 @@ function DetailTags({ tags }: { tags: string[] | null | undefined }) {
   return (
     <View className="gap-3">
       <View className="flex-row items-center justify-between">
-        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <Text
+          accessibilityRole="header"
+          className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+        >
           Features
         </Text>
         {isListCollapsible(tags, DETAIL_TAGS_COLLAPSED_COUNT) ? (

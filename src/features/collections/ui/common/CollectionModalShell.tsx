@@ -80,7 +80,12 @@ const CollectionModalShell = ({
               )}
             >
               <View className="flex-row items-center justify-between border-b border-border bg-card p-4">
-                <Text className="font-display text-lg font-bold text-foreground">{title}</Text>
+                <Text
+                  accessibilityRole="header"
+                  className="font-display text-lg font-bold text-foreground"
+                >
+                  {title}
+                </Text>
                 <TouchableOpacity
                   onPress={onClose}
                   hitSlop={8}

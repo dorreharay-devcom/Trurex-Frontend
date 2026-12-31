@@ -27,6 +27,17 @@ export const CIRCLE_COLOR_PRESETS = [
 
 export type CirclePresetColor = (typeof CIRCLE_COLOR_PRESETS)[number];
 
+export const CIRCLE_COLOR_NAMES: Record<CirclePresetColor, string> = {
+  '#9333ea': 'Purple',
+  '#ec4899': 'Pink',
+  '#38bdf8': 'Sky blue',
+  '#14b8a6': 'Teal',
+  '#B7C7CF': 'Slate',
+  '#ef4444': 'Red',
+  '#2563eb': 'Blue',
+  '#ca8a04': 'Gold',
+};
+
 export const CIRCLE_PRESET_DEFAULT: CirclePresetColor = CIRCLE_COLOR_PRESETS[0];
 
 export const USER_CIRCLE_PALETTE: { accent: string; iconBg: string }[] = [

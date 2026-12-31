@@ -17,7 +17,9 @@ const MyCirclesSection = ({ enabled, onOpenCircle }: Props) => {
 
   return (
     <>
-      <Text className="mb-3 text-base font-semibold text-foreground">My Circles</Text>
+      <Text accessibilityRole="header" className="mb-3 text-base font-semibold text-foreground">
+        My Circles
+      </Text>
 
       <CreateCircleModal open={showCreate} onClose={() => setShowCreate(false)} />
 

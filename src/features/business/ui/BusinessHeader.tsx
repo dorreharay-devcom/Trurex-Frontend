@@ -21,7 +21,7 @@ function BusinessTitle({ name, verified }: { name: string; verified: boolean }) 
   const [leading, lastWord] = splitLastWord(name);
 
   return (
-    <Text className="font-display text-2xl font-bold text-foreground">
+    <Text accessibilityRole="header" className="font-display text-2xl font-bold text-foreground">
       {verified ? leading : name}
       {verified ? (
         <Text className="whitespace-nowrap">

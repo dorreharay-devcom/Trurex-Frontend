@@ -47,7 +47,9 @@ const ConnectionsSection = ({ userId, onUserPress, onAddToCircle }: Props) => {
 
   return (
     <View className="mt-10">
-      <Text className="mb-3 text-base font-semibold text-foreground">Connections</Text>
+      <Text accessibilityRole="header" className="mb-3 text-base font-semibold text-foreground">
+        Connections
+      </Text>
 
       <ConnectionScopeTabs
         tabs={TAB_ORDER}

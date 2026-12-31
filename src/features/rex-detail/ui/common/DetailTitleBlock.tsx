@@ -38,7 +38,7 @@ type Props = {
 function DetailTitleBlock({ recommendation, detail }: Props) {
   return (
     <View className="gap-1.5">
-      <Text className="font-display text-2xl text-foreground">
+      <Text accessibilityRole="header" className="font-display text-2xl text-foreground">
         {placeDisplayTitle(recommendation.title)}
       </Text>
       {detail.placeLocationLine ? (

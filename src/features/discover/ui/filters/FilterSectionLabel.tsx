@@ -11,7 +11,12 @@ const FilterSectionLabel = ({ children, icon, trailing }: Props) => (
   <View className="mb-3 flex-row items-center justify-between">
     <View className="flex-row items-center gap-2">
       {icon}
-      <Text className="text-sm font-display font-semibold text-foreground">{children}</Text>
+      <Text
+        accessibilityRole="header"
+        className="text-sm font-display font-semibold text-foreground"
+      >
+        {children}
+      </Text>
     </View>
     {trailing}
   </View>

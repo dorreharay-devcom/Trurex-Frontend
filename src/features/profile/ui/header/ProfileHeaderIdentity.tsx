@@ -47,7 +47,11 @@ const ProfileHeaderIdentity = ({
   tierBadge,
 }: Props) => (
   <View className="min-w-0 flex-1 gap-0.5">
-    <Text className="text-xl font-bold text-foreground" numberOfLines={2}>
+    <Text
+      accessibilityRole="header"
+      className="text-xl font-bold text-foreground"
+      numberOfLines={2}
+    >
       {displayName}
       {verified ? (
         <Text>

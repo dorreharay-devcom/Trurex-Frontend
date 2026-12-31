@@ -50,7 +50,11 @@ function UserWishListScreen({
         >
           <ArrowLeft size={20} color={Theme.colors.foreground} />
         </TouchableOpacity>
-        <Text className="flex-1 text-lg font-bold text-foreground" numberOfLines={1}>
+        <Text
+          accessibilityRole="header"
+          className="flex-1 text-lg font-bold text-foreground"
+          numberOfLines={1}
+        >
           Wishlist
         </Text>
         {list.items.length > 0 ? (

@@ -17,6 +17,7 @@ const DiscoverFilterButton = ({ activeCount, onPress }: Props) => {
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.8}
+      hitSlop={{ top: 6, bottom: 6 }}
       className={cn(
         'h-10 w-10 items-center justify-center rounded-xl border',
         active ? 'border-primary bg-primary' : 'border-border bg-card',

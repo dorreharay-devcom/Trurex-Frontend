@@ -33,7 +33,10 @@ function DetailRatings({ ratings }: { ratings: RexDetailView['detailRatings'] })
   return (
     <View className="gap-3">
       <View className="flex-row items-center justify-between">
-        <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <Text
+          accessibilityRole="header"
+          className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+        >
           Scorecard
         </Text>
         {collapsible ? (

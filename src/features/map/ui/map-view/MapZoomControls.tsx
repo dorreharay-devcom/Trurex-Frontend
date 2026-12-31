@@ -19,6 +19,7 @@ const MapZoomControls = ({ onZoomIn, onZoomOut }: Props) => {
     >
       <Pressable
         onPress={onZoomIn}
+        hitSlop={4}
         className="h-10 w-10 items-center justify-center rounded-xl border border-border bg-card shadow-md active:opacity-90"
         accessibilityRole="button"
         accessibilityLabel="Zoom in"
@@ -27,6 +28,7 @@ const MapZoomControls = ({ onZoomIn, onZoomOut }: Props) => {
       </Pressable>
       <Pressable
         onPress={onZoomOut}
+        hitSlop={4}
         className="h-10 w-10 items-center justify-center rounded-xl border border-border bg-card shadow-md active:opacity-90"
         accessibilityRole="button"
         accessibilityLabel="Zoom out"

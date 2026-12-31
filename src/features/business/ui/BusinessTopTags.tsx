@@ -7,7 +7,10 @@ function BusinessTopTags({ tags }: { tags: PlaceTopTag[] }) {
 
   return (
     <View className="gap-3">
-      <Text className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+      <Text
+        accessibilityRole="header"
+        className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+      >
         Top tags
       </Text>
       <View className="flex-row flex-wrap gap-2">

@@ -9,7 +9,10 @@ type Props = {
 function SettingsGroup({ title, children }: Props) {
   return (
     <View className="gap-2">
-      <Text className="px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+      <Text
+        accessibilityRole="header"
+        className="px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground"
+      >
         {title}
       </Text>
       <View className="overflow-hidden rounded-xl border border-border bg-card">{children}</View>

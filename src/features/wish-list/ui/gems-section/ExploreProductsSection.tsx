@@ -29,7 +29,9 @@ function ExploreProductsSection({ explore, onAddToWishList, onOpenRex }: Props) 
 
   return (
     <View>
-      <Text className="mb-1 font-display text-lg text-foreground">Inspired by others</Text>
+      <Text accessibilityRole="header" className="mb-1 font-display text-lg text-foreground">
+        Inspired by others
+      </Text>
       <Text className="mb-4 text-sm text-muted-foreground">What other members love</Text>
 
       <View className="mb-4">

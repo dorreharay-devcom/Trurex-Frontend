@@ -30,7 +30,9 @@ const PeopleYouMayKnowSection = ({ enabled, onUserPress, embedInFeed = false }: 
       }
       style={embedInFeed ? webCardStyle : undefined}
     >
-      <Text className="mb-3 text-base font-semibold text-foreground">People you might know</Text>
+      <Text accessibilityRole="header" className="mb-3 text-base font-semibold text-foreground">
+        People you might know
+      </Text>
 
       {people.isError ? (
         <QueryErrorState

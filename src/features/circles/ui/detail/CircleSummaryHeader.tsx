@@ -29,7 +29,12 @@ const CircleSummaryHeader = ({ circle, displayRow, memberCount }: Props) => {
       >
         <CircleGlyph iconKind={displayRow.iconKind} color={displayRow.accent} size={30} />
       </View>
-      <Text className="text-center font-display text-2xl text-foreground">{circle.name}</Text>
+      <Text
+        accessibilityRole="header"
+        className="text-center font-display text-2xl text-foreground"
+      >
+        {circle.name}
+      </Text>
       {subtitle ? (
         <Text className="max-w-xs text-center text-sm text-muted-foreground">{subtitle}</Text>
       ) : null}

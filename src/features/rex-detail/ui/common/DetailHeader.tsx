@@ -22,7 +22,7 @@ function HeaderIconButton({
   return (
     <Pressable
       onPress={onPress}
-      hitSlop={isWeb ? 8 : undefined}
+      hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel={label}
       className="h-9 w-9 items-center justify-center rounded-full active:opacity-80"
@@ -75,7 +75,11 @@ export function DetailTopBar({
         </View>
         <View className="min-w-0 flex-1 items-center">
           {title ? (
-            <Text className="text-base font-semibold text-foreground" numberOfLines={1}>
+            <Text
+              accessibilityRole="header"
+              className="text-base font-semibold text-foreground"
+              numberOfLines={1}
+            >
               {title}
             </Text>
           ) : null}

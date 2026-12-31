@@ -93,7 +93,10 @@ function RexRequestSummaryCard({
         />
       </View>
 
-      <Text className="font-display text-xl leading-snug text-foreground">
+      <Text
+        accessibilityRole="header"
+        className="font-display text-xl leading-snug text-foreground"
+      >
         {request.looking_for_text}
       </Text>
 

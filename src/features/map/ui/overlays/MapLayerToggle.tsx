@@ -83,6 +83,7 @@ const MapLayerToggle = ({ visibility, onChange }: Props) => {
 
       <Pressable
         onPress={() => setOpen(!open)}
+        hitSlop={4}
         className={`h-10 w-10 items-center justify-center rounded-xl border shadow-md ${
           open ? 'border-primary bg-primary' : 'border-border bg-card'
         }`}

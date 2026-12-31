@@ -40,7 +40,12 @@ const AllCategoriesSection = ({
   return (
     <View className="w-full">
       <View className="flex-row items-center justify-between mb-3">
-        <Text className="text-sm font-display font-semibold text-foreground">Categories</Text>
+        <Text
+          accessibilityRole="header"
+          className="text-sm font-display font-semibold text-foreground"
+        >
+          Categories
+        </Text>
         {!categoriesPending && (
           <ShowAllToggle
             showAll={showAll}
