@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { skipToken, useQuery } from '@tanstack/react-query';
 import { fetchRexForEdit } from '~/features/rex-create/api/rexCreateApi';
 import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
@@ -20,8 +20,7 @@ export function useEditPrefill({ editRexId, applyEditPrefill }: UseEditPrefillAr
     isFetching,
   } = useQuery({
     queryKey: REX_QUERY_KEYS.forEdit(editRexId),
-    queryFn: () => fetchRexForEdit(editRexId!),
-    enabled: editRexId != null,
+    queryFn: editRexId != null ? () => fetchRexForEdit(editRexId) : skipToken,
     staleTime: 0,
   });
 

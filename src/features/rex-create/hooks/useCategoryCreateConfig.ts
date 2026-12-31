@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { skipToken, useQuery } from '@tanstack/react-query';
 import { getRexCategoryApiCode } from '~/features/rex-create/lib/categories';
 import {
   fetchAllCategoryCreateConfigs,
@@ -48,14 +48,14 @@ export function useCategoryCreateConfig(flow: CreateRecFlow) {
     staleTime: CONFIGS_STALE_MS,
   });
 
-  const needsSingleConfig = Boolean(
-    categoryApiCode && configsByCode && !hasConfig(configsByCode, categoryApiCode),
-  );
+  const missingConfigCode =
+    categoryApiCode && configsByCode && !hasConfig(configsByCode, categoryApiCode)
+      ? categoryApiCode
+      : null;
 
   const { data: fetchedSingleConfig, isLoading: singleConfigLoading } = useQuery({
     queryKey: REX_CREATE_QUERY_KEYS.categoryConfig(categoryApiCode),
-    queryFn: () => fetchCategoryCreateConfig(categoryApiCode!),
-    enabled: needsSingleConfig,
+    queryFn: missingConfigCode ? () => fetchCategoryCreateConfig(missingConfigCode) : skipToken,
   });
 
   const activeCreateConfig = useMemo(() => {
