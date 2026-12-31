@@ -24,6 +24,9 @@ module.exports = {
     icon: './assets/truRexIcon.png',
     userInterfaceStyle: 'light',
     newArchEnabled: true,
+    experiments: {
+      reactCompiler: true,
+    },
     runtimeVersion: {
       policy: 'fingerprint',
     },
