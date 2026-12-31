@@ -38,12 +38,14 @@ const CategoryGridItem = ({
         }`}
         {...buttonA11y(cat.label, { selected: isActive })}
       >
-        <Text style={{ fontSize: 24 }} accessible={false}>
-          {cat.emoji}
-        </Text>
+        <View className="h-[30px] items-center justify-center">
+          <Text style={{ fontSize: 24 }} accessible={false}>
+            {cat.emoji}
+          </Text>
+        </View>
         <Text
           numberOfLines={2}
-          className={`text-[10px] font-medium tracking-tight text-center leading-tight px-1 ${
+          className={`h-[26px] w-full text-[10px] font-medium tracking-tight text-center leading-[13px] px-1 ${
             isActive ? 'text-foreground' : 'text-muted-foreground'
           }`}
         >
