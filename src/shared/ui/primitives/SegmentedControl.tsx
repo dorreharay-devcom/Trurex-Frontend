@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { FOCUS_VISIBLE_RING_CLASS } from '~/shared/config/inputFocus';
 import { tabA11y } from '~/shared/lib/a11y';
 import { cn } from '~/shared/lib/ui/styles';
 
@@ -26,6 +27,7 @@ function SegmentedControl<T extends string>({ options, value, onChange }: Props<
             {...tabA11y(option.label, selected)}
             className={cn(
               'flex-1 items-center justify-center rounded-full px-2 py-2',
+              FOCUS_VISIBLE_RING_CLASS,
               selected && 'bg-white shadow-sm',
             )}
           >
