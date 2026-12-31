@@ -1,5 +1,6 @@
 import React from 'react';
-import { ProfileStat } from '~/features/profile/ui/header/ProfileStats';
+import { ProfileStat, ProfileStatDivider } from '~/features/profile/ui/header/ProfileStats';
+import { formatCompactCount } from '~/shared/lib/data/compactCount';
 
 type Props = {
   count: number | null;
@@ -10,12 +11,15 @@ function ProfileWishListSection({ count, onOpenWishList }: Props) {
   if (!count) return null;
 
   return (
-    <ProfileStat
-      count={count}
-      label="🎁 Wishlist"
-      accessibilityLabel={`${count} wishlist items`}
-      onPress={onOpenWishList}
-    />
+    <>
+      <ProfileStatDivider />
+      <ProfileStat
+        value={`🎁 ${formatCompactCount(count)}`}
+        label="Wishlist"
+        accessibilityLabel={`${count} wishlist items`}
+        onPress={onOpenWishList}
+      />
+    </>
   );
 }
 
