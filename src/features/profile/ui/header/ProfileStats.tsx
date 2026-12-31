@@ -1,5 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { formatCompactCount } from '~/shared/lib/data/compactCount';
 
 export type ProfileStatsActions = {
   onOpenRex?: () => void;
@@ -16,55 +17,46 @@ type Props = {
 };
 
 type StatProps = {
-  value: ReactNode;
+  count: number;
   label: string;
   accessibilityLabel: string;
   onPress?: () => void;
 };
 
-export function ProfileStat({ value, label, accessibilityLabel, onPress }: StatProps) {
+export function ProfileStat({ count, label, accessibilityLabel, onPress }: StatProps) {
   return (
     <Pressable
       onPress={onPress}
       disabled={!onPress}
-      hitSlop={10}
+      hitSlop={8}
       accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityLabel={accessibilityLabel}
       className="active:opacity-70"
     >
-      <Text className="text-sm text-muted-foreground">
-        <Text className="font-bold text-foreground">{value}</Text> {label}
+      <Text className="font-display text-lg leading-6 text-foreground sm:text-xl sm:leading-7">
+        {formatCompactCount(count)}
       </Text>
+      <Text className="text-sm text-muted-foreground sm:text-base">{label}</Text>
     </Pressable>
   );
 }
 
-export function ProfileStatDivider() {
-  return (
-    <Text className="text-sm text-muted-foreground" aria-hidden>
-      ·
-    </Text>
-  );
-}
-
 const ProfileStats = ({ rexCount, followers, following, actions, extra }: Props) => (
-  <View className="mt-4 flex-row flex-wrap items-center gap-x-2 gap-y-1">
+  <View className="mt-4 flex-row flex-wrap gap-x-7 gap-y-3 sm:gap-x-10">
     <ProfileStat
-      value={rexCount}
+      count={rexCount}
       label="Rex"
       accessibilityLabel={`${rexCount} Rex`}
       onPress={actions?.onOpenRex}
     />
-    <ProfileStatDivider />
     <ProfileStat
-      value={followers}
+      count={followers}
       label="Followers"
       accessibilityLabel={`${followers} Followers`}
       onPress={actions?.onOpenFollowers}
     />
-    <ProfileStatDivider />
     <ProfileStat
-      value={following}
+      count={following}
       label="Following"
       accessibilityLabel={`${following} Following`}
       onPress={actions?.onOpenFollowing}
