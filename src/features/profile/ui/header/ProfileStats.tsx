@@ -34,7 +34,7 @@ export function ProfileStat({ value, label, accessibilityLabel, onPress }: StatP
       className="active:opacity-70"
     >
       <Text className="text-sm text-muted-foreground sm:text-base">
-        <Text className="font-bold text-foreground">{value}</Text> {label}
+        <Text className="text-base font-bold text-foreground sm:text-lg">{value}</Text> {label}
       </Text>
     </Pressable>
   );
