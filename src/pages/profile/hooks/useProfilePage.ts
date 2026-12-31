@@ -4,7 +4,7 @@ import { parseProfileRouteSlug } from '~/features/profile/lib/handle';
 import { TAB, type Tab } from '~/shared/config/mainTabs';
 import { toUserRoute } from '~/shared/config/routes';
 import { openMainTab } from '~/shared/lib/mainTab';
-import { openRecommendation, openRex } from '~/shared/lib/navigation/createRex';
+import { openRecommendation, openRex } from '~/shared/lib/navigation/rex';
 import type { Recommendation, RecommendationOpenOptions } from '~/shared/types/recommendation';
 
 export function useProfilePage() {

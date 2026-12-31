@@ -1,13 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 import {
   circleSelectionSummary,
   effectiveCirclesAfterLoadError,
   partitionPublicAndPrivateRings,
 } from '~/features/circles/lib/circlesPicker';
-import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
+import StepTitle from '~/shared/ui/layout/StepTitle';
 import CircleBubbleSkeleton from '~/features/circles/ui/CircleBubbleSkeleton';
 import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
 import CircleBubbleGrid from './CircleBubbleGrid';
@@ -58,9 +58,9 @@ const CirclesPicker: React.FC<Props> = ({
         showsVerticalScrollIndicator={false}
         contentContainerClassName="items-center pb-36"
       >
-        <View className={`${CREATE_REC_STEP_INNER} gap-5`}>
+        <View className={`${MODAL_BODY_CLASS} gap-5`}>
           <View className="items-center gap-2">
-            <CreateStepTitle>Who can see it?</CreateStepTitle>
+            <StepTitle>Who can see it?</StepTitle>
             <Text className="text-center text-sm text-muted-foreground">{subtitle}</Text>
           </View>
 

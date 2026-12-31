@@ -18,8 +18,8 @@ import CircleSummaryHeader from '~/features/circles/ui/detail/CircleSummaryHeade
 import EditCircleModal from '~/features/circles/ui/detail/EditCircleModal';
 import MembersSection from '~/features/circles/ui/detail/MembersSection';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
-import ActionMenu, { MoreOptionsButton } from '~/features/rex-detail/ui/common/ActionMenu';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
+import ActionMenu, { MoreOptionsButton } from '~/shared/ui/overlay/ActionMenu';
 import { Pencil, Trash2 } from 'lucide-react-native';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';

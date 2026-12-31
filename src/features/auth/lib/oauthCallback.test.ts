@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   isLikelyJwt,
+  isOAuthCallbackPath,
   isSafeOAuthCallbackUrl,
   isSafeOAuthCode,
   isSafeRefreshToken,
@@ -37,5 +38,24 @@ describe('oauth credential shaping', () => {
       ),
     ).toBe(false);
     expect(isSafeOAuthCallbackUrl('not a url', 'trurex://auth/callback')).toBe(false);
+  });
+
+  it('rejects callbacks from another origin', () => {
+    expect(
+      isSafeOAuthCallbackUrl(
+        'https://evil.example/auth/callback?code=abc',
+        'https://app.trurex.com/auth/callback',
+      ),
+    ).toBe(false);
+    expect(
+      isSafeOAuthCallbackUrl(
+        'https://evil.example/auth/callback?code=abc',
+        'trurex://auth/callback',
+      ),
+    ).toBe(false);
+  });
+
+  it('recognises the callback path', () => {
+    expect(isOAuthCallbackPath('/auth/callback')).toBe(true);
   });
 });

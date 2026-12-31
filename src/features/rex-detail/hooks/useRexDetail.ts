@@ -14,7 +14,7 @@ import { mapDirectionsUrl } from '~/features/map/lib/directions';
 import { toastError } from '~/shared/lib/appToast';
 import { usePlaceSummary } from '~/features/business/hooks/usePlaceSummary';
 import { rexPlaceRef } from '~/features/business/lib/placeRef';
-import { rexHeroViewerPhotos } from '~/features/rex-detail/lib/photoViewer';
+import { rexHeroViewerPhotos } from '~/shared/lib/media/photoViewer';
 import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 

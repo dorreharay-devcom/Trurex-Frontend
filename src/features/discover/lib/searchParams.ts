@@ -1,4 +1,4 @@
-import { getRexCategoryApiCode } from '~/features/rex-create/lib/categories';
+import { getRexCategoryApiCode } from '~/shared/lib/categories';
 import { ALL_CATEGORIES } from '~/features/discover/types';
 import { soleItem } from '~/shared/lib/data/soleItem';
 

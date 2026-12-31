@@ -3,8 +3,8 @@ import { ScrollView, Text, View } from 'react-native';
 import type { WishListWizardFlow } from '~/features/wish-list/hooks/create/useWishListItemWizard';
 import TagPillPicker from '~/features/wish-list/ui/create/steps/common/TagPillPicker';
 import WishListTextField from '~/features/wish-list/ui/create/steps/common/WishListTextField';
-import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import StepTitle from '~/shared/ui/layout/StepTitle';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 
 type Props = {
   flow: WishListWizardFlow;
@@ -18,9 +18,9 @@ function DetailsStep({ flow }: Props) {
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-36"
     >
-      <View className={`${CREATE_REC_STEP_INNER} gap-4`}>
+      <View className={`${MODAL_BODY_CLASS} gap-4`}>
         <View className="items-center gap-1 pb-2">
-          <CreateStepTitle>Item details</CreateStepTitle>
+          <StepTitle>Item details</StepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             What are you hoping to get?
           </Text>

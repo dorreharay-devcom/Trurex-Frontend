@@ -2,14 +2,15 @@ import React from 'react';
 import { useRouter } from 'expo-router';
 import GemsPage from '~/features/gems/ui/GemsPage';
 import { TAB } from '~/shared/config/mainTabs';
-import { openCreateRex, openRecommendation, openRex } from '~/shared/lib/navigation/createRex';
+import { openCreateRex } from '~/features/rex-create/lib/navigation';
+import { openRecommendation, openRex } from '~/shared/lib/navigation/rex';
 import { openCollection } from '~/shared/lib/navigation/openCollection';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import {
   openUserWishList,
   openWishListItem,
   openWishListWizard,
-} from '~/shared/lib/navigation/wishList';
+} from '~/features/wish-list/lib/navigation';
 
 export default function GemsScreen() {
   const router = useRouter();

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import CreateStepTitle from '../../../CreateStepTitle';
+import StepTitle from '~/shared/ui/layout/StepTitle';
 
 type Props = {
   categoryEmoji: string;
@@ -14,7 +14,7 @@ function ScorecardIntro({ categoryEmoji, typeStepDisplayName, filledCount, total
 
   return (
     <View className="items-center space-y-2">
-      <CreateStepTitle>{categoryEmoji} Rate your experience</CreateStepTitle>
+      <StepTitle>{categoryEmoji} Rate your experience</StepTitle>
       {typeTrimmed.length > 0 ? (
         <Text className="text-center text-sm font-semibold text-muted-foreground">
           {typeTrimmed}

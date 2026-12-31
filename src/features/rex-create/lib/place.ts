@@ -9,7 +9,7 @@ import {
   type ManualPlaceDraft,
   type SearchEntryMode,
 } from '~/features/rex-create/types/create';
-import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import type { RexForEditRow } from '~/features/rex-create/types/rexForEdit';
 import { isStrictUuid } from '~/shared/lib/data/guards';
 
 export function getPlaceNameForRex(

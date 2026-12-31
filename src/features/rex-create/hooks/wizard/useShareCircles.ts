@@ -5,10 +5,10 @@ import {
   circleSelectionFromEditRow,
   keepKnownCircleIds,
   PUBLIC_CIRCLE_KEY,
-  REX_VISIBILITY,
 } from '~/features/rex-create/lib/sharing';
+import { REX_VISIBILITY } from '~/shared/config/rexVisibility';
 import type { CircleDisplayRow } from '~/shared/types/circles';
-import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import type { RexForEditRow } from '~/features/rex-create/types/rexForEdit';
 
 export function useShareCircles() {
   const { data: myCircles } = useMyCircles(true);

@@ -3,7 +3,7 @@ import { useAuth } from '~/features/auth/providers';
 import type { LegalDocumentContent } from '~/features/auth/config/legalDocuments';
 import { useLeaveLegalDocument } from '~/features/auth/hooks/useLeaveLegalDocument';
 import LegalDocumentBody from '~/features/auth/ui/legal/LegalDocumentBody';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import PageSheet from '~/widgets/PageSheet';
 import SheetPage from '~/widgets/SheetPage';
 import { TAB } from '~/shared/config/mainTabs';

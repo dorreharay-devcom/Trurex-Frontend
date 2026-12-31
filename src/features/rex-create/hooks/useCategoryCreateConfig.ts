@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { skipToken, useQuery } from '@tanstack/react-query';
-import { getRexCategoryApiCode } from '~/features/rex-create/lib/categories';
+import { getRexCategoryApiCode } from '~/shared/lib/categories';
 import {
   fetchAllCategoryCreateConfigs,
   fetchCategoryCreateConfig,

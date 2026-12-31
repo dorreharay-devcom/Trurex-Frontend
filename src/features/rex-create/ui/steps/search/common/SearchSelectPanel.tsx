@@ -1,14 +1,14 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
-import CreateStepTitle from '../../../CreateStepTitle';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
+import StepTitle from '~/shared/ui/layout/StepTitle';
 import type { UseRexPlaceSearchResult } from '~/features/rex-create/hooks/useRexPlaceSearch';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import { SEARCH_MODE } from '~/features/rex-create/types/create';
 import AddManualPlaceButton from './AddManualPlaceButton';
 import OnlineEntryForm from './OnlineEntryForm';
 import OnlinePlaceToggle from './OnlinePlaceToggle';
-import SearchQueryField from './SearchQueryField';
+import SearchQueryField from '~/shared/ui/primitives/SearchQueryField';
 import SearchResults from './SearchResults';
 
 type Props = {
@@ -29,9 +29,9 @@ function SearchSelectPanel({ place, search, onTagLocationPress, tagLocationLoadi
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-36"
     >
-      <View className={CREATE_REC_STEP_INNER}>
+      <View className={MODAL_BODY_CLASS}>
         <View className="items-center space-y-2 px-1 pb-2">
-          <CreateStepTitle>What are you recommending?</CreateStepTitle>
+          <StepTitle>What are you recommending?</StepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             Search for a place, person, or service
           </Text>

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
 import RexRequestDetailContent from '~/features/rex-requests/ui/detail/RexRequestDetailContent';
 import RexRequestDetailSkeleton from '~/features/rex-requests/ui/detail/RexRequestDetailSkeleton';

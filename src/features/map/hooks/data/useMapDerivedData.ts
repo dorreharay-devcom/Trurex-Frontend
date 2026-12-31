@@ -10,7 +10,7 @@ import {
 } from '~/features/map/lib/pinTypes';
 import type { MapMarkerItem } from '~/features/map/types/mapMarker';
 import type { MapPinType, PinVisibility } from '~/features/map/types/mapPin';
-import type { MapPinRow } from '~/features/map/types/mapPinRow';
+import type { MapPinRow } from '~/shared/types/mapPinRow';
 import type { Recommendation } from '~/shared/types/recommendation';
 
 type Params = {

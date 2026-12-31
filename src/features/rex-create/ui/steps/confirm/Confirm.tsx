@@ -3,8 +3,8 @@ import { View, Text, ScrollView } from 'react-native';
 import { Image } from 'expo-image';
 import { useQuery } from '@tanstack/react-query';
 import { ProfileApi } from '~/features/profile/api/profileApi';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
-import CreateStepTitle from '../../CreateStepTitle';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
+import StepTitle from '~/shared/ui/layout/StepTitle';
 import { useAuth } from '~/features/auth/providers';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import {
@@ -122,10 +122,10 @@ const Confirm: React.FC<Props> = ({
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-36"
     >
-      <View className={`${CREATE_REC_STEP_INNER} gap-4`}>
+      <View className={`${MODAL_BODY_CLASS} gap-4`}>
         <View className="mb-2 items-center gap-2">
           <View className="flex-row items-center justify-center gap-2">
-            <CreateStepTitle>Looking good!</CreateStepTitle>
+            <StepTitle>Looking good!</StepTitle>
             <Image
               source={DYNO_IMAGE_SOURCE}
               style={{ width: 26, height: 26 }}

@@ -7,7 +7,7 @@ import {
 } from '~/shared/lib/query/invalidateAfterRexWrite';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 import type { Recommendation } from '~/shared/types/recommendation';
-import type { MapPinRow } from '~/features/map/types/mapPinRow';
+import type { MapPinRow } from '~/shared/types/mapPinRow';
 import type { QueryClient } from '@tanstack/react-query';
 
 const stub = (id: string): Recommendation => ({

@@ -9,9 +9,9 @@ import {
   authorForConfirmPreview,
   getConfirmCircleTitles,
 } from '~/features/rex-create/lib/confirmPreview';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
-import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
-import { categoryRowToPickerTile } from '~/features/rex-create/lib/categories';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
+import StepTitle from '~/shared/ui/layout/StepTitle';
+import { categoryRowToPickerTile } from '~/shared/lib/categories';
 import { useMyCircles } from '~/features/circles/hooks/data/useMyCircles';
 import { mapApiCirclesToDisplayRows } from '~/features/circles/lib/display';
 import { needByLabel as needByLabelFor } from '~/features/rex-requests/config/needBy';
@@ -64,10 +64,10 @@ function ConfirmStep({ flow }: Props) {
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-36"
     >
-      <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
+      <View className={`${MODAL_BODY_CLASS} gap-6`}>
         <View className="items-center gap-2">
           <View className="flex-row items-center justify-center gap-2">
-            <CreateStepTitle>Looking good!</CreateStepTitle>
+            <StepTitle>Looking good!</StepTitle>
             <Image
               source={DYNO_IMAGE_SOURCE}
               style={{ width: 26, height: 26 }}

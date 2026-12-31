@@ -2,7 +2,7 @@ import React from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 import { Theme, textFieldCaretStyle, textFieldMultilineStyle } from '~/shared/theme/Theme';
 import { webNoOutline } from '~/shared/lib/ui/styles';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 import { CREATE_REC_REVIEW_MAX } from '~/features/rex-create/config/scorecard';
 import { NEED_BY_OPTIONS } from '~/features/rex-requests/config/needBy';
 import type { CreateRexRequestFlow } from '~/features/rex-requests/hooks/create/useCreateRexRequestWizard';
@@ -21,7 +21,7 @@ function NeedByStep({ flow }: Props) {
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-24"
     >
-      <View className={CREATE_REC_STEP_INNER}>
+      <View className={MODAL_BODY_CLASS}>
         <View className="mb-3 flex-row flex-wrap items-center gap-x-2 gap-y-1">
           <Text className="text-xs font-medium uppercase tracking-wider text-black">Need by</Text>
         </View>

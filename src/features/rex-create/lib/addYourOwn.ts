@@ -1,7 +1,17 @@
 import { placeDisplayTitle } from '~/shared/lib/recommendation';
 import type { CreateRecSearchPlace } from '~/features/rex-create/types/create';
 import type { Recommendation } from '~/shared/types/recommendation';
-import type { RexDetailRow } from '~/features/rex-detail/types/rexDetail';
+
+export type AddYourOwnDetail = {
+  place_id: string | null;
+  place_name: string;
+  category_code: string;
+  category_name: string;
+  brand_name: string | null;
+  product_name: string | null;
+  is_online_place?: boolean | null;
+  place_website_url?: string | null;
+};
 
 export type AddYourOwnRecSource = {
   placeName: string;
@@ -39,13 +49,16 @@ function normalizeCategoryCode(
   return tryOne(fromDetail) ?? tryOne(fromRec) ?? null;
 }
 
-function resolvePlaceName(detail: RexDetailRow | null | undefined, rec: Recommendation): string {
+function resolvePlaceName(
+  detail: AddYourOwnDetail | null | undefined,
+  rec: Recommendation,
+): string {
   return detail?.place_name?.trim() || placeDisplayTitle(rec.title);
 }
 
 export function buildAddYourOwnRecSource(
   rec: Recommendation,
-  detail: RexDetailRow | null | undefined,
+  detail: AddYourOwnDetail | null | undefined,
 ): AddYourOwnRecSource {
   const placeName = resolvePlaceName(detail, rec);
   const placeCategoryLabel = detail?.category_name?.trim() || rec.category?.trim() || 'Place';

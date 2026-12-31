@@ -7,7 +7,7 @@ import { TAB } from '~/shared/config/mainTabs';
 import { Routes, toConnectionsRoute, toProfileItemsRoute } from '~/shared/config/routes';
 import { openCollection } from '~/shared/lib/navigation/openCollection';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
-import { openUserWishList } from '~/shared/lib/navigation/wishList';
+import { openUserWishList } from '~/features/wish-list/lib/navigation';
 
 function ProfilePage() {
   const page = useProfilePage();

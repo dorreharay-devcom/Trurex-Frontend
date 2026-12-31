@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, Text, useWindowDimensions } from 'react-native';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
-import SheetHeader from '~/features/collections/ui/common/SheetHeader';
+import SheetHeader from '~/shared/ui/overlay/SheetHeader';
 import SelectableSheetRow from '~/features/collections/ui/common/SelectableSheetRow';
 import SelectableSheetRowSkeleton from '~/features/collections/ui/common/SelectableSheetRowSkeleton';
 import { RexCoverThumbnail } from '~/shared/ui/media/RexCoverThumbnail';

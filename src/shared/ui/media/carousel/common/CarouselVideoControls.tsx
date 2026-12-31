@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import { Maximize, Volume2, VolumeX, type LucideIcon } from 'lucide-react-native';
-import type { CarouselVideo } from '~/features/rex-detail/hooks/useCarouselVideo';
+import type { CarouselVideo } from '~/shared/hooks/useCarouselVideo';
 import { Theme } from '~/shared/theme/Theme';
 import { VideoBadge } from '~/shared/ui/media/VideoBadge';
 

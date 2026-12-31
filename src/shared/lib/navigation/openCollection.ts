@@ -1,14 +1,11 @@
 import type { Href } from 'expo-router';
 import type { Tab } from '~/shared/config/mainTabs';
-
-type Router = {
-  push: (href: Href) => void;
-};
+import type { PushRouter } from '~/shared/lib/navigation/router';
 
 export function toCollectionRoute(collectionId: string): string {
   return `/collection/${collectionId}`;
 }
 
-export function openCollection(router: Router, collectionId: string, tab: Tab): void {
+export function openCollection(router: PushRouter, collectionId: string, tab: Tab): void {
   router.push(`${toCollectionRoute(collectionId)}?tab=${tab}` as Href);
 }

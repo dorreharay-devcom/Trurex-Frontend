@@ -1,10 +1,7 @@
 import React from 'react';
 import { BookmarkMinus, BookmarkPlus, Pencil, Share2, Trash2 } from 'lucide-react-native';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
-import ActionMenu, {
-  MoreOptionsButton,
-  type ActionMenuItem,
-} from '~/features/rex-detail/ui/common/ActionMenu';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
+import ActionMenu, { MoreOptionsButton, type ActionMenuItem } from '~/shared/ui/overlay/ActionMenu';
 import type { CollectionActionsState } from '~/features/collections/hooks/collection-detail/useCollectionActions';
 
 type Props = {

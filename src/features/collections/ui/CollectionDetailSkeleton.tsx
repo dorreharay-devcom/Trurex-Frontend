@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 

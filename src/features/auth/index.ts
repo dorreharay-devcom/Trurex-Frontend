@@ -71,14 +71,4 @@ export {
 } from './config/authInvite';
 export { TERMS_OF_USE, PRIVACY_POLICY, COMMUNITY_GUIDELINES } from './config/legalDocuments';
 export type { LegalDocumentContent, LegalSection } from './config/legalDocuments';
-export {
-  currentUrlHasPasswordRecoveryToken,
-  RecoveryLinkErrorCode,
-  ResetPasswordMessage,
-} from './lib/password';
-export {
-  getCurrentRecoveryLinkError,
-  initialUrlHadPasswordRecoveryToken,
-  passwordRecoveryFromInitialUrl,
-} from './lib/passwordRecoverySnapshot';
-export type { RecoveryLinkError } from './lib/password';
+export { RecoveryLinkErrorCode, ResetPasswordMessage } from './lib/password';

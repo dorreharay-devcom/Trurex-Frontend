@@ -6,7 +6,7 @@ import { createRex, updateRex } from '~/features/rex-create/api/rexCreateApi';
 import type { CreateConfigState } from '~/features/rex-create/hooks/useCategoryCreateConfig';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import { buildOptimisticRecommendationFromCreate } from '~/features/rex-create/lib/buildOptimisticRecommendation';
-import { getRexCategoryApiCode } from '~/features/rex-create/lib/categories';
+import { getRexCategoryApiCode } from '~/shared/lib/categories';
 import { parseCreatedRexId } from '~/features/rex-create/lib/parseCreatedRexId';
 import {
   buildCreateRexParams,

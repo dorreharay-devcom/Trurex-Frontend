@@ -2,7 +2,7 @@ import React from 'react';
 import { useRouter } from 'expo-router';
 import MapPage from '~/pages/map';
 import { useSetMapPinSheetOpen } from '~/pages/home/ui/addRexFabChrome';
-import { openRecommendation } from '~/shared/lib/navigation/createRex';
+import { openRecommendation } from '~/shared/lib/navigation/rex';
 import { TAB } from '~/shared/config/mainTabs';
 
 export default function MapScreen() {

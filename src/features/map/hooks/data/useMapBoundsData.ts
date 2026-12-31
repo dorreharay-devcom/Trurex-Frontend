@@ -4,7 +4,7 @@ import { MapApi } from '~/features/map/api/mapApi';
 import { MAP_QUERY_STALE_TIME_MS } from '~/features/map/config/mapUi';
 import { filterRecommendationsByRexTitle } from '~/features/map/lib/filters';
 import type { LatLngBounds } from '~/features/map/lib/geo';
-import type { MapPinRow } from '~/features/map/types/mapPinRow';
+import type { MapPinRow } from '~/shared/types/mapPinRow';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 

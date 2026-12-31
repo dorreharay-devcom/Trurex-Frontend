@@ -2,7 +2,7 @@ import React from 'react';
 import { useEditableProfile } from '~/features/profile/hooks/edit/useEditableProfile';
 import EditProfileForm from '~/features/profile/ui/edit/EditProfileForm';
 import EditProfileSkeleton from '~/features/profile/ui/edit/EditProfileSkeleton';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
 type Props = {

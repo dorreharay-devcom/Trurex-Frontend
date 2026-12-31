@@ -18,10 +18,11 @@ import type { Recommendation } from '~/shared/types/recommendation';
 import type { RexDetailRow } from '~/features/rex-detail/types/rexDetail';
 import { isIos } from '~/shared/lib/ui/platform';
 import { canOfferAddToWishList } from '~/features/wish-list/lib/feedGating';
-import { REX_VISIBILITY } from '~/features/rex-create/lib/sharing';
+import { REX_VISIBILITY } from '~/shared/config/rexVisibility';
 import DetailBody from './common/DetailBody';
 import DetailBodySkeleton from './common/DetailBodySkeleton';
-import DetailHeader, { DetailTopBar } from './common/DetailHeader';
+import DetailHeader from './common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import DetailOverlays from './common/DetailOverlays';
 
 type Props = {

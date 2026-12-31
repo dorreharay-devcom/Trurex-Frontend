@@ -9,7 +9,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { isIos, isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
-import { CREATE_REC_MODAL_MAX_W } from '~/features/rex-create/config/layout';
+import { MODAL_CONTENT_MAX_W } from '~/shared/config/layout';
 
 type Props = {
   maxSheetHeight: number;
@@ -23,7 +23,7 @@ function ReportDialogShell({ maxSheetHeight, onDismiss, children }: Props) {
 
   const shellLayoutStyle = {
     width: '100%' as const,
-    maxWidth: isWeb ? CREATE_REC_MODAL_MAX_W : windowWidth,
+    maxWidth: isWeb ? MODAL_CONTENT_MAX_W : windowWidth,
     ...(isWeb ? { alignSelf: 'center' as const } : null),
   };
 

@@ -38,7 +38,7 @@ export function useCarouselVideo(path: string | null) {
 
   return {
     path,
-    ready: source != null,
+    ready: Boolean(source),
     failed,
     player,
     viewRef,

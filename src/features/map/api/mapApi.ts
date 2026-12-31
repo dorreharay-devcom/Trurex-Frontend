@@ -1,7 +1,7 @@
 import { Backend, unwrap } from '~/shared/api/client';
 import { mapApiRowToRecommendation } from '~/shared/lib/recommendation';
 import type { Recommendation } from '~/shared/types/recommendation';
-import type { MapPinRow } from '~/features/map/types/mapPinRow';
+import type { MapPinRow } from '~/shared/types/mapPinRow';
 import { filterRecommendationsByRexTitle } from '~/features/map/lib/filters';
 import { API_PIN_TYPE } from '~/features/map/config/pins';
 import { finiteNum, isOneOf } from '~/shared/lib/data/guards';
@@ -16,8 +16,6 @@ export type MapBoundsParams = {
   result_limit?: number;
   result_offset?: number;
 };
-
-export type { MapPinRow } from '~/features/map/types/mapPinRow';
 
 const isApiPinType = isOneOf(Object.values(API_PIN_TYPE));
 

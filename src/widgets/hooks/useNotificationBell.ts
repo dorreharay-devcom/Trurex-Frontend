@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { followUser } from '~/features/profile/api/followApi';
 import { withOnlineMutation } from '~/shared/lib/network/assertOnline';
 import { mutationErrorToast } from '~/shared/lib/errors/restriction';
-import { useNotifications } from '~/shared/hooks/useNotifications';
+import { useNotifications } from '~/widgets/hooks/useNotifications';
 import { NOTIFICATIONS_QUERY_KEY } from '~/shared/config/queryKeys';
 import {
   isFollowableNotificationType,

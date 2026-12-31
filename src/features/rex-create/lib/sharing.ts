@@ -1,14 +1,7 @@
 import type { CreateRexRpcParams } from '~/features/rex-create/types/categoryCreateConfig';
-import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import type { RexForEditRow } from '~/features/rex-create/types/rexForEdit';
+import { REX_VISIBILITY } from '~/shared/config/rexVisibility';
 import { isStrictUuid } from '~/shared/lib/data/guards';
-
-export const REX_VISIBILITY = {
-  public: 'public',
-  private: 'private',
-  circles: 'circles',
-} as const;
-
-export type RexVisibility = (typeof REX_VISIBILITY)[keyof typeof REX_VISIBILITY];
 
 export const PUBLIC_CIRCLE_KEY = 'public';
 

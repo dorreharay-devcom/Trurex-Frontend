@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, useWindowDimensions } from 'react-native';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
-import SheetHeader from '~/features/collections/ui/common/SheetHeader';
+import SheetHeader from '~/shared/ui/overlay/SheetHeader';
 import SavedRexList from '~/features/collections/ui/SavedRexList';
 import { useAddRexesToCollection } from '~/features/collections/hooks/useAddRexesToCollection';
 import { withWebContainer } from '~/shared/lib/ui/styles';

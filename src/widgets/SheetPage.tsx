@@ -5,7 +5,7 @@ import DeepLinkBackdrop from '~/widgets/DeepLinkBackdrop';
 import PageSheet from '~/widgets/PageSheet';
 import type { Tab } from '~/shared/config/mainTabs';
 import { openMainTab } from '~/shared/lib/mainTab';
-import { openRex } from '~/shared/lib/navigation/createRex';
+import { openRex } from '~/shared/lib/navigation/rex';
 
 type Props = {
   currentTab: Tab;

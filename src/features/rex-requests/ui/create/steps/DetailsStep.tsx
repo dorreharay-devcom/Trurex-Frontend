@@ -3,18 +3,18 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { X } from 'lucide-react-native';
 import { Theme, textFieldCaretStyle, textFieldMultilineStyle } from '~/shared/theme/Theme';
 import { webNoOutline } from '~/shared/lib/ui/styles';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 import { useActiveCategories } from '~/shared/hooks/useActiveCategories';
 import { useRexPlaceSearch } from '~/features/rex-create/hooks/useRexPlaceSearch';
 import {
   useManualPlaceGeotag,
   type ManualPlaceGeotagResult,
 } from '~/features/rex-create/hooks/useManualPlaceGeotag';
-import SearchQueryField from '~/features/rex-create/ui/steps/search/common/SearchQueryField';
+import SearchQueryField from '~/shared/ui/primitives/SearchQueryField';
 import SearchPlaceRow from '~/features/rex-create/ui/steps/search/common/SearchPlaceRow';
 import SearchPlaceRowSkeleton from '~/features/rex-create/ui/steps/search/common/SearchPlaceRowSkeleton';
 import TagLocationButton from '~/features/rex-create/ui/steps/search/common/TagLocationButton';
-import CreateStepTitle from '~/features/rex-create/ui/CreateStepTitle';
+import StepTitle from '~/shared/ui/layout/StepTitle';
 import type { CreateRexRequestFlow } from '~/features/rex-requests/hooks/create/useCreateRexRequestWizard';
 import type { UseRexPlaceSearchResult } from '~/features/rex-create/hooks/useRexPlaceSearch';
 import type { CreateRecSearchPlace } from '~/features/rex-create/types/create';
@@ -87,9 +87,9 @@ function DetailsStep({ flow }: Props) {
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-24"
     >
-      <View className={CREATE_REC_STEP_INNER}>
+      <View className={MODAL_BODY_CLASS}>
         <View className="items-center gap-1 px-1 pb-4">
-          <CreateStepTitle>What are you looking for?</CreateStepTitle>
+          <StepTitle>What are you looking for?</StepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             Your circles will see this request.
           </Text>

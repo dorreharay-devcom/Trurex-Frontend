@@ -8,8 +8,8 @@ import { avatarImageTransform } from '~/shared/lib/media/imageTransform';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { Button, ButtonVariant } from '~/shared/ui/primitives/Button';
 import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';
-import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
-import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
+import PhotoTapTarget from '~/shared/ui/media/carousel/common/PhotoTapTarget';
+import RexPhotoViewer from '~/shared/ui/media/viewer/RexPhotoViewer';
 
 const PHOTO_TRANSFORM = avatarImageTransform(64);
 const PHOTO_LABEL = 'Business photo';

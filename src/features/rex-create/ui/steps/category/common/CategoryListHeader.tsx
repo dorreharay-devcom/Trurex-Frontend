@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import type { CategoryPickerTile } from '~/features/rex-create/lib/categories';
-import CreateStepTitle from '../../../CreateStepTitle';
+import type { CategoryPickerTile } from '~/shared/lib/categories';
+import StepTitle from '~/shared/ui/layout/StepTitle';
 
 export type CategoryListHeaderProps = {
   suggestion: CategoryPickerTile | undefined;
@@ -11,7 +11,7 @@ function CategoryListHeader({ suggestion }: CategoryListHeaderProps) {
   return (
     <>
       <View className="items-center space-y-2 px-1 pb-2">
-        <CreateStepTitle className="px-1">Confirm the category</CreateStepTitle>
+        <StepTitle className="px-1">Confirm the category</StepTitle>
         <Text className="px-2 text-center text-sm text-muted-foreground">
           {suggestion
             ? "We've suggested one — feel free to change it"

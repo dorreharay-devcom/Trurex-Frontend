@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
-import CreateStepTitle from '../../CreateStepTitle';
+import StepTitle from '~/shared/ui/layout/StepTitle';
 import SearchTextField from '../search/common/SearchTextField';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 import { cn } from '~/shared/lib/ui/styles';
 
 type Props = {
@@ -36,9 +36,9 @@ function BrandProduct({ brandName, onChangeBrandName, productName, onChangeProdu
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-36"
     >
-      <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
+      <View className={cn(MODAL_BODY_CLASS, 'gap-6')}>
         <View className="items-center gap-2">
-          <CreateStepTitle>What are you recommending?</CreateStepTitle>
+          <StepTitle>What are you recommending?</StepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             Tell us the brand and, if relevant, the specific product
           </Text>

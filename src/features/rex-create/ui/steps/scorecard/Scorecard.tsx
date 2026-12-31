@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { ScrollView, View, Text } from 'react-native';
 import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import type { CreateConfigState } from '~/features/rex-create/hooks/useCategoryCreateConfig';
 import { cn } from '~/shared/lib/ui/styles';
@@ -51,7 +51,7 @@ const Scorecard: React.FC<Props> = ({ selectedCategoryId, scorecard, config }) =
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-16"
     >
-      <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
+      <View className={cn(MODAL_BODY_CLASS, 'gap-6')}>
         <ScorecardIntro
           categoryEmoji={categoryEmoji}
           typeStepDisplayName={config.subcategoryLabel}

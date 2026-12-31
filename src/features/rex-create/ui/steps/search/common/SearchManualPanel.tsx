@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
-import CreateStepTitle from '../../../CreateStepTitle';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
+import StepTitle from '~/shared/ui/layout/StepTitle';
 import { isAndroid } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
@@ -76,9 +76,9 @@ function SearchManualPanel({
       showsVerticalScrollIndicator={false}
       contentContainerClassName={cn('items-center', SCROLL_PAD)}
     >
-      <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
+      <View className={cn(MODAL_BODY_CLASS, 'gap-6')}>
         <View className="items-center space-y-2 px-1 pb-2">
-          <CreateStepTitle>Add a new place</CreateStepTitle>
+          <StepTitle>Add a new place</StepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             Enter the name and address manually
           </Text>

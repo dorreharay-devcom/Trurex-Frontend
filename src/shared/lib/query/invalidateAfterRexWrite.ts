@@ -1,12 +1,12 @@
 import type { InfiniteData, QueryClient } from '@tanstack/react-query';
-import type { MapPinRow } from '~/features/map/types/mapPinRow';
+import type { MapPinRow } from '~/shared/types/mapPinRow';
 import {
+  COLLECTION_DETAIL_QUERY_KEY_ROOT,
   PLACE_REXES_QUERY_KEY_ROOT,
   PLACE_SUMMARY_QUERY_KEY_ROOT,
+  PRODUCT_BRAND_REXES_QUERY_KEY_ROOT,
   REX_QUERY_KEYS,
 } from '~/shared/config/queryKeys';
-import { WISH_LIST_QUERY_KEYS } from '~/features/wish-list/config/queryKeys';
-import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
 import type { Recommendation } from '~/shared/types/recommendation';
 
 export const AFTER_CREATE_FEED_KEYS = [
@@ -14,7 +14,7 @@ export const AFTER_CREATE_FEED_KEYS = [
   REX_QUERY_KEYS.myRexes,
   REX_QUERY_KEYS.searchRexes,
   REX_QUERY_KEYS.mySavedRexes,
-  WISH_LIST_QUERY_KEYS.productBrandRexesBase,
+  PRODUCT_BRAND_REXES_QUERY_KEY_ROOT,
 ] as const;
 
 export const AFTER_CREATE_MAP_KEYS = [
@@ -49,7 +49,7 @@ export function invalidateAfterRexWrite(
     void queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.detail(options.editRexId) });
     void queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.forEdit(options.editRexId) });
     void queryClient.invalidateQueries({
-      queryKey: COLLECTIONS_QUERY_KEYS.collectionDetail,
+      queryKey: COLLECTION_DETAIL_QUERY_KEY_ROOT,
       refetchType: 'active',
     });
   }

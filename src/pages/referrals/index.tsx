@@ -2,7 +2,7 @@ import React from 'react';
 import { useRouter } from 'expo-router';
 import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
 import ReferralsScreen from '~/features/referrals/ui/ReferralsScreen';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import SheetPage from '~/widgets/SheetPage';
 import { TAB } from '~/shared/config/mainTabs';
 import { Routes, toUserRoute } from '~/shared/config/routes';

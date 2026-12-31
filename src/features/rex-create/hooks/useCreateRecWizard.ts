@@ -12,7 +12,7 @@ import { useShareCircles } from '~/features/rex-create/hooks/wizard/useShareCirc
 import { useStepNavigation } from '~/features/rex-create/hooks/wizard/useStepNavigation';
 import { STEP_ID } from '~/features/rex-create/types/create';
 import type { CategoryRatingDimension } from '~/features/rex-create/types/categoryCreateConfig';
-import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import type { RexForEditRow } from '~/features/rex-create/types/rexForEdit';
 import type { RexVideo } from '~/shared/types/rexMedia';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { useMediaUploadQueue } from '~/features/rex-create/hooks/useMediaUploadQueue';

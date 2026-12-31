@@ -1,7 +1,7 @@
 import React from 'react';
 import { useWindowDimensions } from 'react-native';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
-import SheetHeader from '~/features/collections/ui/common/SheetHeader';
+import SheetHeader from '~/shared/ui/overlay/SheetHeader';
 import CollectionPickerList from '~/features/collections/ui/add-to-collection/CollectionPickerList';
 import SheetFooter from '~/features/collections/ui/add-to-collection/SheetFooter';
 import { useAddToCollectionActions } from '~/features/collections/hooks/add-to-collection/useAddToCollectionActions';

@@ -3,7 +3,7 @@ import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import type { BusinessPageState } from '~/pages/business/hooks/useBusinessPage';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import BusinessPageContent from '~/features/business/ui/BusinessPageContent';
 import BusinessPageContentSkeleton from '~/features/business/ui/BusinessPageContentSkeleton';
 import PlaceClaimCta from '~/features/business-account/ui/claim/PlaceClaimCta';

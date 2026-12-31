@@ -1,13 +1,13 @@
 import React from 'react';
 import { View } from 'react-native';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
-import { REX_HERO_ASPECT } from '~/features/rex-detail/config/carousel';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
+import { REX_HERO_ASPECT } from '~/shared/config/carousel';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { cn } from '~/shared/lib/ui/styles';
 
 const DetailBodySkeleton = () => (
   <View className="flex-1 items-center overflow-hidden">
-    <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
+    <View className={cn(MODAL_BODY_CLASS, 'gap-6')}>
       <Skeleton
         className="w-full rounded-xl bg-border/40"
         style={{ aspectRatio: REX_HERO_ASPECT }}

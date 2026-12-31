@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
-import type { CategoryGridConfig } from '~/features/rex-create/lib/categories';
+import type { CategoryGridConfig } from '~/shared/lib/categories';
 
 export function useResolvedColumnWidth(grid: CategoryGridConfig) {
   const [rowWidth, setRowWidth] = useState<number | null>(null);

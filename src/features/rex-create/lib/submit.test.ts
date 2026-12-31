@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { QueryClient } from '@tanstack/react-query';
 import type { CreateConfigState } from '~/features/rex-create/hooks/useCategoryCreateConfig';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
-import { PUBLIC_CIRCLE_KEY, REX_VISIBILITY } from '~/features/rex-create/lib/sharing';
+import { PUBLIC_CIRCLE_KEY } from '~/features/rex-create/lib/sharing';
+import { REX_VISIBILITY } from '~/shared/config/rexVisibility';
 import {
   buildCategoryRatingsPayload,
   buildCreateRexParams,

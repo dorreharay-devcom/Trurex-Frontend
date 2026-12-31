@@ -9,7 +9,7 @@ import {
   resolveCreateRexVisibility,
 } from '~/features/rex-create/lib/sharing';
 import { SEARCH_MODE } from '~/features/rex-create/types/create';
-import { REX_VISIBILITY } from '~/features/rex-create/lib/sharing';
+import { REX_VISIBILITY } from '~/shared/config/rexVisibility';
 import type { CategoryQuestion } from '~/features/rex-create/types/categoryCreateConfig';
 import { invalidateAfterRexWrite } from '~/shared/lib/query/invalidateAfterRexWrite';
 import { PRODUCT_BRAND_SUBCATEGORY_CODE } from '~/features/wish-list/config/rexBridge';

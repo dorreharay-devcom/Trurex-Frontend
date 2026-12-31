@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  isLikelyJwt,
-  isOAuthCallbackPath,
-  isSafeOAuthCallbackUrl,
-  isSafeOAuthCode,
-} from '~/features/auth/lib/oauthCallback';
-import {
   isRateLimitError,
   isTimeoutError,
   userFacingNetworkErrorMessage,
@@ -24,45 +18,6 @@ describe('network error mapping', () => {
     expect(isRateLimitError({ status: 429, message: 'slow down' })).toBe(true);
     expect(isRateLimitError({ code: 'over_request_rate_limit' })).toBe(true);
     expect(userFacingNetworkErrorMessage({ status: 429 }, 'x')).toMatch(/too many/i);
-  });
-});
-
-describe('oauth callback hardening', () => {
-  it('accepts matching scheme path for native', () => {
-    const redirect = 'trurex://auth/callback';
-    expect(isSafeOAuthCallbackUrl('trurex://auth/callback?code=abc', redirect)).toBe(true);
-  });
-
-  it('rejects wrong scheme', () => {
-    expect(
-      isSafeOAuthCallbackUrl(
-        'https://evil.example/auth/callback?code=abc',
-        'trurex://auth/callback',
-      ),
-    ).toBe(false);
-  });
-
-  it('accepts matching web origin callback', () => {
-    expect(
-      isSafeOAuthCallbackUrl(
-        'https://app.trurex.com/auth/callback?code=abc',
-        'https://app.trurex.com/auth/callback',
-      ),
-    ).toBe(true);
-    expect(
-      isSafeOAuthCallbackUrl(
-        'https://evil.example/auth/callback?code=abc',
-        'https://app.trurex.com/auth/callback',
-      ),
-    ).toBe(false);
-  });
-
-  it('validates code/jwt shapes', () => {
-    expect(isSafeOAuthCode('ok-code_123')).toBe(true);
-    expect(isSafeOAuthCode('bad code')).toBe(false);
-    expect(isLikelyJwt('aaa.bbb.ccc')).toBe(true);
-    expect(isLikelyJwt('not-a-jwt')).toBe(false);
-    expect(isOAuthCallbackPath('/auth/callback')).toBe(true);
   });
 });
 

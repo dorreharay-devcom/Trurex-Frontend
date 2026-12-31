@@ -1,15 +1,14 @@
-import type { Href } from 'expo-router';
 import type { Tab } from '~/shared/config/mainTabs';
 import { toCreateRexRequestRoute, toRexRequestRoute } from '~/shared/config/routes';
+import type { PushRouter } from '~/shared/lib/navigation/router';
 
-type Router = {
-  push: (href: Href) => void;
-};
-
-export function openCreateRexRequest(router: Router, options?: { editRequestId?: string }): void {
+export function openCreateRexRequest(
+  router: PushRouter,
+  options?: { editRequestId?: string },
+): void {
   router.push(toCreateRexRequestRoute(options));
 }
 
-export function openRexRequest(router: Router, requestId: string, tab: Tab): void {
+export function openRexRequest(router: PushRouter, requestId: string, tab: Tab): void {
   router.push(toRexRequestRoute(requestId, tab));
 }

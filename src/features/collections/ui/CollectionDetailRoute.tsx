@@ -4,12 +4,12 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import CollectionDetailScreen from '~/features/gems/ui/CollectionDetailScreen';
 import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import { MAIN_TAB_HREF, TAB } from '~/shared/config/mainTabs';
 import { useOriginTab } from '~/shared/hooks/useOriginTab';
-import { openRecommendation } from '~/shared/lib/navigation/createRex';
+import { openRecommendation } from '~/shared/lib/navigation/rex';
 import { parseOptionalRouteId } from '~/shared/lib/navigation/routeIds';
 
 const QUERIES_TO_REFRESH_ON_CLOSE = [

@@ -4,10 +4,10 @@ import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
 import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBridge';
 import type { RexVideo } from '~/shared/types/rexMedia';
-import { viewerPhotosFromPaths } from '~/features/rex-detail/lib/photoViewer';
-import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
-import { REX_HERO_ASPECT } from '~/features/rex-detail/config/carousel';
-import RexMediaCarousel from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
+import { viewerPhotosFromPaths } from '~/shared/lib/media/photoViewer';
+import RexPhotoViewer from '~/shared/ui/media/viewer/RexPhotoViewer';
+import { REX_HERO_ASPECT } from '~/shared/config/carousel';
+import RexMediaCarousel from '~/shared/ui/media/carousel/RexMediaCarousel';
 
 type Props = {
   photoPaths: string[];

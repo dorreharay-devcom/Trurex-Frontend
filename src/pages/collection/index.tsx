@@ -7,7 +7,7 @@ import DeepLinkBackdrop from '~/widgets/DeepLinkBackdrop';
 import { TAB } from '~/shared/config/mainTabs';
 import { useOriginTab } from '~/shared/hooks/useOriginTab';
 import { openMainTab } from '~/shared/lib/mainTab';
-import { openRex } from '~/shared/lib/navigation/createRex';
+import { openRex } from '~/shared/lib/navigation/rex';
 
 function CollectionPage() {
   const router = useRouter();

@@ -12,7 +12,7 @@ import {
   type OnlinePlaceDraft,
   type SearchEntryMode,
 } from '~/features/rex-create/types/create';
-import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import type { RexForEditRow } from '~/features/rex-create/types/rexForEdit';
 
 type PlaceSearchFields = {
   searchMode: SearchEntryMode;

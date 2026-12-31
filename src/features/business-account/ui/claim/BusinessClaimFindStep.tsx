@@ -1,9 +1,9 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import SheetHeader from '~/features/collections/ui/common/SheetHeader';
+import SheetHeader from '~/shared/ui/overlay/SheetHeader';
 import SelectableSheetRow from '~/features/collections/ui/common/SelectableSheetRow';
 import SelectableSheetRowSkeleton from '~/features/collections/ui/common/SelectableSheetRowSkeleton';
-import SearchQueryField from '~/features/rex-create/ui/steps/search/common/SearchQueryField';
+import SearchQueryField from '~/shared/ui/primitives/SearchQueryField';
 import { CLAIM_SEARCH_MIN_LENGTH } from '~/features/business-account/config/claim';
 import { useBusinessClaimSearch } from '~/features/business-account/hooks/useBusinessClaimSearch';
 import { withWebContainer } from '~/shared/lib/ui/styles';

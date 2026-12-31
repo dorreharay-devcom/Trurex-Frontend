@@ -7,8 +7,9 @@ import DeepLinkShell from '~/widgets/DeepLinkShell';
 import { MAIN_TAB_HREF, TAB } from '~/shared/config/mainTabs';
 import { useOriginTab } from '~/shared/hooks/useOriginTab';
 import { openMainTab } from '~/shared/lib/mainTab';
-import { openCreateRex, openRex } from '~/shared/lib/navigation/createRex';
-import { openWishListItem } from '~/shared/lib/navigation/wishList';
+import { openCreateRex } from '~/features/rex-create/lib/navigation';
+import { openRex } from '~/shared/lib/navigation/rex';
+import { openWishListItem } from '~/features/wish-list/lib/navigation';
 
 function WishListPage() {
   const { userId } = useLocalSearchParams<{ userId: string }>();

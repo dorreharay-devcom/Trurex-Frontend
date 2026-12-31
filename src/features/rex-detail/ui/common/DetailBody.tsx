@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, ScrollView } from 'react-native';
 import RexCommentsSection from '~/features/rex-detail/ui/comments/RexCommentsSection';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import type { CommentsScrollState } from '~/features/rex-detail/hooks/comments/useCommentsScroll';
 import type { Recommendation } from '~/shared/types/recommendation';
@@ -11,7 +11,7 @@ import { cn } from '~/shared/lib/ui/styles';
 import DetailAuthorCard from './DetailAuthorCard';
 import DetailBrandProduct from './DetailBrandProduct';
 import DetailHero from './DetailHero';
-import DetailQuote from './DetailQuote';
+import DetailQuote from '~/shared/ui/primitives/DetailQuote';
 import DetailRatings from './DetailRatings';
 import DetailTags from './DetailTags';
 import DetailTitleBlock from './DetailTitleBlock';
@@ -61,7 +61,7 @@ function DetailBody({
       contentContainerClassName="items-center pb-8"
       contentContainerStyle={isWeb ? undefined : { paddingBottom: 180 }}
     >
-      <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
+      <View className={cn(MODAL_BODY_CLASS, 'gap-6')}>
         <DetailHero recommendation={recommendation} detail={detail} />
         <DetailTitleBlock recommendation={recommendation} detail={detail} />
         <DetailAuthorCard

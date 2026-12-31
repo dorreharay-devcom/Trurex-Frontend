@@ -1,5 +1,5 @@
-import type { Href } from 'expo-router';
 import type { Tab } from '~/shared/config/mainTabs';
+import type { PushRouter } from '~/shared/lib/navigation/router';
 import { wishListPrefillHandoff } from '~/features/wish-list/lib/wishListPrefillHandoff';
 import { wishListItemDetailHandoff } from '~/features/wish-list/lib/wishListItemDetailHandoff';
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
@@ -10,21 +10,20 @@ import {
   toWishListItemRoute,
 } from '~/shared/config/routes';
 
-type Router = {
-  push: (href: Href) => void;
-};
-
-export function openWishListWizard(router: Router, prefill?: WishListWizardPrefill | null): void {
+export function openWishListWizard(
+  router: PushRouter,
+  prefill?: WishListWizardPrefill | null,
+): void {
   if (prefill) wishListPrefillHandoff.set(prefill);
   router.push(toCreateWishListItemRoute());
 }
 
-export function openUserWishList(router: Router, userId: string, tab: Tab): void {
+export function openUserWishList(router: PushRouter, userId: string, tab: Tab): void {
   router.push(toUserWishListRoute(userId, tab));
 }
 
 export function openWishListItem(
-  router: Router,
+  router: PushRouter,
   item: WishListItemRow,
   isOwner: boolean,
   tab: Tab,

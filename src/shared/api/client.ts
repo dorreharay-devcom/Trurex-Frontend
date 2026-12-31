@@ -12,7 +12,7 @@ import { fetchWithTimeout } from '~/shared/api/fetchWithTimeout';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { REX_VIDEOS_BUCKET } from '~/shared/config/app';
 import '~/shared/api/urlPolyfill';
-import '~/features/auth/lib/passwordRecoverySnapshot';
+import '~/shared/lib/auth/passwordRecoverySnapshot';
 
 const BACKEND_URL = process.env.EXPO_PUBLIC_SUPABASE_URL || '';
 const BACKEND_KEY =

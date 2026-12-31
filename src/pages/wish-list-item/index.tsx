@@ -9,8 +9,8 @@ import { useTriedThis } from '~/features/wish-list/hooks/detail/useTriedThis';
 import { useWishListItemPage } from '~/pages/wish-list-item/hooks/useWishListItemPage';
 import { useWishListItemPageNav } from '~/pages/wish-list-item/hooks/useWishListItemPageNav';
 import { wishListItemFallbackMessage } from '~/pages/wish-list-item/lib/fallbackMessage';
-import { openCreateRex } from '~/shared/lib/navigation/createRex';
-import { openWishListWizard } from '~/shared/lib/navigation/wishList';
+import { openCreateRex } from '~/features/rex-create/lib/navigation';
+import { openWishListWizard } from '~/features/wish-list/lib/navigation';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
 
 function WishListItemPage() {

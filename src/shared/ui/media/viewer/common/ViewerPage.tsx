@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
-import type { ViewerPhoto } from '~/features/rex-detail/types/photoViewer';
+import type { ViewerPhoto } from '~/shared/types/photoViewer';
 
 type Props = {
   bucket: string;

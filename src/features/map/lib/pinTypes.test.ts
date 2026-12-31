@@ -12,7 +12,7 @@ import {
 } from '~/features/map/lib/pinTypes';
 import { API_PIN_TYPE, MAP_PIN_TYPE } from '~/features/map/config/pins';
 import type { Recommendation } from '~/shared/types/recommendation';
-import type { MapPinRow } from '~/features/map/types/mapPinRow';
+import type { MapPinRow } from '~/shared/types/mapPinRow';
 
 const rec = (partial: Partial<Recommendation>): Recommendation => ({
   id: 'r1',

@@ -1,4 +1,4 @@
-import type { CategoryRatingRead } from '~/features/rex-detail/types/rexDetail';
+import type { CategoryRatingRead } from '~/shared/types/categoryRating';
 
 export type PlaceRexRow = {
   id: string;

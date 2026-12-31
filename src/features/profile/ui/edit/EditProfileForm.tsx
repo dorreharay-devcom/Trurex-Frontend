@@ -7,7 +7,7 @@ import EditProfileBasics from '~/features/profile/ui/edit/EditProfileBasics';
 import EditProfileCurrently from '~/features/profile/ui/edit/EditProfileCurrently';
 import { KEYBOARD_BEHAVIOR_PADDING_OR_HEIGHT } from '~/shared/config/keyboard';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import { Button } from '~/shared/ui/primitives/Button';
 
 type Props = {

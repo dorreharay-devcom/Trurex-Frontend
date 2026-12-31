@@ -13,7 +13,7 @@ import {
 import type { ProfileData } from '~/features/profile/types/profile';
 import ProfileShareCard from '~/features/profile/ui/share/ProfileShareCard';
 import type { RexScoreTier } from '~/features/rex-score/types/rexScoreTier';
-import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
+import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';

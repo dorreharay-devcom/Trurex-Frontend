@@ -1,5 +1,5 @@
 import type { RexVideo } from '~/shared/types/rexMedia';
-import type { RexVisibility } from '~/features/rex-create/lib/sharing';
+import type { RexVisibility } from '~/shared/config/rexVisibility';
 
 export type CategoryQuestionType = 'select' | 'text';
 

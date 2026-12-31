@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import type { RexSubcategoryOption } from '~/features/rex-create/lib/categories';
-import CreateStepTitle from '../../CreateStepTitle';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import StepTitle from '~/shared/ui/layout/StepTitle';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 import { cn } from '~/shared/lib/ui/styles';
 import SubCategoryRow from './common/SubCategoryRow';
 
@@ -20,9 +20,9 @@ function SubCategory({ subCategories, selected, onSelect }: Props) {
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-36"
     >
-      <View className={cn(CREATE_REC_STEP_INNER, 'gap-6')}>
+      <View className={cn(MODAL_BODY_CLASS, 'gap-6')}>
         <View className="items-center gap-2">
-          <CreateStepTitle>What type of recommendation?</CreateStepTitle>
+          <StepTitle>What type of recommendation?</StepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             Select the sub-category that best describes your experience
           </Text>

@@ -2,8 +2,8 @@ import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import { MediaUploadGrid } from '~/features/rex-create/ui/MediaUploadGrid';
-import CreateStepTitle from '../../CreateStepTitle';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import StepTitle from '~/shared/ui/layout/StepTitle';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 
 type Props = {
   flow: CreateRecFlow;
@@ -17,9 +17,9 @@ function MediaStep({ flow }: Props) {
       showsVerticalScrollIndicator={false}
       contentContainerClassName="items-center pb-36"
     >
-      <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
+      <View className={`${MODAL_BODY_CLASS} gap-6`}>
         <View className="items-center gap-2">
-          <CreateStepTitle>Add media</CreateStepTitle>
+          <StepTitle>Add media</StepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             Show others what makes this place special.
           </Text>

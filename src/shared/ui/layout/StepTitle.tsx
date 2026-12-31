@@ -9,7 +9,7 @@ type Props = {
 
 const defaultClassName = 'text-xl font-display font-bold text-foreground text-center';
 
-function CreateStepTitle({ children, className }: Props) {
+function StepTitle({ children, className }: Props) {
   const merged = className ? `${defaultClassName} ${className}` : defaultClassName;
   if (isWeb) {
     return createElement('h3', { className: merged }, children);
@@ -21,4 +21,4 @@ function CreateStepTitle({ children, className }: Props) {
   );
 }
 
-export default CreateStepTitle;
+export default StepTitle;

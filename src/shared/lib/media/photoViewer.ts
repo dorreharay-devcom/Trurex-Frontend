@@ -2,8 +2,8 @@ import {
   VIEWER_BAR_HEIGHT,
   VIEWER_BAR_TOP_GAP,
   VIEWER_PHOTO_TOP_GAP,
-} from '~/features/rex-detail/config/photoViewer';
-import type { ViewerPhoto, ZoomState } from '~/features/rex-detail/types/photoViewer';
+} from '~/shared/config/photoViewer';
+import type { ViewerPhoto, ZoomState } from '~/shared/types/photoViewer';
 
 type Size = { width: number; height: number };
 type Point = { x: number; y: number };

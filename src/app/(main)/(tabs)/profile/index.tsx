@@ -3,10 +3,10 @@ import { useRouter } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import ProfileView from '~/features/profile/ui/ProfileView';
 import { Routes, toConnectionsRoute, toProfileItemsRoute } from '~/shared/config/routes';
-import { openRecommendation } from '~/shared/lib/navigation/createRex';
+import { openRecommendation } from '~/shared/lib/navigation/rex';
 import { openCollection } from '~/shared/lib/navigation/openCollection';
 import { openRexRequest } from '~/shared/lib/navigation/rexRequest';
-import { openUserWishList } from '~/shared/lib/navigation/wishList';
+import { openUserWishList } from '~/features/wish-list/lib/navigation';
 import { MY_PROFILES_QUERY_KEY_ROOT } from '~/shared/config/queryKeys';
 import { TAB } from '~/shared/config/mainTabs';
 

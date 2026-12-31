@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
-import type { CarouselVideo } from '~/features/rex-detail/hooks/useCarouselVideo';
+import type { CarouselVideo } from '~/shared/hooks/useCarouselVideo';
 import { Theme } from '~/shared/theme/Theme';
 import { VideoBadge } from '~/shared/ui/media/VideoBadge';
 

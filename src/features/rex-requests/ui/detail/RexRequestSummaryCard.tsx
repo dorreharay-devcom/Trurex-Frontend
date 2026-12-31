@@ -3,7 +3,7 @@ import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { Check, MapPin } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { Theme } from '~/shared/theme/Theme';
-import DetailQuote from '~/features/rex-detail/ui/common/DetailQuote';
+import DetailQuote from '~/shared/ui/primitives/DetailQuote';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
 import { formatRequestLocation } from '~/features/rex-requests/lib/location';
 import {

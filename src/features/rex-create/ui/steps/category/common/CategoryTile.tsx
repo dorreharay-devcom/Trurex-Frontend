@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import type { CategoryPickerTile } from '~/features/rex-create/lib/categories';
-import type { CategoryGridConfig } from '~/features/rex-create/lib/categories';
+import type { CategoryPickerTile } from '~/shared/lib/categories';
+import type { CategoryGridConfig } from '~/shared/lib/categories';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';

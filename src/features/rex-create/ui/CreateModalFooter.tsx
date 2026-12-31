@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { Image } from 'expo-image';
 import { ChevronRight } from 'lucide-react-native';
-import { CREATE_REC_MODAL_MAX_W } from '~/features/rex-create/config/layout';
+import { MODAL_CONTENT_MAX_W } from '~/shared/config/layout';
 import { modalConfig } from '~/shared/config/overlaySheet';
 import { useKeyboardVisible } from '~/shared/hooks/useKeyboardVisible';
 import { Theme } from '~/shared/theme/Theme';
@@ -36,7 +36,7 @@ const CreateModalFooter = ({ isLastStep, isEditMode, disabled, submitting, onPre
       <View
         className="w-full"
         style={{
-          maxWidth: CREATE_REC_MODAL_MAX_W,
+          maxWidth: MODAL_CONTENT_MAX_W,
           paddingBottom: keyboardVisible ? 0 : modalConfig.layout.minSafeBottom,
         }}
       >

@@ -3,7 +3,7 @@ import { ScrollView, Text, TouchableOpacity, View, useWindowDimensions } from 'r
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { isWeb } from '~/shared/lib/ui/platform';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
-import SheetHeader from '~/features/collections/ui/common/SheetHeader';
+import SheetHeader from '~/shared/ui/overlay/SheetHeader';
 import AudienceFilterOptionsList from '~/features/discover/ui/filters/AudienceFilterOptionsList';
 import PinnedCategoriesRow from '~/features/discover/ui/categories/PinnedCategoriesRow';
 import AllCategoriesSection from '~/features/discover/ui/categories/AllCategoriesSection';

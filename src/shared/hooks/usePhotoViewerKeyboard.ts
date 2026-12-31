@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { canUseDOM } from '~/shared/lib/ui/platform';
-import type { PhotoStep } from '~/features/rex-detail/types/photoViewer';
+import type { PhotoStep } from '~/shared/types/photoViewer';
 
 const KEY_STEPS: Partial<Record<string, PhotoStep>> = {
   ArrowLeft: -1,

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Flag, Gift, Link2, MapPin, Pencil, Trash2 } from 'lucide-react-native';
-import ActionMenu, { MoreOptionsButton, type ActionMenuItem } from './ActionMenu';
+import ActionMenu, { MoreOptionsButton, type ActionMenuItem } from '~/shared/ui/overlay/ActionMenu';
 
 type Props = {
   isOwner: boolean;

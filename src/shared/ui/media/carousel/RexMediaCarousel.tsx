@@ -1,9 +1,9 @@
 import React, { useMemo, useState, type ReactNode } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
-import { CREATE_REC_MODAL_MAX_W } from '~/features/rex-create/config/layout';
-import { useInfiniteHorizontalCarousel } from '~/features/rex-detail/hooks/useInfiniteHorizontalCarousel';
-import { useCarouselVideo } from '~/features/rex-detail/hooks/useCarouselVideo';
+import { MODAL_CONTENT_MAX_W } from '~/shared/config/layout';
+import { useInfiniteHorizontalCarousel } from '~/shared/hooks/useInfiniteHorizontalCarousel';
+import { useCarouselVideo } from '~/shared/hooks/useCarouselVideo';
 import { soleItem } from '~/shared/lib/data/soleItem';
 import { rexMediaItemsKey } from '~/shared/lib/media/rexMedia';
 import { cn } from '~/shared/lib/ui/styles';
@@ -40,7 +40,7 @@ function RexMediaCarousel({
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const itemWidth = useMemo(() => {
     if (measuredW > 0) return measuredW;
-    return Math.max(1, Math.min(winW, CREATE_REC_MODAL_MAX_W) - HERO_H_PAD);
+    return Math.max(1, Math.min(winW, MODAL_CONTENT_MAX_W) - HERO_H_PAD);
   }, [measuredW, winW]);
 
   const {

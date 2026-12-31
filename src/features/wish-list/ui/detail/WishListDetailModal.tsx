@@ -4,10 +4,10 @@ import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import { Link2 } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
-import DetailQuote from '~/features/rex-detail/ui/common/DetailQuote';
+import DetailQuote from '~/shared/ui/primitives/DetailQuote';
 import DetailHeader from '~/features/rex-detail/ui/common/DetailHeader';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
 import type { WishListItemRow } from '~/features/wish-list/api/types';
 import type { useDeleteWishListItem } from '~/features/wish-list/hooks/detail/useDeleteWishListItem';
 import type { useTriedThis } from '~/features/wish-list/hooks/detail/useTriedThis';
@@ -73,7 +73,7 @@ function WishListDetailModal({
             showsVerticalScrollIndicator={false}
             contentContainerClassName="items-center pb-8"
           >
-            <View className={`${CREATE_REC_STEP_INNER} gap-6`}>
+            <View className={`${MODAL_BODY_CLASS} gap-6`}>
               <WishListDetailHero
                 photoPaths={item.photo_paths}
                 videos={item.videos}

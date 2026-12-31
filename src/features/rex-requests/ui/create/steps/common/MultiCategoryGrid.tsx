@@ -1,10 +1,7 @@
 import React, { useMemo } from 'react';
 import { View, FlatList, useWindowDimensions, Text, Pressable } from 'react-native';
-import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
-import {
-  categoryRowToPickerTile,
-  getCategoryGridConfig,
-} from '~/features/rex-create/lib/categories';
+import { MODAL_BODY_CLASS } from '~/shared/config/layout';
+import { categoryRowToPickerTile, getCategoryGridConfig } from '~/shared/lib/categories';
 import { useActiveCategories } from '~/shared/hooks/useActiveCategories';
 import { useResolvedColumnWidth } from '~/features/rex-create/hooks/useResolvedColumnWidth';
 import { cn } from '~/shared/lib/ui/styles';
@@ -19,7 +16,7 @@ type Props = {
 };
 
 const CenteredStep = ({ children }: { children: React.ReactNode }) => (
-  <View className={cn(CREATE_REC_STEP_INNER, 'flex-1 items-center justify-center px-4 py-16')}>
+  <View className={cn(MODAL_BODY_CLASS, 'flex-1 items-center justify-center px-4 py-16')}>
     {children}
   </View>
 );
@@ -35,7 +32,7 @@ function MultiCategoryGrid({ selectedCategoryIds, onToggleCategory }: Props) {
 
   if (isLoading) {
     return (
-      <View className={cn(CREATE_REC_STEP_INNER, 'flex-1')}>
+      <View className={cn(MODAL_BODY_CLASS, 'flex-1')}>
         <CategoryGridSkeleton
           itemPct={`${100 / grid.numColumns}%`}
           count={grid.numColumns * 4}
@@ -67,7 +64,7 @@ function MultiCategoryGrid({ selectedCategoryIds, onToggleCategory }: Props) {
   }
 
   return (
-    <View className={cn(CREATE_REC_STEP_INNER, 'flex-1')}>
+    <View className={cn(MODAL_BODY_CLASS, 'flex-1')}>
       <View className="flex-1" onLayout={onGridLayout}>
         <FlatList
           className="flex-1"

@@ -10,7 +10,7 @@ import {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { VIEWER_SETTLE_TIMING } from '~/features/rex-detail/config/photoViewerMotion';
+import { VIEWER_SETTLE_TIMING } from '~/shared/config/photoViewerMotion';
 import { isWeb } from '~/shared/lib/ui/platform';
 import {
   clampPhotoIndex,
@@ -18,8 +18,8 @@ import {
   resistOverscroll,
   swipeTargetIndex,
   viewerPhotoArea,
-} from '~/features/rex-detail/lib/photoViewer';
-import type { PhotoStep } from '~/features/rex-detail/types/photoViewer';
+} from '~/shared/lib/media/photoViewer';
+import type { PhotoStep } from '~/shared/types/photoViewer';
 import { usePhotoZoom } from './usePhotoZoom';
 
 const PAN_ACTIVATION_PX = 12;

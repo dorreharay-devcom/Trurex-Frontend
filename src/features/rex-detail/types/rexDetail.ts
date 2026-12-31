@@ -1,13 +1,7 @@
 import type { RexVideo } from '~/shared/types/rexMedia';
-import type { RexVisibility } from '~/features/rex-create/lib/sharing';
+import type { RexVisibility } from '~/shared/config/rexVisibility';
 import type { RelationshipStatus } from '~/shared/config/relationshipStatus';
-
-export type CategoryRatingRead = {
-  label: string;
-  display_label: string;
-  description: string | null;
-  score: number | null;
-};
+import type { CategoryRatingRead } from '~/shared/types/categoryRating';
 
 export type ThankCopyOption = {
   id: number;
@@ -68,29 +62,4 @@ export type RexDetailRow = {
   videos: RexVideo[];
   placeholder_colors?: string[] | null;
   overall_rating: number | null;
-};
-
-export type RexForEditRow = {
-  id: string;
-  category_code: string;
-  subcategory_code: string;
-  place_id: string | null;
-  place_name: string;
-  brand_name: string | null;
-  product_name: string | null;
-  is_online_place: boolean;
-  place_website_url: string | null;
-  location_text: string | null;
-  description: string | null;
-  reason: string | null;
-  review: string | null;
-  score_value_for_money: number | null;
-  must_know: string | null;
-  category_ratings: Record<string, CategoryRatingRead>;
-  question_answers: Record<string, string>;
-  visibility: RexVisibility;
-  circle_ids: string[];
-  tag_slugs: string[];
-  photo_paths: string[];
-  videos: RexVideo[];
 };

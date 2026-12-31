@@ -4,7 +4,7 @@ import {
   CREATE_REC_REVIEW_MAX,
 } from '~/features/rex-create/config/scorecard';
 import type { CategoryRatingDimension } from '~/features/rex-create/types/categoryCreateConfig';
-import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import type { RexForEditRow } from '~/features/rex-create/types/rexForEdit';
 
 function withoutKey(map: Record<string, string>, key: string): Record<string, string> {
   const { [key]: _omitted, ...rest } = map;

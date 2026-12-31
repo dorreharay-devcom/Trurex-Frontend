@@ -1,7 +1,7 @@
 import React, { type ReactNode } from 'react';
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { VideoView } from 'expo-video';
-import type { CarouselVideo } from '~/features/rex-detail/hooks/useCarouselVideo';
+import type { CarouselVideo } from '~/shared/hooks/useCarouselVideo';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { rexMediaPreviewPath } from '~/shared/lib/media/rexMedia';
 import { cn } from '~/shared/lib/ui/styles';

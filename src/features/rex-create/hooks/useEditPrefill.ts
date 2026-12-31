@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import { fetchRexForEdit } from '~/features/rex-create/api/rexCreateApi';
-import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import type { RexForEditRow } from '~/features/rex-create/types/rexForEdit';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 
 type UseEditPrefillArgs = {

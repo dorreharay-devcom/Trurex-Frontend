@@ -15,7 +15,7 @@ import { AuthEvent } from '~/features/auth/types/authEvent';
 import {
   getCurrentRecoveryLinkError,
   passwordRecoveryFromInitialUrl,
-} from '~/features/auth/lib/passwordRecoverySnapshot';
+} from '~/shared/lib/auth/passwordRecoverySnapshot';
 import { ResetPasswordMessage } from '~/features/auth/lib/password';
 
 type ResetErrors = {
