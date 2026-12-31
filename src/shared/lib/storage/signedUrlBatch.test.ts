@@ -84,6 +84,19 @@ describe('createSignedUrlBatcher', () => {
     await expect(second).resolves.toBeNull();
   });
 
+  it('resolves null for every path when the signer throws before returning a promise', async () => {
+    const sign = createSignedUrlBatcher(
+      vi.fn<SignPaths>(() => {
+        throw new Error('no client');
+      }),
+    );
+
+    const first = sign('rex-images', 'a.jpg', 3600);
+    await vi.advanceTimersByTimeAsync(SIGNED_URL_BATCH_WINDOW_MS);
+
+    await expect(first).resolves.toBeNull();
+  });
+
   it('sends a full batch at once and starts a new one for later paths', async () => {
     const signPaths = signerFor(['a.jpg', 'b.jpg', 'c.jpg']);
     const sign = createSignedUrlBatcher(signPaths, SIGNED_URL_BATCH_WINDOW_MS, 2);

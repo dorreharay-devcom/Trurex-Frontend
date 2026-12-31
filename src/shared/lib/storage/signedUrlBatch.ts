@@ -7,13 +7,25 @@ export type SignPaths = (
   expiresInSec: number,
 ) => Promise<ReadonlyMap<string, string>>;
 
-type Waiter = (url: string | null) => void;
-
 type Batch = {
-  bucket: string;
-  expiresInSec: number;
-  waiters: Map<string, Waiter[]>;
+  paths: Set<string>;
+  signed: Promise<ReadonlyMap<string, string>>;
+  close: () => void;
 };
+
+const NOTHING_SIGNED: ReadonlyMap<string, string> = new Map();
+
+function openBatch(signPaths: SignPaths, bucket: string, expiresInSec: number): Batch {
+  const paths = new Set<string>();
+  let close = () => {};
+  const closed = new Promise<void>((resolve) => {
+    close = resolve;
+  });
+  const signed = closed
+    .then(() => signPaths(bucket, [...paths], expiresInSec))
+    .catch(() => NOTHING_SIGNED);
+  return { paths, signed, close };
+}
 
 export function createSignedUrlBatcher(
   signPaths: SignPaths,
@@ -22,32 +34,26 @@ export function createSignedUrlBatcher(
 ) {
   const open = new Map<string, Batch>();
 
-  const flush = async (key: string, batch: Batch) => {
-    if (open.get(key) !== batch) return;
-    open.delete(key);
-    const signed = await signPaths(
-      batch.bucket,
-      [...batch.waiters.keys()],
-      batch.expiresInSec,
-    ).catch(() => new Map<string, string>());
-    for (const [path, waiters] of batch.waiters) {
-      const url = signed.get(path) ?? null;
-      for (const resolve of waiters) resolve(url);
-    }
+  const closeBatch = (key: string, batch: Batch) => {
+    if (open.get(key) === batch) open.delete(key);
+    batch.close();
   };
 
-  const openBatch = (key: string, bucket: string, expiresInSec: number): Batch => {
-    const batch: Batch = { bucket, expiresInSec, waiters: new Map() };
+  const batchFor = (key: string, bucket: string, expiresInSec: number): Batch => {
+    const current = open.get(key);
+    if (current) return current;
+    const batch = openBatch(signPaths, bucket, expiresInSec);
     open.set(key, batch);
-    setTimeout(() => void flush(key, batch), windowMs);
+    setTimeout(() => closeBatch(key, batch), windowMs);
     return batch;
   };
 
-  return (bucket: string, path: string, expiresInSec: number): Promise<string | null> =>
-    new Promise((resolve) => {
-      const key = `${bucket}:${expiresInSec}`;
-      const batch = open.get(key) ?? openBatch(key, bucket, expiresInSec);
-      batch.waiters.set(path, [...(batch.waiters.get(path) ?? []), resolve]);
-      if (batch.waiters.size >= maxBatchSize) void flush(key, batch);
-    });
+  return async (bucket: string, path: string, expiresInSec: number): Promise<string | null> => {
+    const key = `${bucket}:${expiresInSec}`;
+    const batch = batchFor(key, bucket, expiresInSec);
+    batch.paths.add(path);
+    if (batch.paths.size >= maxBatchSize) closeBatch(key, batch);
+    const signed = await batch.signed;
+    return signed.get(path) ?? null;
+  };
 }
