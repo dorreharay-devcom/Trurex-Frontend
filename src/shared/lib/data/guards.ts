@@ -3,6 +3,9 @@ import { RELATIONSHIP_STATUS, type RelationshipStatus } from '~/shared/config/re
 export const isFiniteNumber = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
+export const isPositiveFiniteNumber = (value: unknown): value is number =>
+  isFiniteNumber(value) && value > 0;
+
 export const isString = (value: unknown): value is string => typeof value === 'string';
 
 export const isNonEmptyString = (value: unknown): value is string =>
@@ -13,10 +16,17 @@ export const isBoolean = (value: unknown): value is boolean => typeof value === 
 export const isPlainObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 
+export function isOneOf<T extends string>(values: readonly T[]): (value: unknown) => value is T {
+  const allowed = new Set<string>(values);
+  return (value: unknown): value is T => isString(value) && allowed.has(value);
+}
+
 export const optStr = (value: unknown): string | null => (isString(value) ? value : null);
 
 export const optStrUndef = (value: unknown): string | undefined =>
   isString(value) ? value : undefined;
+
+export const trimmedString = (value: unknown): string => (isString(value) ? value.trim() : '');
 
 export const coerceId = (value: unknown): string => {
   if (value == null) return '';
@@ -51,7 +61,7 @@ export function isStrictUuid(value: string): boolean {
 
 function parseFiniteNumber(raw: unknown): number | null {
   if (isFiniteNumber(raw)) return raw;
-  const trimmed = isString(raw) ? raw.trim() : '';
+  const trimmed = trimmedString(raw);
   const parsed = trimmed === '' ? null : Number(trimmed);
   return isFiniteNumber(parsed) ? parsed : null;
 }
@@ -59,9 +69,6 @@ function parseFiniteNumber(raw: unknown): number | null {
 export function isDefined<T>(value: T | undefined): value is T {
   return value !== undefined;
 }
-
-const isPositiveFiniteNumber = (value: unknown): value is number =>
-  isFiniteNumber(value) && value > 0;
 
 const isFiniteNumberWithin =
   (min: number, max: number) =>
@@ -168,10 +175,7 @@ export function nextPageOffset(
   return allPages.length * pageLimit;
 }
 
-const RELATIONSHIP_STATUS_VALUES = new Set<string>(Object.values(RELATIONSHIP_STATUS));
-
-const isRelationshipStatus = (value: unknown): value is RelationshipStatus =>
-  isString(value) && RELATIONSHIP_STATUS_VALUES.has(value);
+const isRelationshipStatus = isOneOf(Object.values(RELATIONSHIP_STATUS));
 
 export function parseRelationshipStatus(value: unknown): RelationshipStatus | null {
   return isRelationshipStatus(value) ? value : null;
@@ -192,7 +196,8 @@ export function normalizeWebsiteUrl(raw: string): string | null {
 }
 
 export function unknownErrorMessage(error: unknown, fallback: string): string {
-  if (error instanceof Error && isNonEmptyString(error.message)) return error.message;
-  if (isPlainObject(error) && isNonEmptyString(error.message)) return error.message;
-  return fallback;
+  return isPlainObject(error) && isNonEmptyString(error.message) ? error.message : fallback;
 }
+
+export const unknownErrorCode = (error: unknown): string | undefined =>
+  isPlainObject(error) ? optStrUndef(error.code) : undefined;

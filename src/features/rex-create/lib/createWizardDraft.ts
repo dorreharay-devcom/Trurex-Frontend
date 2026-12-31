@@ -3,6 +3,7 @@ import type { CreateRecSearchPlace, SearchEntryMode } from '~/features/rex-creat
 import { SEARCH_MODE } from '~/features/rex-create/types/create';
 import { coerceRexVideos } from '~/shared/lib/media/rexMedia';
 import type { RexVideo } from '~/shared/types/rexMedia';
+import { isPlainObject } from '~/shared/lib/data/guards';
 
 const DRAFT_KEY = 'trurex_create_rex_wizard_draft_v1';
 const DRAFT_VERSION = 1 as const;
@@ -67,7 +68,7 @@ export async function loadCreateWizardDraft(): Promise<CreateWizardDraftV1 | nul
     const raw = await StorageService.getItem(DRAFT_KEY);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return null;
+    if (!isPlainObject(parsed)) return null;
     const draft = parsed as CreateWizardDraftV1;
     if (draft.version !== DRAFT_VERSION) return null;
     if (!isSearchMode(draft.searchMode)) return null;

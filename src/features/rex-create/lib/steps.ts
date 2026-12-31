@@ -6,18 +6,15 @@ import {
   type CreateRecSearchPlace,
   type SearchEntryMode,
 } from '~/features/rex-create/types/create';
-import { isStrictUuid } from '~/shared/lib/data/guards';
+import { isOneOf, isStrictUuid } from '~/shared/lib/data/guards';
 import {
   PRODUCT_BRAND_CATEGORY_CODE,
   PRODUCT_BRAND_SUBCATEGORY_CODE,
 } from '~/features/wish-list/config/rexBridge';
 
-export function isCreateRecStepId(value: unknown): value is CreateRecStepId {
-  return typeof value === 'string' && (CREATE_REC_STEP_ORDER as readonly string[]).includes(value);
-}
+export const isCreateRecStepId = isOneOf(CREATE_REC_STEP_ORDER);
 
 export function parseCreateStepParam(value: string | undefined): CreateRecStepId | null {
-  if (!value) return null;
   return isCreateRecStepId(value) ? value : null;
 }
 

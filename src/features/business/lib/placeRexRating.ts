@@ -1,11 +1,12 @@
 import type { CategoryRatingRead } from '~/features/rex-detail/types/rexDetail';
+import { isPositiveFiniteNumber } from '~/shared/lib/data/guards';
 
 export function averagePlaceRexScore(
   categoryRatings: Record<string, CategoryRatingRead>,
 ): number | null {
   const scores = Object.values(categoryRatings)
     .map((entry) => entry.score)
-    .filter((score): score is number => typeof score === 'number' && score > 0);
+    .filter(isPositiveFiniteNumber);
 
   if (scores.length === 0) return null;
 

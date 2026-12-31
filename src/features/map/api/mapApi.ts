@@ -4,7 +4,7 @@ import type { Recommendation } from '~/shared/types/recommendation';
 import type { MapPinRow } from '~/features/map/types/mapPinRow';
 import { filterRecommendationsByRexTitle } from '~/features/map/lib/filters';
 import { API_PIN_TYPE } from '~/features/map/config/pins';
-import { finiteNum } from '~/shared/lib/data/guards';
+import { finiteNum, isOneOf } from '~/shared/lib/data/guards';
 
 export type MapBoundsParams = {
   min_lat: number;
@@ -19,12 +19,10 @@ export type MapBoundsParams = {
 
 export type { MapPinRow } from '~/features/map/types/mapPinRow';
 
-const API_PIN_TYPES = new Set<string>(Object.values(API_PIN_TYPE));
+const isApiPinType = isOneOf(Object.values(API_PIN_TYPE));
 
 function parseApiPinType(pinRaw: unknown): MapPinRow['pin_type'] {
-  if (typeof pinRaw !== 'string') return null;
-  if (!API_PIN_TYPES.has(pinRaw)) return null;
-  return pinRaw as MapPinRow['pin_type'];
+  return isApiPinType(pinRaw) ? pinRaw : null;
 }
 
 function parseMapPinRow(row: Record<string, unknown>): MapPinRow | null {

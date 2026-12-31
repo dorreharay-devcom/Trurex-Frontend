@@ -2,14 +2,17 @@ import { Backend } from '~/shared/api/client';
 import { parseNetworkUserRows } from '~/features/circles/lib/networkUserRow';
 import type { NetworkUserRow, SearchUsersScope } from '~/features/circles/types/networkUser';
 import { RELATIONSHIP_STATUS } from '~/shared/config/relationshipStatus';
+import { isString } from '~/shared/lib/data/guards';
 import { throwRpcIfFailed } from '~/shared/lib/errors/restriction';
 
 const DEFAULT_LIMIT = 50;
+const MISSING_FUNCTION_CODE = 'PGRST202';
+const MISSING_FUNCTION_MESSAGE = 'Could not find the function';
 
 function isTrustedUsersRpcUnavailable(error: { code?: string; message?: string }): boolean {
   return (
-    error.code === 'PGRST202' ||
-    (typeof error.message === 'string' && error.message.includes('Could not find the function'))
+    error.code === MISSING_FUNCTION_CODE ||
+    (isString(error.message) && error.message.includes(MISSING_FUNCTION_MESSAGE))
   );
 }
 

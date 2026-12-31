@@ -1,4 +1,5 @@
 import type { Href } from 'expo-router';
+import { isOneOf } from '~/shared/lib/data/guards';
 
 export const TAB = {
   discover: 'discover',
@@ -12,11 +13,7 @@ export type Tab = (typeof TAB)[keyof typeof TAB];
 
 const TABS = Object.values(TAB);
 
-const TAB_VALUES = new Set<string>(TABS);
-
-export function isTab(value: unknown): value is Tab {
-  return typeof value === 'string' && TAB_VALUES.has(value);
-}
+export const isTab = isOneOf(TABS);
 
 export const MAIN_TAB_HREF = {
   [TAB.discover]: '/discover',
@@ -31,6 +28,6 @@ function isWithinPath(path: string, root: string): boolean {
 }
 
 export function tabFromPathname(pathname: string | null | undefined): Tab {
-  const path = pathname?.split('?')[0] ?? '';
+  const [path] = (pathname ?? '').split('?');
   return TABS.find((tab) => isWithinPath(path, MAIN_TAB_HREF[tab])) ?? TAB.discover;
 }

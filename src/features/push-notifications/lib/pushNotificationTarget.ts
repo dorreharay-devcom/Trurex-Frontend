@@ -5,12 +5,12 @@ import { NOTIFICATION_TYPE } from '~/shared/config/notificationTypes';
 import { notificationOpenTarget } from '~/shared/lib/notification/helpers';
 import type { AppNotification } from '~/shared/types/appNotification';
 import { Routes, toRexRequestRoute, toRexRoute, toUserRoute } from '~/shared/config/routes';
+import { trimmedString } from '~/shared/lib/data/guards';
 
 type PushData = Record<string, unknown> | null | undefined;
 
 function stringField(data: PushData, key: string): string {
-  const value = data?.[key];
-  return typeof value === 'string' ? value.trim() : '';
+  return trimmedString(data?.[key]);
 }
 
 function toAppNotificationShape(data: PushData): AppNotification {

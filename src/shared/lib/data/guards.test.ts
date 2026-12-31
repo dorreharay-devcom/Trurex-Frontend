@@ -15,7 +15,9 @@ import {
   isBoolean,
   isDefined,
   isNonEmptyString,
+  isOneOf,
   isPlainObject,
+  isPositiveFiniteNumber,
   isStrictUuid,
   isString,
   omitUndefined,
@@ -24,7 +26,10 @@ import {
   optStr,
   optStrUndef,
   parseRelationshipStatus,
+  trimmedString,
   unknownAsArray,
+  unknownErrorCode,
+  unknownErrorMessage,
 } from '~/shared/lib/data/guards';
 import { RELATIONSHIP_STATUS } from '~/shared/config/relationshipStatus';
 
@@ -47,6 +52,49 @@ describe('type guards', () => {
     expect(optionalBoolean(record, 'a', 'b')).toBeUndefined();
     expect(firstBoolean(record, 'a', 'b')).toBe(false);
     expect(firstBoolean(record, 'd')).toBe(true);
+  });
+
+  it('accepts only positive finite numbers', () => {
+    expect(isPositiveFiniteNumber(0.5)).toBe(true);
+    expect(isPositiveFiniteNumber(0)).toBe(false);
+    expect(isPositiveFiniteNumber(-1)).toBe(false);
+    expect(isPositiveFiniteNumber(Number.POSITIVE_INFINITY)).toBe(false);
+    expect(isPositiveFiniteNumber('3')).toBe(false);
+  });
+
+  it('builds a guard for a fixed set of string values', () => {
+    const isSize = isOneOf(['small', 'large'] as const);
+    expect(isSize('small')).toBe(true);
+    expect(isSize('medium')).toBe(false);
+    expect(isSize(1)).toBe(false);
+    expect(isSize(null)).toBe(false);
+    expect(['small', 'huge', 'large', 7].filter(isSize)).toEqual(['small', 'large']);
+  });
+
+  it('trims strings and turns anything else into an empty string', () => {
+    expect(trimmedString('  hi ')).toBe('hi');
+    expect(trimmedString('   ')).toBe('');
+    expect(trimmedString(null)).toBe('');
+    expect(trimmedString(42)).toBe('');
+  });
+});
+
+describe('unknown error fields', () => {
+  it('reads the error code when it is a string', () => {
+    expect(unknownErrorCode({ code: 'CSUS1' })).toBe('CSUS1');
+    expect(unknownErrorCode(Object.assign(new Error('failed'), { code: 'BIZ04' }))).toBe('BIZ04');
+    expect(unknownErrorCode({ code: 42 })).toBeUndefined();
+    expect(unknownErrorCode('CSUS1')).toBeUndefined();
+    expect(unknownErrorCode(null)).toBeUndefined();
+  });
+
+  it('reads a non-empty message from errors and plain objects', () => {
+    expect(unknownErrorMessage(new Error('Name is taken'), 'fallback')).toBe('Name is taken');
+    expect(unknownErrorMessage({ message: 'Server said no' }, 'fallback')).toBe('Server said no');
+    expect(unknownErrorMessage(new Error(''), 'fallback')).toBe('fallback');
+    expect(unknownErrorMessage({ message: 500 }, 'fallback')).toBe('fallback');
+    expect(unknownErrorMessage('plain text', 'fallback')).toBe('fallback');
+    expect(unknownErrorMessage(undefined, 'fallback')).toBe('fallback');
   });
 });
 

@@ -1,5 +1,6 @@
 import * as Location from 'expo-location';
 import { isWeb } from '~/shared/lib/ui/platform';
+import { isFiniteNumber, trimmedString } from '~/shared/lib/data/guards';
 
 export type LatLng = { lat: number; lng: number };
 
@@ -54,14 +55,7 @@ async function fetchGoogleGeolocateConsiderIp(): Promise<{ lat: number; lng: num
     }
 
     const { lat, lng } = data.location ?? {};
-    if (
-      typeof lat === 'number' &&
-      typeof lng === 'number' &&
-      Number.isFinite(lat) &&
-      Number.isFinite(lng)
-    ) {
-      return { lat, lng };
-    }
+    if (isFiniteNumber(lat) && isFiniteNumber(lng)) return { lat, lng };
   } catch {
     return null;
   }
@@ -204,9 +198,9 @@ export async function reverseGeocodeLatLng(lat: number, lng: number): Promise<st
       status: string;
       results?: { formatted_address?: string }[];
     };
-    if (data.status !== 'OK' || !data.results?.length) return null;
-    const formatted = data.results[0]?.formatted_address;
-    return typeof formatted === 'string' && formatted.trim() ? formatted.trim() : null;
+    if (data.status !== 'OK') return null;
+    const [bestMatch] = data.results ?? [];
+    return trimmedString(bestMatch?.formatted_address) || null;
   } catch {
     return null;
   }

@@ -4,7 +4,7 @@ import { blockUser, fetchBlockedUsers, unblockUser } from '~/features/profile/ap
 import type { BlockedUserRow } from '~/features/profile/types/blockedUser';
 import { toastError, toastSuccess } from '~/shared/lib/appToast';
 import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
-import { isPlainObject, unknownErrorMessage } from '~/shared/lib/data/guards';
+import { unknownErrorCode, unknownErrorMessage } from '~/shared/lib/data/guards';
 import { invalidateActiveRexSurfaces } from '~/shared/lib/query/invalidateActiveRexSurfaces';
 import { isOfflineMutationBlocked, withOnlineMutation } from '~/shared/lib/network/assertOnline';
 import { NOTIFICATIONS_QUERY_KEY } from '~/shared/config/queryKeys';
@@ -20,8 +20,10 @@ const BLOCK_ERROR_MESSAGES = new Map([
 ]);
 
 function blockErrorMessage(error: unknown): string {
-  const code = isPlainObject(error) && typeof error.code === 'string' ? error.code : '';
-  return BLOCK_ERROR_MESSAGES.get(code) ?? unknownErrorMessage(error, 'Something went wrong');
+  return (
+    BLOCK_ERROR_MESSAGES.get(unknownErrorCode(error) ?? '') ??
+    unknownErrorMessage(error, 'Something went wrong')
+  );
 }
 
 export function invalidateAfterBlockChange(queryClient: QueryClient, viewerId: string | undefined) {

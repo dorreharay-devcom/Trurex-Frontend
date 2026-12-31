@@ -1,4 +1,5 @@
 import { Backend, unwrap } from '~/shared/api/client';
+import { isFiniteNumber } from '~/shared/lib/data/guards';
 import { throwRpcIfFailed } from '~/shared/lib/errors/restriction';
 import type { AppNotification } from '~/shared/types/appNotification';
 
@@ -16,7 +17,8 @@ export async function markNotificationsRead(ids?: string[]): Promise<void> {
 }
 
 export function unreadCountFromNotifications(list: AppNotification[]): number {
-  const reported = list[0]?.unread_count;
-  if (typeof reported === 'number' && Number.isFinite(reported)) return Math.max(0, reported);
+  const [newest] = list;
+  const reported = newest?.unread_count;
+  if (isFiniteNumber(reported)) return Math.max(0, reported);
   return list.filter((n) => !n.is_read).length;
 }

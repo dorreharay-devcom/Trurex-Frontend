@@ -2,11 +2,21 @@ import { describe, expect, it } from 'vitest';
 import {
   canProceedForStep,
   getActiveCreateRecSteps,
+  parseCreateStepParam,
   resolveStepIdAfterStepsChange,
   suggestedCategoryFromSearch,
   type CanProceedDeps,
 } from '~/features/rex-create/lib/steps';
 import { SEARCH_MODE, STEP_ID } from '~/features/rex-create/types/create';
+
+describe('parseCreateStepParam', () => {
+  it('keeps a known step and drops anything else', () => {
+    expect(parseCreateStepParam(STEP_ID.category)).toBe(STEP_ID.category);
+    expect(parseCreateStepParam('checkout')).toBeNull();
+    expect(parseCreateStepParam('')).toBeNull();
+    expect(parseCreateStepParam(undefined)).toBeNull();
+  });
+});
 
 const baseDeps = (): CanProceedDeps => ({
   searchMode: SEARCH_MODE.select,

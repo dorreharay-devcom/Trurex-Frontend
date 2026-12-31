@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { Linking } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { fetchRexDetail } from '~/features/rex-detail/api/rexDetailApi';
-import { normalizeWebsiteUrl } from '~/shared/lib/data/guards';
+import { isString, normalizeWebsiteUrl } from '~/shared/lib/data/guards';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { buildDetailRatingsFromRexDetail } from '~/features/rex-detail/lib/detailRatings';
 import {
@@ -27,13 +27,13 @@ export function useRexDetail(recommendation: Recommendation | null, visible: boo
   const { data: rexDetail, isLoading: detailLoading } = useQuery({
     queryKey: ['rexDetail', recommendation?.id] as const,
     queryFn: async ({ queryKey }) => {
-      const id = queryKey[1];
-      if (typeof id !== 'string') {
+      const [, id] = queryKey;
+      if (!isString(id)) {
         throw new Error('Missing rex id');
       }
       return fetchRexDetail(id);
     },
-    enabled: visible && typeof recommendation?.id === 'string',
+    enabled: visible && isString(recommendation?.id),
     staleTime: 60_000,
     refetchOnMount: true,
   });

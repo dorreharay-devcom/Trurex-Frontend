@@ -1,4 +1,5 @@
 import type { AuthSessionData } from '~/shared/types/auth';
+import { isPlainObject, isString, optStr } from '~/shared/lib/data/guards';
 import {
   isRateLimitError,
   isTimeoutError,
@@ -32,24 +33,27 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
 const INVALID_LOGIN_CREDENTIALS_MESSAGE = 'Invalid login credentials';
 const FALLBACK_ERROR_MESSAGE = 'An unexpected error occurred.';
 
+type AuthErrorFields = { code: string; message: string };
+
+function authErrorFields(error: unknown): AuthErrorFields {
+  const err: Record<string, unknown> = isPlainObject(error) ? error : {};
+  const detail: Record<string, unknown> = isPlainObject(err.error) ? err.error : {};
+  return {
+    code: optStr(err.code) || optStr(detail.code) || '',
+    message: optStr(err.message) || optStr(err.error_description) || optStr(err.error) || '',
+  };
+}
+
 export function getErrorMessage(error: unknown): string {
   if (!error) return FALLBACK_ERROR_MESSAGE;
-  if (typeof error === 'string') return error;
+  if (isString(error)) return error;
 
   if (isTimeoutError(error) || isRateLimitError(error)) {
     return userFacingNetworkErrorMessage(error, FALLBACK_ERROR_MESSAGE);
   }
 
-  const err = error as Record<string, unknown>;
-  const errDetail = err?.error as Record<string, unknown> | undefined;
-
-  const code = (err?.code as string) || (errDetail?.code as string);
-  const message =
-    (err?.message as string) ||
-    (err?.error_description as string) ||
-    (typeof err?.error === 'string' ? err.error : undefined);
-
-  if (code && AUTH_ERROR_MESSAGES[code]) return AUTH_ERROR_MESSAGES[code];
+  const { code, message } = authErrorFields(error);
+  if (AUTH_ERROR_MESSAGES[code]) return AUTH_ERROR_MESSAGES[code];
   if (message === INVALID_LOGIN_CREDENTIALS_MESSAGE) {
     return AUTH_ERROR_MESSAGES[AuthErrorCode.InvalidCredentials];
   }

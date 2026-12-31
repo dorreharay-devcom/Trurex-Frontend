@@ -1,3 +1,5 @@
+import { isOneOf } from '~/shared/lib/data/guards';
+
 export const ACCOUNT_MODE = {
   personal: 'personal',
   business: 'business',
@@ -5,11 +7,7 @@ export const ACCOUNT_MODE = {
 
 export type AccountMode = (typeof ACCOUNT_MODE)[keyof typeof ACCOUNT_MODE];
 
-const ACCOUNT_MODE_VALUES = new Set<string>(Object.values(ACCOUNT_MODE));
-
-export function isAccountMode(value: unknown): value is AccountMode {
-  return typeof value === 'string' && ACCOUNT_MODE_VALUES.has(value);
-}
+export const isAccountMode = isOneOf(Object.values(ACCOUNT_MODE));
 
 export function parseAccountMode(value: unknown): AccountMode | null {
   return isAccountMode(value) ? value : null;

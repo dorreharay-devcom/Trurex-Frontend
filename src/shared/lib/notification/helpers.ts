@@ -2,6 +2,7 @@ import { NOTIFICATION_TYPE } from '~/shared/config/notificationTypes';
 import type { AppNotification } from '~/shared/types/appNotification';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
 import { compactTime } from '~/shared/lib/data/date';
+import { trimmedString } from '~/shared/lib/data/guards';
 
 const REX_TYPES = new Set<string>([
   NOTIFICATION_TYPE.comment,
@@ -85,18 +86,12 @@ export type NotificationOpenTarget =
   | { kind: 'referrals' }
   | { kind: 'myBusinessPage' };
 
-function trimOrEmpty(value: string | null | undefined): string {
-  return value?.trim() ?? '';
-}
-
 function dataString(data: AppNotification['data'], key: string): string {
-  if (!data) return '';
-  const value = data[key];
-  return typeof value === 'string' ? value.trim() : '';
+  return trimmedString(data?.[key]);
 }
 
 function rexOpenOptions(n: AppNotification): RecommendationOpenOptions {
-  const commentId = trimOrEmpty(n.comment_id);
+  const commentId = trimmedString(n.comment_id);
   if (commentId) return { scrollToCommentId: commentId };
   if (COMMENT_TYPES.has(n.type)) return { scrollToComments: true };
   return {};
@@ -105,7 +100,7 @@ function rexOpenOptions(n: AppNotification): RecommendationOpenOptions {
 export function notificationRexDeepLink(n: AppNotification): NotificationRexLink | null {
   if (!REX_TYPES.has(n.type)) return null;
 
-  const rexId = trimOrEmpty(n.rex_id) || dataString(n.data, 'recommendation_id');
+  const rexId = trimmedString(n.rex_id) || dataString(n.data, 'recommendation_id');
   if (!rexId) return null;
 
   return { rexId, options: rexOpenOptions(n) };
@@ -113,7 +108,7 @@ export function notificationRexDeepLink(n: AppNotification): NotificationRexLink
 
 export function notificationRexRequestDeepLink(n: AppNotification): string | null {
   if (!REX_REQUEST_TYPES.has(n.type)) return null;
-  return trimOrEmpty(n.rex_request_id) || dataString(n.data, 'rex_request_id') || null;
+  return trimmedString(n.rex_request_id) || dataString(n.data, 'rex_request_id') || null;
 }
 
 export function notificationOpenTarget(n: AppNotification): NotificationOpenTarget | null {
@@ -127,7 +122,7 @@ export function notificationOpenTarget(n: AppNotification): NotificationOpenTarg
 
   if (n.type === NOTIFICATION_TYPE.business_claim_approved) return { kind: 'myBusinessPage' };
 
-  const userId = trimOrEmpty(n.actor_id);
+  const userId = trimmedString(n.actor_id);
   if (PROFILE_TYPES.has(n.type) && userId) return { kind: 'user', userId };
 
   return null;
@@ -140,16 +135,16 @@ export function isFollowableNotificationType(type: string): boolean {
 export function canShowFollowBack(n: AppNotification): boolean {
   return (
     isFollowableNotificationType(n.type) &&
-    Boolean(trimOrEmpty(n.actor_id)) &&
+    Boolean(trimmedString(n.actor_id)) &&
     n.show_followback === true
   );
 }
 
 export function notificationActorLabel(n: AppNotification): string {
-  const displayName = trimOrEmpty(n.actor_display_name);
+  const displayName = trimmedString(n.actor_display_name);
   if (displayName) return displayName;
 
-  const handle = trimOrEmpty(n.actor_handle);
+  const handle = trimmedString(n.actor_handle);
   if (!handle) return 'Someone';
   return handle.startsWith('@') ? handle : `@${handle}`;
 }

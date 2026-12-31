@@ -11,6 +11,7 @@ import {
 } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { webNoOutline, cn } from '~/shared/lib/ui/styles';
+import { isPositiveFiniteNumber } from '~/shared/lib/data/guards';
 
 const OFF_MARKET_HELPER = 'Did they provide access to off-market opportunities?';
 const NATIVE_MT_4 = isWeb ? undefined : { marginTop: 4 };
@@ -30,8 +31,7 @@ function questionHelperText(q: CategoryQuestion): string | null {
 }
 
 function textMaxLength(q: CategoryQuestion): number {
-  if (typeof q.max_length === 'number' && q.max_length > 0) return q.max_length;
-  return CREATE_REC_MUST_KNOW_MAX;
+  return isPositiveFiniteNumber(q.max_length) ? q.max_length : CREATE_REC_MUST_KNOW_MAX;
 }
 
 function QuestionHeader({ q, emphasized }: { q: CategoryQuestion; emphasized: boolean }) {

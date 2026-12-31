@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { FlatList, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { isString } from '~/shared/lib/data/guards';
 
 function paddedIndexToReal(paddedIndex: number, count: number) {
   if (count <= 0) {
@@ -15,12 +16,11 @@ function paddedIndexToReal(paddedIndex: number, count: number) {
 }
 
 function buildPaddedList<T>(items: readonly T[]) {
-  const n = items.length;
-  if (n <= 1) {
-    return { listData: [...items] as T[], isInfinite: false as const };
+  if (items.length <= 1) {
+    return { listData: [...items], isInfinite: false as const };
   }
   return {
-    listData: [items[n - 1]!, ...items, items[0]!] as T[],
+    listData: [...items.slice(-1), ...items, ...items.slice(0, 1)],
     isInfinite: true as const,
   };
 }
@@ -29,7 +29,8 @@ function makeItemsKey<T>(items: readonly T[], getKey?: (items: readonly T[]) => 
   if (getKey) {
     return getKey(items);
   }
-  if (items.length > 0 && typeof items[0] === 'string') {
+  const [firstItem] = items;
+  if (isString(firstItem)) {
     return (items as readonly string[]).join('\u0000');
   }
   return `len-${items.length}`;

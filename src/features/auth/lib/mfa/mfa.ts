@@ -1,4 +1,5 @@
 import { Backend, unwrap } from '~/shared/api/client';
+import { isOneOf, isPlainObject, optStr } from '~/shared/lib/data/guards';
 import { getDeviceFingerprint } from './deviceFingerprint';
 import type {
   MfaCheckResult,
@@ -41,29 +42,21 @@ export const MFA_RESTART_NOTICES: Partial<Record<MfaErrorCodeId, string>> = {
 const MFA_CODE_IN_MESSAGE = new RegExp(`\\b(${MFA_ERROR_CODES.join('|')})\\b`);
 const MFA_CHECK_CACHE_MS = 5000;
 
-export function isMfaErrorCode(value: string): value is MfaErrorCodeId {
-  return (MFA_ERROR_CODES as string[]).includes(value);
-}
+export const isMfaErrorCode = isOneOf(MFA_ERROR_CODES);
 
 function readStringField(error: unknown, field: string): string | null {
-  if (typeof error !== 'object' || error === null || !(field in error)) return null;
-  const value = (error as Record<string, unknown>)[field];
-  return typeof value === 'string' ? value : null;
+  return isPlainObject(error) ? optStr(error[field]) : null;
 }
 
 function mfaCodeFromText(text: string | null): MfaErrorCodeId | null {
-  const match = text?.match(MFA_CODE_IN_MESSAGE)?.[1];
-  return match && isMfaErrorCode(match) ? match : null;
+  const [, code] = text?.match(MFA_CODE_IN_MESSAGE) ?? [];
+  return isMfaErrorCode(code) ? code : null;
 }
 
 export function getMfaErrorCode(error: unknown): MfaErrorCodeId | null {
   const explicitCode = readStringField(error, 'code');
-  if (explicitCode && isMfaErrorCode(explicitCode)) return explicitCode;
-
-  const fromMessage = mfaCodeFromText(readStringField(error, 'message'));
-  if (fromMessage) return fromMessage;
-
-  return error instanceof Error ? mfaCodeFromText(error.message) : null;
+  if (isMfaErrorCode(explicitCode)) return explicitCode;
+  return mfaCodeFromText(readStringField(error, 'message'));
 }
 
 type CachedCheck = {
