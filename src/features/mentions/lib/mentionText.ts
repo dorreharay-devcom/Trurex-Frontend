@@ -2,17 +2,19 @@ import type { MentionRef } from '~/features/mentions/types/mention';
 
 export type ActiveMentionQuery = { query: string; triggerIndex: number };
 
+export type MentionTextSegment =
+  | { kind: 'text'; text: string }
+  | { kind: 'mention'; text: string; ref: MentionRef | null };
+
+type MentionMatch = { start: number; end: number; ref: MentionRef | null };
+
+const ACTIVE_MENTION_PATTERN = /(^|\s)@([^\s@]*)$/;
+
+const ANY_HANDLE_PATTERN = /(^|\s)(@[a-zA-Z0-9_]{1,30})(?=$|[\s.,!?;:])/g;
+
 export function extractActiveMentionQuery(text: string): ActiveMentionQuery | null {
-  const atIndex = text.lastIndexOf('@');
-  if (atIndex === -1) return null;
-
-  const precedingChar = atIndex === 0 ? null : text[atIndex - 1];
-  if (precedingChar !== null && !/\s/.test(precedingChar)) return null;
-
-  const query = text.slice(atIndex + 1);
-  if (/\s/.test(query)) return null;
-
-  return { query, triggerIndex: atIndex };
+  const match = ACTIVE_MENTION_PATTERN.exec(text);
+  return match ? { query: match[2], triggerIndex: match.index + match[1].length } : null;
 }
 
 export function insertMentionIntoText(text: string, triggerIndex: number, handle: string): string {
@@ -27,61 +29,50 @@ function mentionHandlePattern(handle: string): RegExp {
   return new RegExp(`(^|\\s)(@${escapeRegExp(handle)})(?=$|[\\s.,!?;:])`, 'gi');
 }
 
-function genericHandlePattern(): RegExp {
-  return /(^|\s)(@[a-zA-Z0-9_]{1,30})(?=$|[\s.,!?;:])/g;
-}
-
 export function pruneStaleMentions(text: string, refs: readonly MentionRef[]): MentionRef[] {
-  return refs.filter((ref) => {
-    const pattern = mentionHandlePattern(ref.handle);
-    return pattern.test(text);
-  });
+  return refs.filter((ref) => mentionHandlePattern(ref.handle).test(text));
 }
 
 export function uniqueTaggedUserIds(refs: readonly MentionRef[]): string[] {
   return Array.from(new Set(refs.map((ref) => ref.userId)));
 }
 
-export type MentionTextSegment =
-  | { kind: 'text'; text: string }
-  | { kind: 'mention'; text: string; ref: MentionRef | null };
+function matchesOf(pattern: RegExp, body: string, ref: MentionRef | null): MentionMatch[] {
+  return Array.from(body.matchAll(pattern), (match) => {
+    const start = match.index + match[1].length;
+    return { start, end: start + match[2].length, ref };
+  });
+}
 
-type MentionMatch = { start: number; end: number; ref: MentionRef | null };
+function overlaps(a: MentionMatch, b: MentionMatch): boolean {
+  return a.start < b.end && b.start < a.end;
+}
+
+function keepFirstNonOverlapping(candidates: readonly MentionMatch[]): MentionMatch[] {
+  return candidates.reduce<MentionMatch[]>(
+    (kept, candidate) =>
+      kept.some((match) => overlaps(match, candidate)) ? kept : [...kept, candidate],
+    [],
+  );
+}
 
 function findMentionMatches(body: string, mentions: readonly MentionRef[]): MentionMatch[] {
-  const byLengthDesc = [...mentions].sort((a, b) => b.handle.length - a.handle.length);
-  const matches: MentionMatch[] = [];
-  const claimed = new Array<boolean>(body.length).fill(false);
+  const longestHandleFirst = [...mentions].sort((a, b) => b.handle.length - a.handle.length);
+  const knownMentions = longestHandleFirst.flatMap((ref) =>
+    matchesOf(mentionHandlePattern(ref.handle), body, ref),
+  );
+  const unresolvedHandles = matchesOf(ANY_HANDLE_PATTERN, body, null);
+  return keepFirstNonOverlapping([...knownMentions, ...unresolvedHandles]).sort(
+    (a, b) => a.start - b.start,
+  );
+}
 
-  for (const ref of byLengthDesc) {
-    const pattern = mentionHandlePattern(ref.handle);
-    let match: RegExpExecArray | null;
-    while ((match = pattern.exec(body)) !== null) {
-      const start = match.index + match[1].length;
-      const end = start + match[2].length;
-      const overlapsClaimed = claimed.slice(start, end).some(Boolean);
-      if (!overlapsClaimed) {
-        matches.push({ start, end, ref });
-        for (let i = start; i < end; i += 1) claimed[i] = true;
-      }
-    }
-  }
+function textSegment(text: string): MentionTextSegment {
+  return { kind: 'text', text };
+}
 
-  // Falls back to any remaining @handle-shaped text the backend didn't resolve
-  // to a known mention, so it still renders as a link even without a userId.
-  const genericPattern = genericHandlePattern();
-  let genericMatch: RegExpExecArray | null;
-  while ((genericMatch = genericPattern.exec(body)) !== null) {
-    const start = genericMatch.index + genericMatch[1].length;
-    const end = start + genericMatch[2].length;
-    const overlapsClaimed = claimed.slice(start, end).some(Boolean);
-    if (!overlapsClaimed) {
-      matches.push({ start, end, ref: null });
-      for (let i = start; i < end; i += 1) claimed[i] = true;
-    }
-  }
-
-  return matches.sort((a, b) => a.start - b.start);
+function mentionSegment(body: string, { start, end, ref }: MentionMatch): MentionTextSegment {
+  return { kind: 'mention', text: body.slice(start, end), ref };
 }
 
 export function splitBodyByMentions(
@@ -89,18 +80,14 @@ export function splitBodyByMentions(
   mentions: readonly MentionRef[],
 ): MentionTextSegment[] {
   const matches = findMentionMatches(body, mentions);
-  if (matches.length === 0) return [{ kind: 'text', text: body }];
+  if (matches.length === 0) return [textSegment(body)];
 
-  const segments: MentionTextSegment[] = [];
-  let cursor = 0;
-  for (const match of matches) {
-    if (match.start > cursor) {
-      segments.push({ kind: 'text', text: body.slice(cursor, match.start) });
-    }
-    segments.push({ kind: 'mention', text: body.slice(match.start, match.end), ref: match.ref });
-    cursor = match.end;
-  }
-  if (cursor < body.length) segments.push({ kind: 'text', text: body.slice(cursor) });
-
-  return segments;
+  const textStarts = [0, ...matches.map((match) => match.end)];
+  return [
+    ...matches.flatMap((match, index) => [
+      textSegment(body.slice(textStarts[index], match.start)),
+      mentionSegment(body, match),
+    ]),
+    textSegment(body.slice(textStarts[matches.length])),
+  ].filter((segment) => segment.text.length > 0);
 }
