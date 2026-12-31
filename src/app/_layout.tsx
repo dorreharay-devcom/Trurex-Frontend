@@ -33,6 +33,8 @@ disableMobileSafariInputZoom();
 
 export { AppErrorBoundary as ErrorBoundary };
 
+const LEGAL_DOCUMENT_SCREENS = ['terms', 'privacy', 'community-guidelines'] as const;
+
 function AuthBootGate() {
   const { booting } = useAuth();
   if (!booting) return null;
@@ -223,6 +225,17 @@ export default function RootLayout() {
                   contentStyle: { flex: 1, backgroundColor: 'transparent' },
                 }}
               />
+              {LEGAL_DOCUMENT_SCREENS.map((name) => (
+                <Stack.Screen
+                  key={name}
+                  name={name}
+                  options={{
+                    presentation: 'transparentModal',
+                    animation: 'none',
+                    contentStyle: { flex: 1, backgroundColor: 'transparent' },
+                  }}
+                />
+              ))}
             </Stack>
             <AuthBootGate />
             <AppToast />
