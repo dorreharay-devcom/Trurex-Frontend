@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated } from 'react-native';
 
 const HIDDEN_OFFSET = 600;
@@ -10,8 +10,8 @@ const SPRING_STIFFNESS = 200;
 
 export function useSheetSpringAnimation(open: boolean) {
   const [visible, setVisible] = useState(false);
-  const backdropOpacity = useRef(new Animated.Value(0)).current;
-  const sheetTranslateY = useRef(new Animated.Value(HIDDEN_OFFSET)).current;
+  const [backdropOpacity] = useState(() => new Animated.Value(0));
+  const [sheetTranslateY] = useState(() => new Animated.Value(HIDDEN_OFFSET));
 
   useEffect(() => {
     if (open) {

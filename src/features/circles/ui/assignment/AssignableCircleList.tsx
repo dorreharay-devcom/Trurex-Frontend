@@ -16,11 +16,16 @@ const SCROLL_EVENT_THROTTLE_MS = 16;
 
 type Props = { sheet: AssignmentSheetState };
 
-const AssignableCircleList = ({ sheet }: Props) => {
+const AssignableCircleList = ({
+  sheet: {
+    autofocus: { scrollRef },
+    ...sheet
+  },
+}: Props) => {
   return (
     <View className="relative overflow-hidden">
       <ScrollView
-        ref={sheet.autofocus.scrollRef}
+        ref={scrollRef}
         style={{ maxHeight: LIST_MAX_HEIGHT }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}

@@ -22,14 +22,14 @@ type Props<T> = Pick<
 };
 
 function DiscoverFeedList<T>({ refresh, ...listProps }: Props<T>) {
-  const scrollTop = useScrollTop<T>();
+  const { listRef, ...scrollTop } = useScrollTop<T>();
   const pull = usePullToRefresh(refresh);
 
   return (
     <View className="flex-1">
       <FeedList
         {...listProps}
-        ref={scrollTop.listRef}
+        ref={listRef}
         onScroll={scrollTop.onScroll}
         scrollEventThrottle={16}
         refreshing={pull.refreshing}

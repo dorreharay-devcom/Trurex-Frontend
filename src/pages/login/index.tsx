@@ -16,7 +16,8 @@ import {
 } from '~/features/auth';
 
 const LoginPage = () => {
-  const login = useLoginByEmail();
+  const { invite, ...login } = useLoginByEmail();
+  const { inputRef: inviteInputRef, ...inviteField } = invite;
 
   return (
     <AuthLayout>
@@ -50,12 +51,12 @@ const LoginPage = () => {
           error={login.errors.password}
         />
 
-        {login.invite.enabled && (
+        {inviteField.enabled && (
           <InviteCodeInput
-            ref={login.invite.inputRef}
-            value={login.invite.value}
-            onChange={login.invite.onChange}
-            error={login.invite.error}
+            ref={inviteInputRef}
+            value={inviteField.value}
+            onChange={inviteField.onChange}
+            error={inviteField.error}
           />
         )}
 

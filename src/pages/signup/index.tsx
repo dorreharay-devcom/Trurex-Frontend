@@ -16,7 +16,8 @@ import {
 } from '~/features/auth';
 
 const SignupPage = () => {
-  const signup = useSignupByEmail();
+  const { invite, ...signup } = useSignupByEmail();
+  const { inputRef: inviteInputRef, ...inviteField } = invite;
 
   return (
     <AuthLayout>
@@ -66,12 +67,12 @@ const SignupPage = () => {
           error={signup.errors.password}
         />
 
-        {signup.invite.enabled && (
+        {inviteField.enabled && (
           <InviteCodeInput
-            ref={signup.invite.inputRef}
-            value={signup.invite.value}
-            onChange={signup.invite.onChange}
-            error={signup.invite.error}
+            ref={inviteInputRef}
+            value={inviteField.value}
+            onChange={inviteField.onChange}
+            error={inviteField.error}
           />
         )}
 

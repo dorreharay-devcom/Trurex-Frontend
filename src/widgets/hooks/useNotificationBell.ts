@@ -41,7 +41,7 @@ export function useNotificationBell({
   const [anchor, setAnchor] = useState<{ top: number; right: number } | null>(null);
   const [followedIds, setFollowedIds] = useState(() => new Set<string>());
   const bellRef = useRef<View>(null);
-  const slide = useRef(new Animated.Value(height)).current;
+  const [slide] = useState(() => new Animated.Value(height));
 
   const close = useCallback(() => setOpen(false), []);
 

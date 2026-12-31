@@ -35,23 +35,24 @@ function MediaSlide({
 }: Props) {
   const isVideo = item.kind === 'video';
   if (isVideo && video?.ready) {
+    const { viewRef, ...playback } = video;
     return (
       <Pressable
-        onPress={video.togglePlayback}
+        onPress={playback.togglePlayback}
         className={cn('bg-black', className)}
         style={style}
         accessibilityRole="button"
-        accessibilityLabel={video.isPlaying ? `Pause ${label}` : `Play ${label}`}
+        accessibilityLabel={playback.isPlaying ? `Pause ${label}` : `Play ${label}`}
       >
         <VideoView
-          ref={video.viewRef}
-          player={video.player}
+          ref={viewRef}
+          player={playback.player}
           style={styles.fill}
           contentFit="contain"
-          nativeControls={video.fullscreen}
+          nativeControls={playback.fullscreen}
           allowsFullscreen
-          onFullscreenEnter={video.onFullscreenEnter}
-          onFullscreenExit={video.onFullscreenExit}
+          onFullscreenEnter={playback.onFullscreenEnter}
+          onFullscreenExit={playback.onFullscreenExit}
         />
       </Pressable>
     );

@@ -24,7 +24,7 @@ const NotificationBell = ({
   onMyBusinessPagePress,
 }: Props) => {
   const insets = useSafeAreaInsets();
-  const bell = useNotificationBell({
+  const { bellRef, ...bell } = useNotificationBell({
     onUserPress,
     onRexPress,
     onRexRequestPress,
@@ -40,7 +40,7 @@ const NotificationBell = ({
         accessibilityRole="button"
         accessibilityLabel={bell.unreadCount > 0 ? 'Notifications, unread' : 'Notifications'}
       >
-        <View ref={bell.bellRef} collapsable={false} className="relative h-5 w-5">
+        <View ref={bellRef} collapsable={false} className="relative h-5 w-5">
           <Bell size={20} color={Theme.colors.secondaryText} strokeWidth={2} />
           {bell.unreadCount > 0 ? (
             <View

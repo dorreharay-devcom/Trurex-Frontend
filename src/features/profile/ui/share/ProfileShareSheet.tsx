@@ -46,7 +46,7 @@ function ProfileShareSheetBody({ profile, tier, avatarRefreshKey, onClose }: Bod
   const window = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const avatar = useShareCardAvatar(profile.avatarUrl, avatarRefreshKey);
-  const card = useProfileShareCard(profile);
+  const { cardRef, ...card } = useProfileShareCard(profile);
   const actionsDisabled = !avatar.ready || card.saving || card.sharing;
 
   return (
@@ -62,7 +62,7 @@ function ProfileShareSheetBody({ profile, tier, avatarRefreshKey, onClose }: Bod
         </Text>
         <ShareCardFrame width={shareCardPreviewWidth(window, insets)}>
           <ProfileShareCard
-            ref={card.cardRef}
+            ref={cardRef}
             profile={profile}
             tier={tier}
             avatar={avatar}

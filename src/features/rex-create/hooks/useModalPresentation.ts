@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Animated as RNAnimated } from 'react-native';
 import { modalConfig } from '~/shared/config/overlaySheet';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
@@ -18,7 +18,7 @@ export function useModalPresentation({ windowHeight, stepIndex, onClose }: Param
     windowHeight,
     onClose,
   });
-  const stepOpacity = useRef(new RNAnimated.Value(1)).current;
+  const [stepOpacity] = useState(() => new RNAnimated.Value(1));
 
   useLayoutEffect(() => {
     if (stepIndex !== prevStepIndex.current && prevStepIndex.current !== -1) {

@@ -37,7 +37,7 @@ type Props = {
 function DetailBody({
   recommendation,
   detail,
-  commentsScroll,
+  commentsScroll: { scrollRef, commentsSectionWrapRef, composerAnchorRef, ...commentsScroll },
   effectiveAuthorId,
   isOwner,
   onAuthorPress,
@@ -52,7 +52,7 @@ function DetailBody({
   const authorName = authorDisplayName(recommendation.user);
   return (
     <ScrollView
-      ref={commentsScroll.scrollRef}
+      ref={scrollRef}
       className="flex-1"
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode={isIos ? 'interactive' : 'none'}
@@ -97,11 +97,11 @@ function DetailBody({
           />
         ) : null}
 
-        <View ref={commentsScroll.commentsSectionWrapRef} collapsable={false}>
+        <View ref={commentsSectionWrapRef} collapsable={false}>
           <RexCommentsSection
             rexId={recommendation.id}
             onCommentTotalChange={onCommentCountChange}
-            composerAnchorRef={commentsScroll.composerAnchorRef}
+            composerAnchorRef={composerAnchorRef}
             autoFocusComposer={scrollToComments === true && !scrollToCommentId}
             focusCommentId={scrollToCommentId}
             onFocusCommentReady={commentsScroll.handleFocusCommentReady}
