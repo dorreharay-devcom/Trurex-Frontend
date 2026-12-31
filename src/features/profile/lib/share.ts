@@ -24,12 +24,17 @@ export function buildProfileShareUrl(slug: string): string {
   return buildShareUrl(`/user/${slug}`);
 }
 
+export function profileShareMessage(whose: string): string {
+  return `Check out ${whose} profile on TruRex`;
+}
+
 export function shareProfile(
   profile: Pick<ProfileData, 'handle' | 'userId' | 'displayName'>,
   isOwnProfile: boolean,
 ): Promise<void> {
   const url = buildProfileShareUrl(profileShareSlug(profile));
-  const whose = isOwnProfile ? 'my' : `${profile.displayName || 'someone'}'s`;
-  const message = `Check out ${whose} profile on TruRex`;
+  const message = profileShareMessage(
+    isOwnProfile ? 'my' : `${profile.displayName || 'someone'}'s`,
+  );
   return shareOrCopyLink({ title: PROFILE_SHARE_TITLE, message, mobileMessage: message, url });
 }

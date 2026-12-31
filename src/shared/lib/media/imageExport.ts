@@ -17,12 +17,19 @@ export async function saveImage(uri: string): Promise<void> {
   await MediaLibrary.saveToLibraryAsync(uri);
 }
 
-export async function shareImage({ uri, title }: { uri: string; title: string }): Promise<void> {
+type ShareImageParams = {
+  uri: string;
+  title: string;
+  message?: string;
+};
+
+export async function shareImage({ uri, title, message }: ShareImageParams): Promise<void> {
   await Share.open({
     url: uri,
     type: PNG_MIME_TYPE,
     title,
     subject: title,
+    message,
     failOnCancel: false,
   });
 }
