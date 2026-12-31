@@ -13,7 +13,7 @@ export function LoadMoreButton({ visible, loading, onPress }: Props) {
 
   return (
     <View className="mt-3">
-      <SeeAllButton label="Load more" chevron="down" loading={loading} onPress={onPress} />
+      <SeeAllButton label="Show more" chevron="down" loading={loading} onPress={onPress} />
     </View>
   );
 }
