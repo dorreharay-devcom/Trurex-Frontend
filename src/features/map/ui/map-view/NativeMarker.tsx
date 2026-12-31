@@ -90,7 +90,7 @@ const NativeMarkerComponent = ({ marker: m, active, onPress }: Props) => {
       if (trackGenRef.current === gen) setTracksViewChanges(false);
     }, MARKER_TRACK_HOLD_MS);
     return () => clearTimeout(timeout);
-  }, [m.glyph, m.pinColor, m.pinType, active, m.clusterCount]);
+  }, [m.glyph, m.pinColor, m.pinType, active]);
 
   return (
     <Marker
@@ -114,8 +114,7 @@ function areMarkerVisualPropsEqual(prev: MapMarkerItem, next: MapMarkerItem): bo
     prev.title === next.title &&
     prev.glyph === next.glyph &&
     prev.pinColor === next.pinColor &&
-    prev.pinType === next.pinType &&
-    prev.clusterCount === next.clusterCount
+    prev.pinType === next.pinType
   );
 }
 

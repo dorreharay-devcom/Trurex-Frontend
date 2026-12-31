@@ -8,7 +8,6 @@ import {
 import type { MapMarkerItem } from '~/features/map/types/mapMarker';
 import type { MapPinType, PinVisibility } from '~/features/map/types/mapPin';
 import type { MapPinRow } from '~/shared/types/mapPinRow';
-import { uniqueBy } from '~/shared/lib/data/grouping';
 import type { Recommendation } from '~/shared/types/recommendation';
 
 export function isOwnRecommendation(
@@ -88,37 +87,6 @@ export function mapPinRowToMapMarkerItem(row: MapPinRow): MapMarkerItem {
     glyph: MAP_PIN_GLYPH[pinType],
     pinColor: MAP_PIN_COLOR[pinType],
   };
-}
-
-export function recommendationToMapMarkerItem(
-  rec: Recommendation,
-  pinTypeByRecId: ReadonlyMap<string, MapPinType>,
-  currentUserId: string | null | undefined,
-): MapMarkerItem | null {
-  if (rec.latitude == null || rec.longitude == null) return null;
-  if (!Number.isFinite(rec.latitude) || !Number.isFinite(rec.longitude)) return null;
-  const pinType = mapPinTypeForRecommendation(rec, pinTypeByRecId, currentUserId);
-  return {
-    id: rec.id,
-    latitude: rec.latitude,
-    longitude: rec.longitude,
-    title: rec.title || 'Place',
-    subtitle: rec.location ?? rec.title,
-    pinType,
-    glyph: MAP_PIN_GLYPH[pinType],
-    pinColor: MAP_PIN_COLOR[pinType],
-  };
-}
-
-export function mergeMapMarkerSources(
-  pinMarkers: MapMarkerItem[],
-  recMarkers: MapMarkerItem[],
-): MapMarkerItem[] {
-  const pinsById = new Map(pinMarkers.map((marker) => [marker.id, marker] as const));
-  const recsWithoutPin = uniqueBy(recMarkers, (marker) => marker.id).filter(
-    (marker) => !pinsById.has(marker.id),
-  );
-  return [...pinsById.values(), ...recsWithoutPin];
 }
 
 export function mapPinRowFromOptimisticRec(rec: Recommendation): MapPinRow | null {

@@ -53,16 +53,5 @@ export function useMapLocation() {
     setRecenterTo({ latitude: 0, longitude: 0, nonce: Date.now(), fitMarkers: true });
   }, []);
 
-  const fitCoords = useCallback((coords: { latitude: number; longitude: number }[]) => {
-    const [first] = coords;
-    if (!first) return;
-    setRecenterTo({
-      latitude: first.latitude,
-      longitude: first.longitude,
-      nonce: Date.now(),
-      fitCoords: coords,
-    });
-  }, []);
-
-  return { userCoords, recenterTo, locateMe, recenterOn, fitMarkers, fitCoords };
+  return { userCoords, recenterTo, locateMe, recenterOn, fitMarkers };
 }

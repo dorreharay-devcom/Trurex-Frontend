@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useMapBoundsData } from '~/features/map/hooks/data/useMapBoundsData';
 import { useMapDerivedData } from '~/features/map/hooks/data/useMapDerivedData';
@@ -16,7 +16,7 @@ export function useMapScreen({ onRecommendationPress }: Params) {
   const { activeProfileId } = useAccountMode();
   const userId = activeProfileId ?? null;
 
-  const { userCoords, recenterTo, locateMe, recenterOn, fitMarkers, fitCoords } = useMapLocation();
+  const { userCoords, recenterTo, locateMe, recenterOn, fitMarkers } = useMapLocation();
   const saved = useSavedRexOverrides();
   const selection = useMapSelection({ recenterOn, onRecommendationPress });
   const viewport = useMapViewport();
@@ -49,18 +49,6 @@ export function useMapScreen({ onRecommendationPress }: Params) {
     fitMarkers();
   }, [viewport.debouncedSearch, derived.mapMarkers.length, fitMarkers]);
 
-  const selectMarker = useCallback(
-    (id: string) => {
-      const marker = derived.mapMarkers.find((m) => m.id === id);
-      if (marker?.clusterCount && marker.memberCoords?.length) {
-        fitCoords(marker.memberCoords);
-        return;
-      }
-      selection.selectMarker(id);
-    },
-    [derived.mapMarkers, fitCoords, selection],
-  );
-
   return {
     searchQuery: viewport.searchQuery,
     setSearchQuery: viewport.setSearchQuery,
@@ -70,7 +58,7 @@ export function useMapScreen({ onRecommendationPress }: Params) {
     selectedRecId: selection.selectedRecId,
     selectedRec: derived.selectedRec,
     selectedPinType: derived.selectedPinType,
-    selectMarker,
+    selectMarker: selection.selectMarker,
     clearSelection: selection.clearSelection,
     listView: selection.listView,
     setListView: selection.setListView,
