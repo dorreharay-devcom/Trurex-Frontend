@@ -35,10 +35,10 @@ const WEB_CONTENT_COLUMN: ViewStyle = {
 
 export const webContainerStyle: ViewStyle | undefined = isWeb ? WEB_CONTENT_COLUMN : undefined;
 
-export const tabScrollContentStyle: StyleProp<ViewStyle> = [
-  webContainerStyle,
-  { paddingBottom: FAB_SCROLL_CLEARANCE },
-];
+export const tabScrollContentStyle: ViewStyle = {
+  ...webContainerStyle,
+  paddingBottom: FAB_SCROLL_CLEARANCE,
+};
 
 export const webCardStyle: ViewStyle | undefined = isWeb
   ? { maxWidth: 680, width: '100%', alignSelf: 'center' }
