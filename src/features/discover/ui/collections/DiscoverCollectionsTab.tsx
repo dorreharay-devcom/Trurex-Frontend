@@ -1,6 +1,7 @@
 import React, { useCallback, type ReactNode } from 'react';
 import { View } from 'react-native';
-import { FlashList, type ListRenderItem } from '@shopify/flash-list';
+import type { ListRenderItem } from '@shopify/flash-list';
+import { FeedList } from '~/shared/ui/layout/FeedList';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import CreateCollectionModal from '~/features/collections/ui/CreateCollectionModal';
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
@@ -63,7 +64,7 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
 
   const renderItem = useCallback<ListRenderItem<DiscoverCollectionRow[]>>(
     ({ item: row, index }) => (
-      <View style={{ paddingHorizontal: gridPad, marginTop: index === 0 ? 0 : gap }}>
+      <View style={{ paddingHorizontal: gridPad, paddingBottom: gap }}>
         <View
           className="w-full flex-row"
           style={{ gap }}
@@ -92,12 +93,11 @@ const DiscoverCollectionsTab = ({ onOpenCollection, renderTopChrome }: Props) =>
 
   return (
     <View className="min-h-0 flex-1">
-      <FlashList
+      <FeedList
         ref={grid.scrollTop.listRef}
         data={grid.gridRows}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
         onScroll={grid.scrollTop.onScroll}
         scrollEventThrottle={16}
         refreshing={pull.refreshing}

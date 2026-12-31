@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
+import { FeedList } from '~/shared/ui/layout/FeedList';
 import ListShowMoreRow from '~/shared/ui/primitives/ListShowMoreRow';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { useGemsData } from '~/features/gems/hooks/useGemsData';
@@ -244,12 +244,11 @@ function GemsPage({
 
   return (
     <>
-      <FlashList
+      <FeedList
         data={rows}
         keyExtractor={keyExtractor}
         getItemType={getItemType}
         renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         refreshing={pull.refreshing}
         onRefresh={pull.onRefresh}

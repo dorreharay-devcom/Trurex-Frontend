@@ -1,8 +1,10 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { FlashList, type ListRenderItem } from '@shopify/flash-list';
+import type { ListRenderItem } from '@shopify/flash-list';
+import { FeedList } from '~/shared/ui/layout/FeedList';
 import AddToCollectionSheet from '~/features/collections/ui/AddToCollectionSheet';
 import PeopleYouMayKnowSection from '~/features/circles/ui/people/PeopleYouMayKnowSection';
+import { useHasPeopleSuggestions } from '~/features/circles/hooks/data/usePeopleSuggestions';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import RecommendationCard from '~/features/discover/ui/feed/RecommendationCard';
 import type { Recommendation, RecommendationOpenOptions } from '~/shared/types/recommendation';
@@ -151,8 +153,11 @@ const DiscoverPage = ({
     [isLoading, source.rows],
   );
 
+  const hasPeopleSuggestions = useHasPeopleSuggestions(
+    activeTab === DISCOVER_TAB.latestRex && !search.hasSearch,
+  );
   const includePeopleSuggestions =
-    !search.hasSearch && rows.length >= PEOPLE_SUGGESTIONS_AFTER_REX_COUNT;
+    hasPeopleSuggestions && !search.hasSearch && rows.length >= PEOPLE_SUGGESTIONS_AFTER_REX_COUNT;
 
   const feedItems = useMemo(
     () => buildDiscoverFeedItems(rows, { includePeopleSuggestions }),
@@ -330,13 +335,12 @@ const DiscoverPage = ({
     <View className="flex-1">
       {activeTab === DISCOVER_TAB.latestRex ? (
         <View className="flex-1">
-          <FlashList
+          <FeedList
             ref={scroll.listRef}
             data={feedItems}
             keyExtractor={keyExtractor}
             getItemType={getItemType}
             renderItem={renderItem}
-            showsVerticalScrollIndicator={false}
             onScroll={scroll.onScroll}
             refreshing={latestRexPull.refreshing}
             onRefresh={latestRexPull.onRefresh}
@@ -348,7 +352,6 @@ const DiscoverPage = ({
             ListEmptyComponent={listEmpty}
             ListFooterComponent={listFooter}
             drawDistance={500}
-            maintainVisibleContentPosition={{ disabled: true }}
           />
 
           <ScrollTopButton visible={scroll.showScrollTop} onPress={scroll.scrollToTop} />
@@ -357,12 +360,11 @@ const DiscoverPage = ({
 
       {activeTab === DISCOVER_TAB.rexRequest ? (
         <View className="flex-1">
-          <FlashList
+          <FeedList
             ref={rexRequestScroll.listRef}
             data={rexRequests.rows}
             keyExtractor={rexRequestKeyExtractor}
             renderItem={rexRequestRenderItem}
-            showsVerticalScrollIndicator={false}
             onScroll={rexRequestScroll.onScroll}
             refreshing={rexRequestPull.refreshing}
             onRefresh={rexRequestPull.onRefresh}

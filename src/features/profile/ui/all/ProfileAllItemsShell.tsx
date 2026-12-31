@@ -1,6 +1,7 @@
 import React, { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
-import { FlashList, type ListRenderItem } from '@shopify/flash-list';
+import type { ListRenderItem } from '@shopify/flash-list';
+import { FeedList } from '~/shared/ui/layout/FeedList';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import { responsiveGridLayout } from '~/shared/ui/layout/ResponsiveGrid';
@@ -105,11 +106,10 @@ function ProfileAllItemsShell<Item>({
 
   return (
     <View className="min-h-0 flex-1">
-      <FlashList
+      <FeedList
         data={rows}
         keyExtractor={keyExtractor}
         renderItem={renderRow}
-        showsVerticalScrollIndicator={false}
         onEndReached={onLoadMore}
         onEndReachedThreshold={0.6}
         contentContainerStyle={[

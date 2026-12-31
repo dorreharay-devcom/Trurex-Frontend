@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Text, View } from 'react-native';
-import { FlashList, type ListRenderItem } from '@shopify/flash-list';
+import type { ListRenderItem } from '@shopify/flash-list';
+import { FeedList } from '~/shared/ui/layout/FeedList';
 import {
   CONNECTION_TAB_LABEL,
   USER_CONNECTION_EMPTY_LABEL,
@@ -77,12 +78,11 @@ const UserConnectionsList = ({ userId, initialTab, onUserPress }: Props) => {
           onChange={setTab}
         />
       </View>
-      <FlashList
+      <FeedList
         key={tab}
         data={list.rows}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
         refreshing={pull.refreshing}
         onRefresh={pull.onRefresh}
         onEndReached={list.fetchNextPage}

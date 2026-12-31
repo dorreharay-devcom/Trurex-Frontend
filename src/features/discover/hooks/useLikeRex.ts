@@ -1,5 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { likeRex, unlikeRex } from '~/features/discover/api/rexLikesApi';
 import { useAuth } from '~/features/auth/providers';
 import { patchFeedLike } from '~/features/rex-detail/lib/patchRecommendationCaches';
@@ -10,65 +9,60 @@ import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
 import { assertOnlineForMutation } from '~/shared/lib/network/assertOnline';
 import { track, AnalyticsEvent } from '~/shared/lib/analytics/track';
 
-type LikeGate = { id: string; busy: boolean };
+type LikeState = { liked: boolean; likes: number };
+
+type LikeChange = { rexId: string; next: LikeState; previous: LikeState };
+
+function toggledLike({ liked, likes }: LikeState): LikeState {
+  return liked
+    ? { liked: false, likes: Math.max(0, likes - 1) }
+    : { liked: true, likes: likes + 1 };
+}
+
+async function submitLikeChange({ rexId, next }: LikeChange) {
+  if (next.liked) {
+    await likeRex(rexId);
+  } else {
+    await unlikeRex(rexId);
+  }
+}
+
+function toastLikeError(error: unknown) {
+  if (didAccountFrozenMutationToast(error)) return;
+  const detail = unknownErrorMessage(error, '').trim();
+  if (detail) {
+    toastError(detail);
+  } else {
+    toastError("Couldn't update like", 'Try again.');
+  }
+}
 
 export function useLikeRex(rec: Recommendation) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const [liked, setLiked] = useState(rec.isLiked);
-  const [likes, setLikes] = useState(rec.likes);
-  const gate = useRef<LikeGate>({ id: rec.id, busy: false });
 
-  useLayoutEffect(() => {
-    gate.current = { id: rec.id, busy: false };
-    setLiked(rec.isLiked);
-    setLikes(rec.likes);
-  }, [rec.id, rec.isLiked, rec.likes]);
+  const mutation = useMutation({
+    mutationFn: submitLikeChange,
+    onMutate: ({ rexId, next }) => patchFeedLike(queryClient, rexId, next.liked, next.likes),
+    onSuccess: (_data, { next }) => track(AnalyticsEvent.RexLiked, { liked: next.liked }),
+    onError: (error, { rexId, previous }) => {
+      patchFeedLike(queryClient, rexId, previous.liked, previous.likes);
+      toastLikeError(error);
+    },
+  });
 
-  const toggleLike = async () => {
+  const pending =
+    mutation.isPending && mutation.variables.rexId === rec.id ? mutation.variables.next : null;
+  const current = pending ?? { liked: rec.isLiked, likes: rec.likes };
+
+  const toggleLike = () => {
     if (!user) {
       toastError('Sign in required', 'Please sign in to like recommendations.');
       return;
     }
-    if (!assertOnlineForMutation('Likes')) return;
-    if (gate.current.busy) return;
-    gate.current.busy = true;
-
-    const requestRecId = rec.id;
-    const wasLiked = liked;
-    const wasLikes = likes;
-    const nextLiked = !wasLiked;
-    const nextLikes = nextLiked ? wasLikes + 1 : Math.max(0, wasLikes - 1);
-
-    setLiked(nextLiked);
-    setLikes(nextLikes);
-    patchFeedLike(queryClient, requestRecId, nextLiked, nextLikes);
-
-    try {
-      if (nextLiked) {
-        await likeRex(requestRecId);
-      } else {
-        await unlikeRex(requestRecId);
-      }
-      track(AnalyticsEvent.RexLiked, { liked: nextLiked });
-    } catch (e) {
-      if (gate.current.id !== requestRecId) return;
-      setLiked(wasLiked);
-      setLikes(wasLikes);
-      patchFeedLike(queryClient, requestRecId, wasLiked, wasLikes);
-      if (didAccountFrozenMutationToast(e)) return;
-      const detail = unknownErrorMessage(e, '').trim();
-      if (detail) {
-        toastError(detail);
-      } else {
-        toastError("Couldn't update like", 'Try again.');
-      }
-    } finally {
-      if (gate.current.id === requestRecId) {
-        gate.current.busy = false;
-      }
-    }
+    if (!assertOnlineForMutation('Likes') || pending) return;
+    mutation.mutate({ rexId: rec.id, next: toggledLike(current), previous: current });
   };
 
-  return { liked, likes, toggleLike };
+  return { liked: current.liked, likes: current.likes, toggleLike };
 }

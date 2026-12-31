@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   dismissPeopleSuggestion,
   fetchPeopleSuggestions,
@@ -15,6 +15,23 @@ import { toastSuccess } from '~/shared/lib/appToast';
 const SUGGESTIONS_LIMIT = 20;
 const SUGGESTIONS_STALE_MS = 60_000;
 
+function peopleSuggestionsQuery(enabled: boolean) {
+  return queryOptions({
+    queryKey: CIRCLES_QUERY_KEYS.peopleSuggestions,
+    queryFn: () => fetchPeopleSuggestions({ input_limit: SUGGESTIONS_LIMIT, input_offset: 0 }),
+    enabled,
+    staleTime: SUGGESTIONS_STALE_MS,
+  });
+}
+
+export function useHasPeopleSuggestions(enabled: boolean) {
+  const { data = false } = useQuery({
+    ...peopleSuggestionsQuery(enabled),
+    select: (suggestions) => suggestions.length > 0,
+  });
+  return data;
+}
+
 export function usePeopleSuggestions(enabled: boolean) {
   const queryClient = useQueryClient();
 
@@ -23,12 +40,7 @@ export function usePeopleSuggestions(enabled: boolean) {
     isLoading,
     isError,
     refetch,
-  } = useQuery({
-    queryKey: CIRCLES_QUERY_KEYS.peopleSuggestions,
-    queryFn: () => fetchPeopleSuggestions({ input_limit: SUGGESTIONS_LIMIT, input_offset: 0 }),
-    enabled,
-    staleTime: SUGGESTIONS_STALE_MS,
-  });
+  } = useQuery(peopleSuggestionsQuery(enabled));
 
   const invalidateSuggestions = () => {
     void queryClient.invalidateQueries({ queryKey: CIRCLES_QUERY_KEYS.peopleSuggestions });

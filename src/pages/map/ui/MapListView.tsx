@@ -1,6 +1,7 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { FlashList, type ListRenderItem } from '@shopify/flash-list';
+import type { ListRenderItem } from '@shopify/flash-list';
+import { FeedList } from '~/shared/ui/layout/FeedList';
 import { MapPin } from 'lucide-react-native';
 import ListRow from '~/features/map/ui/ListRow';
 import MapListSkeleton from '~/pages/map/ui/MapListSkeleton';
@@ -65,11 +66,10 @@ const MapListView = memo(function MapListView({
 
   return (
     <View style={[StyleSheet.absoluteFillObject, styles.layer, androidElevation(2)]}>
-      <FlashList
+      <FeedList
         data={rows}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={contentContainerStyle}
         ListEmptyComponent={listEmpty}

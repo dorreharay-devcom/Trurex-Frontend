@@ -1,6 +1,6 @@
 import React from 'react';
 import { KeyboardAvoidingView, Text, TouchableOpacity, View } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
+import { FeedList } from '~/shared/ui/layout/FeedList';
 import { ArrowLeft } from 'lucide-react-native';
 import { useCollectionDetail } from '~/features/collections/hooks/data/useCollectionQueries';
 import { useRemoveRexFromCollection } from '~/features/collections/hooks/data/useCollectionRexMutations';
@@ -116,10 +116,9 @@ function CollectionDetailView({
           actions={actions}
           onBack={onBack}
         />
-        <FlashList
+        <FeedList
           data={detail.rexes}
           keyExtractor={(item) => item.rex_id}
-          showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
           contentContainerStyle={[webContainerStyle, { paddingBottom: 144 }]}
