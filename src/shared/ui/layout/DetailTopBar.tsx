@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { ArrowLeft } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
+import { ArrowLeft } from '~/shared/ui/icons';
 
 export function DetailTopBar({
   onBack,

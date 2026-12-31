@@ -1,8 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
-import { Star } from 'lucide-react-native';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
 import { Theme } from '~/shared/theme/Theme';
+import { Star } from '~/shared/ui/icons';
 
 type Props = {
   visible: boolean;

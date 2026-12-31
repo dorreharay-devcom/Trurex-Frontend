@@ -1,12 +1,12 @@
 import React from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { BookOpen, Shield, ShieldBan, FileText, UserPen, UserPlus } from 'lucide-react-native';
 import type { LegalDocumentKind } from '~/features/auth/lib/openLegalDocument';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useAccountDeletion } from '~/features/profile/hooks/edit/useAccountDeletion';
 import { useBlockedUsers } from '~/features/profile/hooks/useBlockUser';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { BookOpen, Shield, ShieldBan, FileText, UserPen, UserPlus } from '~/shared/ui/icons';
 import IdentityVerificationRow from './IdentityVerificationRow';
 import SettingsGroup from './SettingsGroup';
 import SettingsRow from './SettingsRow';

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Layers } from 'lucide-react-native';
 import { View, Text, Pressable, Switch } from 'react-native';
 import {
   MAP_ACTION_INSET,
@@ -15,6 +14,7 @@ import {
 import { Theme } from '~/shared/theme/Theme';
 import { androidElevation } from '~/shared/lib/ui/styles';
 import type { MapPinType, PinVisibility } from '~/features/map/types/mapPin';
+import { Layers } from '~/shared/ui/icons';
 
 type Props = {
   visibility: PinVisibility;

@@ -1,6 +1,5 @@
 import React from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
-import { Check, MapPin } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { Theme } from '~/shared/theme/Theme';
 import DetailQuote from '~/shared/ui/primitives/DetailQuote';
@@ -11,6 +10,7 @@ import {
   RequestMetaItem,
   RequestTimingAndAudience,
 } from '~/features/rex-requests/ui/common/RequestMeta';
+import { Check, MapPin } from '~/shared/ui/icons';
 
 type Props = {
   request: RexRequestRow;

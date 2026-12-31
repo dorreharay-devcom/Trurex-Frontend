@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
-import { Star } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import PinnedCategoryPill from '~/features/discover/ui/categories/PinnedCategoryPill';
 import FilterSectionLabel from '~/features/discover/ui/filters/FilterSectionLabel';
 import type { Category } from '~/features/discover/types';
+import { Star } from '~/shared/ui/icons';
 
 type PinnedCategoriesRowProps = {
   cats: Category[];

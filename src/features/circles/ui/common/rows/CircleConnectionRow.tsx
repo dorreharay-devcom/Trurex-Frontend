@@ -1,9 +1,9 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { Check } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { NetworkUserRow } from '~/features/circles/types/networkUser';
 import ConnectionRowShell from '~/features/circles/ui/common/rows/ConnectionRowShell';
+import { Check } from '~/shared/ui/icons';
 
 const MEMBER_GREEN = '#15803D';
 const MEMBER_GREEN_BG = 'rgba(21, 128, 61, 0.1)';

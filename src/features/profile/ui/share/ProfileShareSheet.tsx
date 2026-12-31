@@ -1,7 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Download, Share2 } from 'lucide-react-native';
 import { useProfileShareCard } from '~/features/profile/hooks/share/useProfileShareCard';
 import { useShareCardAvatar } from '~/features/profile/hooks/share/useShareCardAvatar';
 import {
@@ -17,6 +16,7 @@ import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';
+import { Download, Share2 } from '~/shared/ui/icons';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { Button, ButtonVariant } from '~/shared/ui/primitives/Button';
 

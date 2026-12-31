@@ -12,6 +12,9 @@ const upwardImports = (layer) => ({
 
 const restrictImports = (...patterns) => ['error', { patterns }];
 
+const ICONS_MESSAGE =
+  'Import icons from ~/shared/ui/icons: the lucide-react-native entry bundles every icon it ships.';
+
 module.exports = {
   extends: ['expo', 'prettier'],
   plugins: ['prettier'],
@@ -40,6 +43,21 @@ module.exports = {
     ],
   },
   overrides: [
+    {
+      files: ['src/**'],
+      excludedFiles: ['src/shared/ui/icons.ts'],
+      rules: {
+        '@typescript-eslint/no-restricted-imports': [
+          'error',
+          {
+            paths: [
+              { name: 'lucide-react-native', allowTypeImports: true, message: ICONS_MESSAGE },
+            ],
+            patterns: [{ group: ['lucide-react-native/*'], message: ICONS_MESSAGE }],
+          },
+        ],
+      },
+    },
     ...Object.keys(LAYERS_ABOVE).map((layer) => ({
       files: [`src/${layer}/**`],
       rules: { 'no-restricted-imports': restrictImports(upwardImports(layer)) },

@@ -1,10 +1,10 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { DollarSign, Tag, Clock, Star } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { SearchFiltersState } from '~/features/discover/hooks/useSearchFilters';
 import { buildFilterChips, type FilterChipId } from '~/features/discover/lib/filterChips';
 import type { Category } from '~/features/discover/types';
+import { DollarSign, Tag, Clock, Star } from '~/shared/ui/icons';
 
 const chipPillClass = 'flex-row items-center gap-1.5 px-3 py-1.5 rounded-full border';
 

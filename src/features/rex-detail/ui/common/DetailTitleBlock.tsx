@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { MapPin, Link2 } from 'lucide-react-native';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { placeDisplayTitle } from '~/shared/lib/recommendation';
 import { singleLineEllipsisTextStyle } from '~/shared/lib/ui/styles';
+import { MapPin, Link2 } from '~/shared/ui/icons';
 
 function WebsiteLink({ website }: { website: RexDetailView['website'] }) {
   if (!website.href) return null;

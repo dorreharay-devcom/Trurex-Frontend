@@ -1,8 +1,9 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
-import { Maximize, Volume2, VolumeX, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import type { CarouselVideo } from '~/shared/hooks/useCarouselVideo';
 import { Theme } from '~/shared/theme/Theme';
+import { Maximize, Volume2, VolumeX } from '~/shared/ui/icons';
 import { VideoBadge } from '~/shared/ui/media/VideoBadge';
 
 const PAUSED_BADGE_PX = 52;

@@ -2,13 +2,13 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { ListRenderItem } from '@shopify/flash-list';
 import { FeedList } from '~/shared/ui/layout/FeedList';
-import { MapPin } from 'lucide-react-native';
 import ListRow from '~/features/map/ui/ListRow';
 import MapListSkeleton from '~/pages/map/ui/MapListSkeleton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { androidElevation, webContainerStyle } from '~/shared/lib/ui/styles';
+import { MapPin } from '~/shared/ui/icons';
 
 type Props = {
   visible: boolean;

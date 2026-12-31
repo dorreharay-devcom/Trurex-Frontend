@@ -1,7 +1,7 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text } from 'react-native';
-import { ChevronDown, ChevronRight } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { ChevronDown, ChevronRight } from '~/shared/ui/icons';
 
 type Props = {
   label: string;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { ArrowLeft } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { ArrowLeft } from '~/shared/ui/icons';
 import { Button } from '~/shared/ui/primitives/Button';
 
 type Props = {

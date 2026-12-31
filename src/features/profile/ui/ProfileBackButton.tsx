@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, TouchableOpacity } from 'react-native';
-import { ChevronLeft } from 'lucide-react-native';
 import { cn } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';
+import { ChevronLeft } from '~/shared/ui/icons';
 
 type Props = {
   onPress: () => void;

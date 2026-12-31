@@ -1,11 +1,11 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { Check, Plus } from 'lucide-react-native';
 import type { CircleIconKind } from '~/shared/types/circles';
 import { CircleGlyph } from '~/features/circles/ui/CircleGlyph';
 import { Theme } from '~/shared/theme/Theme';
 import { rgbaFromHexColor } from '~/shared/lib/ui/color';
 import { cn } from '~/shared/lib/ui/styles';
+import { Check, Plus } from '~/shared/ui/icons';
 
 const RING_ALPHA = 0.45;
 

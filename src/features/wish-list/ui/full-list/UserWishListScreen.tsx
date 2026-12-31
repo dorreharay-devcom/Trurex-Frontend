@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { ArrowLeft, Share2 } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
@@ -15,6 +14,7 @@ import TriedThisConfirmDialog from '~/features/wish-list/ui/detail/TriedThisConf
 import { shareWishList } from '~/features/wish-list/lib/share';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
 import type { WishListItemRow as WishListItemRowData } from '~/features/wish-list/api/types';
+import { ArrowLeft, Share2 } from '~/shared/ui/icons';
 
 type Props = {
   userId: string;

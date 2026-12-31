@@ -9,9 +9,9 @@ import {
   Animated,
   type ViewStyle,
 } from 'react-native';
-import { CheckCheck } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
+import { CheckCheck } from '~/shared/ui/icons';
 import SheetHandle from '~/shared/ui/overlay/SheetHandle';
 import { ModalToastLayer } from '~/shared/ui/toast/ModalToastLayer';
 

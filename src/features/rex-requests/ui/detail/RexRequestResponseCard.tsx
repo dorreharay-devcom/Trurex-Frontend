@@ -1,10 +1,10 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text, TouchableOpacity, View } from 'react-native';
-import { ChevronRight, Star, X } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import { Theme } from '~/shared/theme/Theme';
 import type { RexRequestResponseRow } from '~/features/rex-requests/api/types';
+import { ChevronRight, Star, X } from '~/shared/ui/icons';
 
 type Props = {
   response: RexRequestResponseRow;

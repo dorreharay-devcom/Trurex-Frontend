@@ -1,10 +1,10 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { Heart, MessageCircle, Share2, Bookmark } from 'lucide-react-native';
 import { useLikeRex } from '~/features/discover/hooks/useLikeRex';
 import { useShareRex } from '~/features/rex-detail/hooks/useShareRex';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation, RecommendationOpenOptions } from '~/shared/types/recommendation';
+import { Heart, MessageCircle, Share2, Bookmark } from '~/shared/ui/icons';
 
 type Props = {
   rec: Recommendation;

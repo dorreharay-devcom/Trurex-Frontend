@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { PlusCircle } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { PlusCircle } from '~/shared/ui/icons';
 
 type EmptyStateProps = {
   loading: boolean;

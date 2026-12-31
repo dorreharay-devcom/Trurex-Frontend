@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { Plus, CircleAlert, ImagePlus } from 'lucide-react-native';
 import { useAuth } from '~/features/auth/providers';
 import {
   useMediaUploadGrid,
@@ -13,6 +12,7 @@ import MediaArrangeBar from './media-grid/MediaArrangeBar';
 import MediaUploadThumb, { PendingUploadThumb } from './media-grid/MediaUploadThumb';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { Theme } from '~/shared/theme/Theme';
+import { Plus, CircleAlert, ImagePlus } from '~/shared/ui/icons';
 
 const COLUMNS = 3;
 const GAP_PX = 8;

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Plus } from 'lucide-react-native';
 import NewCollectionForm from '~/features/collections/ui/add-to-collection/NewCollectionForm';
 import { Theme } from '~/shared/theme/Theme';
+import { Plus } from '~/shared/ui/icons';
 
 type Props = {
   open: boolean;

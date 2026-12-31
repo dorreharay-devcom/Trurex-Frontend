@@ -13,7 +13,6 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { X } from 'lucide-react-native';
 import { ModalToastLayer } from '~/shared/ui/toast/ModalToastLayer';
 import { useSheetSpringAnimation } from '~/shared/hooks/useSheetSpringAnimation';
 import { Theme } from '~/shared/theme/Theme';
@@ -21,6 +20,7 @@ import { isWeb } from '~/shared/lib/ui/platform';
 import { KEYBOARD_BEHAVIOR_NATIVE_PADDING } from '~/shared/config/keyboard';
 import { OVERLAY_MODAL_PLATFORM_PROPS } from '~/shared/config/overlaySheet';
 import { withWebContainer, cn } from '~/shared/lib/ui/styles';
+import { X } from '~/shared/ui/icons';
 
 const WEB_MAX_WIDTH = 512;
 

@@ -1,8 +1,9 @@
 import React from 'react';
 import { View, Pressable } from 'react-native';
-import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { ChevronLeft, ChevronRight } from '~/shared/ui/icons';
 
 type ArrowButtonProps = {
   icon: LucideIcon;

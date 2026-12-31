@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { View, Text } from 'react-native';
-import { MessageCircle } from 'lucide-react-native';
 import { useRexComments } from '~/features/rex-detail/hooks/comments/useRexComments';
 import { useCommentActions } from '~/features/rex-detail/hooks/comments/useCommentActions';
 import { useCommentComposer } from '~/features/rex-detail/hooks/comments/useCommentComposer';
@@ -18,6 +17,7 @@ import {
   useMentionAutocomplete,
   type MentionAutocompleteState,
 } from '~/features/mentions/hooks/useMentionAutocomplete';
+import { MessageCircle } from '~/shared/ui/icons';
 
 export type RexCommentsSectionProps = {
   rexId: string;

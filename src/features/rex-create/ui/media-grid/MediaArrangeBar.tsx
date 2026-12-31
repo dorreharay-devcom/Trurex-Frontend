@@ -1,8 +1,9 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { ArrowLeft, ArrowRight, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { ArrowLeft, ArrowRight } from '~/shared/ui/icons';
 
 type ArrangeButtonProps = {
   icon: LucideIcon;

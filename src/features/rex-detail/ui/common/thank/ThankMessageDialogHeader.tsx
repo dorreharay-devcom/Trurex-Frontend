@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { X } from '~/shared/ui/icons';
 
 type Props = {
   onClose: () => void;

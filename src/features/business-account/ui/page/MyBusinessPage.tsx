@@ -1,6 +1,5 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Search, Store } from 'lucide-react-native';
 import BusinessPageContent from '~/features/business/ui/BusinessPageContent';
 import BusinessPageContentSkeleton from '~/features/business/ui/BusinessPageContentSkeleton';
 import { MY_BUSINESS_PAGE_STATE } from '~/features/business-account/config/myBusinessPage';
@@ -10,6 +9,7 @@ import BusinessClaimSheet from '~/features/business-account/ui/claim/BusinessCla
 import BusinessPlaceholder from '~/features/business-account/ui/common/BusinessPlaceholder';
 import MyBusinessProfileCard from '~/features/business-account/ui/page/MyBusinessProfileCard';
 import { Theme } from '~/shared/theme/Theme';
+import { Search, Store } from '~/shared/ui/icons';
 import { Button, ButtonVariant } from '~/shared/ui/primitives/Button';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 

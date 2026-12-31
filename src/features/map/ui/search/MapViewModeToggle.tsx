@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable } from 'react-native';
-import { List, MapPin } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { List, MapPin } from '~/shared/ui/icons';
 
 type Props = {
   listView: boolean;

@@ -6,8 +6,8 @@ import {
   type BaseToastProps,
   type ToastConfigParams,
 } from 'react-native-toast-message';
-import { X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { X } from '~/shared/ui/icons';
 
 export type AppToastRendererProps = ToastConfigParams<unknown> & Pick<BaseToastProps, 'style'>;
 

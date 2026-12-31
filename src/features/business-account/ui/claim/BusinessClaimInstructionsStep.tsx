@@ -1,9 +1,9 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Mail } from 'lucide-react-native';
 import { CLAIM_VERIFICATION_STEPS } from '~/features/business-account/config/claim';
 import BusinessSheetDialog from '~/features/business-account/ui/common/BusinessSheetDialog';
 import { Theme } from '~/shared/theme/Theme';
+import { Mail } from '~/shared/ui/icons';
 
 type Props = {
   submitting: boolean;

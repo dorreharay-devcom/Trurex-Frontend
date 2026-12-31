@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import { MapPin } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { ConfirmAuthorPreview } from '~/features/rex-create/lib/confirmPreview';
+import { MapPin } from '~/shared/ui/icons';
 
 type Props = {
   author: ConfirmAuthorPreview;

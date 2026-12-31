@@ -1,6 +1,5 @@
 import React, { memo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Check, MapPin } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
@@ -10,6 +9,7 @@ import {
   RequestMetaItem,
   RequestTimingAndAudience,
 } from '~/features/rex-requests/ui/common/RequestMeta';
+import { Check, MapPin } from '~/shared/ui/icons';
 
 type Props = {
   request: RexRequestRow;

@@ -1,9 +1,9 @@
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import { Users } from 'lucide-react-native';
 import type { CircleDisplayRow } from '~/shared/types/circles';
 import { CircleBubble, NewCircleBubble } from '~/features/circles/ui/CircleBubble';
 import { Theme } from '~/shared/theme/Theme';
+import { Users } from '~/shared/ui/icons';
 
 type Props = {
   rows: CircleDisplayRow[];

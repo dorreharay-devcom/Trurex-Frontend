@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, Pressable, type PressableProps } from 'react-native';
-import { MapPin } from 'lucide-react-native';
 import { RexCoverThumbnail } from '~/shared/ui/media/RexCoverThumbnail';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { cn } from '~/shared/lib/ui/styles';
 import { isWeb } from '~/shared/lib/ui/platform';
+import { MapPin } from '~/shared/ui/icons';
 
 type HoverProps = Pick<PressableProps, 'onHoverIn' | 'onHoverOut'>;
 

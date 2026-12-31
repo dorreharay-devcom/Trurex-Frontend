@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
-import { Plus } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Plus } from '~/shared/ui/icons';
 
 type Props = {
   visible: boolean;

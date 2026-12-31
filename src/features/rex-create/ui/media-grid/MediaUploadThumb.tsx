@@ -1,11 +1,11 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { X } from 'lucide-react-native';
 import { SignedRexThumb } from '~/features/rex-create/ui/SignedRexThumb';
 import { VideoBadge } from '~/shared/ui/media/VideoBadge';
 import { rexMediaPreviewPath } from '~/shared/lib/media/rexMedia';
 import { Theme } from '~/shared/theme/Theme';
 import type { RexMediaItem, RexMediaKind } from '~/shared/types/rexMedia';
+import { X } from '~/shared/ui/icons';
 
 type CornerButtonProps = {
   label: string;

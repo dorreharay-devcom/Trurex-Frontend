@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Play } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Play } from '~/shared/ui/icons';
 
 type Props = {
   size?: number;

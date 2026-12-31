@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { Recommendation } from '~/shared/types/recommendation';
+import { X } from '~/shared/ui/icons';
 
 type Props = {
   pin: Recommendation;

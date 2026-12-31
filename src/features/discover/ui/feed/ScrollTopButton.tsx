@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
-import { ChevronUp } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { ChevronUp } from '~/shared/ui/icons';
 
 type ScrollTopButtonProps = {
   visible: boolean;

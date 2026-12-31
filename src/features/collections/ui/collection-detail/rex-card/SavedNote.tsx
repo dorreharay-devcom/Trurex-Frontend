@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Quote } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Quote } from '~/shared/ui/icons';
 
 type Props = {
   note: string | null | undefined;

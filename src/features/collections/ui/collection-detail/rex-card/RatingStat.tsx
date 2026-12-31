@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Star } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Star } from '~/shared/ui/icons';
 
 function RatingStat({ rating }: { rating: number | null | undefined }) {
   if (!rating) return null;

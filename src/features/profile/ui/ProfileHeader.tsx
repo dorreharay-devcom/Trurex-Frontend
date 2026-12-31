@@ -1,6 +1,5 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Pencil } from 'lucide-react-native';
 import ActionButton from '~/shared/ui/primitives/ActionButton';
 import { shareProfile } from '~/features/profile/lib/share';
 import OwnProfileShareButton from '~/features/profile/ui/share/OwnProfileShareButton';
@@ -12,6 +11,7 @@ import ProfileStats, { type ProfileStatsActions } from '~/features/profile/ui/he
 import type { ProfileData } from '~/features/profile/types/profile';
 import { useRexScoreTiers } from '~/features/rex-score/hooks/useRexScoreTiers';
 import ProfileTierBadge from '~/features/rex-score/ui/ProfileTierBadge';
+import { Pencil } from '~/shared/ui/icons';
 
 type Props = {
   profile: ProfileData;

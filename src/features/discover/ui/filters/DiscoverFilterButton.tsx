@@ -1,9 +1,9 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { SlidersHorizontal } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { buttonA11y } from '~/shared/lib/a11y';
 import { cn } from '~/shared/lib/ui/styles';
+import { SlidersHorizontal } from '~/shared/ui/icons';
 
 type Props = {
   activeCount: number;

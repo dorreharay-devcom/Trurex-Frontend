@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Star } from 'lucide-react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
@@ -11,6 +10,7 @@ import {
   rexCoverStoragePathFromRecommendation,
 } from '~/shared/lib/media/rexImages';
 import { gridCoverImageTransform } from '~/shared/lib/media/imageTransform';
+import { Star } from '~/shared/ui/icons';
 
 function formatRating(rating: number | null | undefined): string | null {
   if (rating == null || rating <= 0) return null;

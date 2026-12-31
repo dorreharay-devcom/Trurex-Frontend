@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { Star } from 'lucide-react-native';
 import type { CategoryRatingDimension } from '~/features/rex-create/types/categoryCreateConfig';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
 import { isListCollapsible, visibleListItems } from '~/shared/lib/data/collapsibleList';
+import { Star } from '~/shared/ui/icons';
 import { ShowAllToggle } from '~/shared/ui/primitives/ShowAllToggle';
 
 const COLLAPSED_COUNT = 4;

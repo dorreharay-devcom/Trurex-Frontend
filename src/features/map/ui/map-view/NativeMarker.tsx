@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
-import { Check, Diamond, Star, User, Users } from 'lucide-react-native';
 import { Marker } from 'react-native-maps';
 import { Text, View } from 'react-native';
 import { MAP_PIN_GLYPH_COLOR, MAP_PIN_TYPE } from '~/features/map/config/pins';
@@ -8,6 +7,7 @@ import { isAndroid, isIos } from '~/shared/lib/ui/platform';
 import { nativeMarkerStyles as styles } from '~/features/map/ui/map-view/nativeMarkerStyles';
 import type { MapMarkerItem } from '~/features/map/types/mapMarker';
 import type { MapPinType } from '~/features/map/types/mapPin';
+import { Check, Diamond, Star, User, Users } from '~/shared/ui/icons';
 
 type Props = {
   marker: MapMarkerItem;

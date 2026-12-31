@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { TrendingUp } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { TagRow } from '~/features/discover/api/tagsApi';
 import FilterSectionLabel from '~/features/discover/ui/filters/FilterSectionLabel';
 import { buttonA11y } from '~/shared/lib/a11y';
 import { cn } from '~/shared/lib/ui/styles';
+import { TrendingUp } from '~/shared/ui/icons';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const SKELETON_LINES = [

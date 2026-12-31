@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { ArrowLeft, X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import CreateRexRequestStepper from '~/features/rex-requests/ui/create/CreateRexRequestStepper';
+import { ArrowLeft, X } from '~/shared/ui/icons';
 
 type Props = {
   isFirstStep: boolean;

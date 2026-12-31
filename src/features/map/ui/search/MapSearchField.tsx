@@ -1,12 +1,12 @@
 import React, { type RefObject } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
-import { Search, X } from 'lucide-react-native';
 import {
   Theme,
   textFieldCaretStyle,
   textFieldSingleLineDefaultHeightStyle,
   textFieldSingleLineStyle,
 } from '~/shared/theme/Theme';
+import { Search, X } from '~/shared/ui/icons';
 
 type Props = {
   inputRef: RefObject<TextInput | null>;

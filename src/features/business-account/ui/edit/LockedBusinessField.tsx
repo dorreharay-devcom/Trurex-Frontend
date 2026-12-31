@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Lock } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Lock } from '~/shared/ui/icons';
 
 type Props = {
   label: string;

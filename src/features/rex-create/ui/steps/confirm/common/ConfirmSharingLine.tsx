@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Lock, Users } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Lock, Users } from '~/shared/ui/icons';
 
 type Props = {
   privateRex: boolean;

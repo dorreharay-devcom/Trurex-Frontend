@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Plus, Store } from 'lucide-react-native';
+import { Plus, Store } from '~/shared/ui/icons';
 import ActionButton from '~/shared/ui/primitives/ActionButton';
 
 type Props = {

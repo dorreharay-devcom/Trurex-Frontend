@@ -1,13 +1,13 @@
 import React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Pressable, Text, View } from 'react-native';
-import { X } from 'lucide-react-native';
 import { ordinalDegreeLabel } from '~/features/circles/lib/labels';
 import type { PeopleSuggestionRow } from '~/features/circles/types/peopleSuggestions';
 import FollowAction from '~/features/circles/ui/people/FollowAction';
 import { Theme } from '~/shared/theme/Theme';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { cn } from '~/shared/lib/ui/styles';
+import { X } from '~/shared/ui/icons';
 
 type Props = {
   suggestion: PeopleSuggestionRow;

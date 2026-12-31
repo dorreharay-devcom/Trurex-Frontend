@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { MapPin } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { MapPin } from '~/shared/ui/icons';
 
 function LocationStat({ location }: { location: string | null | undefined }) {
   if (!location) return null;

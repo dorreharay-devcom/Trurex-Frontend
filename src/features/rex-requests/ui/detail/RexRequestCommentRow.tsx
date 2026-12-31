@@ -1,11 +1,11 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Flag, Trash2 } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import { CommentCornerAction } from '~/features/rex-detail/ui/comments/common/CommentActions';
 import type { RexRequestCommentRow as RexRequestCommentRowType } from '~/features/rex-requests/api/types';
 import CollapsibleMentionText from '~/features/mentions/ui/CollapsibleMentionText';
+import { Flag, Trash2 } from '~/shared/ui/icons';
 
 type Props = {
   comment: RexRequestCommentRowType;

@@ -1,6 +1,5 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Lock } from 'lucide-react-native';
 import { EDIT_BUSINESS_STATUS } from '~/features/business-account/config/myBusinessPage';
 import { useEditBusinessProfile } from '~/features/business-account/hooks/useEditBusinessProfile';
 import BusinessPlaceholder from '~/features/business-account/ui/common/BusinessPlaceholder';
@@ -8,6 +7,7 @@ import EditBusinessHeader from '~/features/business-account/ui/edit/EditBusiness
 import EditBusinessProfileForm from '~/features/business-account/ui/edit/EditBusinessProfileForm';
 import EditBusinessProfileFormSkeleton from '~/features/business-account/ui/edit/EditBusinessProfileFormSkeleton';
 import { Theme } from '~/shared/theme/Theme';
+import { Lock } from '~/shared/ui/icons';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
 type Props = {

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Store, User } from 'lucide-react-native';
 import {
   SIGNUP_ACCOUNT_TYPE,
   SIGNUP_ACCOUNT_TYPE_CONFIG,
   type SignupAccountType,
 } from '~/features/auth/config/signupAccountType';
+import { Store, User } from '~/shared/ui/icons';
 import { PillTabs, type PillTabOption } from '~/shared/ui/primitives/PillTabs';
 
 const OPTIONS: readonly PillTabOption<SignupAccountType>[] = [

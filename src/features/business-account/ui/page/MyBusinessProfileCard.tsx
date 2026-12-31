@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
-import { Store } from 'lucide-react-native';
 import type { BusinessProfile } from '~/features/business-account/types/businessProfile';
 import { USER_AVATARS_BUCKET } from '~/shared/config/app';
 import { Theme } from '~/shared/theme/Theme';
 import { avatarImageTransform } from '~/shared/lib/media/imageTransform';
+import { Store } from '~/shared/ui/icons';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { Button, ButtonVariant } from '~/shared/ui/primitives/Button';
 import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';

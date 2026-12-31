@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { AlertCircle } from 'lucide-react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import SelectableSheetRow from '~/features/collections/ui/common/SelectableSheetRow';
@@ -16,6 +15,7 @@ import { useSignedStorageUrl } from '~/shared/hooks/useSignedStorageUrl';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { Theme } from '~/shared/theme/Theme';
 import { withWebContainer } from '~/shared/lib/ui/styles';
+import { AlertCircle } from '~/shared/ui/icons';
 
 function CollectionCoverThumb({ col }: { col: CollectionWithCount }) {
   const backgroundImagePath = col.cover_image_path ?? col.first_rex_photo_path ?? '';

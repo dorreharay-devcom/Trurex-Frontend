@@ -1,10 +1,10 @@
 import React from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { X } from 'lucide-react-native';
 import { CURRENTLY_FIELDS, type CurrentlyFieldKey } from '~/features/profile/config/currently';
 import type { CurrentlyData } from '~/features/profile/types/profile';
 import { Theme, textFieldCaretStyle, textFieldSingleLineStyle } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { X } from '~/shared/ui/icons';
 
 type Props = {
   currently: CurrentlyData;

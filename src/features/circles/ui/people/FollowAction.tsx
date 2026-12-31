@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { UserPlus } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { UserPlus } from '~/shared/ui/icons';
 
 type Props = {
   isFollowing: boolean;

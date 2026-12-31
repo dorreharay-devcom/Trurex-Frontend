@@ -1,9 +1,10 @@
 import React from 'react';
 import { Pressable, Text } from 'react-native';
-import { Heart, Reply, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
+import { Heart, Reply } from '~/shared/ui/icons';
 
 const LIKE_ICON_SIZE = 15;
 const LIKE_ACTIVE_COLOR = Theme.colors.destructive;

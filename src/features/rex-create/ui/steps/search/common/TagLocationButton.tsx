@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
-import { MapPin } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { Geotag } from '~/features/rex-create/types/create';
+import { MapPin } from '~/shared/ui/icons';
 
 type Props = {
   loading: boolean;

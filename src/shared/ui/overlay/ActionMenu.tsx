@@ -1,10 +1,11 @@
 import React, { useRef, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { MoreVertical, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
 import { cn } from '~/shared/lib/ui/styles';
+import { MoreVertical } from '~/shared/ui/icons';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
 
 export type ActionMenuItem = {

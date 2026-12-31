@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
-import { X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { X } from '~/shared/ui/icons';
 
 type PressableInteraction = { hovered?: boolean; pressed?: boolean };
 

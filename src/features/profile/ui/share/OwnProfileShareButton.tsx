@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Share2 } from 'lucide-react-native';
 import type { ProfileData } from '~/features/profile/types/profile';
 import ProfileShareSheet from '~/features/profile/ui/share/ProfileShareSheet';
 import type { RexScoreTier } from '~/features/rex-score/types/rexScoreTier';
+import { Share2 } from '~/shared/ui/icons';
 import ActionButton from '~/shared/ui/primitives/ActionButton';
 
 type Props = {

@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { Star } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import type { SearchFiltersState } from '~/features/discover/hooks/useSearchFilters';
+import { Star } from '~/shared/ui/icons';
 
 const STARS = [1, 2, 3, 4, 5] as const;
 

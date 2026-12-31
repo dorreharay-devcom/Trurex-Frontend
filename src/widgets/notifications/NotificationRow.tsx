@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { ShieldCheck, UserPlus, UserCheck } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { NOTIFICATION_TYPE } from '~/shared/config/notificationTypes';
 import {
@@ -12,6 +11,7 @@ import {
 import { cn } from '~/shared/lib/ui/styles';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import type { AppNotification } from '~/shared/types/appNotification';
+import { ShieldCheck, UserPlus, UserCheck } from '~/shared/ui/icons';
 
 type Props = {
   n: AppNotification;

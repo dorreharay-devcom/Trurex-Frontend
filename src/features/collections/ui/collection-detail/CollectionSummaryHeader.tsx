@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Globe, Link2, Lock, Plus, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import type {
   CollectionDetailRow,
   CollectionVisibility,
@@ -8,6 +8,7 @@ import type {
 import { rexCountLabel } from '~/features/collections/lib/labels';
 import { Theme } from '~/shared/theme/Theme';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { Globe, Link2, Lock, Plus } from '~/shared/ui/icons';
 
 const VISIBILITY_BADGES: Record<CollectionVisibility, { Icon: LucideIcon; label: string }> = {
   public: { Icon: Globe, label: 'Public' },

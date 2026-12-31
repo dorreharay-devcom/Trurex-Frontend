@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { ArrowLeft, X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { ArrowLeft, X } from '~/shared/ui/icons';
 
 type Props = {
   title: string;

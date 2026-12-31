@@ -1,7 +1,7 @@
 import React from 'react';
-import { MailCheck } from 'lucide-react-native';
 import BusinessSheetDialog from '~/features/business-account/ui/common/BusinessSheetDialog';
 import { Theme } from '~/shared/theme/Theme';
+import { MailCheck } from '~/shared/ui/icons';
 
 type Props = {
   onDone: () => void;

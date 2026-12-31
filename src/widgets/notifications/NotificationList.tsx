@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import { Bell } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import NotificationRow from '~/widgets/notifications/NotificationRow';
 import NotificationListSkeleton from '~/widgets/notifications/NotificationListSkeleton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import type { AppNotification } from '~/shared/types/appNotification';
+import { Bell } from '~/shared/ui/icons';
 
 type Props = {
   loading: boolean;

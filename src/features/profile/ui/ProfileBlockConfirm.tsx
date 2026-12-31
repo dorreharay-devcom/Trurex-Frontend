@@ -1,7 +1,7 @@
 import React from 'react';
-import { UserX } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
+import { UserX } from '~/shared/ui/icons';
 
 type Props = {
   visible: boolean;

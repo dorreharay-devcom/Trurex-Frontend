@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Check } from 'lucide-react-native';
+import { Check } from '~/shared/ui/icons';
 import ActionButton from '~/shared/ui/primitives/ActionButton';
 
 function WishListTriedCard({ onPress }: { onPress: () => void }) {

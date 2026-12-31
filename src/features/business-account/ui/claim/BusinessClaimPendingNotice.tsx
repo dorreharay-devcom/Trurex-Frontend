@@ -1,9 +1,9 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Clock } from 'lucide-react-native';
 import { BUSINESS_CLAIM_PENDING_MESSAGE } from '~/features/business-account/config/copy';
 import { Theme } from '~/shared/theme/Theme';
 import { liveRegionA11y } from '~/shared/lib/a11y';
+import { Clock } from '~/shared/ui/icons';
 
 function BusinessClaimPendingNotice() {
   return (

@@ -7,9 +7,9 @@ import {
   type TextStyle,
   type StyleProp,
 } from 'react-native';
-import { Search, X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { Search, X } from '~/shared/ui/icons';
 
 type ClearableSearchInputProps = Omit<TextInputProps, 'value' | 'onChangeText' | 'style'> & {
   value: string;

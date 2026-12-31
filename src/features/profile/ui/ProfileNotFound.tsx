@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { UserX } from 'lucide-react-native';
 import ProfileBackButton from '~/features/profile/ui/ProfileBackButton';
 import { Theme } from '~/shared/theme/Theme';
+import { UserX } from '~/shared/ui/icons';
 
 type Props = {
   onBack?: () => void;

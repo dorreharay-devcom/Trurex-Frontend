@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Heart } from 'lucide-react-native';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { Theme } from '~/shared/theme/Theme';
+import { Heart } from '~/shared/ui/icons';
 
 type Props = {
   isError?: boolean;

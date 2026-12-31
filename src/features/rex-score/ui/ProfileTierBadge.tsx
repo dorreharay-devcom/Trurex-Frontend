@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, Text, type ViewStyle } from 'react-native';
-import { X } from 'lucide-react-native';
 import TierBadge from '~/features/rex-score/ui/TierBadge';
 import type { RexScoreTier } from '~/features/rex-score/types/rexScoreTier';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
+import { X } from '~/shared/ui/icons';
 
 const webDefaultCursor = isWeb ? ({ cursor: 'default' } as unknown as ViewStyle) : undefined;
 

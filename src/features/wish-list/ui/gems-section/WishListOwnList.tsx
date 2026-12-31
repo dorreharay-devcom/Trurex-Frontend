@@ -1,11 +1,11 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { ChevronRight } from 'lucide-react-native';
 import WishListItemRow from '~/features/wish-list/ui/card/WishListItemRow';
 import WishListEmpty from '~/features/wish-list/ui/gems-section/WishListEmpty';
 import type { MyWishListState } from '~/features/wish-list/hooks/useMyWishList';
 import type { WishListItemRow as WishListItemRowData } from '~/features/wish-list/api/types';
 import { Theme } from '~/shared/theme/Theme';
+import { ChevronRight } from '~/shared/ui/icons';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const PREVIEW_COUNT = 3;

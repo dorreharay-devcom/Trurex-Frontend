@@ -1,6 +1,5 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Plus } from 'lucide-react-native';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import RowActionPill from '~/shared/ui/primitives/RowActionPill';
@@ -10,6 +9,7 @@ import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
 import { cn } from '~/shared/lib/ui/styles';
 import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBridge';
 import type { ProductBrandRexRow as ProductBrandRexRowData } from '~/features/wish-list/api/types';
+import { Plus } from '~/shared/ui/icons';
 
 type Props = {
   item: ProductBrandRexRowData;

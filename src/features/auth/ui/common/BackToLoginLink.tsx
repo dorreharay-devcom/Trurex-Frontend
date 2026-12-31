@@ -1,9 +1,9 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react-native';
 import AuthLinkButton, {
   authLinkIconColorByTone,
   type AuthLinkTone,
 } from '~/features/auth/ui/common/AuthLinkButton';
+import { ArrowLeft } from '~/shared/ui/icons';
 
 type Props = {
   onPress: () => void;

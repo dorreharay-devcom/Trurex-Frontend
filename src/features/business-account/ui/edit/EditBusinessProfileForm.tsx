@@ -1,6 +1,5 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { TriangleAlert } from 'lucide-react-native';
 import { BUSINESS_ADDRESS_CHANGE_WARNING } from '~/features/business-account/config/copy';
 import { BUSINESS_DESCRIPTION_MAX_LENGTH } from '~/features/business-account/config/edit';
 import { useEditBusinessProfileForm } from '~/features/business-account/hooks/useEditBusinessProfileForm';
@@ -10,6 +9,7 @@ import BusinessPremiumFieldsSection from '~/features/business-account/ui/edit/Bu
 import EditBusinessHeader from '~/features/business-account/ui/edit/EditBusinessHeader';
 import LockedBusinessField from '~/features/business-account/ui/edit/LockedBusinessField';
 import { Theme } from '~/shared/theme/Theme';
+import { TriangleAlert } from '~/shared/ui/icons';
 import { Input } from '~/shared/ui/primitives/Input';
 
 type Props = {

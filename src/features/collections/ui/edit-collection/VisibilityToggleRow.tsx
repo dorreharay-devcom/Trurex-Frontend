@@ -1,9 +1,10 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Globe, Link2, Lock, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import type { CollectionVisibility } from '~/features/collections/types/collection';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { Globe, Link2, Lock } from '~/shared/ui/icons';
 
 const VISIBILITY_OPTIONS: {
   value: CollectionVisibility;

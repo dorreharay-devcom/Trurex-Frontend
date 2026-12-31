@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, View, Text } from 'react-native';
-import { Quote } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Quote } from '~/shared/ui/icons';
 
 const COLLAPSED_LINES = 4;
 const COLLAPSIBLE_MIN_CHARS = 180;

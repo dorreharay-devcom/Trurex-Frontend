@@ -1,9 +1,9 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Lock } from 'lucide-react-native';
 import { BUSINESS_PREMIUM_BADGE } from '~/features/business-account/config/copy';
 import { BUSINESS_PREMIUM_FIELDS } from '~/features/business-account/config/edit';
 import { Theme } from '~/shared/theme/Theme';
+import { Lock } from '~/shared/ui/icons';
 
 function BusinessPremiumFieldsSection() {
   return (

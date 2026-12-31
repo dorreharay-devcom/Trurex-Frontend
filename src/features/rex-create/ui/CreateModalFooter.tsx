@@ -1,13 +1,13 @@
 import React from 'react';
 import { View, Text, Pressable, ActivityIndicator } from 'react-native';
 import { Image } from 'expo-image';
-import { ChevronRight } from 'lucide-react-native';
 import { MODAL_CONTENT_MAX_W } from '~/shared/config/layout';
 import { modalConfig } from '~/shared/config/overlaySheet';
 import { useKeyboardVisible } from '~/shared/hooks/useKeyboardVisible';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
+import { ChevronRight } from '~/shared/ui/icons';
 
 const DYNO_IMAGE_SOURCE = require('@assets/dyno.svg');
 

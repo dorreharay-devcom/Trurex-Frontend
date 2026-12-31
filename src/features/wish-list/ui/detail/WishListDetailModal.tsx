@@ -2,7 +2,6 @@ import React from 'react';
 import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
-import { Link2 } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import DetailQuote from '~/shared/ui/primitives/DetailQuote';
 import DetailHeader from '~/features/rex-detail/ui/common/DetailHeader';
@@ -16,6 +15,7 @@ import WishListDetailHero from '~/features/wish-list/ui/detail/WishListDetailHer
 import WishListDetailTags from '~/features/wish-list/ui/detail/WishListDetailTags';
 import WishListDetailFacts from '~/features/wish-list/ui/detail/WishListDetailFacts';
 import WishListTriedCard from '~/features/wish-list/ui/detail/WishListTriedCard';
+import { Link2 } from '~/shared/ui/icons';
 
 const DELETE_WISH_LIST_ITEM_MESSAGE = "This removes it from your Wishlist. This can't be undone.";
 

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Check } from 'lucide-react-native';
 import RowActionPill from '~/shared/ui/primitives/RowActionPill';
 import { cn } from '~/shared/lib/ui/styles';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
@@ -10,6 +9,7 @@ import { useCategoryIcon } from '~/shared/hooks/useActiveCategories';
 import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBridge';
 import type { WishListItemRow as WishListItemRowData } from '~/features/wish-list/api/types';
 import { wishListCoverPath, wishListItemMedia } from '~/features/wish-list/lib/wishListMedia';
+import { Check } from '~/shared/ui/icons';
 
 type Props = {
   item: WishListItemRowData;

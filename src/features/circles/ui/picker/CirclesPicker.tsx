@@ -10,8 +10,8 @@ import {
 import StepTitle from '~/shared/ui/layout/StepTitle';
 import CircleBubbleSkeleton from '~/features/circles/ui/CircleBubbleSkeleton';
 import CreateCircleModal from '~/features/circles/ui/CreateCircleModal';
+import { Lock } from '~/shared/ui/icons';
 import CircleBubbleGrid from './CircleBubbleGrid';
-import { Lock } from 'lucide-react-native';
 import SwitchRow from '~/shared/ui/primitives/SwitchRow';
 
 type Props = {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, TouchableOpacity } from 'react-native';
-import { ChevronDown, ChevronUp } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { ChevronDown, ChevronUp } from '~/shared/ui/icons';
 
 type ShowAllToggleProps = {
   showAll: boolean;

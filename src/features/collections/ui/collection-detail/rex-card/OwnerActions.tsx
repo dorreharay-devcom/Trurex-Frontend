@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
-import { StickyNote } from 'lucide-react-native';
 import RemoveIconButton from '~/features/collections/ui/common/RemoveIconButton';
 import { Theme } from '~/shared/theme/Theme';
+import { StickyNote } from '~/shared/ui/icons';
 
 type Props = {
   visible: boolean;

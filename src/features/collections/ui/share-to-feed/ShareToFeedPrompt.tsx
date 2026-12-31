@@ -1,10 +1,10 @@
 import React from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
-import { Share2 } from 'lucide-react-native';
 import BottomSheet from '~/shared/ui/overlay/BottomSheet';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { withWebContainer } from '~/shared/lib/ui/styles';
+import { Share2 } from '~/shared/ui/icons';
 
 type Props = {
   open: boolean;

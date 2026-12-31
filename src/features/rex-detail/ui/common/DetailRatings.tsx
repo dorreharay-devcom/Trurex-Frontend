@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text } from 'react-native';
-import { Star } from 'lucide-react-native';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import { Theme } from '~/shared/theme/Theme';
 import type { DetailRatingRow } from '~/features/rex-detail/lib/detailRatings';
 import { isListCollapsible, visibleListItems } from '~/shared/lib/data/collapsibleList';
+import { Star } from '~/shared/ui/icons';
 import ScoreBarRow from '~/shared/ui/primitives/ScoreBarRow';
 import { ShowAllToggle } from '~/shared/ui/primitives/ShowAllToggle';
 

@@ -1,9 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
-import { WifiOff } from 'lucide-react-native';
 import ProfileBackButton from '~/features/profile/ui/ProfileBackButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { Theme } from '~/shared/theme/Theme';
+import { WifiOff } from '~/shared/ui/icons';
 
 type Props = {
   onBack?: () => void;

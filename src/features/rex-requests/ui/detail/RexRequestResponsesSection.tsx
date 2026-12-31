@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Share2, Tag, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
@@ -8,6 +8,7 @@ import type { useRexRequestResponses } from '~/features/rex-requests/hooks/detai
 import type { useUntagRexFromRequest } from '~/features/rex-requests/hooks/detail/useUntagRexFromRequest';
 import RexRequestResponseCard from '~/features/rex-requests/ui/detail/RexRequestResponseCard';
 import RexRequestResponsesSkeleton from '~/features/rex-requests/ui/detail/RexRequestResponsesSkeleton';
+import { Share2, Tag } from '~/shared/ui/icons';
 
 type ActionButtonProps = {
   icon: LucideIcon;

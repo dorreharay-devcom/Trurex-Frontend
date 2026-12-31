@@ -1,11 +1,11 @@
 import React from 'react';
 import { ActivityIndicator, Image, Text, TouchableOpacity, View } from 'react-native';
-import { Camera, X } from 'lucide-react-native';
 import type { PendingAvatar } from '~/features/profile/types/profile';
 import { USER_AVATARS_BUCKET } from '~/shared/config/app';
 import { Theme } from '~/shared/theme/Theme';
 import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
 import { avatarImageTransform } from '~/shared/lib/media/imageTransform';
+import { Camera, X } from '~/shared/ui/icons';
 
 const EDIT_AVATAR_TRANSFORM = avatarImageTransform(112);
 

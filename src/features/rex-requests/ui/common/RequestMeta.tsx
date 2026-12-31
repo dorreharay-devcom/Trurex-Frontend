@@ -1,12 +1,13 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { CalendarClock, Globe, Users, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
 import { formatCompactRelativeTime } from '~/shared/lib/data/date';
 import { DEFAULT_NEED_BY, needByLabel } from '~/features/rex-requests/config/needBy';
 import type { RexRequestRow } from '~/features/rex-requests/api/types';
 import { isNeedByCurrent } from '~/features/rex-requests/lib/needByWindow';
+import { CalendarClock, Globe, Users } from '~/shared/ui/icons';
 
 type MetaItemProps = {
   icon: LucideIcon;

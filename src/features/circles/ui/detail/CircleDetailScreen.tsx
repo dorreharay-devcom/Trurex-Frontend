@@ -20,8 +20,8 @@ import MembersSection from '~/features/circles/ui/detail/MembersSection';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import ActionMenu, { MoreOptionsButton } from '~/shared/ui/overlay/ActionMenu';
-import { Pencil, Trash2 } from 'lucide-react-native';
 import DestructiveActionConfirmModal from '~/shared/ui/destructive-confirm/DestructiveActionConfirmModal';
+import { Pencil, Trash2 } from '~/shared/ui/icons';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
 type Props = {

@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { X } from 'lucide-react-native';
 import { Theme, textFieldCaretStyle, textFieldMultilineStyle } from '~/shared/theme/Theme';
 import { webNoOutline } from '~/shared/lib/ui/styles';
 import { MODAL_BODY_CLASS } from '~/shared/config/layout';
@@ -19,6 +18,7 @@ import type { CreateRexRequestFlow } from '~/features/rex-requests/hooks/create/
 import type { UseRexPlaceSearchResult } from '~/features/rex-create/hooks/useRexPlaceSearch';
 import type { CreateRecSearchPlace } from '~/features/rex-create/types/create';
 import type { DbCategoryRow } from '~/shared/api/categories';
+import { X } from '~/shared/ui/icons';
 
 const MAX_LOOKING_FOR_LENGTH = 500;
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import { BadgeCheck, Store } from 'lucide-react-native';
 import type { PlaceSummaryRow } from '~/features/business/types/placeSummary';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useBusinessAccount } from '~/features/business-account/hooks/useBusinessAccount';
@@ -8,6 +7,7 @@ import { useOpenMyBusinessPage } from '~/features/business-account/hooks/useOpen
 import { canClaimPlace, isPlaceOwner } from '~/features/business-account/lib/claimEligibility';
 import { toPlaceClaimTarget } from '~/features/business-account/lib/claimTarget';
 import BusinessClaimSheet from '~/features/business-account/ui/claim/BusinessClaimSheet';
+import { BadgeCheck, Store } from '~/shared/ui/icons';
 import PrimaryActionButton from '~/shared/ui/primitives/PrimaryActionButton';
 
 type Props = {

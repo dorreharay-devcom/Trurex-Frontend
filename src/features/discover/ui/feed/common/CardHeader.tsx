@@ -1,12 +1,12 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import { X } from 'lucide-react-native';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { authorDisplayName, categoryDisplayLabel } from '~/shared/lib/recommendation';
 import { formatRelativeTime } from '~/shared/lib/data/date';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { useIsNarrowWeb } from '~/shared/hooks/useIsNarrowWeb';
 import { CATEGORY_ICON_FALLBACK } from '~/shared/api/categories';
+import { X } from '~/shared/ui/icons';
 
 type Props = {
   rec: Recommendation;

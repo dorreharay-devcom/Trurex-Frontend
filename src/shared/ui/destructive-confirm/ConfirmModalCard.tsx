@@ -1,11 +1,11 @@
 import React, { type ReactNode } from 'react';
 import { Text, View } from 'react-native';
-import { Trash2 } from 'lucide-react-native';
 import { ConfirmModalActions } from '~/shared/ui/destructive-confirm/ConfirmModalActions';
 import SheetHandle from '~/shared/ui/overlay/SheetHandle';
 import { Theme } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
+import { Trash2 } from '~/shared/ui/icons';
 
 type Props = {
   title: string;

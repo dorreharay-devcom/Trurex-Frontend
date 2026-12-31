@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPinOff } from 'lucide-react-native';
+import { MapPinOff } from '~/shared/ui/icons';
 import SwitchRow from '~/shared/ui/primitives/SwitchRow';
 
 type Props = {

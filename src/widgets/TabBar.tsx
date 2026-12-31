@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Sparkles, Gem, Orbit, MapPinned, UserCircle2 } from 'lucide-react-native';
 import { TAB, type Tab } from '~/shared/config/mainTabs';
 import { Theme } from '~/shared/theme/Theme';
 import { useCompactLayout } from '~/shared/hooks/useCompactLayout';
 import { cn } from '~/shared/lib/ui/styles';
+import { Sparkles, Gem, Orbit, MapPinned, UserCircle2 } from '~/shared/ui/icons';
 
 const NAV_ITEMS: {
   id: Tab;

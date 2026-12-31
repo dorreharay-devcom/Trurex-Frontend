@@ -1,8 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
-import { Upload, X } from 'lucide-react-native';
 import { Image, type ImageContentFit } from 'expo-image';
 import { Theme } from '~/shared/theme/Theme';
+import { Upload, X } from '~/shared/ui/icons';
 
 type Props = {
   coverUri: string | null;

@@ -1,8 +1,8 @@
 import React, { type ReactNode } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Check } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { Check } from '~/shared/ui/icons';
 
 type Props = {
   thumbnail: ReactNode;

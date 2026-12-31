@@ -1,10 +1,11 @@
 import React from 'react';
 import { View, Text, type TextStyle } from 'react-native';
-import { Star, MapPin, DollarSign, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { valueForMoneyLabel } from '~/shared/lib/recommendation';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
+import { Star, MapPin, DollarSign } from '~/shared/ui/icons';
 
 const addressEllipsisStyle = isWeb
   ? ({ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as TextStyle)

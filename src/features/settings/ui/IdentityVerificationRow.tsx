@@ -1,7 +1,7 @@
 import React from 'react';
-import { BadgeCheck, ScanFace } from 'lucide-react-native';
 import { IDENTITY_VERIFICATION_ROW_COPY } from '~/features/identity-verification/config/copy';
 import { useIdentityVerification } from '~/features/identity-verification/hooks/useIdentityVerification';
+import { BadgeCheck, ScanFace } from '~/shared/ui/icons';
 import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';
 import SettingsRow from './SettingsRow';
 

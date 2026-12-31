@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { ShieldAlert, X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { ShieldAlert, X } from '~/shared/ui/icons';
 
 type Props = {
   heading: string;

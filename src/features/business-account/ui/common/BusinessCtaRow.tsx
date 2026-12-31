@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { ChevronRight, Store } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { ChevronRight, Store } from '~/shared/ui/icons';
 
 type Props = {
   title: string;

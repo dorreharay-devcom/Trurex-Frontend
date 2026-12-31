@@ -1,9 +1,9 @@
 import React from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
-import { Share2 } from 'lucide-react-native';
 import type { RelationshipStatus } from '~/features/profile/types/profile';
 import { RELATIONSHIP_STATUS } from '~/shared/config/relationshipStatus';
 import { Theme } from '~/shared/theme/Theme';
+import { Share2 } from '~/shared/ui/icons';
 
 type Props = {
   relationshipStatus: RelationshipStatus;

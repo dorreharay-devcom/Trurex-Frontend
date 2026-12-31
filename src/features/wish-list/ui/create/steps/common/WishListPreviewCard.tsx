@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Sparkles } from 'lucide-react-native';
 import { wishListTagLabel } from '~/features/wish-list/config/tags';
 import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBridge';
 import { useSignedStorageUrl } from '~/shared/hooks/useSignedStorageUrl';
@@ -11,6 +10,7 @@ import { RexPhotoPlaceholder } from '~/shared/ui/media/RexPhotoPlaceholder';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { Theme } from '~/shared/theme/Theme';
+import { Sparkles } from '~/shared/ui/icons';
 
 const HERO_ASPECT = 4 / 3;
 const SCRIM_COLORS = ['transparent', 'rgba(0,0,0,0.10)', 'rgba(0,0,0,0.72)'] as const;

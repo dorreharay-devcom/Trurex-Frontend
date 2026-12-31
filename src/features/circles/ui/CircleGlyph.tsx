@@ -1,8 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
-import { Globe, Heart, Lock, Users } from 'lucide-react-native';
 import type { CircleIconKind } from '~/shared/types/circles';
 import { cn } from '~/shared/lib/ui/styles';
+import { Globe, Heart, Lock, Users } from '~/shared/ui/icons';
 
 const GLYPH_ICONS: Record<CircleIconKind, typeof Lock> = {
   lock: Lock,

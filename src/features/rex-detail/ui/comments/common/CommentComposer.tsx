@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Text, TextInput, Pressable } from 'react-native';
-import { Reply, Send } from 'lucide-react-native';
 import {
   Theme,
   textFieldCaretStyle,
@@ -17,6 +16,7 @@ import {
   COMMENT_COUNTER_VISIBLE_FROM,
   COMMENT_MAX_LENGTH,
 } from '~/features/rex-detail/config/comments';
+import { Reply, Send } from '~/shared/ui/icons';
 
 export type CommentComposerProps = {
   composer: CommentComposerState;

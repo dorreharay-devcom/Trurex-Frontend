@@ -8,7 +8,6 @@ import {
   type StyleProp,
   type TextStyle,
 } from 'react-native';
-import { Eye, EyeOff } from 'lucide-react-native';
 import {
   Theme,
   textFieldCaretStyle,
@@ -18,6 +17,7 @@ import {
 } from '~/shared/theme/Theme';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
+import { Eye, EyeOff } from '~/shared/ui/icons';
 
 type Props = TextInputProps & {
   label: string;

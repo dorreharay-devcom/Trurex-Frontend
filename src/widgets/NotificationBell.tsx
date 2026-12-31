@@ -1,12 +1,12 @@
 import React from 'react';
 import { View, Pressable } from 'react-native';
-import { Bell } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Theme } from '~/shared/theme/Theme';
 import NotificationList from '~/widgets/notifications/NotificationList';
 import NotificationPanel from '~/widgets/notifications/NotificationPanel';
 import { useNotificationBell } from '~/widgets/hooks/useNotificationBell';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
+import { Bell } from '~/shared/ui/icons';
 
 type Props = {
   onUserPress?: (userId: string) => void;

@@ -1,8 +1,8 @@
 import React from 'react';
-import { BookmarkMinus, BookmarkPlus, Pencil, Share2, Trash2 } from 'lucide-react-native';
 import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import ActionMenu, { MoreOptionsButton, type ActionMenuItem } from '~/shared/ui/overlay/ActionMenu';
 import type { CollectionActionsState } from '~/features/collections/hooks/collection-detail/useCollectionActions';
+import { BookmarkMinus, BookmarkPlus, Pencil, Share2, Trash2 } from '~/shared/ui/icons';
 
 type Props = {
   isMyCollection: boolean;

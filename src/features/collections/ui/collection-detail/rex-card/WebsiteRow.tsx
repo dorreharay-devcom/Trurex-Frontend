@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Link2 } from 'lucide-react-native';
 import type { CollectionRexEntry } from '~/features/collections/types/collection';
 import { Theme } from '~/shared/theme/Theme';
+import { Link2 } from '~/shared/ui/icons';
 
 function WebsiteRow({ item }: { item: CollectionRexEntry }) {
   if (!item.is_online_place || !item.place_website_url) return null;

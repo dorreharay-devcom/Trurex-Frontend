@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Flag, Gift, Link2, MapPin, Pencil, Trash2 } from 'lucide-react-native';
+import { Flag, Gift, Link2, MapPin, Pencil, Trash2 } from '~/shared/ui/icons';
 import ActionMenu, { MoreOptionsButton, type ActionMenuItem } from '~/shared/ui/overlay/ActionMenu';
 
 type Props = {

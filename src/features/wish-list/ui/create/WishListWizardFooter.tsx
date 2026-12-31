@@ -1,10 +1,10 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
-import { ChevronRight } from 'lucide-react-native';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';
+import { ChevronRight } from '~/shared/ui/icons';
 
 const DYNO_IMAGE_SOURCE = require('@assets/dyno.svg');
 

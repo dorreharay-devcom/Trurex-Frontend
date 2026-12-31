@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { PackageOpen } from 'lucide-react-native';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { Theme } from '~/shared/theme/Theme';
+import { PackageOpen } from '~/shared/ui/icons';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 type Props = {

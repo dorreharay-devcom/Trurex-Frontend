@@ -1,12 +1,12 @@
 import React from 'react';
 import { View, TouchableOpacity, Image } from 'react-native';
-import { PlusCircle } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import NotificationBell from '~/widgets/NotificationBell';
 import AccountMenu from '~/widgets/header/AccountMenu';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import { cn } from '~/shared/lib/ui/styles';
 import type { RecommendationOpenOptions } from '~/shared/types/recommendation';
+import { PlusCircle } from '~/shared/ui/icons';
 
 const REX_ICON = require('@assets/truRexIcon.png');
 

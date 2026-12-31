@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { MapPin } from 'lucide-react-native';
 import {
   CATEGORY_ICON_FALLBACK,
   resolveCategoryIconFromRows,
@@ -10,6 +9,7 @@ import { Theme } from '~/shared/theme/Theme';
 import type { CreateRecSearchPlace } from '~/features/rex-create/types/create';
 import { cn } from '~/shared/lib/ui/styles';
 import { isStrictUuid } from '~/shared/lib/data/guards';
+import { MapPin } from '~/shared/ui/icons';
 
 type Props = {
   place: CreateRecSearchPlace;

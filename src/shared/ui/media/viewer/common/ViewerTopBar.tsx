@@ -2,9 +2,9 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { X } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { VIEWER_BAR_HEIGHT, VIEWER_BAR_TOP_GAP } from '~/shared/config/photoViewer';
+import { X } from '~/shared/ui/icons';
 
 type Props = {
   position: number;

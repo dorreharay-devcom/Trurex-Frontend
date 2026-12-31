@@ -1,6 +1,5 @@
 import React, { type ReactNode } from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import { ChevronDown, LogOut, Plus, Settings, Store, User } from 'lucide-react-native';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import { Theme } from '~/shared/theme/Theme';
@@ -11,6 +10,7 @@ import {
   ACCOUNT_MODE_OPTIONS,
   type AccountMode,
 } from '~/features/business-account/config/accountMode';
+import { ChevronDown, LogOut, Plus, Settings, Store, User } from '~/shared/ui/icons';
 import AccountMenuRow from '~/widgets/header/AccountMenuRow';
 import AccountSwitcherRow from '~/widgets/header/AccountSwitcherRow';
 import { useAccountMenu } from '~/widgets/hooks/useAccountMenu';

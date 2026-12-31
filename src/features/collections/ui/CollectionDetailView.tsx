@@ -1,7 +1,6 @@
 import React from 'react';
 import { KeyboardAvoidingView, Text, TouchableOpacity, View } from 'react-native';
 import { FeedList } from '~/shared/ui/layout/FeedList';
-import { ArrowLeft } from 'lucide-react-native';
 import { useCollectionDetail } from '~/features/collections/hooks/data/useCollectionQueries';
 import { useRemoveRexFromCollection } from '~/features/collections/hooks/data/useCollectionRexMutations';
 import { useCollectionActions } from '~/features/collections/hooks/collection-detail/useCollectionActions';
@@ -18,6 +17,7 @@ import { KEYBOARD_BEHAVIOR_PADDING_OR_HEIGHT } from '~/shared/config/keyboard';
 import { webContainerStyle } from '~/shared/lib/ui/styles';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import { buttonA11y } from '~/shared/lib/a11y';
+import { ArrowLeft } from '~/shared/ui/icons';
 
 function EmptyCollection({ isMyCollection }: { isMyCollection: boolean }) {
   return (

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import { Pin } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Pin } from '~/shared/ui/icons';
 
 const PinHint = () => {
   return (

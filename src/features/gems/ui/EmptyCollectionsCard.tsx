@@ -1,8 +1,8 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { Plus } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
+import { Plus } from '~/shared/ui/icons';
 
 const STACK_CARDS = [
   { emoji: '🍜', bg: 'bg-purple-500' },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text } from 'react-native';
-import { ChevronDown } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { ChevronDown } from '~/shared/ui/icons';
 
 function ListShowMoreRow({
   onPress,

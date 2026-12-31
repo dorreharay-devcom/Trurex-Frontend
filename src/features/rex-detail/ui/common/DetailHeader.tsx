@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable } from 'react-native';
-import { Bookmark, Share2 } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
+import { Bookmark, Share2 } from '~/shared/ui/icons';
 import { DetailTopBar } from '~/shared/ui/layout/DetailTopBar';
 import HeaderOverflowMenu from './HeaderOverflowMenu';
 

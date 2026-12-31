@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Check, Copy, Share2 } from 'lucide-react-native';
 import { useQuery } from '@tanstack/react-query';
 import * as Clipboard from 'expo-clipboard';
 import { ProfileApi } from '~/features/profile/api/profileApi';
@@ -10,6 +9,7 @@ import { toastSuccess } from '~/shared/lib/appToast';
 import { buildProfileShareUrl, profileShareSlug } from '~/features/profile/lib/share';
 import { cn } from '~/shared/lib/ui/styles';
 import { PROFILE_QUERY_KEYS } from '~/features/profile/config/queryKeys';
+import { Check, Copy, Share2 } from '~/shared/ui/icons';
 
 const COPIED_RESET_MS = 2000;
 

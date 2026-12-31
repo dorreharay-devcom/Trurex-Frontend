@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Check, Copy, Share2 } from 'lucide-react-native';
 import * as Clipboard from 'expo-clipboard';
 import PrimaryActionButton from '~/shared/ui/primitives/PrimaryActionButton';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { Theme } from '~/shared/theme/Theme';
 import { toastSuccess } from '~/shared/lib/appToast';
+import { Check, Copy, Share2 } from '~/shared/ui/icons';
 
 const COPIED_RESET_MS = 2000;
 

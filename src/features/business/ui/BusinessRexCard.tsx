@@ -1,12 +1,12 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Inbox, Star } from 'lucide-react-native';
 import { SignedUserAvatar } from '~/shared/ui/media/SignedUserAvatar';
 import CardTags from '~/features/discover/ui/feed/common/CardTags';
 import BusinessRexCardMedia from '~/features/business/ui/BusinessRexCardMedia';
 import { averagePlaceRexScore } from '~/features/business/lib/placeRexRating';
 import { Theme } from '~/shared/theme/Theme';
 import type { PlaceRexRow } from '~/features/business/types/placeRex';
+import { Inbox, Star } from '~/shared/ui/icons';
 
 export const BUSINESS_REX_CARD_WIDTH = 260;
 export const BUSINESS_REX_CARD_HEIGHT = 360;

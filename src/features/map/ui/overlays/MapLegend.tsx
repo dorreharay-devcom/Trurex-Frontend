@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react-native';
 import { View, Text, Pressable } from 'react-native';
 import { MAP_ACTION_INSET } from '~/features/map/config/mapUi';
 import {
@@ -11,6 +10,7 @@ import {
 import { Theme } from '~/shared/theme/Theme';
 import { isAndroid, isIos } from '~/shared/lib/ui/platform';
 import { androidElevation } from '~/shared/lib/ui/styles';
+import { ChevronDown, ChevronUp } from '~/shared/ui/icons';
 
 const legendItems = [
   { label: 'Rex', pinType: MAP_PIN_TYPE.rex },
