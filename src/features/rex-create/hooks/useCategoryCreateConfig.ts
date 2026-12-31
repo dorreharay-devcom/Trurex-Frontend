@@ -5,6 +5,7 @@ import {
   fetchAllCategoryCreateConfigs,
   fetchCategoryCreateConfig,
 } from '~/features/rex-create/api/rexCreateApi';
+import { REX_CREATE_QUERY_KEYS } from '~/features/rex-create/config/queryKeys';
 import { deriveConfigView } from '~/features/rex-create/lib/configMerge';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import type { CategoryCreateConfig } from '~/features/rex-create/types/categoryCreateConfig';
@@ -39,7 +40,7 @@ export function useCategoryCreateConfig(flow: CreateRecFlow) {
   const categoryApiCode = getRexCategoryApiCode(selectedCategoryId);
 
   const { data: configsByCode, isLoading: configsLoading } = useQuery({
-    queryKey: ['rexAllCategoryCreateConfigs'],
+    queryKey: REX_CREATE_QUERY_KEYS.allCategoryConfigs,
     queryFn: async (): Promise<ConfigsByCode> => {
       const list = await fetchAllCategoryCreateConfigs();
       return Object.fromEntries(list.map((c) => [c.code, c]));
@@ -52,7 +53,7 @@ export function useCategoryCreateConfig(flow: CreateRecFlow) {
   );
 
   const { data: fetchedSingleConfig, isLoading: singleConfigLoading } = useQuery({
-    queryKey: ['rexCategoryCreateConfig', categoryApiCode],
+    queryKey: REX_CREATE_QUERY_KEYS.categoryConfig(categoryApiCode),
     queryFn: () => fetchCategoryCreateConfig(categoryApiCode!),
     enabled: needsSingleConfig,
   });

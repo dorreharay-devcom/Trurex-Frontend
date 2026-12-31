@@ -1,4 +1,4 @@
-import type { QueryClient } from '@tanstack/react-query';
+import { partialMatchKey, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { BusinessAccountApi } from '~/features/business-account/api/businessAccountApi';
 import { ACCOUNT_MODE, type AccountMode } from '~/features/business-account/config/accountMode';
 import { BUSINESS_ACCOUNT_QUERY_KEYS } from '~/features/business-account/config/queryKeys';
@@ -11,10 +11,11 @@ import type { MyProfile } from '~/features/business-account/types/myProfile';
 import { isActingAsBusiness, setActingAsBusiness } from '~/shared/api/actingProfile';
 import { LOGIN_SCOPED_QUERY_ROOTS } from '~/shared/config/queryKeys';
 
+const isLoginScoped = (queryKey: QueryKey) =>
+  LOGIN_SCOPED_QUERY_ROOTS.some((root) => partialMatchKey(queryKey, root));
+
 export function resetProfileScopedQueries(queryClient: QueryClient): void {
-  void queryClient.resetQueries({
-    predicate: (query) => !LOGIN_SCOPED_QUERY_ROOTS.includes(String(query.queryKey[0])),
-  });
+  void queryClient.resetQueries({ predicate: (query) => !isLoginScoped(query.queryKey) });
 }
 
 export function switchAccountMode(

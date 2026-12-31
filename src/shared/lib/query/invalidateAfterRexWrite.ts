@@ -6,6 +6,7 @@ import {
   REX_QUERY_KEYS,
 } from '~/shared/config/queryKeys';
 import { WISH_LIST_QUERY_KEYS } from '~/features/wish-list/config/queryKeys';
+import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
 import type { Recommendation } from '~/shared/types/recommendation';
 
 export const AFTER_CREATE_FEED_KEYS = [
@@ -45,10 +46,10 @@ export function invalidateAfterRexWrite(
   });
 
   if (options?.editRexId) {
-    void queryClient.invalidateQueries({ queryKey: ['rexDetail', options.editRexId] });
-    void queryClient.invalidateQueries({ queryKey: ['rexForEdit', options.editRexId] });
+    void queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.detail(options.editRexId) });
+    void queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.forEdit(options.editRexId) });
     void queryClient.invalidateQueries({
-      queryKey: ['collection-detail'],
+      queryKey: COLLECTIONS_QUERY_KEYS.collectionDetail,
       refetchType: 'active',
     });
   }

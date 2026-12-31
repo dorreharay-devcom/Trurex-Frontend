@@ -4,7 +4,7 @@ import { CIRCLES_QUERY_KEYS } from '~/features/circles/config/queryKeys';
 
 export function useCircleMembers(circleId: string, enabled: boolean) {
   const { data = [], isLoading } = useQuery({
-    queryKey: [CIRCLES_QUERY_KEYS.circleMembers, circleId],
+    queryKey: CIRCLES_QUERY_KEYS.circleMembers(circleId),
     queryFn: () => fetchCircleMembers(circleId),
     enabled,
   });

@@ -34,7 +34,7 @@ export function useAssignToCircle({ memberId, onAssigned }: Args) {
     mutationFn: assignMutationFn,
     onSuccess: (_, vars) => {
       void queryClient.invalidateQueries({
-        queryKey: [CIRCLES_QUERY_KEYS.circleMembers, vars.circleId],
+        queryKey: CIRCLES_QUERY_KEYS.circleMembers(vars.circleId),
       });
       void queryClient.invalidateQueries({ queryKey: CIRCLES_QUERY_KEYS.myCircles });
       toastSuccess('Added to circle');

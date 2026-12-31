@@ -14,7 +14,7 @@ export const useAddRexToCollection = () => {
     mutationFn,
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail, variables.collection_id],
+        queryKey: COLLECTIONS_QUERY_KEYS.collectionDetailById(variables.collection_id),
       });
     },
     onError: mutationErrorToast('Failed to add to collection'),
@@ -31,10 +31,10 @@ export const useRemoveRexFromCollection = (collectionId: string) => {
     mutationFn,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail, collectionId],
+        queryKey: COLLECTIONS_QUERY_KEYS.collectionDetailById(collectionId),
       });
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedCollections] });
+      queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.myCollections });
+      queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.mySavedCollections });
       toastSuccess('Removed from collection');
     },
     onError: mutationErrorToast('Failed to remove'),
@@ -53,7 +53,7 @@ export const useUpdateCollectionRexNote = (collectionId: string) => {
     mutationFn,
     onSuccess: (_data, variables) => {
       queryClient.setQueryData<CollectionDetailRow>(
-        [...COLLECTIONS_QUERY_KEYS.collectionDetail, collectionId],
+        COLLECTIONS_QUERY_KEYS.collectionDetailById(collectionId),
         (prev) => {
           if (!prev) return prev;
           return {

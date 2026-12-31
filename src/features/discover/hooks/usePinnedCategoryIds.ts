@@ -3,10 +3,9 @@ import { useCallback, useMemo } from 'react';
 import { fetchUserConfig } from '~/shared/api/userConfigApi';
 import { useAuth } from '~/features/auth/providers';
 import { pinCategory, unpinCategory } from '~/features/discover/api/pinnedCategoriesApi';
+import { DISCOVER_QUERY_KEYS } from '~/features/discover/config/queryKeys';
 import { withOnlineMutation } from '~/shared/lib/network/assertOnline';
 import { mutationErrorToast } from '~/shared/lib/errors/restriction';
-
-const queryKey = (userId: string) => ['user_config', 'pinned_category_ids', userId] as const;
 
 export function usePinnedCategoryIds() {
   const { user } = useAuth();
@@ -14,7 +13,7 @@ export function usePinnedCategoryIds() {
   const queryClient = useQueryClient();
 
   const query = useQuery({
-    queryKey: userId ? queryKey(userId) : ['user_config', 'pinned_category_ids', 'no-session'],
+    queryKey: DISCOVER_QUERY_KEYS.pinnedCategoryIds(userId),
     queryFn: async () => (await fetchUserConfig()).pinned_category_ids,
     enabled: Boolean(userId),
   });
@@ -22,7 +21,7 @@ export function usePinnedCategoryIds() {
   const setPinned = useCallback(
     (ids: string[]) => {
       if (userId) {
-        queryClient.setQueryData<string[]>(queryKey(userId), ids);
+        queryClient.setQueryData<string[]>(DISCOVER_QUERY_KEYS.pinnedCategoryIds(userId), ids);
       }
     },
     [queryClient, userId],

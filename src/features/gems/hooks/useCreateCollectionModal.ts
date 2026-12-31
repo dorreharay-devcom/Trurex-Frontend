@@ -11,7 +11,7 @@ export function useCreateCollectionModal(onOpenCollection?: (collectionId: strin
   const onCreated = useCallback(
     (collectionId: string) => {
       setIsOpen(false);
-      void queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
+      void queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.myCollections });
       onOpenCollection?.(collectionId);
     },
     [queryClient, onOpenCollection],

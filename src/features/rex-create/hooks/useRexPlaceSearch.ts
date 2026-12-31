@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { searchPlacesForRex } from '~/features/rex-create/api/rexPlacesApi';
+import { REX_CREATE_QUERY_KEYS } from '~/features/rex-create/config/queryKeys';
 import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/useDebouncedValue';
 import type { CreateRecSearchPlace } from '~/features/rex-create/types/create';
 import { mapSearchResponseToPlaces } from '~/features/rex-create/lib/place';
 
 const DEFAULT_MIN_QUERY_LENGTH = 1;
 const STALE_TIME_MS = 30_000;
-const QUERY_KEY_ROOT = 'rexPlaceSearch' as const;
 
 export type UseRexPlaceSearchOptions = {
   searchQuery: string;
@@ -35,7 +35,7 @@ export function useRexPlaceSearch({
   const canSearch = debouncedQuery.length >= minQueryLength;
 
   const { data, isFetching, isError, error } = useQuery({
-    queryKey: [QUERY_KEY_ROOT, debouncedQuery],
+    queryKey: REX_CREATE_QUERY_KEYS.placeSearch(debouncedQuery),
     queryFn: () => searchPlacesForRex({ input: debouncedQuery }),
     enabled: enabled && canSearch,
     staleTime: STALE_TIME_MS,

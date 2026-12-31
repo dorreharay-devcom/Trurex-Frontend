@@ -9,11 +9,15 @@ export const REX_QUERY_KEYS = {
   mapRexesInBounds: ['mapRexesInBounds'],
   mapRexPins: ['mapRexPins'],
   thankCopyOptions: ['thank-copy-options'],
+  detail: (rexId: string | null | undefined) => ['rexDetail', rexId] as const,
+  forEdit: (rexId: string | null) => ['rexForEdit', rexId] as const,
 } as const;
 
 export const CIRCLE_QUERY_KEYS = {
   myCircles: ['myCircles'],
 } as const;
+
+export const ACTIVE_CATEGORIES_QUERY_KEY = ['activeCategories'] as const;
 
 export const NOTIFICATIONS_QUERY_KEY = ['notifications'] as const;
 
@@ -47,10 +51,10 @@ export const BUSINESS_ACCOUNT_REFRESH_KEYS = [
   MY_PROFILES_QUERY_KEY_ROOT,
 ] as const;
 
-export const LOGIN_SCOPED_QUERY_ROOTS: readonly string[] = [
-  ACCOUNT_MODE_QUERY_KEY_ROOT[0],
-  MY_PROFILES_QUERY_KEY_ROOT[0],
-  BUSINESS_PROFILE_QUERY_KEY_ROOT[0],
-  REX_SCORE_TIERS_QUERY_KEY[0],
-  IDENTITY_VERIFICATION_QUERY_KEY_ROOT[0],
-];
+export const LOGIN_SCOPED_QUERY_ROOTS = [
+  ACCOUNT_MODE_QUERY_KEY_ROOT,
+  MY_PROFILES_QUERY_KEY_ROOT,
+  BUSINESS_PROFILE_QUERY_KEY_ROOT,
+  REX_SCORE_TIERS_QUERY_KEY,
+  IDENTITY_VERIFICATION_QUERY_KEY_ROOT,
+] as const;

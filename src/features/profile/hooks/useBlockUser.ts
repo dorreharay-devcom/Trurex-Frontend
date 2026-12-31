@@ -10,8 +10,7 @@ import { isOfflineMutationBlocked, withOnlineMutation } from '~/shared/lib/netwo
 import { NOTIFICATIONS_QUERY_KEY } from '~/shared/config/queryKeys';
 import { REX_REQUEST_QUERY_KEYS } from '~/features/rex-requests/config/queryKeys';
 import { CIRCLES_QUERY_KEYS } from '~/features/circles/config/queryKeys';
-
-export const blockedUsersQueryKey = (viewerId: string) => ['blocked-users', viewerId] as const;
+import { PROFILE_QUERY_KEYS } from '~/features/profile/config/queryKeys';
 
 const BLOCK_ERROR_MESSAGES = new Map([
   ['22023', 'You cannot block yourself'],
@@ -28,7 +27,7 @@ function blockErrorMessage(error: unknown): string {
 
 export function invalidateAfterBlockChange(queryClient: QueryClient, viewerId: string | undefined) {
   if (viewerId) {
-    void queryClient.invalidateQueries({ queryKey: blockedUsersQueryKey(viewerId) });
+    void queryClient.invalidateQueries({ queryKey: PROFILE_QUERY_KEYS.blockedUsers(viewerId) });
   }
   invalidateActiveRexSurfaces(queryClient, { includeCollections: false });
   void queryClient.invalidateQueries({
@@ -41,7 +40,7 @@ export function invalidateAfterBlockChange(queryClient: QueryClient, viewerId: s
 
 export function useBlockedUsers(viewerId: string | undefined) {
   return useQuery({
-    queryKey: viewerId ? blockedUsersQueryKey(viewerId) : ['blocked-users', 'guest'],
+    queryKey: PROFILE_QUERY_KEYS.blockedUsers(viewerId),
     queryFn: fetchBlockedUsers,
     enabled: Boolean(viewerId),
     staleTime: 60_000,
@@ -74,21 +73,24 @@ export function useBlockUser(params: {
     mutationFn: blockFn,
     onSuccess: () => {
       if (viewerId) {
-        queryClient.setQueryData<BlockedUserRow[]>(blockedUsersQueryKey(viewerId), (prev) => {
-          const list = prev ?? [];
-          if (list.some((row) => row.user_id === targetUserId)) return list;
-          return [
-            {
-              user_id: targetUserId,
-              display_name: 'Member',
-              handle: null,
-              avatar_url: null,
-              verified: false,
-              blocked_at: new Date().toISOString(),
-            },
-            ...list,
-          ];
-        });
+        queryClient.setQueryData<BlockedUserRow[]>(
+          PROFILE_QUERY_KEYS.blockedUsers(viewerId),
+          (prev) => {
+            const list = prev ?? [];
+            if (list.some((row) => row.user_id === targetUserId)) return list;
+            return [
+              {
+                user_id: targetUserId,
+                display_name: 'Member',
+                handle: null,
+                avatar_url: null,
+                verified: false,
+                blocked_at: new Date().toISOString(),
+              },
+              ...list,
+            ];
+          },
+        );
       }
       invalidateAfterChange();
       toastSuccess('User blocked', 'Their content is hidden from your feed.');
@@ -105,8 +107,9 @@ export function useBlockUser(params: {
     mutationFn: unblockFn,
     onSuccess: () => {
       if (viewerId) {
-        queryClient.setQueryData<BlockedUserRow[]>(blockedUsersQueryKey(viewerId), (prev) =>
-          (prev ?? []).filter((row) => row.user_id !== targetUserId),
+        queryClient.setQueryData<BlockedUserRow[]>(
+          PROFILE_QUERY_KEYS.blockedUsers(viewerId),
+          (prev) => (prev ?? []).filter((row) => row.user_id !== targetUserId),
         );
       }
       invalidateAfterChange();

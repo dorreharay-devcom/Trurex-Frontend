@@ -2,11 +2,8 @@ import { useCallback, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { unblockUser as unblockUserRequest } from '~/features/profile/api/blockUserApi';
-import {
-  blockedUsersQueryKey,
-  invalidateAfterBlockChange,
-  useBlockedUsers,
-} from '~/features/profile/hooks/useBlockUser';
+import { PROFILE_QUERY_KEYS } from '~/features/profile/config/queryKeys';
+import { invalidateAfterBlockChange, useBlockedUsers } from '~/features/profile/hooks/useBlockUser';
 import type { BlockedUserRow } from '~/features/profile/types/blockedUser';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
 import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
@@ -27,8 +24,9 @@ export function useBlockedUsersPanel() {
     },
     onSuccess: (_data, targetUserId) => {
       if (viewerId) {
-        queryClient.setQueryData<BlockedUserRow[]>(blockedUsersQueryKey(viewerId), (prev) =>
-          (prev ?? []).filter((row) => row.user_id !== targetUserId),
+        queryClient.setQueryData<BlockedUserRow[]>(
+          PROFILE_QUERY_KEYS.blockedUsers(viewerId),
+          (prev) => (prev ?? []).filter((row) => row.user_id !== targetUserId),
         );
       }
       invalidateAfterBlockChange(queryClient, viewerId);

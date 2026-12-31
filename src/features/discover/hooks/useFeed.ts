@@ -7,8 +7,6 @@ import {
   type AudienceFilterId,
 } from '~/features/discover/config/audienceFilters';
 
-export const FEED_QUERY_KEY = REX_QUERY_KEYS.discoverFeed[0];
-
 const FEED_PAGE_SIZE = 20;
 
 type UseFeedArgs = {
@@ -38,7 +36,7 @@ export function useFeed({
     refetch: refetchQuery,
   } = useInfiniteQuery({
     queryKey: [
-      FEED_QUERY_KEY,
+      ...REX_QUERY_KEYS.discoverFeed,
       [...categoryFilter].sort().join(','),
       [...(tagFilters ?? [])].sort().join(','),
       [...(circleFilterParam ?? [])].sort().join(','),

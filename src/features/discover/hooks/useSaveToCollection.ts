@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { RecSummary } from '~/features/collections/types/recSummary';
 import { modalConfig } from '~/shared/config/overlaySheet';
-import { FEED_QUERY_KEY } from '~/features/discover/hooks/useFeed';
+import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 import type { Recommendation } from '~/shared/types/recommendation';
 import { toastSuccess } from '~/shared/lib/appToast';
 
@@ -24,7 +24,7 @@ export function useSaveToCollection() {
 
   const close = useCallback(() => {
     setSaveTarget(null);
-    queryClient.invalidateQueries({ queryKey: [FEED_QUERY_KEY] });
+    queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.discoverFeed });
   }, [queryClient]);
 
   const notifyCollectionCreated = useCallback((collectionName: string) => {

@@ -1,7 +1,9 @@
 import type { QueryClient } from '@tanstack/react-query';
+import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
 import {
   PLACE_REXES_QUERY_KEY_ROOT,
   PLACE_SUMMARY_QUERY_KEY_ROOT,
+  REX_QUERY_KEYS,
 } from '~/shared/config/queryKeys';
 import {
   AFTER_CREATE_FEED_KEYS,
@@ -29,17 +31,17 @@ export function invalidateActiveRexSurfaces(
 
   if (options?.includeCollections !== false) {
     void queryClient.invalidateQueries({
-      queryKey: ['collection-detail'],
+      queryKey: COLLECTIONS_QUERY_KEYS.collectionDetail,
       refetchType: 'active',
     });
     void queryClient.invalidateQueries({
-      queryKey: ['my-collections'],
+      queryKey: COLLECTIONS_QUERY_KEYS.myCollections,
       refetchType: 'active',
     });
   }
 
   if (options?.editRexId) {
-    void queryClient.invalidateQueries({ queryKey: ['rexDetail', options.editRexId] });
-    void queryClient.invalidateQueries({ queryKey: ['rexForEdit', options.editRexId] });
+    void queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.detail(options.editRexId) });
+    void queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.forEdit(options.editRexId) });
   }
 }

@@ -47,7 +47,7 @@ export function useSavedRexActions({
 
   const invalidateSavedQueries = useCallback(() => {
     for (const queryKey of SAVED_REX_DEPENDENT_QUERY_KEYS) {
-      queryClient.invalidateQueries({ queryKey: [...queryKey] });
+      queryClient.invalidateQueries({ queryKey });
     }
   }, [queryClient]);
 

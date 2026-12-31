@@ -8,9 +8,9 @@ import { toastSuccess } from '~/shared/lib/appToast';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 
 function invalidateCollectionLists(queryClient: QueryClient) {
-  void queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
-  void queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedCollections] });
-  void queryClient.invalidateQueries({ queryKey: [...REX_QUERY_KEYS.discoverCollectionsFeed] });
+  void queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.myCollections });
+  void queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.mySavedCollections });
+  void queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.discoverCollectionsFeed });
 }
 
 export const useCreateCollection = () => {
@@ -35,7 +35,7 @@ export const useUpdateCollection = () => {
     onSuccess: (_, variables) => {
       invalidateCollectionLists(queryClient);
       void queryClient.invalidateQueries({
-        queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail, variables.collection_id],
+        queryKey: COLLECTIONS_QUERY_KEYS.collectionDetailById(variables.collection_id),
       });
     },
     onError: mutationErrorToast('Failed to update collection'),
@@ -63,11 +63,11 @@ export const useSaveCollection = () => {
   return useMutation({
     mutationFn,
     onSuccess: (_, collectionId) => {
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedCollections] });
+      queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.mySavedCollections });
       queryClient.invalidateQueries({
-        queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail, collectionId],
+        queryKey: COLLECTIONS_QUERY_KEYS.collectionDetailById(collectionId),
       });
-      queryClient.invalidateQueries({ queryKey: [...REX_QUERY_KEYS.discoverCollectionsFeed] });
+      queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.discoverCollectionsFeed });
       toastSuccess('Saved to your collections');
     },
     onError: mutationErrorToast('Failed to save collection'),
@@ -84,7 +84,7 @@ export const useShareCollectionToFeed = () => {
   return useMutation({
     mutationFn,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [...REX_QUERY_KEYS.discoverCollectionsFeed] });
+      queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.discoverCollectionsFeed });
     },
     onError: mutationErrorToast('Failed to share to feed'),
   });
@@ -97,11 +97,11 @@ export const useUnsaveCollection = () => {
   return useMutation({
     mutationFn,
     onSuccess: (_, collectionId) => {
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedCollections] });
+      queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.mySavedCollections });
       queryClient.invalidateQueries({
-        queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail, collectionId],
+        queryKey: COLLECTIONS_QUERY_KEYS.collectionDetailById(collectionId),
       });
-      queryClient.invalidateQueries({ queryKey: [...REX_QUERY_KEYS.discoverCollectionsFeed] });
+      queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.discoverCollectionsFeed });
     },
     onError: mutationErrorToast('Failed to unsave collection'),
   });

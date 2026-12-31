@@ -28,7 +28,7 @@ export function useConnectionSearch(
   const scope = CONNECTION_TAB_SCOPE[tab];
 
   const result = useInfiniteQuery({
-    queryKey: [CIRCLES_QUERY_KEYS.connectionSearch, scope, subjectUserId, debounced],
+    queryKey: CIRCLES_QUERY_KEYS.connectionSearch(scope, subjectUserId, debounced),
     queryFn: ({ pageParam }) =>
       searchUsers({
         input_query: debounced,

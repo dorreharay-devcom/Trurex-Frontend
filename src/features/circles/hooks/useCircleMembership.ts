@@ -12,7 +12,7 @@ export function useCircleMembership(circleId: string) {
   const [removingMemberId, setRemovingMemberId] = useState<string | null>(null);
 
   const invalidateMemberships = () => {
-    void queryClient.invalidateQueries({ queryKey: [CIRCLES_QUERY_KEYS.circleMembers, circleId] });
+    void queryClient.invalidateQueries({ queryKey: CIRCLES_QUERY_KEYS.circleMembers(circleId) });
     void queryClient.invalidateQueries({ queryKey: CIRCLES_QUERY_KEYS.myCircles });
   };
 

@@ -74,7 +74,7 @@ export const useMySavedCollections = (pageSize = USER_COLLECTIONS_PAGE_LIMIT) =>
 
 export const useCollectionDetail = (collectionId: string) => {
   return useQuery<CollectionDetailRow>({
-    queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail, collectionId],
+    queryKey: COLLECTIONS_QUERY_KEYS.collectionDetailById(collectionId),
     queryFn: () => CollectionsApi.collectionDetail(collectionId),
     enabled: !!collectionId,
   });

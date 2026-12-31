@@ -5,6 +5,7 @@ import { fetchRexDetail } from '~/features/rex-detail/api/rexDetailApi';
 import { usePlaceSummary } from '~/features/business/hooks/usePlaceSummary';
 import { rexPlaceRef } from '~/features/business/lib/placeRef';
 import { rexDetailRowToRecommendation } from '~/features/rex-detail/lib/rexDetailToRecommendation';
+import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 import { firstRouteParam, parseOptionalRouteId } from '~/shared/lib/navigation/routeIds';
 
 export function useRexPage() {
@@ -19,7 +20,7 @@ export function useRexPage() {
   const scrollToComments = !scrollToCommentId && (comments === '1' || comments === 'true');
 
   const { data, isPending, isLoading, isError } = useQuery({
-    queryKey: ['rexDetail', rexId],
+    queryKey: REX_QUERY_KEYS.detail(rexId),
     queryFn: () => fetchRexDetail(rexId),
     enabled: rexId.length > 0,
   });

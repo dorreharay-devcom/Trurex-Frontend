@@ -6,7 +6,7 @@ import {
   fetchUserFollowing,
 } from '~/features/circles/api/networkUsersApi';
 import { CONNECTION_TAB } from '~/features/circles/config/connections';
-import { CONNECTION_QUERY_KEY_BY_TAB } from '~/features/circles/config/queryKeys';
+import { CIRCLES_QUERY_KEYS } from '~/features/circles/config/queryKeys';
 import type {
   ConnectionListState,
   ConnectionScopeTab,
@@ -35,7 +35,7 @@ export function useConnectionUsers(
   enabled: boolean,
 ): ConnectionListState {
   const query = useInfiniteQuery({
-    queryKey: [CONNECTION_QUERY_KEY_BY_TAB[tab], subjectUserId, CONNECTION_PAGE_LIMIT],
+    queryKey: CIRCLES_QUERY_KEYS.connections(tab, subjectUserId, CONNECTION_PAGE_LIMIT),
     queryFn: ({ pageParam }) =>
       CONNECTION_FETCHER_BY_TAB[tab](subjectUserId!, CONNECTION_PAGE_LIMIT, Number(pageParam ?? 0)),
     initialPageParam: 0,

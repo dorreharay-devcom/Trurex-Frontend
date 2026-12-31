@@ -41,8 +41,8 @@ export default function CollectionDetailRoute() {
   const originTab = useOriginTab(TAB.faves);
 
   const close = useCallback(() => {
-    QUERIES_TO_REFRESH_ON_CLOSE.forEach((key) => {
-      void queryClient.invalidateQueries({ queryKey: [...key] });
+    QUERIES_TO_REFRESH_ON_CLOSE.forEach((queryKey) => {
+      void queryClient.invalidateQueries({ queryKey });
     });
     if (router.canGoBack()) {
       router.back();

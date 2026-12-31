@@ -5,6 +5,7 @@ import {
   CONTENT_REPORT_OTHER_CODE,
   MAX_CONTENT_REPORT_DETAILS,
 } from '~/features/rex-detail/config/contentReport';
+import { FLAG_REASONS_QUERY_KEY } from '~/features/rex-detail/config/queryKeys';
 import type { ContentReportTarget } from '~/features/rex-detail/types/contentReport';
 import { toastError, toastSuccess } from '~/shared/lib/appToast';
 import { useAuth } from '~/features/auth/providers';
@@ -24,7 +25,7 @@ export function useContentReportFlow({ open, target }: Params) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const reasonsQuery = useQuery({
-    queryKey: ['moderation', 'flagReasons'],
+    queryKey: FLAG_REASONS_QUERY_KEY,
     queryFn: () => ContentReportApi.fetchFlagReasons(),
     enabled: open && user != null,
     staleTime: 60 * 60 * 1000,

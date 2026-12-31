@@ -1,9 +1,13 @@
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 
+const COLLECTION_DETAIL_ROOT = ['collection-detail'] as const;
+
 export const COLLECTIONS_QUERY_KEYS = {
   myCollections: ['my-collections'],
   mySavedCollections: ['my-saved-collections'],
-  collectionDetail: ['collection-detail'],
+  collectionDetail: COLLECTION_DETAIL_ROOT,
+  collectionDetailById: (collectionId: string) =>
+    [...COLLECTION_DETAIL_ROOT, collectionId] as const,
   mySavedRexes: REX_QUERY_KEYS.mySavedRexes,
 } as const;
 

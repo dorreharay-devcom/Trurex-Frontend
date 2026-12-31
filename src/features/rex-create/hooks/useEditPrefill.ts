@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchRexForEdit } from '~/features/rex-create/api/rexCreateApi';
 import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
+import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 
 type UseEditPrefillArgs = {
   editRexId: string | null;
@@ -18,7 +19,7 @@ export function useEditPrefill({ editRexId, applyEditPrefill }: UseEditPrefillAr
     refetch,
     isFetching,
   } = useQuery({
-    queryKey: ['rexForEdit', editRexId],
+    queryKey: REX_QUERY_KEYS.forEdit(editRexId),
     queryFn: () => fetchRexForEdit(editRexId!),
     enabled: editRexId != null,
     staleTime: 0,

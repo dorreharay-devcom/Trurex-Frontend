@@ -45,8 +45,8 @@ export function useDiscoverCollectionsGrid(onOpenCollection?: (collectionId: str
   const onCollectionCreated = useCallback(
     (collectionId: string) => {
       setCreatingCollection(false);
-      void queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
-      void queryClient.invalidateQueries({ queryKey: [...REX_QUERY_KEYS.discoverCollectionsFeed] });
+      void queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.myCollections });
+      void queryClient.invalidateQueries({ queryKey: REX_QUERY_KEYS.discoverCollectionsFeed });
       onOpenCollection?.(collectionId);
     },
     [queryClient, onOpenCollection],

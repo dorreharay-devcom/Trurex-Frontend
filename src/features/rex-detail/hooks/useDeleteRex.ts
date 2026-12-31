@@ -6,6 +6,7 @@ import { toastError, toastSuccess } from '~/shared/lib/appToast';
 import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
 import { invalidateActiveRexSurfaces } from '~/shared/lib/query/invalidateActiveRexSurfaces';
 import { withOnlineMutation } from '~/shared/lib/network/assertOnline';
+import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 
 type UseDeleteRexArgs = {
   recommendationId: string | undefined;
@@ -27,7 +28,7 @@ export function useDeleteRex({ recommendationId, visible, onDeleted }: UseDelete
     onSuccess: (_data, rexId) => {
       setConfirmOpen(false);
       toastSuccess('Deleted', 'Your recommendation was removed.');
-      void queryClient.removeQueries({ queryKey: ['rexDetail', rexId] });
+      void queryClient.removeQueries({ queryKey: REX_QUERY_KEYS.detail(rexId) });
       invalidateActiveRexSurfaces(queryClient);
       onDeleted();
     },

@@ -46,9 +46,9 @@ export function useAddToCollectionActions({
   );
 
   const invalidateCollectionQueries = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
-    queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail] });
-    queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedRexes] });
+    queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.myCollections });
+    queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.collectionDetail });
+    queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.mySavedRexes });
   }, [queryClient]);
 
   const applyChanges = useCallback(async () => {
@@ -118,7 +118,7 @@ export function useAddToCollectionActions({
         await ensureRexSaved();
         const collection = await CollectionsApi.createCollection({ display_name: name.trim() });
         await CollectionsApi.addRexToCollection({ collection_id: collection.id, rex_id: rec.id });
-        queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
+        queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.myCollections });
         setCreating(false);
         if (onCollectionCreated) {
           onClose();

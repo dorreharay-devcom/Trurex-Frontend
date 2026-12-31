@@ -14,7 +14,7 @@ export function useAddToCollectionSheet() {
   }, []);
   const close = useCallback(() => {
     setRec(null);
-    void queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.myCollections] });
+    void queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.myCollections });
   }, [queryClient]);
 
   return { rec, open, close };

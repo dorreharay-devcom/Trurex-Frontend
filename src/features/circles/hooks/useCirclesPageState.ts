@@ -24,7 +24,7 @@ export function useCirclesPageState() {
     () =>
       Promise.all(
         CIRCLES_PAGE_QUERY_KEYS.map((queryKey) =>
-          queryClient.refetchQueries({ queryKey: [...queryKey], type: 'active' }),
+          queryClient.refetchQueries({ queryKey, type: 'active' }),
         ),
       ),
     [queryClient],

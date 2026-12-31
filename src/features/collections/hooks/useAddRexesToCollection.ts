@@ -51,8 +51,8 @@ export function useAddRexesToCollection({ open, collectionId, onClose }: Params)
       await Promise.all(
         [...selected].map((rexId) => addRex({ collection_id: collectionId, rex_id: rexId })),
       );
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.collectionDetail] });
-      queryClient.invalidateQueries({ queryKey: [...COLLECTIONS_QUERY_KEYS.mySavedRexes] });
+      queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.collectionDetail });
+      queryClient.invalidateQueries({ queryKey: COLLECTIONS_QUERY_KEYS.mySavedRexes });
       setSaving(false);
       const count = selected.size;
       showToastAfterClose(() => toastSuccess(`Added ${rexCountLabel(count)}`));
