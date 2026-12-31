@@ -1,6 +1,8 @@
 export const DISCOVER_TAG_ROW_GAP = 6;
 export const DISCOVER_TAG_MAX_ROWS = 2;
 
+const MIN_VISIBLE_TAGS = 1;
+
 export type DiscoverTagMeasurements = {
   tagWidths: readonly number[];
   overflowWidthByDigits: Readonly<Record<number, number>>;
@@ -75,17 +77,21 @@ export function limitTagsToRows(
     return { visibleCount: total, hiddenCount: 0 };
   }
 
-  for (let visibleCount = total - 1; visibleCount >= 1; visibleCount -= 1) {
-    const hiddenCount = total - visibleCount;
-    const trailingWidth = overflowWidthForCount(hiddenCount, overflowWidthByDigits);
-
-    if (fitsWithinRows(tagWidths.slice(0, visibleCount), rowWidth, gap, maxRows, trailingWidth)) {
-      return { visibleCount, hiddenCount };
-    }
-  }
-
-  // Always show at least one tag rather than an overflow badge with no context.
-  return { visibleCount: 1, hiddenCount: total - 1 };
+  const countsToTry = Array.from(
+    { length: total - MIN_VISIBLE_TAGS },
+    (_, index) => total - 1 - index,
+  );
+  const visibleCount =
+    countsToTry.find((count) =>
+      fitsWithinRows(
+        tagWidths.slice(0, count),
+        rowWidth,
+        gap,
+        maxRows,
+        overflowWidthForCount(total - count, overflowWidthByDigits),
+      ),
+    ) ?? MIN_VISIBLE_TAGS;
+  return { visibleCount, hiddenCount: total - visibleCount };
 }
 
 export function splitDiscoverTags(

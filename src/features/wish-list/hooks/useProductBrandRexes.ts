@@ -22,9 +22,6 @@ export function useProductBrandRexes() {
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages) =>
       nextPageOffset(lastPage, allPages, PRODUCT_BRAND_REXES_PAGE_LIMIT),
-    // Browse-by-default feed: unlike a search-gated list, this stays enabled even
-    // with an empty query so it shows results before the user types anything.
-    enabled: true,
   });
 
   const rows = useMemo(() => result.data?.pages.flat() ?? [], [result.data?.pages]);

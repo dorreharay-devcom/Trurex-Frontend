@@ -12,7 +12,6 @@ export type CategoryItem = {
 export type RexRequestRow = {
   id: string;
   requester_id: string;
-  // Absent on rows returned by my_rex_requests (your own history) — you already know it's you.
   requester_display_name?: string;
   requester_handle?: string;
   requester_avatar_url?: string | null;
@@ -30,7 +29,6 @@ export type RexRequestRow = {
   created_at: string;
   response_count: number;
   comment_count: number;
-  // Absent on rows returned by get_user_rex_requests (someone else's profile).
   circle_names?: string[];
 };
 

@@ -18,9 +18,7 @@ export const AUDIENCE_FILTER_OPTIONS_NO_PRIVATE = AUDIENCE_FILTER_OPTIONS.filter
   (option) => option.id !== AUDIENCE_FILTER.private,
 );
 
-// recommendation_feed's `circle_filter` param uses its own value vocabulary,
-// distinct from the app's circle `system_kind` strings (e.g. 'inner' here vs 'inner_circle' there).
-const AUDIENCE_FILTER_TO_CIRCLE_PARAM: Record<AudienceFilterId, string> = {
+const FEED_CIRCLE_FILTER_BY_AUDIENCE: Record<AudienceFilterId, string> = {
   [AUDIENCE_FILTER.broaderNetwork]: 'broader_network',
   [AUDIENCE_FILTER.trusted]: 'trusted',
   [AUDIENCE_FILTER.inner]: 'inner',
@@ -31,5 +29,5 @@ export function audienceFiltersToCircleParams(
   ids: readonly AudienceFilterId[] | null | undefined,
 ): string[] | null {
   if (!ids || ids.length === 0) return null;
-  return ids.map((id) => AUDIENCE_FILTER_TO_CIRCLE_PARAM[id]);
+  return ids.map((id) => FEED_CIRCLE_FILTER_BY_AUDIENCE[id]);
 }

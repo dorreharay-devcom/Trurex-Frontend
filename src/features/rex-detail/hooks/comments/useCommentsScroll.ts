@@ -23,6 +23,8 @@ type WebScrollable = {
 
 type ScrollBlock = 'center' | 'nearest';
 
+const REVEAL_ONLY_IF_HIDDEN: ScrollBlock = 'nearest';
+
 type UseCommentsScrollArgs = {
   visible: boolean;
   recommendationId: string | undefined;
@@ -74,10 +76,7 @@ export function useCommentsScroll({
   const scrollComposerIntoView = useCallback(() => {
     const targetEl = composerAnchorRef.current ?? commentsSectionWrapRef.current;
     if (!targetEl) return;
-    // 'nearest' is a no-op when the composer is already visible, unlike 'center'
-    // which always recomputes and re-centers — disruptive on a refocus where
-    // nothing actually moved out of view.
-    scrollTargetIntoView(targetEl, 'nearest');
+    scrollTargetIntoView(targetEl, REVEAL_ONLY_IF_HIDDEN);
   }, [scrollTargetIntoView]);
 
   const handleFocusCommentReady = useCallback(
@@ -92,9 +91,6 @@ export function useCommentsScroll({
     hasAutoScrolledToComposerRef.current = true;
 
     if (isWeb) {
-      // A just-landed background refetch (e.g. returning from editing the Rex)
-      // can still be reflowing content above the composer; wait a tick so this
-      // doesn't compute its scroll target against a layout that's about to shift.
       runAfterLayoutSettles(scrollComposerIntoView);
       return;
     }

@@ -29,13 +29,6 @@ export function requireOnlineForMutation(actionLabel = 'This action'): void {
   throw new OfflineMutationBlockedError();
 }
 
-/**
- * Wraps an async write so offline toast + throw stay consistent.
- * Prefer this (or `requireOnlineForMutation` at the top of mutationFn) for every write path.
- * For React Query, extract to a const if inference mis-defaults to `void`:
- *   const mutationFn = withOnlineMutation('Label', apiFn)
- *   useMutation({ mutationFn, ... })
- */
 export function withOnlineMutation<TVariables, TData>(
   actionLabel: string,
   fn: (variables: TVariables) => Promise<TData> | TData,
