@@ -19,6 +19,11 @@ body {
 }
 
 @layer base {
+  :focus-visible {
+    outline: 2px solid theme('colors.primary / 40%');
+    outline-offset: 0;
+  }
+
   button:focus,
   [role='button']:focus {
     outline: none;
