@@ -1,7 +1,7 @@
 import type { ImagePickerAsset, ImagePickerOptions, MediaType } from 'expo-image-picker';
 import * as ImagePicker from 'expo-image-picker';
-import { Platform } from 'react-native';
 import { IMAGE_EMPTY_ERROR } from '~/shared/lib/media/photos/storageUpload';
+import { canUseDOM } from '~/shared/lib/ui/platform';
 import type { RexMediaKind } from '~/shared/types/rexMedia';
 
 export type PickedLibraryAsset = {
@@ -34,6 +34,17 @@ const WEB_FALLBACK_NAME: Record<RexMediaKind, string> = {
   video: 'video.mp4',
 };
 
+const MIME_BY_EXTENSION = new Map([
+  ['heic', 'image/heic'],
+  ['heif', 'image/heic'],
+  ['jpg', 'image/jpeg'],
+  ['jpeg', 'image/jpeg'],
+  ['png', 'image/png'],
+  ['webp', 'image/webp'],
+  ['mp4', 'video/mp4'],
+  ['mov', 'video/quicktime'],
+]);
+
 export function buildLibraryPickerOptions(
   remainingSlots: number,
   kinds: readonly RexMediaKind[],
@@ -49,19 +60,25 @@ export function buildLibraryPickerOptions(
   };
 }
 
+function fileExtension(name: string): string {
+  const dot = name.lastIndexOf('.');
+  return dot < 0 ? '' : name.slice(dot + 1).toLowerCase();
+}
+
+function mimeFromFileName(name: string): string | null {
+  return MIME_BY_EXTENSION.get(fileExtension(name)) ?? null;
+}
+
+function isVideoMime(mime: string | null): boolean {
+  return mime?.startsWith('video/') ?? false;
+}
+
 function isVideoFile(file: File): boolean {
-  return file.type.startsWith('video/') || /\.(mp4|mov)$/i.test(file.name);
+  return isVideoMime(file.type) || isVideoMime(mimeFromFileName(file.name));
 }
 
 function mimeFromFile(file: File): string | null {
-  if (file.type.trim().length > 0) return file.type;
-  if (/\.(heic|heif)$/i.test(file.name)) return 'image/heic';
-  if (/\.jpe?g$/i.test(file.name)) return 'image/jpeg';
-  if (/\.png$/i.test(file.name)) return 'image/png';
-  if (/\.webp$/i.test(file.name)) return 'image/webp';
-  if (/\.mp4$/i.test(file.name)) return 'video/mp4';
-  if (/\.mov$/i.test(file.name)) return 'video/quicktime';
-  return null;
+  return file.type.trim() ? file.type : mimeFromFileName(file.name);
 }
 
 function webAssetFromFile(file: File): PickedLibraryAsset {
@@ -132,7 +149,7 @@ export async function pickLibraryAssets(
 ): Promise<LibrarySelection> {
   const n = Math.max(1, remainingSlots);
 
-  if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  if (canUseDOM()) {
     return pickWebLibraryAssets(n, kinds);
   }
 
