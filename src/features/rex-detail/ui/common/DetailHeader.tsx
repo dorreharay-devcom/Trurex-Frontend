@@ -61,7 +61,7 @@ export function DetailTopBar({
       className="sticky top-0 z-10 border-b border-border bg-card/95 px-4 py-4 backdrop-blur sm:px-6"
       style={!isWeb ? { position: 'relative', zIndex: 50, elevation: 50 } : undefined}
     >
-      <View className="flex-row items-center">
+      <View className="min-h-9 flex-row items-center">
         <View className="w-[60px] items-start justify-center">
           <Pressable
             onPress={onBack}

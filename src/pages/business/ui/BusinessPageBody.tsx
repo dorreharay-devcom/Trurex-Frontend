@@ -3,7 +3,7 @@ import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { OverlayModal } from '~/shared/ui/overlay/OverlayModal';
 import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPresentation';
 import type { BusinessPageState } from '~/pages/business/hooks/useBusinessPage';
-import BusinessPageHeaderBar from '~/features/business/ui/BusinessPageHeaderBar';
+import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
 import BusinessPageContent from '~/features/business/ui/BusinessPageContent';
 import BusinessPageContentSkeleton from '~/features/business/ui/BusinessPageContentSkeleton';
 import PlaceClaimCta from '~/features/business-account/ui/claim/PlaceClaimCta';
@@ -69,7 +69,7 @@ function BusinessPageBody({ page, onBack, onOpenRex }: Props) {
   return (
     <OverlayModal embedded onRequestClose={handleClose} contentTranslateY={sheetTranslateY}>
       <View className="flex-1 min-h-0 flex-col">
-        <BusinessPageHeaderBar onBack={handleClose} />
+        <DetailTopBar onBack={handleClose} title="Business Page" />
         {content}
       </View>
     </OverlayModal>
