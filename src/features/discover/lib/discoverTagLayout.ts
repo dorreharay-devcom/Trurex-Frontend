@@ -8,6 +8,8 @@ export type DiscoverTagMeasurements = {
   overflowWidthByDigits: Readonly<Record<number, number>>;
 };
 
+type RowPacking = { row: number; usedWidth: number };
+
 export function discoverOverflowLabel(hiddenCount: number): string {
   return `+${hiddenCount}`;
 }
@@ -33,30 +35,18 @@ export function fitsWithinRows(
 ): boolean {
   if (rowWidth <= 0) return false;
 
-  let row = 0;
-  let usedWidth = 0;
-
-  const place = (width: number): boolean => {
-    if (width <= 0) return true;
-
-    const spacing = usedWidth > 0 ? gap : 0;
-    if (usedWidth + spacing + width <= rowWidth) {
-      usedWidth += spacing + width;
-      return true;
+  const place = (packing: RowPacking | null, width: number): RowPacking | null => {
+    if (!packing || width <= 0) return packing;
+    const spacing = packing.usedWidth > 0 ? gap : 0;
+    if (packing.usedWidth + spacing + width <= rowWidth) {
+      return { row: packing.row, usedWidth: packing.usedWidth + (spacing + width) };
     }
-
-    if (row >= maxRows - 1) return false;
-
-    row += 1;
-    usedWidth = width;
-    return width <= rowWidth;
+    if (packing.row >= maxRows - 1) return null;
+    return width <= rowWidth ? { row: packing.row + 1, usedWidth: width } : null;
   };
 
-  for (const width of itemWidths) {
-    if (!place(width)) return false;
-  }
-
-  return trailingWidth <= 0 || place(trailingWidth);
+  const packed = itemWidths.reduce<RowPacking | null>(place, { row: 0, usedWidth: 0 });
+  return packed !== null && (trailingWidth <= 0 || place(packed, trailingWidth) !== null);
 }
 
 export function limitTagsToRows(

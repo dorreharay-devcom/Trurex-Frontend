@@ -75,80 +75,85 @@ export const categoryGridRules = {
   labelLines: { min: 3, max: 6 },
 } as const;
 
+type TileScaledSize = { widthFactor: number; minPx: number; maxPx: number };
+
 function clamp(n: number, min: number, max: number) {
   return Math.min(max, Math.max(min, n));
 }
 
-function numColumns(innerWidth: number, rules: typeof categoryGridRules): number {
-  const { columnGap, columns } = rules;
-  for (let c = columns.max; c >= columns.min; c--) {
-    const tileW = (innerWidth - columnGap * (c - 1)) / c;
-    if (tileW >= columns.minTileWidthPx) return c;
-  }
-  return columns.min;
+function sizeForTile(tileWidth: number, size: TileScaledSize): number {
+  return clamp(tileWidth * size.widthFactor, size.minPx, size.maxPx);
+}
+
+function roundedSizeForTile(tileWidth: number, size: TileScaledSize): number {
+  return Math.round(sizeForTile(tileWidth, size));
+}
+
+function gridInnerWidth(windowWidth: number): number {
+  const modalWidth = Math.min(windowWidth, CREATE_REC_MODAL_MAX_W);
+  return Math.max(0, modalWidth - categoryGridRules.contentHorizontalPadding * 2);
+}
+
+function tileWidthFor(innerWidth: number, columnCount: number): number {
+  return (innerWidth - categoryGridRules.columnGap * (columnCount - 1)) / columnCount;
+}
+
+function columnCountFor(innerWidth: number): number {
+  const { columns } = categoryGridRules;
+  const columnCountsToTry = Array.from(
+    { length: columns.max - columns.min + 1 },
+    (_, index) => columns.max - index,
+  );
+  return (
+    columnCountsToTry.find((count) => tileWidthFor(innerWidth, count) >= columns.minTileWidthPx) ??
+    columns.min
+  );
+}
+
+function tileLayout(tileWidth: number): CategoryGridConfig['tile'] {
+  const { tileMinHeight, paddingH, paddingV } = categoryGridRules;
+  return {
+    minHeight: roundedSizeForTile(tileWidth, tileMinHeight),
+    paddingHorizontal: roundedSizeForTile(tileWidth, paddingH),
+    paddingVertical: roundedSizeForTile(tileWidth, paddingV),
+  };
+}
+
+function emojiLayout(tileWidth: number): CategoryGridConfig['emoji'] {
+  const { emoji, emojiLabelGap } = categoryGridRules;
+  return {
+    fontSize: roundedSizeForTile(tileWidth, emoji),
+    marginBottom: roundedSizeForTile(tileWidth, emojiLabelGap),
+  };
+}
+
+function labelRoom(tile: CategoryGridConfig['tile'], emoji: CategoryGridConfig['emoji']): number {
+  return tile.minHeight - tile.paddingVertical * 2 - emoji.fontSize - emoji.marginBottom;
+}
+
+function labelLayout(tileWidth: number, room: number): CategoryGridConfig['label'] {
+  const { labelFont, labelLines } = categoryGridRules;
+  const fontSize = sizeForTile(tileWidth, labelFont);
+  const lineHeight = Math.round(fontSize * labelFont.lineHeightFactor);
+  return {
+    fontSize,
+    lineHeight,
+    numberOfLines: clamp(Math.floor(room / lineHeight), labelLines.min, labelLines.max),
+  };
 }
 
 export function getCategoryGridConfig(windowWidth: number): CategoryGridConfig {
-  const rules = categoryGridRules;
-  const maxW = Math.min(windowWidth, CREATE_REC_MODAL_MAX_W);
-  const inner = Math.max(0, maxW - rules.contentHorizontalPadding * 2);
-  const cols = numColumns(inner, rules);
-  const tileW =
-    cols > 0 ? (inner - rules.columnGap * (cols - 1)) / cols : rules.columns.minTileWidthPx;
-
-  const minHeight = Math.round(
-    clamp(
-      tileW * rules.tileMinHeight.widthFactor,
-      rules.tileMinHeight.minPx,
-      rules.tileMinHeight.maxPx,
-    ),
-  );
-  const emojiSize = Math.round(
-    clamp(tileW * rules.emoji.widthFactor, rules.emoji.minPx, rules.emoji.maxPx),
-  );
-  const labelSize = clamp(
-    tileW * rules.labelFont.widthFactor,
-    rules.labelFont.minPx,
-    rules.labelFont.maxPx,
-  );
-  const labelLineHeight = Math.round(labelSize * rules.labelFont.lineHeightFactor);
-  const padH = Math.round(
-    clamp(tileW * rules.paddingH.widthFactor, rules.paddingH.minPx, rules.paddingH.maxPx),
-  );
-  const padV = Math.round(
-    clamp(tileW * rules.paddingV.widthFactor, rules.paddingV.minPx, rules.paddingV.maxPx),
-  );
-  const emojiMarginBottom = Math.round(
-    clamp(
-      tileW * rules.emojiLabelGap.widthFactor,
-      rules.emojiLabelGap.minPx,
-      rules.emojiLabelGap.maxPx,
-    ),
-  );
-  const labelBlockHeight = minHeight - padV * 2 - emojiSize - emojiMarginBottom;
-  const numberOfLines = clamp(
-    Math.floor(labelBlockHeight / labelLineHeight),
-    rules.labelLines.min,
-    rules.labelLines.max,
-  );
-
+  const innerWidth = gridInnerWidth(windowWidth);
+  const numColumns = columnCountFor(innerWidth);
+  const tileWidth = tileWidthFor(innerWidth, numColumns);
+  const tile = tileLayout(tileWidth);
+  const emoji = emojiLayout(tileWidth);
   return {
-    numColumns: cols,
-    gap: rules.columnGap,
-    tileWidth: tileW,
-    tile: {
-      minHeight,
-      paddingHorizontal: padH,
-      paddingVertical: padV,
-    },
-    emoji: {
-      fontSize: emojiSize,
-      marginBottom: emojiMarginBottom,
-    },
-    label: {
-      fontSize: labelSize,
-      lineHeight: labelLineHeight,
-      numberOfLines,
-    },
+    numColumns,
+    gap: categoryGridRules.columnGap,
+    tileWidth,
+    tile,
+    emoji,
+    label: labelLayout(tileWidth, labelRoom(tile, emoji)),
   };
 }

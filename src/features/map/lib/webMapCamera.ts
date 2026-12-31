@@ -42,13 +42,13 @@ export function createFitBoundsHandler(markers: MapMarkerItem[]) {
     const valid = markers.filter((m) => isValidMapCoordinate(m.latitude, m.longitude));
     if (valid.length === 0) return;
     if (valid.length === 1) {
-      const m = valid[0];
-      map.setCenter({ lat: m.latitude, lng: m.longitude });
+      const [onlyMarker] = valid;
+      map.setCenter({ lat: onlyMarker.latitude, lng: onlyMarker.longitude });
       map.setZoom(14);
       return;
     }
     const bounds = new google.maps.LatLngBounds();
-    valid.forEach((m) => bounds.extend({ lat: m.latitude, lng: m.longitude }));
+    for (const m of valid) bounds.extend({ lat: m.latitude, lng: m.longitude });
     map.fitBounds(bounds, 56);
   };
 }

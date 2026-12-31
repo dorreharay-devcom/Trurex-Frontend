@@ -95,11 +95,9 @@ export function resolveStepIdAfterStepsChange(
   previous: CreateRecStepId,
   activeSteps: CreateRecStepId[],
 ): CreateRecStepId {
-  if (activeSteps.includes(previous)) return previous;
-  const start = CREATE_REC_STEP_ORDER.indexOf(previous);
-  for (let i = Math.max(0, start); i < CREATE_REC_STEP_ORDER.length; i++) {
-    const candidate = CREATE_REC_STEP_ORDER[i];
-    if (activeSteps.includes(candidate)) return candidate;
-  }
-  return activeSteps[0] ?? STEP_ID.search;
+  const stepsFromPrevious = CREATE_REC_STEP_ORDER.slice(
+    Math.max(0, CREATE_REC_STEP_ORDER.indexOf(previous)),
+  );
+  const preferredSteps = [previous, ...stepsFromPrevious, ...activeSteps];
+  return preferredSteps.find((step) => activeSteps.includes(step)) ?? STEP_ID.search;
 }

@@ -1,8 +1,29 @@
 import type { MapMarkerItem } from '~/features/map/types/mapMarker';
+import { groupBy } from '~/shared/lib/data/grouping';
 
 export const MAP_CLUSTER_MIN_LAT_DELTA = 0.09;
 export const MAP_CLUSTER_MIN_COUNT = 72;
 export const MAP_CLUSTER_MIN_GROUP = 3;
+
+function sumOf(values: number[]): number {
+  return values.reduce((total, value) => total + value, 0);
+}
+
+function clusterMarker(key: string, group: MapMarkerItem[]): MapMarkerItem {
+  const count = group.length;
+  const [first] = group;
+  return {
+    id: `cluster:${key}`,
+    latitude: sumOf(group.map((marker) => marker.latitude)) / count,
+    longitude: sumOf(group.map((marker) => marker.longitude)) / count,
+    title: `${count} Rex`,
+    pinType: first.pinType,
+    glyph: String(count > 99 ? '99+' : count),
+    pinColor: first.pinColor,
+    clusterCount: count,
+    memberCoords: group.map(({ latitude, longitude }) => ({ latitude, longitude })),
+  };
+}
 
 export function clusterMapMarkers(
   markers: MapMarkerItem[],
@@ -17,44 +38,10 @@ export function clusterMapMarkers(
   }
 
   const cellSize = Math.max(latitudeDelta / 6, 0.012);
-  const buckets = new Map<string, MapMarkerItem[]>();
+  const cellKey = (marker: MapMarkerItem) =>
+    `${Math.floor(marker.latitude / cellSize)}:${Math.floor(marker.longitude / cellSize)}`;
 
-  for (const marker of markers) {
-    const row = Math.floor(marker.latitude / cellSize);
-    const col = Math.floor(marker.longitude / cellSize);
-    const key = `${row}:${col}`;
-    const bucket = buckets.get(key);
-    if (bucket) bucket.push(marker);
-    else buckets.set(key, [marker]);
-  }
-
-  const result: MapMarkerItem[] = [];
-  for (const [key, group] of buckets) {
-    if (group.length < MAP_CLUSTER_MIN_GROUP) {
-      result.push(...group);
-      continue;
-    }
-    let lat = 0;
-    let lng = 0;
-    for (const m of group) {
-      lat += m.latitude;
-      lng += m.longitude;
-    }
-    const n = group.length;
-    result.push({
-      id: `cluster:${key}`,
-      latitude: lat / n,
-      longitude: lng / n,
-      title: `${n} Rex`,
-      pinType: group[0]!.pinType,
-      glyph: String(n > 99 ? '99+' : n),
-      pinColor: group[0]!.pinColor,
-      clusterCount: n,
-      memberCoords: group.map((m) => ({
-        latitude: m.latitude,
-        longitude: m.longitude,
-      })),
-    });
-  }
-  return result;
+  return Array.from(groupBy(markers, cellKey)).flatMap(([key, group]) =>
+    group.length < MAP_CLUSTER_MIN_GROUP ? group : [clusterMarker(key, group)],
+  );
 }

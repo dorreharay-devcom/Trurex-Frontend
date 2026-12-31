@@ -1,10 +1,8 @@
 export function categoryPillColor(categoryCode: string): string {
-  let n = 0;
-  for (let i = 0; i < categoryCode.length; i++) {
-    n = (n * 31 + categoryCode.charCodeAt(i)) >>> 0;
-  }
-  const hue = n % 360;
-  return `hsl(${hue} 52% 42%)`;
+  const hash = Array.from({ length: categoryCode.length }, (_, index) =>
+    categoryCode.charCodeAt(index),
+  ).reduce((n, codeUnit) => (n * 31 + codeUnit) >>> 0, 0);
+  return `hsl(${hash % 360} 52% 42%)`;
 }
 
 export function categoryPillActiveSurface(baseColor: string): {

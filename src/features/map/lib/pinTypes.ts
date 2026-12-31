@@ -8,6 +8,7 @@ import {
 import type { MapMarkerItem } from '~/features/map/types/mapMarker';
 import type { MapPinType, PinVisibility } from '~/features/map/types/mapPin';
 import type { MapPinRow } from '~/features/map/types/mapPinRow';
+import { uniqueBy } from '~/shared/lib/data/grouping';
 import type { Recommendation } from '~/shared/types/recommendation';
 
 export function isOwnRecommendation(
@@ -113,12 +114,11 @@ export function mergeMapMarkerSources(
   pinMarkers: MapMarkerItem[],
   recMarkers: MapMarkerItem[],
 ): MapMarkerItem[] {
-  const byId = new Map<string, MapMarkerItem>();
-  for (const marker of pinMarkers) byId.set(marker.id, marker);
-  for (const marker of recMarkers) {
-    if (!byId.has(marker.id)) byId.set(marker.id, marker);
-  }
-  return Array.from(byId.values());
+  const pinsById = new Map(pinMarkers.map((marker) => [marker.id, marker] as const));
+  const recsWithoutPin = uniqueBy(recMarkers, (marker) => marker.id).filter(
+    (marker) => !pinsById.has(marker.id),
+  );
+  return [...pinsById.values(), ...recsWithoutPin];
 }
 
 export function mapPinRowFromOptimisticRec(rec: Recommendation): MapPinRow | null {

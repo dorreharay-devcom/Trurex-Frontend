@@ -1,3 +1,4 @@
+import { uniqueBy } from '~/shared/lib/data/grouping';
 import type { Recommendation } from '~/shared/types/recommendation';
 
 export const MAP_SEARCH_SUGGEST_MIN_QUERY_LENGTH = 2;
@@ -15,11 +16,5 @@ export function mapSearchTitleSuggestions(
   if (q.length < MAP_SEARCH_SUGGEST_MIN_QUERY_LENGTH) return [];
 
   const matches = recommendations.filter((r) => r.title.toLowerCase().includes(q));
-  const byId = new Map<string, Recommendation>();
-  for (const r of matches) {
-    if (byId.has(r.id)) continue;
-    byId.set(r.id, r);
-    if (byId.size >= MAP_SEARCH_SUGGEST_LIMIT) break;
-  }
-  return [...byId.values()];
+  return uniqueBy(matches, (r) => r.id).slice(0, MAP_SEARCH_SUGGEST_LIMIT);
 }

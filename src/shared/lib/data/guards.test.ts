@@ -12,10 +12,14 @@ import {
   firstRecord,
   isFiniteNumber,
   isHexUuidString,
+  isBoolean,
+  isDefined,
   isNonEmptyString,
   isPlainObject,
   isStrictUuid,
+  isString,
   omitUndefined,
+  optionalBoolean,
   optionalFiniteNumber,
   optStr,
   optStrUndef,
@@ -25,6 +29,26 @@ import {
 import { RELATIONSHIP_STATUS } from '~/shared/config/relationshipStatus';
 
 const UUID = '550e8400-e29b-41d4-a716-446655440000';
+
+describe('type guards', () => {
+  it('narrows strings, booleans and defined values', () => {
+    expect(isString('')).toBe(true);
+    expect(isString(1)).toBe(false);
+    expect(isBoolean(false)).toBe(true);
+    expect(isBoolean('true')).toBe(false);
+    expect(isDefined(null)).toBe(true);
+    expect(isDefined(undefined)).toBe(false);
+    expect([1, undefined, 2].filter(isDefined)).toEqual([1, 2]);
+  });
+
+  it('reads the first boolean field, or nothing', () => {
+    const record = { a: 'true', b: 0, c: false, d: true };
+    expect(optionalBoolean(record, 'a', 'b', 'c', 'd')).toBe(false);
+    expect(optionalBoolean(record, 'a', 'b')).toBeUndefined();
+    expect(firstBoolean(record, 'a', 'b')).toBe(false);
+    expect(firstBoolean(record, 'd')).toBe(true);
+  });
+});
 
 describe('guards core coercion', () => {
   it('primitives and object/array helpers', () => {

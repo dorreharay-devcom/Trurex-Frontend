@@ -42,25 +42,15 @@ export function withCommentLike(
 }
 
 export function removeCommentFromTree(items: RexComment[], commentId: string): RexComment[] {
-  const next: RexComment[] = [];
-  for (const comment of items) {
-    if (comment.id === commentId) continue;
-    if (!comment.replies.length) {
-      next.push(comment);
-      continue;
-    }
-    const replies = removeCommentFromTree(comment.replies, commentId);
-    if (replies.length === comment.replies.length) {
-      next.push(comment);
-      continue;
-    }
-    next.push({
-      ...comment,
-      replies,
-      reply_count: Math.max(0, replies.length),
+  return items
+    .filter((comment) => comment.id !== commentId)
+    .map((comment) => {
+      if (!comment.replies.length) return comment;
+      const replies = removeCommentFromTree(comment.replies, commentId);
+      return replies.length === comment.replies.length
+        ? comment
+        : { ...comment, replies, reply_count: replies.length };
     });
-  }
-  return next;
 }
 
 export function optimisticRexComment({
@@ -115,17 +105,7 @@ export function insertOptimisticComment(tree: RexComment[], comment: RexComment)
 }
 
 export function totalRexCommentCount(items: RexComment[]): number {
-  let count = 0;
-  const walk = (list: RexComment[]) => {
-    for (const comment of list) {
-      count += 1;
-      if (comment.replies.length) {
-        walk(comment.replies);
-      }
-    }
-  };
-  walk(items);
-  return count;
+  return items.reduce((count, comment) => count + 1 + totalRexCommentCount(comment.replies), 0);
 }
 
 export function resolveTopLevelReplyParentId(

@@ -9,6 +9,8 @@ import {
   mapSubcategoriesFromConfig,
   type RexSubcategoryOption,
 } from '~/features/rex-create/lib/categories';
+import { groupBy, uniqueBy } from '~/shared/lib/data/grouping';
+import { isString } from '~/shared/lib/data/guards';
 
 export function resolveSubcategoryForMerge(
   config: CategoryCreateConfig,
@@ -17,35 +19,28 @@ export function resolveSubcategoryForMerge(
   if (subcategoryCode) {
     return config.subcategories.find((s) => s.code === subcategoryCode) ?? null;
   }
-  if (config.subcategories.length === 0) return null;
-  const sorted = [...config.subcategories].sort((a, b) => {
-    const d = a.sort_order - b.sort_order;
-    if (d !== 0) return d;
-    return a.code.localeCompare(b.code);
-  });
-  return sorted[0] ?? null;
+  const [defaultSubcategory = null] = sortByOrder(config.subcategories);
+  return defaultSubcategory;
 }
 
-function sortByOrder<T extends { code: string; sort_order: number }>(items: T[]): T[] {
-  return [...items].sort((a, b) => {
-    const d = a.sort_order - b.sort_order;
-    if (d !== 0) return d;
-    return a.code.localeCompare(b.code);
-  });
+type Ordered = { code: string; sort_order: number };
+
+function byOrderThenCode(a: Ordered, b: Ordered): number {
+  const byOrder = a.sort_order - b.sort_order;
+  return byOrder !== 0 ? byOrder : a.code.localeCompare(b.code);
 }
 
-function mergeKeyed<T extends { code: string; sort_order: number }>(
-  categoryLevel: T[],
-  subLevel: T[],
-): T[] {
-  const map = new Map<string, T>();
-  for (const x of sortByOrder(categoryLevel)) {
-    map.set(x.code, x);
-  }
-  for (const x of sortByOrder(subLevel)) {
-    map.set(x.code, x);
-  }
-  return sortByOrder([...map.values()]);
+function sortByOrder<T extends Ordered>(items: T[]): T[] {
+  return [...items].sort(byOrderThenCode);
+}
+
+function mergeKeyed<T extends Ordered>(categoryLevel: T[], subLevel: T[]): T[] {
+  const byCode = new Map(
+    [...sortByOrder(categoryLevel), ...sortByOrder(subLevel)].map(
+      (item) => [item.code, item] as const,
+    ),
+  );
+  return sortByOrder([...byCode.values()]);
 }
 
 export function mergeRatingDimensions(
@@ -69,15 +64,7 @@ export function mergeTagOptions(
   subcategoryCode: string | null,
 ): CategoryTagOption[] {
   const sub = resolveSubcategoryForMerge(config, subcategoryCode);
-  const combined = [...config.tag_options, ...(sub?.tag_options ?? [])];
-  const seen = new Set<string>();
-  const out: CategoryTagOption[] = [];
-  for (const t of combined) {
-    if (seen.has(t.slug)) continue;
-    seen.add(t.slug);
-    out.push(t);
-  }
-  return out;
+  return uniqueBy([...config.tag_options, ...(sub?.tag_options ?? [])], (tag) => tag.slug);
 }
 
 export type TagOptionsGroup = {
@@ -85,15 +72,15 @@ export type TagOptionsGroup = {
   tags: CategoryTagOption[];
 };
 
+function tagGroupTitle(tag: CategoryTagOption): string {
+  return isString(tag.tag_group) ? tag.tag_group.trim() : '';
+}
+
 export function groupTagOptionsByTagGroup(tags: CategoryTagOption[]): TagOptionsGroup[] {
-  const map = new Map<string, CategoryTagOption[]>();
-  for (const t of tags) {
-    const raw = t.tag_group;
-    const g = typeof raw === 'string' && raw.trim() !== '' ? raw.trim() : '';
-    if (!map.has(g)) map.set(g, []);
-    map.get(g)!.push(t);
-  }
-  return [...map.entries()].map(([groupTitle, list]) => ({ groupTitle, tags: list }));
+  return Array.from(groupBy(tags, tagGroupTitle), ([groupTitle, groupTags]) => ({
+    groupTitle,
+    tags: groupTags,
+  }));
 }
 
 export function categoryRatingDimensionsOnly(

@@ -6,7 +6,7 @@ import {
 } from '~/shared/config/circles';
 import type { CircleDisplayRow, CircleIconKind } from '~/shared/types/circles';
 import { rgbaFromHexColor } from '~/shared/lib/ui/color';
-import { finiteNum, isNonEmptyString } from '~/shared/lib/data/guards';
+import { finiteNum, isDefined, isNonEmptyString } from '~/shared/lib/data/guards';
 
 const HEX_COLOR = /^#([0-9A-Fa-f]{6})$/;
 const SOFT_ICON_BG_ALPHA = 0.2;
@@ -58,9 +58,15 @@ function apiCircleColors(row: CircleApiRow): CircleColors | undefined {
   return { accent, iconBg: hexToSoftIconBackground(accent) };
 }
 
-function userPaletteCycle(): () => CircleColors {
-  let index = 0;
-  return () => USER_CIRCLE_PALETTE[index++ % USER_CIRCLE_PALETTE.length];
+function paletteColors(order: number): CircleColors {
+  return USER_CIRCLE_PALETTE[order % USER_CIRCLE_PALETTE.length];
+}
+
+function circleColors(rows: CircleApiRow[]): CircleColors[] {
+  const apiColors = rows.map(apiCircleColors);
+  const paletteOrder = (index: number) =>
+    apiColors.slice(0, index).filter((earlier) => earlier === undefined).length;
+  return apiColors.map((colors, index) => colors ?? paletteColors(paletteOrder(index)));
 }
 
 function sortByRankThenCreated(a: CircleApiRow, b: CircleApiRow): number {
@@ -71,7 +77,8 @@ function sortByRankThenCreated(a: CircleApiRow, b: CircleApiRow): number {
 }
 
 function firstBySortRank(rows: CircleApiRow[]): CircleApiRow | undefined {
-  return rows.slice().sort(sortByRankThenCreated)[0];
+  const [topRanked] = [...rows].sort(sortByRankThenCreated);
+  return topRanked;
 }
 
 function isTrustedKind(row: CircleApiRow): boolean {
@@ -92,8 +99,6 @@ export function broaderNetworkCircleId(rows: CircleApiRow[]): string | null {
 }
 
 export function sortCirclesForRingStack(rows: CircleApiRow[]): CircleApiRow[] {
-  if (!rows.length) return [];
-
   const inner = firstBySortRank(
     rows.filter((row) => row.system_kind === CIRCLE_SYSTEM_KIND.innerCircle),
   );
@@ -101,35 +106,28 @@ export function sortCirclesForRingStack(rows: CircleApiRow[]): CircleApiRow[] {
   const broader = broaderNetworkCircle(rows);
   const custom = rows.filter(isUserCreatedCircle).sort(sortByRankThenCreated);
 
-  const ordered: CircleApiRow[] = [];
-  if (inner) ordered.push(inner);
-  if (trusted) ordered.push(trusted);
-  ordered.push(...custom);
-  if (broader) ordered.push(broader);
+  const head = [inner, trusted, ...custom].filter(isDefined);
+  const tail = broader ? [broader] : [];
+  const placedIds = new Set([...head, ...tail].map((row) => row.id));
+  const orphans = rows.filter((row) => !placedIds.has(row.id)).sort(sortByRankThenCreated);
 
-  const seen = new Set(ordered.map((row) => row.id));
-  const orphans = rows.filter((row) => !seen.has(row.id)).sort(sortByRankThenCreated);
-  if (orphans.length) {
-    const insertAt = broader ? ordered.length - 1 : ordered.length;
-    ordered.splice(insertAt, 0, ...orphans);
-  }
-
-  return ordered;
+  return [...head, ...orphans, ...tail];
 }
 
 export function mapApiCirclesToDisplayRows(rows: CircleApiRow[]): CircleDisplayRow[] {
-  const nextPaletteColors = userPaletteCycle();
-  return rows.map((row) => {
-    const colors = apiCircleColors(row) ?? nextPaletteColors();
-    return {
-      id: row.id,
-      title: row.name,
-      subtitle: defaultCircleSubtitle(row),
-      iconKind: circleIconKind(row),
-      accent: colors.accent,
-      iconBg: colors.iconBg,
-      systemKind: row.system_kind ?? null,
-      memberCount: finiteNum(row.member_count, 0),
-    };
-  });
+  const colors = circleColors(rows);
+  return rows.map((row, index) => toCircleDisplayRow(row, colors[index]));
+}
+
+function toCircleDisplayRow(row: CircleApiRow, { accent, iconBg }: CircleColors): CircleDisplayRow {
+  return {
+    id: row.id,
+    title: row.name,
+    subtitle: defaultCircleSubtitle(row),
+    iconKind: circleIconKind(row),
+    accent,
+    iconBg,
+    systemKind: row.system_kind ?? null,
+    memberCount: finiteNum(row.member_count, 0),
+  };
 }

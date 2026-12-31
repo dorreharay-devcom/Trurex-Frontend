@@ -1,21 +1,16 @@
-import { isPlainObject, isStrictUuid } from '~/shared/lib/data/guards';
+import { isPlainObject, isString } from '~/shared/lib/data/guards';
+
+const CREATED_ID_KEYS = ['id', 'rex_id', 'p_rex_id', 'rexId'] as const;
+
+function nonEmptyTrimmed(value: unknown): string | null {
+  return isString(value) ? value.trim() || null : null;
+}
 
 export function parseCreatedRexId(data: unknown): string | null {
-  if (typeof data === 'string') {
-    const id = data.trim();
-    return isStrictUuid(id) || id.length > 0 ? id : null;
+  if (Array.isArray(data)) {
+    const [firstRow] = data;
+    return parseCreatedRexId(firstRow);
   }
-  if (Array.isArray(data) && data.length > 0) {
-    return parseCreatedRexId(data[0]);
-  }
-  if (!isPlainObject(data)) return null;
-
-  for (const key of ['id', 'rex_id', 'p_rex_id', 'rexId'] as const) {
-    const value = data[key];
-    if (typeof value === 'string' && value.trim()) {
-      const id = value.trim();
-      return id;
-    }
-  }
-  return null;
+  const idCandidates = isPlainObject(data) ? CREATED_ID_KEYS.map((key) => data[key]) : [data];
+  return idCandidates.map(nonEmptyTrimmed).find(isString) ?? null;
 }

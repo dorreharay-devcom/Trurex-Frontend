@@ -6,6 +6,7 @@ import {
   type SearchEntryMode,
 } from '~/features/rex-create/types/create';
 import type { ProfileData } from '~/features/profile/types/profile';
+import { optStr } from '~/shared/lib/data/guards';
 
 export type ConfirmAuthorPreview = {
   name: string;
@@ -13,36 +14,33 @@ export type ConfirmAuthorPreview = {
   initials: string;
 };
 
-function initialsFromDisplayName(displayName: string, email: string | undefined): string {
-  const parts = displayName.split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) {
-    return `${parts[0]![0] ?? ''}${parts[1]![0] ?? ''}`.toUpperCase();
-  }
-  const compact = displayName.replace(/\s/g, '');
-  if (compact.length >= 2) return compact.slice(0, 2).toUpperCase();
-  if (compact.length === 1)
-    return `${compact[0]!.toUpperCase()}${email?.[1]?.toUpperCase() ?? ''}`.slice(0, 2);
-  return email?.[0]?.toUpperCase() ?? '?';
+const GUEST_AUTHOR: ConfirmAuthorPreview = { name: 'You', handle: '', initials: '?' };
+
+const initialOf = (word: string) => word.charAt(0);
+
+function initialsFromDisplayName(displayName: string, email = ''): string {
+  const [firstWord = '', secondWord] = displayName.split(/\s+/).filter(Boolean);
+  if (secondWord) return `${initialOf(firstWord)}${initialOf(secondWord)}`.toUpperCase();
+  if (firstWord.length > 1) return firstWord.slice(0, 2).toUpperCase();
+  if (firstWord) return `${firstWord.toUpperCase()}${email.charAt(1).toUpperCase()}`.slice(0, 2);
+  return email.charAt(0).toUpperCase() || GUEST_AUTHOR.initials;
+}
+
+function emailLocalPart(email = ''): string {
+  const [localPart] = email.split('@');
+  return localPart;
 }
 
 export function authorFromAuthUser(user: User | null | undefined): ConfirmAuthorPreview {
-  if (!user) {
-    return { name: 'You', handle: '', initials: '?' };
-  }
-  const meta = user.user_metadata as Record<string, unknown> | undefined;
-  const displayName =
-    (typeof meta?.display_name === 'string' && meta.display_name.trim()) ||
-    user.email?.split('@')[0] ||
-    'You';
-  const handleRaw =
-    (typeof meta?.handle === 'string' && meta.handle.trim().replace(/^@/, '')) ||
-    user.email?.split('@')[0] ||
-    '';
-  const handle = handleRaw ? `@${handleRaw}` : '';
+  if (!user) return GUEST_AUTHOR;
+  const meta: Record<string, unknown> = user.user_metadata ?? {};
+  const localPart = emailLocalPart(user.email);
+  const name = optStr(meta.display_name)?.trim() || localPart || GUEST_AUTHOR.name;
+  const handle = optStr(meta.handle)?.trim().replace(/^@/, '') || localPart;
   return {
-    name: displayName,
-    handle,
-    initials: initialsFromDisplayName(displayName, user.email),
+    name,
+    handle: handle ? `@${handle}` : '',
+    initials: initialsFromDisplayName(name, user.email),
   };
 }
 
@@ -50,14 +48,13 @@ export function authorForConfirmPreview(
   user: User | null | undefined,
   profile: ProfileData | null | undefined,
 ): ConfirmAuthorPreview {
-  if (!profile) return authorFromAuthUser(user);
-  const fallback = authorFromAuthUser(user);
-  const name = profile.displayName?.trim() || fallback.name;
-  const raw = profile.handle?.replace(/^@/, '').trim();
-  const handle = raw ? `@${raw}` : fallback.handle;
+  const fromAuth = authorFromAuthUser(user);
+  if (!profile) return fromAuth;
+  const name = profile.displayName?.trim() || fromAuth.name;
+  const profileHandle = profile.handle?.replace(/^@/, '').trim();
   return {
     name,
-    handle,
+    handle: profileHandle ? `@${profileHandle}` : fromAuth.handle,
     initials: initialsFromDisplayName(name, user?.email),
   };
 }
@@ -67,8 +64,7 @@ export function averageCategoryRatings(
   valueForMoney?: number | null,
 ): string | null {
   const filled = Object.values(scores).filter((n): n is number => n != null && n > 0);
-  const nums = [...filled];
-  if (valueForMoney != null && valueForMoney > 0) nums.push(valueForMoney);
+  const nums = valueForMoney != null && valueForMoney > 0 ? [...filled, valueForMoney] : filled;
   if (nums.length === 0) return null;
   const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
   return (Math.round(avg * 10) / 10).toFixed(1);

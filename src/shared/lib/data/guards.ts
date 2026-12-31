@@ -3,20 +3,24 @@ import { RELATIONSHIP_STATUS, type RelationshipStatus } from '~/shared/config/re
 export const isFiniteNumber = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
+export const isString = (value: unknown): value is string => typeof value === 'string';
+
 export const isNonEmptyString = (value: unknown): value is string =>
-  typeof value === 'string' && value.length > 0;
+  isString(value) && value.length > 0;
+
+export const isBoolean = (value: unknown): value is boolean => typeof value === 'boolean';
 
 export const isPlainObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
 
-export const optStr = (value: unknown): string | null => (typeof value === 'string' ? value : null);
+export const optStr = (value: unknown): string | null => (isString(value) ? value : null);
 
 export const optStrUndef = (value: unknown): string | undefined =>
-  typeof value === 'string' ? value : undefined;
+  isString(value) ? value : undefined;
 
 export const coerceId = (value: unknown): string => {
   if (value == null) return '';
-  return typeof value === 'string' ? value : String(value);
+  return isString(value) ? value : String(value);
 };
 
 export const coerceNonEmptyId = (value: unknown): string | null => {
@@ -46,27 +50,49 @@ export function isStrictUuid(value: string): boolean {
 }
 
 function parseFiniteNumber(raw: unknown): number | null {
-  if (typeof raw === 'number' && Number.isFinite(raw)) return raw;
-  if (typeof raw === 'string') {
-    const t = raw.trim();
-    if (t.length === 0) return null;
-    const n = Number(t);
-    return Number.isFinite(n) ? n : null;
-  }
-  return null;
+  if (isFiniteNumber(raw)) return raw;
+  const trimmed = isString(raw) ? raw.trim() : '';
+  const parsed = trimmed === '' ? null : Number(trimmed);
+  return isFiniteNumber(parsed) ? parsed : null;
+}
+
+export function isDefined<T>(value: T | undefined): value is T {
+  return value !== undefined;
+}
+
+const isPositiveFiniteNumber = (value: unknown): value is number =>
+  isFiniteNumber(value) && value > 0;
+
+const isFiniteNumberWithin =
+  (min: number, max: number) =>
+  (value: unknown): value is number =>
+    isFiniteNumber(value) && value >= min && value <= max;
+
+function valuesAt(record: Record<string, unknown>, keys: string[]): unknown[] {
+  return keys.map((key) => record[key]);
+}
+
+function parsedNumbersAt(record: Record<string, unknown>, keys: string[]): (number | null)[] {
+  return valuesAt(record, keys).map(parseFiniteNumber);
 }
 
 export function firstNonEmptyString(
   record: Record<string, unknown>,
   ...keys: string[]
 ): string | null {
-  for (const key of keys) {
-    const raw = record[key];
-    if (raw == null) continue;
-    const trimmed = String(raw).trim();
-    if (trimmed.length > 0) return trimmed;
-  }
-  return null;
+  return (
+    valuesAt(record, keys)
+      .filter((raw) => raw != null)
+      .map((raw) => String(raw).trim())
+      .find(isNonEmptyString) ?? null
+  );
+}
+
+export function optionalFiniteNumber(
+  record: Record<string, unknown>,
+  ...keys: string[]
+): number | undefined {
+  return parsedNumbersAt(record, keys).find(isFiniteNumber);
 }
 
 export function firstFiniteNumber(
@@ -74,33 +100,14 @@ export function firstFiniteNumber(
   fallback: number,
   ...keys: string[]
 ): number {
-  for (const key of keys) {
-    const n = parseFiniteNumber(record[key]);
-    if (n != null) return n;
-  }
-  return fallback;
-}
-
-export function optionalFiniteNumber(
-  record: Record<string, unknown>,
-  ...keys: string[]
-): number | undefined {
-  for (const key of keys) {
-    const n = parseFiniteNumber(record[key]);
-    if (n != null) return n;
-  }
-  return undefined;
+  return optionalFiniteNumber(record, ...keys) ?? fallback;
 }
 
 export function firstPositiveFiniteNumber(
   record: Record<string, unknown>,
   ...keys: string[]
 ): number | undefined {
-  for (const key of keys) {
-    const n = parseFiniteNumber(record[key]);
-    if (n != null && n > 0) return n;
-  }
-  return undefined;
+  return parsedNumbersAt(record, keys).find(isPositiveFiniteNumber);
 }
 
 export function firstFiniteNumberInInclusiveRange(
@@ -109,19 +116,18 @@ export function firstFiniteNumberInInclusiveRange(
   max: number,
   ...keys: string[]
 ): number | null {
-  for (const key of keys) {
-    const n = parseFiniteNumber(record[key]);
-    if (n != null && n >= min && n <= max) return n;
-  }
-  return null;
+  return parsedNumbersAt(record, keys).find(isFiniteNumberWithin(min, max)) ?? null;
+}
+
+export function optionalBoolean(
+  record: Record<string, unknown>,
+  ...keys: string[]
+): boolean | undefined {
+  return valuesAt(record, keys).find(isBoolean);
 }
 
 export function firstBoolean(record: Record<string, unknown>, ...keys: string[]): boolean {
-  for (const key of keys) {
-    const raw = record[key];
-    if (typeof raw === 'boolean') return raw;
-  }
-  return false;
+  return optionalBoolean(record, ...keys) ?? false;
 }
 
 export function omitUndefined<T extends Record<string, unknown>>(record: T): Partial<T> {
@@ -131,7 +137,7 @@ export function omitUndefined<T extends Record<string, unknown>>(record: T): Par
 
 function coerceUnknownArray(value: unknown): unknown[] | null {
   if (Array.isArray(value)) return value;
-  if (typeof value !== 'string') return null;
+  if (!isString(value)) return null;
   const trimmed = value.trim();
   if (!trimmed.startsWith('[')) return null;
   try {
@@ -149,12 +155,8 @@ export function coerceStringList(value: unknown): string[] {
 }
 
 export function firstRecord(value: unknown): Record<string, unknown> | null {
-  if (value == null) return null;
-  if (Array.isArray(value)) {
-    if (value.length === 0) return null;
-    return isPlainObject(value[0]) ? value[0] : null;
-  }
-  return isPlainObject(value) ? value : null;
+  const [candidate] = Array.isArray(value) ? value : [value];
+  return isPlainObject(candidate) ? candidate : null;
 }
 
 export function nextPageOffset(
@@ -168,10 +170,11 @@ export function nextPageOffset(
 
 const RELATIONSHIP_STATUS_VALUES = new Set<string>(Object.values(RELATIONSHIP_STATUS));
 
+const isRelationshipStatus = (value: unknown): value is RelationshipStatus =>
+  isString(value) && RELATIONSHIP_STATUS_VALUES.has(value);
+
 export function parseRelationshipStatus(value: unknown): RelationshipStatus | null {
-  if (typeof value !== 'string') return null;
-  if (!RELATIONSHIP_STATUS_VALUES.has(value)) return null;
-  return value as RelationshipStatus;
+  return isRelationshipStatus(value) ? value : null;
 }
 
 export function isHttpUrl(s: string): boolean {
