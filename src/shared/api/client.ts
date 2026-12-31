@@ -3,12 +3,10 @@ import { createClient } from '@supabase/supabase-js';
 import { AuthStorage } from '~/shared/lib/storage/authStorage';
 import { isFatalAuthSessionErrorCode } from '~/shared/lib/errors/authSession';
 import {
-  resetIfBusinessProfileMissingRpcError,
-  terminateIfAccountSuspendedRpcError,
-  terminateIfUnauthorizedRequestError,
   terminateSessionForUnauthorizedRequest,
-  toastIfAccountFrozenMutationError,
+  throwRpcIfFailed,
 } from '~/shared/lib/errors/restriction';
+import { isString, unknownErrorCode } from '~/shared/lib/data/guards';
 import { isActingAsBusiness, withActingProfileHeader } from '~/shared/api/actingProfile';
 import { fetchWithTimeout } from '~/shared/api/fetchWithTimeout';
 import { isWeb } from '~/shared/lib/ui/platform';
@@ -33,7 +31,7 @@ function requestTimeoutMs(url: string): number | undefined {
 }
 
 function requestUrl(input: RequestInfo | URL): string {
-  if (typeof input === 'string') return input;
+  if (isString(input)) return input;
   if (input instanceof URL) return input.href;
   return input.url;
 }
@@ -89,16 +87,9 @@ export function setupAuthAutoRefresh(): void {
 }
 
 export function unwrap<T>(response: { data: unknown; error: unknown }): T {
-  if (response.error) {
-    const err = response.error as { code?: unknown };
-    if (isFatalAuthSessionErrorCode(err?.code)) {
-      Auth.signOut({ scope: 'local' }).catch(() => {});
-    }
-    terminateIfUnauthorizedRequestError(response.error);
-    terminateIfAccountSuspendedRpcError(response.error);
-    toastIfAccountFrozenMutationError(response.error);
-    resetIfBusinessProfileMissingRpcError(response.error);
-    throw response.error;
+  if (isFatalAuthSessionErrorCode(unknownErrorCode(response.error))) {
+    Auth.signOut({ scope: 'local' }).catch(() => {});
   }
+  throwRpcIfFailed(response);
   return response.data as T;
 }

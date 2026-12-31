@@ -1,6 +1,6 @@
 import { Backend } from '~/shared/api/client';
 import { isNonEmptyString, isPlainObject } from '~/shared/lib/data/guards';
-import { terminateIfUnauthorizedRequestError } from '~/shared/lib/errors/restriction';
+import { terminateSessionIfUnauthorizedRequest } from '~/shared/lib/errors/restriction';
 import {
   effectiveImageTransform,
   imageTransformCacheSuffix,
@@ -119,7 +119,7 @@ async function trySignedUrl(
     .createSignedUrl(path, expiresInSec, options);
 
   if (error) {
-    terminateIfUnauthorizedRequestError(error);
+    terminateSessionIfUnauthorizedRequest(error);
     return null;
   }
 
@@ -138,7 +138,7 @@ async function signPaths(
     .createSignedUrls([...paths], expiresInSec);
 
   if (error) {
-    terminateIfUnauthorizedRequestError(error);
+    terminateSessionIfUnauthorizedRequest(error);
     return new Map();
   }
 

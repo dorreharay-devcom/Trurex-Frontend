@@ -7,21 +7,18 @@ import {
   isPermissionDeniedRpcError,
   isUnauthorizedRequestError,
   mutationErrorToast,
-  notifyReadOnlyRestriction,
+  reactToRpcFailure,
   registerAccountSuspendedHandler,
   registerBusinessProfileMissingHandler,
   registerUnauthorizedRequestHandler,
-  resetIfBusinessProfileMissingRpcError,
   terminateSessionForSuspendedAccount,
   terminateSessionForUnauthorizedRequest,
   terminateSessionIfAccountSuspended,
   terminateSessionIfUnauthorizedRequest,
   throwRpcIfFailed,
-  toastIfAccountFrozenMutationError,
 } from '~/shared/lib/errors/restriction';
 
 const toastError = vi.fn();
-const toastInfo = vi.fn();
 let online = true;
 
 vi.mock('@tanstack/react-query', () => ({
@@ -32,7 +29,6 @@ vi.mock('@tanstack/react-query', () => ({
 
 vi.mock('~/shared/lib/appToast', () => ({
   toastError: (...args: unknown[]) => toastError(...args),
-  toastInfo: (...args: unknown[]) => toastInfo(...args),
 }));
 
 const SUSPENDED = { code: 'CSUS1', message: 'suspended' };
@@ -59,7 +55,6 @@ function errorWith(fields: Record<string, unknown>) {
 
 beforeEach(() => {
   toastError.mockClear();
-  toastInfo.mockClear();
   online = true;
 });
 
@@ -259,19 +254,41 @@ describe('unauthorized request sign out', () => {
     await settle();
     expect(newer).toHaveBeenCalledTimes(1);
   });
+
+  it('allows another attempt after the handler throws synchronously', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const failure = new Error('storage unavailable');
+    const handler = vi
+      .fn()
+      .mockImplementationOnce(() => {
+        throw failure;
+      })
+      .mockResolvedValueOnce(undefined);
+    const unregister = registerUnauthorizedRequestHandler(handler);
+
+    expect(() => terminateSessionForUnauthorizedRequest()).not.toThrow();
+    await settle();
+    expect(warn).toHaveBeenCalledWith('[Auth] unauthorized request sign out failed', failure);
+
+    terminateSessionForUnauthorizedRequest();
+    await settle();
+    expect(handler).toHaveBeenCalledTimes(2);
+    unregister();
+    warn.mockRestore();
+  });
 });
 
-describe('resetIfBusinessProfileMissingRpcError', () => {
+describe('business profile missing reset', () => {
   it('calls the handler only for the missing business profile code', () => {
     const handler = vi.fn();
     const unregister = registerBusinessProfileMissingHandler(handler);
-    resetIfBusinessProfileMissingRpcError({ code: 'CFRZ1' });
+    reactToRpcFailure({ code: 'P0001' });
     expect(handler).not.toHaveBeenCalled();
-    resetIfBusinessProfileMissingRpcError({ code: 'BIZ04' });
+    reactToRpcFailure({ code: 'BIZ04' });
     expect(handler).toHaveBeenCalledTimes(1);
 
     unregister();
-    resetIfBusinessProfileMissingRpcError({ code: 'BIZ04' });
+    reactToRpcFailure({ code: 'BIZ04' });
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
@@ -281,7 +298,7 @@ describe('resetIfBusinessProfileMissingRpcError', () => {
     const unregisterOlder = registerBusinessProfileMissingHandler(older);
     const unregisterNewer = registerBusinessProfileMissingHandler(newer);
     unregisterOlder();
-    resetIfBusinessProfileMissingRpcError({ code: 'BIZ04' });
+    reactToRpcFailure({ code: 'BIZ04' });
     expect(older).not.toHaveBeenCalled();
     expect(newer).toHaveBeenCalledTimes(1);
     unregisterNewer();
@@ -289,23 +306,29 @@ describe('resetIfBusinessProfileMissingRpcError', () => {
 });
 
 describe('frozen account mutation toast', () => {
-  it('toasts the server message and marks the error as toasted', () => {
+  it('toasts the server message and remembers the error without touching it', () => {
     const error = { code: 'CFRZ1', message: ` ${FROZEN_MESSAGE} ` };
     expect(didAccountFrozenMutationToast(error)).toBe(false);
-    toastIfAccountFrozenMutationError(error);
+    reactToRpcFailure(error);
     expect(toastError).toHaveBeenCalledWith(FROZEN_MESSAGE);
     expect(didAccountFrozenMutationToast(error)).toBe(true);
-    expect(Object.keys(error)).toEqual(['code', 'message']);
+    expect(Object.getOwnPropertyNames(error)).toEqual(['code', 'message']);
+  });
+
+  it('remembers errors that cannot be modified', () => {
+    const error = Object.freeze({ code: 'CFRZ1', message: FROZEN_MESSAGE });
+    expect(() => reactToRpcFailure(error)).not.toThrow();
+    expect(didAccountFrozenMutationToast(error)).toBe(true);
   });
 
   it('falls back to a default message', () => {
-    toastIfAccountFrozenMutationError({ code: 'CFRZ1', message: '  ' });
+    reactToRpcFailure({ code: 'CFRZ1', message: '  ' });
     expect(toastError).toHaveBeenCalledWith('Account is frozen');
   });
 
   it('ignores other errors', () => {
-    const error = { code: 'CSUS1', message: 'suspended' };
-    toastIfAccountFrozenMutationError(error);
+    const error = { code: 'P0001', message: 'duplicate key' };
+    reactToRpcFailure(error);
     expect(toastError).not.toHaveBeenCalled();
     expect(didAccountFrozenMutationToast(error)).toBe(false);
   });
@@ -354,25 +377,6 @@ describe('throwRpcIfFailed', () => {
   });
 });
 
-describe('notifyReadOnlyRestriction', () => {
-  it('shows the server message as an error', () => {
-    notifyReadOnlyRestriction(new Error('Posting is disabled'));
-    expect(toastError).toHaveBeenCalledWith('Account restricted', 'Posting is disabled');
-    expect(toastInfo).not.toHaveBeenCalled();
-  });
-
-  it('explains the restriction when there is no server message', () => {
-    notifyReadOnlyRestriction();
-    notifyReadOnlyRestriction({});
-    expect(toastInfo).toHaveBeenCalledTimes(2);
-    expect(toastInfo).toHaveBeenCalledWith(
-      'Account restricted',
-      expect.stringContaining('Your account is frozen.'),
-    );
-    expect(toastError).not.toHaveBeenCalled();
-  });
-});
-
 describe('mutationErrorToast', () => {
   const onError = mutationErrorToast('Could not save');
 
@@ -384,7 +388,7 @@ describe('mutationErrorToast', () => {
 
   it('stays quiet when the frozen account toast already showed', () => {
     const error = { code: 'CFRZ1', message: FROZEN_MESSAGE };
-    toastIfAccountFrozenMutationError(error);
+    reactToRpcFailure(error);
     toastError.mockClear();
     onError(error);
     expect(toastError).not.toHaveBeenCalled();
