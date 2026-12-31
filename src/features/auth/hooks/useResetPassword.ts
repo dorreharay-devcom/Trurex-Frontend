@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useMutation } from '@tanstack/react-query';
 import { Auth } from '~/shared/api/client';
 import { AuthApi } from '~/shared/api/authApi';
 import { Routes } from '~/shared/config/routes';
@@ -30,7 +31,6 @@ export function useResetPassword() {
 
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [loading, setLoading] = useState(false);
   const [checkingRecovery, setCheckingRecovery] = useState(isRecoveryRedirect);
   const [recoveryReady, setRecoveryReady] = useState(false);
   const [errors, setErrors] = useState<ResetErrors>({});
@@ -95,25 +95,26 @@ export function useResetPassword() {
     return isFieldErrorsEmpty(fieldErrors);
   }
 
-  async function handleReset() {
+  const updatePassword = useMutation({
+    mutationFn: (nextPassword: string) => AuthApi.updatePassword(nextPassword),
+    onSuccess: async () => {
+      Alert.alert(ResetPasswordMessage.updatedTitle, ResetPasswordMessage.updatedBody);
+      await AuthApi.signOut().catch(() => {});
+      router.replace(Routes.Login);
+    },
+    onError: (err: unknown) =>
+      mapAuthError(err, (e) => setErrors({ password: e.password, general: e.general })),
+    networkMode: 'always',
+  });
+
+  function handleReset() {
     if (!recoveryReady) {
       setErrors({ general: ResetPasswordMessage.openLinkFirst });
       return;
     }
     if (!validateForm()) return;
-
-    setLoading(true);
     setErrors({});
-    try {
-      await AuthApi.updatePassword(password);
-      Alert.alert(ResetPasswordMessage.updatedTitle, ResetPasswordMessage.updatedBody);
-      await AuthApi.signOut().catch(() => {});
-      router.replace(Routes.Login);
-    } catch (err: unknown) {
-      mapAuthError(err, (e) => setErrors({ password: e.password, general: e.general }));
-    } finally {
-      setLoading(false);
-    }
+    updatePassword.mutate(password);
   }
 
   async function handleBackToLogin() {
@@ -126,11 +127,16 @@ export function useResetPassword() {
     recoveryLinkError,
     password,
     confirmPassword,
-    loading,
+    loading: updatePassword.isPending,
     checkingRecovery,
     recoveryReady,
     errors,
-    submitDisabled: loading || checkingRecovery || !recoveryReady || !password || !confirmPassword,
+    submitDisabled:
+      updatePassword.isPending ||
+      checkingRecovery ||
+      !recoveryReady ||
+      !password ||
+      !confirmPassword,
     onPasswordChange: (value: string) => {
       setPassword(value);
       setErrors((e) => ({ ...e, password: undefined, general: undefined }));

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useMutation } from '@tanstack/react-query';
 import { AuthApi } from '~/shared/api/authApi';
+import type { AuthSessionData, SignUpParams } from '~/shared/types/auth';
 import { Routes } from '~/shared/config/routes';
 import {
   getEmailValidationError,
@@ -58,7 +60,6 @@ export function useSignupByEmail() {
   const [displayName, setDisplayName] = useState('');
   const [referralCode, setReferralCode] = useState(() => firstRouteParam(searchParams.ref) ?? '');
   const [errors, setErrors] = useState<SignupErrors>({});
-  const [loading, setLoading] = useState(false);
 
   const accountType = TEMPORARY_ENABLE_BUSINESS_PROFILE_CLAIM
     ? parseSignupAccountType(firstRouteParam(searchParams.account))
@@ -81,48 +82,47 @@ export function useSignupByEmail() {
     toastError(unknownErrorMessage(error, MFA_SEND_FAILED_AFTER_SIGNUP_MESSAGE));
   }
 
-  async function createAccount(): Promise<boolean> {
-    try {
+  async function continueAfterSignup(result: AuthSessionData): Promise<void> {
+    if (isExistingAccountSignUp(result)) {
+      setErrors({ email: EMAIL_ALREADY_USED_MESSAGE });
+      await resetAuthGate();
+      return;
+    }
+    await writeOnboardingPending(Boolean(result.session));
+    if (result.session) {
+      await enterApp().catch(failAfterSignup);
+      return;
+    }
+    router.replace(Routes.Login);
+    await resetAuthGate();
+  }
+
+  const createAccount = useMutation({
+    mutationFn: async (details: SignUpParams) => {
       await writeStoredBusinessSignupIntent(false);
       await setMfaPending(true);
-      const result = await AuthApi.signUp({
-        email,
-        password,
-        redirectTo: getRedirectUrl(),
-        displayName,
-        referralCode,
-        isBusinessAccount,
-      });
-      if (isExistingAccountSignUp(result)) {
-        setErrors({ email: EMAIL_ALREADY_USED_MESSAGE });
-        return false;
-      }
-      await writeOnboardingPending(Boolean(result.session));
-      if (!result.session) router.replace(Routes.Login);
-      return Boolean(result.session);
-    } catch (error: unknown) {
+      return AuthApi.signUp(details);
+    },
+    onSuccess: continueAfterSignup,
+    onError: async (error: unknown) => {
       mapAuthError(error, setErrors);
-      return false;
-    }
-  }
+      await resetAuthGate();
+    },
+    networkMode: 'always',
+  });
 
   async function handleSignup() {
     if (!validateForm()) return;
-
     await persistTermsAcceptance();
-    setLoading(true);
     setErrors({});
-
-    try {
-      const signedUp = await createAccount();
-      if (signedUp) {
-        await enterApp().catch(failAfterSignup);
-        return;
-      }
-      await resetAuthGate();
-    } finally {
-      setLoading(false);
-    }
+    createAccount.mutate({
+      email,
+      password,
+      redirectTo: getRedirectUrl(),
+      displayName,
+      referralCode,
+      isBusinessAccount,
+    });
   }
 
   function handleOAuthSignup(provider: OAuthProvider) {
@@ -147,9 +147,9 @@ export function useSignupByEmail() {
     displayName,
     referralCode,
     errors,
-    loading,
+    loading: createAccount.isPending,
     oauthPending,
-    busy: oauthPending || loading,
+    busy: oauthPending || createAccount.isPending,
     onDisplayNameChange: (value: string) => {
       setDisplayName(value);
       setErrors((e) => ({ ...e, displayName: undefined, general: undefined }));

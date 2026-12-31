@@ -35,6 +35,7 @@ const pureInclude = [
   'src/features/discover/lib/searchParams.ts',
   'src/features/discover/lib/filterChips.ts',
   'src/features/profile/lib/handle.ts',
+  'src/features/profile/lib/editProfilePayload.ts',
   'src/features/profile/lib/shareCard.ts',
   'src/features/rex-create/lib/steps.ts',
   'src/features/rex-create/lib/sharing.ts',

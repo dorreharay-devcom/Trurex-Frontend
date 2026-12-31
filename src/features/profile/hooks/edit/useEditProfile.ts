@@ -1,11 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
 import { Keyboard } from 'react-native';
 import { useAuth } from '~/features/auth/providers';
-import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { useEditProfileAvatar } from '~/features/profile/hooks/edit/useEditProfileAvatar';
 import { useEditProfileForm } from '~/features/profile/hooks/edit/useEditProfileForm';
 import { toUpdateProfileInput } from '~/features/profile/lib/editProfilePayload';
 import { ProfileApi } from '~/features/profile/api/profileApi';
+import type { ProfileUserRow, UpdateProfileInput } from '~/features/profile/types/profile';
 import { isWeb } from '~/shared/lib/ui/platform';
 import { toastError } from '~/shared/lib/appToast';
 import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
@@ -13,60 +13,45 @@ import { photoUploadErrorMessage } from '~/shared/lib/media/photos/storageUpload
 import { assertOnlineForMutation } from '~/shared/lib/network/assertOnline';
 
 type Params = {
+  profile: ProfileUserRow;
   onClose: () => void;
 };
 
-export function useEditProfile({ onClose }: Params) {
-  const { user } = useAuth();
-  const { activeProfileId } = useAccountMode();
-  const [saving, setSaving] = useState(false);
+type SaveProfileVariables = {
+  userId: string;
+  input: UpdateProfileInput;
+};
 
-  const fields = useEditProfileForm({ userId: activeProfileId });
+export function useEditProfile({ profile, onClose }: Params) {
+  const { user } = useAuth();
+  const fields = useEditProfileForm(profile);
   const avatar = useEditProfileAvatar({
     userId: user?.id,
     setCurrentAvatarUrl: fields.setCurrentAvatarUrl,
   });
-  const { persist: persistAvatar } = avatar;
 
-  const save = useCallback(async () => {
+  const saveProfile = useMutation({
+    mutationFn: async ({ userId, input }: SaveProfileVariables) => {
+      await avatar.persist();
+      await ProfileApi.update(userId, input);
+    },
+    onSuccess: () => onClose(),
+    onError: (e) => {
+      if (didAccountFrozenMutationToast(e)) return;
+      toastError('Failed to save profile', photoUploadErrorMessage(e));
+    },
+    networkMode: 'always',
+  });
+
+  const save = () => {
     if (!user) return;
     if (!assertOnlineForMutation('Saving profile')) return;
     if (!isWeb) Keyboard.dismiss();
-
-    setSaving(true);
-    try {
-      await persistAvatar();
-      await ProfileApi.update(
-        user.id,
-        toUpdateProfileInput({
-          displayName: fields.displayName,
-          handle: fields.handle,
-          bio: fields.bio,
-          location: fields.location,
-          currently: fields.currently,
-        }),
-      );
-      onClose();
-    } catch (e) {
-      if (didAccountFrozenMutationToast(e)) return;
-      toastError('Failed to save profile', photoUploadErrorMessage(e));
-    } finally {
-      setSaving(false);
-    }
-  }, [
-    user,
-    persistAvatar,
-    fields.displayName,
-    fields.handle,
-    fields.bio,
-    fields.location,
-    fields.currently,
-    onClose,
-  ]);
+    saveProfile.mutate({ userId: user.id, input: toUpdateProfileInput(fields) });
+  };
 
   return {
-    loading: fields.loading,
-    saving,
+    saving: saveProfile.isPending,
     fields: {
       displayName: fields.displayName,
       setDisplayName: fields.setDisplayName,

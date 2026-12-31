@@ -1,9 +1,14 @@
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
 
+const MY_COLLECTIONS_ROOT = ['my-collections'] as const;
 const COLLECTION_DETAIL_ROOT = ['collection-detail'] as const;
 
 export const COLLECTIONS_QUERY_KEYS = {
-  myCollections: ['my-collections'],
+  myCollections: MY_COLLECTIONS_ROOT,
+  pickerCollections: (profileId: string | undefined) =>
+    [...MY_COLLECTIONS_ROOT, 'picker', profileId] as const,
+  rexMembership: (rexId: string | undefined) =>
+    [...MY_COLLECTIONS_ROOT, 'membership', rexId] as const,
   mySavedCollections: ['my-saved-collections'],
   collectionDetail: COLLECTION_DETAIL_ROOT,
   collectionDetailById: (collectionId: string) =>

@@ -1,57 +1,77 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { CollectionsApi } from '~/features/collections/api/collectionsApi';
-import { useSelectionSet } from '~/features/collections/hooks/common/useSelectionSet';
+import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
+import { selectionWithOverrides } from '~/features/collections/lib/mappers';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import type { UserCollection } from '~/features/collections/types/collection';
 import type { RecSummary } from '~/features/collections/types/recSummary';
 
 export type CollectionWithCount = UserCollection & { item_count: number };
 
+const LOAD_ERROR_MESSAGE = 'Failed to load collections';
+const NO_OVERRIDES: ReadonlyMap<string, boolean> = new Map();
+
 export function useCollectionPicker(open: boolean, rec: RecSummary | null) {
   const { activeProfileId } = useAccountMode();
-  const [collections, setCollections] = useState<CollectionWithCount[]>([]);
-  const [original, setOriginal] = useState<Set<string>>(new Set());
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const selection = useSelectionSet();
-  const { replace, reset } = selection;
+  const [overrides, setOverrides] = useState(NO_OVERRIDES);
+  const [actionError, setError] = useState<string | null>(null);
+  const rexId = rec?.id;
+  const target = open && rexId && activeProfileId ? { profileId: activeProfileId, rexId } : null;
 
-  const load = useCallback(async () => {
-    if (!activeProfileId || !rec) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const [cols, existingIds] = await Promise.all([
-        CollectionsApi.userCollections(activeProfileId),
-        CollectionsApi.myCollectionIdsForRex(rec.id),
-      ]);
-      const existingSet = new Set(existingIds);
-      setOriginal(existingSet);
-      replace(existingSet);
-      setCollections(cols.map((c) => ({ ...c, item_count: c.rex_count ?? 0 })));
-    } catch {
-      setError('Failed to load collections');
-    }
-    setLoading(false);
-  }, [activeProfileId, rec, replace]);
+  const collectionsQuery = useQuery({
+    queryKey: COLLECTIONS_QUERY_KEYS.pickerCollections(activeProfileId),
+    queryFn: target ? () => CollectionsApi.userCollections(target.profileId) : skipToken,
+    staleTime: 0,
+  });
+  const membershipQuery = useQuery({
+    queryKey: COLLECTIONS_QUERY_KEYS.rexMembership(rexId),
+    queryFn: target ? () => CollectionsApi.myCollectionIdsForRex(target.rexId) : skipToken,
+    placeholderData: keepPreviousData,
+    staleTime: 0,
+  });
 
   useEffect(() => {
-    if (!open || !rec) return;
-    reset();
-    setOriginal(new Set());
+    if (!open || !rexId) return;
+    setOverrides(NO_OVERRIDES);
     setError(null);
-    void load();
-  }, [open, rec, reset, load]);
+  }, [open, rexId]);
+
+  const collections = useMemo<CollectionWithCount[]>(
+    () => (collectionsQuery.data ?? []).map((c) => ({ ...c, item_count: c.rex_count ?? 0 })),
+    [collectionsQuery.data],
+  );
+  const original = useMemo(() => new Set(membershipQuery.data), [membershipQuery.data]);
+  const selected = useMemo(
+    () => selectionWithOverrides(original, overrides),
+    [original, overrides],
+  );
+  const toggle = useCallback(
+    (id: string) =>
+      setOverrides((prev) => new Map(prev).set(id, !(prev.get(id) ?? original.has(id)))),
+    [original],
+  );
+
+  const queries = [collectionsQuery, membershipQuery];
+  const loading = queries.some(
+    (query) => query.isFetching && (query.data === undefined || query.isPlaceholderData),
+  );
+  const loadFailed = queries.some((query) => query.isError && !query.isFetching);
+
+  const reload = () => {
+    setError(null);
+    return Promise.all(queries.map((query) => query.refetch()));
+  };
 
   return {
     collections,
-    selected: selection.selected,
+    selected,
     original,
     loading,
-    error,
+    error: actionError ?? (loadFailed ? LOAD_ERROR_MESSAGE : null),
     setError,
-    toggle: selection.toggle,
-    reload: load,
+    toggle,
+    reload,
   };
 }
 

@@ -37,6 +37,7 @@ export const queryPersistOptions: PersistQueryClientProviderProps['persistOption
   maxAge: ONE_DAY_MS,
   buster: 'rex-videos',
   dehydrateOptions: {
-    shouldDehydrateQuery: (query) => query.state.status === 'success',
+    shouldDehydrateQuery: (query) =>
+      query.state.status === 'success' && query.meta?.persist !== false,
   },
 };

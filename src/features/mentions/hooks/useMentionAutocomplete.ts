@@ -1,5 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import {
+  keepPreviousData,
+  skipToken,
+  useInfiniteQuery,
+  type InfiniteData,
+} from '@tanstack/react-query';
 import { searchMentionCandidates } from '~/features/mentions/api/mentionsApi';
+import { MENTION_QUERY_KEYS } from '~/features/mentions/config/queryKeys';
 import {
   extractActiveMentionQuery,
   insertMentionIntoText,
@@ -7,8 +14,10 @@ import {
 } from '~/features/mentions/lib/mentionText';
 import type { MentionCandidate, MentionRef } from '~/features/mentions/types/mention';
 import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/useDebouncedValue';
+import { nextPageOffset } from '~/shared/lib/data/guards';
 
 const MENTION_PAGE_LIMIT = 8;
+const IDLE_SEARCH: InfiniteData<MentionCandidate[], number> = { pages: [], pageParams: [] };
 
 type Params = {
   text: string;
@@ -17,65 +26,39 @@ type Params = {
 
 export function useMentionAutocomplete({ text, setText }: Params) {
   const [taggedMentions, setTaggedMentions] = useState<MentionRef[]>([]);
-  const [candidates, setCandidates] = useState<MentionCandidate[]>([]);
-  const [hasMore, setHasMore] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const requestIdRef = useRef(0);
-
   const activeQuery = useMemo(() => extractActiveMentionQuery(text), [text]);
   const debouncedQuery = useDebouncedValue(activeQuery?.query ?? null, DEFAULT_SEARCH_DEBOUNCE_MS);
 
-  useEffect(() => {
-    const requestId = ++requestIdRef.current;
+  const search = useInfiniteQuery({
+    queryKey: MENTION_QUERY_KEYS.candidates(debouncedQuery),
+    queryFn:
+      debouncedQuery === null
+        ? skipToken
+        : ({ pageParam }) =>
+            searchMentionCandidates({
+              query: debouncedQuery,
+              limit: MENTION_PAGE_LIMIT,
+              offset: pageParam,
+            }),
+    initialData: debouncedQuery === null ? IDLE_SEARCH : undefined,
+    initialPageParam: 0,
+    getNextPageParam: (lastPage, allPages) =>
+      nextPageOffset(lastPage, allPages, MENTION_PAGE_LIMIT),
+    placeholderData: keepPreviousData,
+    retry: false,
+    meta: { persist: false },
+  });
 
-    if (debouncedQuery === null) {
-      setCandidates([]);
-      setHasMore(false);
-      setIsLoading(false);
-      return;
-    }
-
-    setIsLoading(true);
-    searchMentionCandidates({ query: debouncedQuery, limit: MENTION_PAGE_LIMIT, offset: 0 })
-      .then((results) => {
-        if (requestIdRef.current !== requestId) return;
-        setCandidates(results);
-        setHasMore(results.length === MENTION_PAGE_LIMIT);
-      })
-      .catch(() => {
-        if (requestIdRef.current !== requestId) return;
-        setCandidates([]);
-        setHasMore(false);
-      })
-      .finally(() => {
-        if (requestIdRef.current === requestId) setIsLoading(false);
-      });
-  }, [debouncedQuery]);
+  const candidates = useMemo(() => search.data?.pages.flat() ?? [], [search.data]);
+  const isLoading = search.isFetching && !search.isFetchingNextPage;
+  const isLoadingMore = search.isFetchingNextPage;
+  const hasMore = search.hasNextPage && !search.isFetchNextPageError;
+  const { fetchNextPage } = search;
 
   const loadMore = useCallback(() => {
-    if (debouncedQuery === null || !hasMore || isLoadingMore) return;
-    const requestId = requestIdRef.current;
-
-    setIsLoadingMore(true);
-    searchMentionCandidates({
-      query: debouncedQuery,
-      limit: MENTION_PAGE_LIMIT,
-      offset: candidates.length,
-    })
-      .then((results) => {
-        if (requestIdRef.current !== requestId) return;
-        setCandidates((prev) => [...prev, ...results]);
-        setHasMore(results.length === MENTION_PAGE_LIMIT);
-      })
-      .catch(() => {
-        if (requestIdRef.current !== requestId) return;
-        setHasMore(false);
-      })
-      .finally(() => {
-        if (requestIdRef.current === requestId) setIsLoadingMore(false);
-      });
-  }, [debouncedQuery, hasMore, isLoadingMore, candidates.length]);
+    if (!hasMore || isLoadingMore) return;
+    void fetchNextPage();
+  }, [hasMore, isLoadingMore, fetchNextPage]);
 
   const showDropdown = activeQuery !== null && (candidates.length > 0 || isLoading);
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
+import { useMutation } from '@tanstack/react-query';
 import { AuthApi } from '~/shared/api/authApi';
 import { Routes } from '~/shared/config/routes';
 import { getEmailValidationError } from '~/features/auth/lib/credentials';
@@ -9,41 +10,35 @@ import { getResetPasswordRedirectUrl } from '~/features/auth/lib/redirect';
 export function useForgotPassword() {
   const router = useRouter();
   const [email, setEmail] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(false);
   const [error, setError] = useState<string>();
+
+  const sendResetLink = useMutation({
+    mutationFn: (address: string) => AuthApi.resetPassword(address, getResetPasswordRedirectUrl()),
+    onError: (err: unknown) => mapAuthError(err, (e) => setError(e.email || e.general)),
+    networkMode: 'always',
+  });
 
   function onEmailChange(value: string) {
     setEmail(value);
     setError(undefined);
   }
 
-  async function handleReset() {
+  function handleReset() {
     const emailError = getEmailValidationError(email);
     if (emailError) {
       setError(emailError);
       return;
     }
-
-    setLoading(true);
     setError(undefined);
-
-    try {
-      await AuthApi.resetPassword(email, getResetPasswordRedirectUrl());
-      setSent(true);
-    } catch (err: unknown) {
-      mapAuthError(err, (e) => setError(e.email || e.general));
-    } finally {
-      setLoading(false);
-    }
+    sendResetLink.mutate(email);
   }
 
   return {
     email,
-    loading,
-    sent,
+    loading: sendResetLink.isPending,
+    sent: sendResetLink.isSuccess,
     error,
-    resetDisabled: loading || !email,
+    resetDisabled: sendResetLink.isPending || !email,
     onEmailChange,
     handleReset,
     goToLogin: () => router.replace(Routes.Login),

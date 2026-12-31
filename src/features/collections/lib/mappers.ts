@@ -44,6 +44,15 @@ export function toRecSummary(rec: Recommendation): RecSummary {
   };
 }
 
+export function selectionWithOverrides(
+  original: ReadonlySet<string>,
+  overrides: ReadonlyMap<string, boolean>,
+): Set<string> {
+  const kept = [...original].filter((id) => overrides.get(id) !== false);
+  const picked = [...overrides].filter(([, isSelected]) => isSelected).map(([id]) => id);
+  return new Set([...kept, ...picked]);
+}
+
 export function collectionMembershipDiff(
   selected: Iterable<string>,
   original: Iterable<string>,

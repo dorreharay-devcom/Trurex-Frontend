@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
+import { useMutation } from '@tanstack/react-query';
 import { AuthApi } from '~/shared/api/authApi';
+import type { SignInParams } from '~/shared/types/auth';
 import { useAuth } from '~/features/auth/providers/AuthProvider';
 import { Routes } from '~/shared/config/routes';
 import {
@@ -33,7 +35,6 @@ export function useLoginByEmail() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<LoginErrors>({});
-  const [loading, setLoading] = useState(false);
 
   function validateForm(): boolean {
     const fieldErrors = {
@@ -59,31 +60,24 @@ export function useLoginByEmail() {
     mapAuthError(error, setErrors);
   }
 
-  async function signIn(): Promise<boolean> {
-    try {
+  const signIn = useMutation({
+    mutationFn: async (credentials: SignInParams) => {
       setMfaChecking(true);
       await writeStoredBusinessSignupIntent(false);
-      await AuthApi.signIn({ email, password });
-      return true;
-    } catch (error: unknown) {
+      await AuthApi.signIn(credentials);
+    },
+    onSuccess: () => enterApp().catch(failAfterSignIn),
+    onError: async (error: unknown) => {
       await resetAuthGate();
       failCredentials(error);
-      return false;
-    }
-  }
+    },
+    networkMode: 'always',
+  });
 
-  async function handleLogin() {
+  function handleLogin() {
     if (!validateForm()) return;
-
-    setLoading(true);
     setErrors({});
-
-    try {
-      const signedIn = await signIn();
-      if (signedIn) await enterApp().catch(failAfterSignIn);
-    } finally {
-      setLoading(false);
-    }
+    signIn.mutate({ email, password });
   }
 
   function handleOAuthLogin(provider: OAuthProvider) {
@@ -96,9 +90,9 @@ export function useLoginByEmail() {
     email,
     password,
     errors,
-    loading,
+    loading: signIn.isPending,
     oauthPending,
-    busy: oauthPending || loading,
+    busy: oauthPending || signIn.isPending,
     onEmailChange: (value: string) => {
       setEmail(value);
       setErrors((e) => ({ ...e, email: undefined, general: undefined }));

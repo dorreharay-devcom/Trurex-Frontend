@@ -1,53 +1,16 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { editProfileFieldsFrom } from '~/features/profile/lib/editProfilePayload';
 import { normalizeHandleInput } from '~/features/profile/lib/handle';
-import type { CurrentlyData } from '~/features/profile/types/profile';
-import { ProfileApi } from '~/features/profile/api/profileApi';
+import type { CurrentlyData, ProfileUserRow } from '~/features/profile/types/profile';
 
-type Params = {
-  userId?: string | null;
-};
-
-export function useEditProfileForm({ userId }: Params) {
-  const [loading, setLoading] = useState(true);
-  const [displayName, setDisplayName] = useState('');
-  const [handle, setHandleState] = useState('');
-  const [bio, setBio] = useState('');
-  const [location, setLocation] = useState('');
-  const [currently, setCurrently] = useState<CurrentlyData>({});
-  const [currentAvatarUrl, setCurrentAvatarUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!userId) {
-      setLoading(false);
-      return;
-    }
-
-    let cancelled = false;
-    setLoading(true);
-
-    void ProfileApi.getCurrentUser(userId)
-      .then((data) => {
-        if (cancelled) return;
-        setDisplayName(data.display_name || '');
-        setHandleState(normalizeHandleInput(data.handle));
-        setBio(data.bio || '');
-        setLocation(data.location || '');
-        setCurrentAvatarUrl(data.avatar_url);
-        setCurrently({
-          binging: data.currently_binging || '',
-          listening: data.currently_listening_to || '',
-          reading: data.currently_reading || '',
-        });
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [userId]);
+export function useEditProfileForm(profile: ProfileUserRow) {
+  const [initial] = useState(() => editProfileFieldsFrom(profile));
+  const [displayName, setDisplayName] = useState(initial.displayName);
+  const [handle, setHandleState] = useState(initial.handle);
+  const [bio, setBio] = useState(initial.bio);
+  const [location, setLocation] = useState(initial.location);
+  const [currently, setCurrently] = useState<CurrentlyData>(initial.currently);
+  const [currentAvatarUrl, setCurrentAvatarUrl] = useState(profile.avatar_url);
 
   const setHandle = useCallback((value: string) => {
     setHandleState(normalizeHandleInput(value));
@@ -58,7 +21,6 @@ export function useEditProfileForm({ userId }: Params) {
   }, []);
 
   return {
-    loading,
     displayName,
     setDisplayName,
     handle,

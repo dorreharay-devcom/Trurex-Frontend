@@ -1,86 +1,27 @@
 import React from 'react';
-import { KeyboardAvoidingView, ScrollView } from 'react-native';
-import { useEditProfile } from '~/features/profile/hooks/edit/useEditProfile';
-import EditProfileAvatar from '~/features/profile/ui/edit/EditProfileAvatar';
-import EditProfileBasics from '~/features/profile/ui/edit/EditProfileBasics';
-import EditProfileCurrently from '~/features/profile/ui/edit/EditProfileCurrently';
+import { useEditableProfile } from '~/features/profile/hooks/edit/useEditableProfile';
+import EditProfileForm from '~/features/profile/ui/edit/EditProfileForm';
 import EditProfileSkeleton from '~/features/profile/ui/edit/EditProfileSkeleton';
-import { KEYBOARD_BEHAVIOR_PADDING_OR_HEIGHT } from '~/shared/config/keyboard';
-import { webContainerStyle } from '~/shared/lib/ui/styles';
 import { DetailTopBar } from '~/features/rex-detail/ui/common/DetailHeader';
-import { Button } from '~/shared/ui/primitives/Button';
+import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 
 type Props = {
   onClose: () => void;
 };
 
 const EditProfile = ({ onClose }: Props) => {
-  const form = useEditProfile({ onClose });
-  const { fields, avatar } = form;
+  const { data: profile, isError, refetch } = useEditableProfile();
 
-  const topBar = (
-    <DetailTopBar onBack={onClose} title="Edit profile">
-      {form.loading ? null : (
-        <Button
-          title="Save"
-          onPress={() => void form.save()}
-          loading={form.saving}
-          disabled={form.saving}
-          className="px-4 py-2"
-        />
-      )}
-    </DetailTopBar>
-  );
-
-  if (form.loading) {
-    return (
-      <>
-        {topBar}
-        <EditProfileSkeleton />
-      </>
-    );
-  }
+  if (profile) return <EditProfileForm profile={profile} onClose={onClose} />;
 
   return (
     <>
-      {topBar}
-      <KeyboardAvoidingView
-        behavior={KEYBOARD_BEHAVIOR_PADDING_OR_HEIGHT}
-        className="min-h-0 flex-1"
-      >
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="interactive"
-          contentContainerStyle={webContainerStyle}
-          contentContainerClassName="gap-6 px-4 pb-16 pt-6"
-        >
-          <EditProfileAvatar
-            displayName={fields.displayName}
-            pendingAvatar={avatar.pending}
-            currentAvatarUrl={avatar.currentUrl}
-            uploading={avatar.uploading}
-            onPick={() => void avatar.pick()}
-            onClear={avatar.clear}
-          />
-
-          <EditProfileBasics
-            displayName={fields.displayName}
-            onDisplayNameChange={fields.setDisplayName}
-            handle={fields.handle}
-            onHandleChange={fields.setHandle}
-            bio={fields.bio}
-            onBioChange={fields.setBio}
-            location={fields.location}
-            onLocationChange={fields.setLocation}
-          />
-
-          <EditProfileCurrently
-            currently={fields.currently}
-            onChangeField={fields.setCurrentlyField}
-          />
-        </ScrollView>
-      </KeyboardAvoidingView>
+      <DetailTopBar onBack={onClose} title="Edit profile" />
+      {isError ? (
+        <QueryErrorState title="Couldn't load your profile" onRetry={() => void refetch()} />
+      ) : (
+        <EditProfileSkeleton />
+      )}
     </>
   );
 };
