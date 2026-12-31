@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
-import DeepLinkShell from '~/widgets/DeepLinkShell';
+import DeepLinkBackdrop from '~/widgets/DeepLinkBackdrop';
 import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
 import { useBusinessPage } from '~/pages/business/hooks/useBusinessPage';
 import { useBusinessPageNav } from '~/pages/business/hooks/useBusinessPageNav';
@@ -19,13 +19,11 @@ function BusinessPage() {
 
   return (
     <View className="flex-1">
-      <DeepLinkShell
+      <DeepLinkBackdrop
         currentTab={nav.currentTab}
         onTabChange={nav.changeTab}
         onRexPress={nav.openRex}
-      >
-        <View className="flex-1" />
-      </DeepLinkShell>
+      />
       <BusinessPageBody page={page} onBack={nav.goBack} onOpenRex={nav.openRex} />
     </View>
   );

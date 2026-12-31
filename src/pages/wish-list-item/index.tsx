@@ -1,13 +1,14 @@
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
-import DeepLinkShell from '~/widgets/DeepLinkShell';
+import DeepLinkBackdrop from '~/widgets/DeepLinkBackdrop';
+import DeepLinkFallback from '~/widgets/DeepLinkFallback';
 import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
 import WishListItemDetailHost from '~/features/wish-list/ui/detail/WishListItemDetailHost';
 import { useDeleteWishListItem } from '~/features/wish-list/hooks/detail/useDeleteWishListItem';
 import { useTriedThis } from '~/features/wish-list/hooks/detail/useTriedThis';
 import { useWishListItemPage } from '~/pages/wish-list-item/hooks/useWishListItemPage';
 import { useWishListItemPageNav } from '~/pages/wish-list-item/hooks/useWishListItemPageNav';
-import WishListItemPageBody from '~/pages/wish-list-item/ui/WishListItemPageBody';
+import { wishListItemFallbackMessage } from '~/pages/wish-list-item/lib/fallbackMessage';
 import { openCreateRex } from '~/shared/lib/navigation/createRex';
 import { openWishListWizard } from '~/shared/lib/navigation/wishList';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
@@ -16,6 +17,7 @@ function WishListItemPage() {
   const nav = useWishListItemPageNav();
   const page = useWishListItemPage();
   const item = page.item;
+  const fallbackMessage = wishListItemFallbackMessage(page);
 
   const onNavigateToCreateRex = useCallback(
     (source: AddYourOwnRecSource) => openCreateRex(nav.router, { prefill: source }),
@@ -42,13 +44,20 @@ function WishListItemPage() {
 
   return (
     <View className="flex-1">
-      <DeepLinkShell
+      <DeepLinkBackdrop
         currentTab={nav.currentTab}
         onTabChange={nav.changeTab}
         onRexPress={nav.openRex}
-      >
-        <WishListItemPageBody page={page} onGoToGems={nav.goToGems} />
-      </DeepLinkShell>
+        fallback={
+          fallbackMessage ? (
+            <DeepLinkFallback
+              message={fallbackMessage}
+              actionLabel="Go to Gems"
+              onAction={nav.goToGems}
+            />
+          ) : null
+        }
+      />
       <WishListItemDetailHost
         embedded
         visible={item != null}

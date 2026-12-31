@@ -1,25 +1,34 @@
 import React from 'react';
 import { View } from 'react-native';
-import DeepLinkShell from '~/widgets/DeepLinkShell';
+import DeepLinkBackdrop from '~/widgets/DeepLinkBackdrop';
+import DeepLinkFallback from '~/widgets/DeepLinkFallback';
 import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
 import RexRequestDetailHost from '~/features/rex-requests/ui/detail/RexRequestDetailHost';
 import { useRexRequestPage } from '~/pages/rex-request/hooks/useRexRequestPage';
 import { useRexRequestPageNav } from '~/pages/rex-request/hooks/useRexRequestPageNav';
-import RexRequestPageBody from '~/pages/rex-request/ui/RexRequestPageBody';
+import { rexRequestFallbackMessage } from '~/pages/rex-request/lib/fallbackMessage';
 
 function RexRequestPage() {
   const nav = useRexRequestPageNav();
   const page = useRexRequestPage();
+  const fallbackMessage = rexRequestFallbackMessage(page);
 
   return (
     <View className="flex-1">
-      <DeepLinkShell
+      <DeepLinkBackdrop
         currentTab={nav.currentTab}
         onTabChange={nav.changeTab}
         onRexPress={nav.openRex}
-      >
-        <RexRequestPageBody page={page} onGoToDiscover={nav.goToDiscover} />
-      </DeepLinkShell>
+        fallback={
+          fallbackMessage ? (
+            <DeepLinkFallback
+              message={fallbackMessage}
+              actionLabel="Go to Discover"
+              onAction={nav.goToDiscover}
+            />
+          ) : null
+        }
+      />
       <RexRequestDetailHost
         embedded
         visible={page.request != null || page.isLoading}

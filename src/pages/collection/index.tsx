@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import CollectionDetailRoute from '~/features/collections/ui/CollectionDetailRoute';
 import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
-import DeepLinkShell from '~/widgets/DeepLinkShell';
+import DeepLinkBackdrop from '~/widgets/DeepLinkBackdrop';
 import { TAB } from '~/shared/config/mainTabs';
 import { useOriginTab } from '~/shared/hooks/useOriginTab';
 import { openMainTab } from '~/shared/lib/mainTab';
@@ -15,13 +15,11 @@ function CollectionPage() {
 
   return (
     <View className="flex-1">
-      <DeepLinkShell
+      <DeepLinkBackdrop
         currentTab={currentTab}
         onTabChange={(tab) => openMainTab(router, tab)}
         onRexPress={(rexId, options) => openRex(router, rexId, currentTab, options)}
-      >
-        <View className="flex-1" />
-      </DeepLinkShell>
+      />
       <CollectionDetailRoute />
     </View>
   );

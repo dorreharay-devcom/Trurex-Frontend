@@ -1,11 +1,12 @@
 import React, { useCallback } from 'react';
 import { View } from 'react-native';
-import DeepLinkShell from '~/widgets/DeepLinkShell';
+import DeepLinkBackdrop from '~/widgets/DeepLinkBackdrop';
+import DeepLinkFallback from '~/widgets/DeepLinkFallback';
 import ProtectedRoute from '~/features/auth/ui/ProtectedRoute';
 import RexDetailHost from '~/features/rex-detail/ui/RexDetailHost';
 import { useRexPage } from '~/pages/rex/hooks/useRexPage';
 import { useRexPageNav } from '~/pages/rex/hooks/useRexPageNav';
-import RexPageBody from '~/pages/rex/ui/RexPageBody';
+import { rexFallbackMessage } from '~/pages/rex/lib/fallbackMessage';
 import { openCreateRex } from '~/shared/lib/navigation/createRex';
 import { openWishListWizard } from '~/shared/lib/navigation/wishList';
 import { wishListMediaFromRex } from '~/features/wish-list/lib/wishListMedia';
@@ -17,6 +18,7 @@ import type { AddYourOwnRecSource } from '~/features/rex-create';
 function RexPage() {
   const nav = useRexPageNav();
   const page = useRexPage();
+  const fallbackMessage = rexFallbackMessage(page);
 
   const onAddYourOwn = useCallback(
     (source: AddYourOwnRecSource) => {
@@ -47,13 +49,20 @@ function RexPage() {
 
   return (
     <View className="flex-1">
-      <DeepLinkShell
+      <DeepLinkBackdrop
         currentTab={nav.currentTab}
         onTabChange={nav.changeTab}
         onRexPress={nav.openRex}
-      >
-        <RexPageBody page={page} onGoToDiscover={nav.goToDiscover} />
-      </DeepLinkShell>
+        fallback={
+          fallbackMessage ? (
+            <DeepLinkFallback
+              message={fallbackMessage}
+              actionLabel="Go to Discover"
+              onAction={nav.goToDiscover}
+            />
+          ) : null
+        }
+      />
       <RexDetailHost
         embedded
         visible={page.recommendation != null || page.isLoading}
