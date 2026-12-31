@@ -26,14 +26,15 @@ export function hexToSoftIconBackground(accentHex: string): string {
   return rgbaFromHexColor(accentHex, SOFT_ICON_BG_ALPHA);
 }
 
+const SYSTEM_KIND_ICON = new Map<string | null, CircleIconKind>([
+  [CIRCLE_SYSTEM_KIND.innerCircle, 'lock'],
+  [CIRCLE_SYSTEM_KIND.trusted, 'heart'],
+  [CIRCLE_SYSTEM_KIND.closeFriends, 'heart'],
+  [CIRCLE_SYSTEM_KIND.broaderNetwork, 'users'],
+]);
+
 export function circleIconKind(row: CircleApiRow): CircleIconKind {
-  const kind = row.system_kind;
-  if (kind === CIRCLE_SYSTEM_KIND.innerCircle) return 'lock';
-  if (kind === CIRCLE_SYSTEM_KIND.trusted || kind === CIRCLE_SYSTEM_KIND.closeFriends) {
-    return 'heart';
-  }
-  if (kind === CIRCLE_SYSTEM_KIND.broaderNetwork) return 'users';
-  return 'globe';
+  return SYSTEM_KIND_ICON.get(row.system_kind) ?? 'globe';
 }
 
 export function defaultCircleSubtitle(row: CircleApiRow): string {

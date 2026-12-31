@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { type ComponentType } from 'react';
 import { View } from 'react-native';
 import type { SearchFiltersState } from '~/features/discover/hooks/useSearchFilters';
+import type { FilterChipId } from '~/features/discover/lib/filterChips';
 import FilterChipsRow from '~/features/discover/ui/search/FilterChipsRow';
 import BudgetPanel from '~/features/discover/ui/search/BudgetPanel';
 import QualityPanel from '~/features/discover/ui/search/QualityPanel';
@@ -13,21 +14,25 @@ type FilterBarProps = {
   allCats: Category[];
 };
 
+const FILTER_PANELS: Record<FilterChipId, ComponentType<FilterBarProps>> = {
+  budget: BudgetPanel,
+  quality: QualityPanel,
+  category: CategoryPanel,
+  time: TimePanel,
+};
+
 const FilterBar = ({ filters, allCats }: FilterBarProps) => {
-  const { activeFilter } = filters;
+  const Panel = filters.activeFilter ? FILTER_PANELS[filters.activeFilter] : null;
 
   return (
     <View className="mb-5">
       <FilterChipsRow filters={filters} allCats={allCats} />
 
-      {activeFilter && (
+      {Panel ? (
         <View className="p-4 bg-card border border-border rounded-xl mb-2">
-          {activeFilter === 'budget' && <BudgetPanel filters={filters} />}
-          {activeFilter === 'quality' && <QualityPanel filters={filters} />}
-          {activeFilter === 'category' && <CategoryPanel filters={filters} allCats={allCats} />}
-          {activeFilter === 'time' && <TimePanel filters={filters} />}
+          <Panel filters={filters} allCats={allCats} />
         </View>
-      )}
+      ) : null}
     </View>
   );
 };

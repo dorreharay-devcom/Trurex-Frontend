@@ -16,17 +16,12 @@ import { OVERLAY_MODAL_PLATFORM_PROPS } from '~/shared/config/overlaySheet';
 const FORM_FOOTER_EST = 100;
 const HEADER_EST = 56;
 
-function reportDialogHeading(target: ContentReportTarget | null): string {
-  switch (target?.kind) {
-    case 'comment':
-    case 'rex_request_comment':
-      return 'Report this comment';
-    case 'rex_request':
-      return 'Report this request';
-    default:
-      return 'Report this Rex';
-  }
-}
+const REPORT_DIALOG_HEADINGS: Record<ContentReportTarget['kind'], string> = {
+  recommendation: 'Report this Rex',
+  comment: 'Report this comment',
+  rex_request: 'Report this request',
+  rex_request_comment: 'Report this comment',
+};
 
 type Props = {
   open: boolean;
@@ -50,7 +45,6 @@ const ReportContentDialog: React.FC<Props> = ({ open, onOpenChange, target }) =>
   const effectiveTarget = target ?? lastTarget;
 
   const flow = useContentReportFlow({ open, target: effectiveTarget });
-  const heading = reportDialogHeading(effectiveTarget);
 
   const onRequestClose = () => {
     onOpenChange(false);
@@ -69,7 +63,10 @@ const ReportContentDialog: React.FC<Props> = ({ open, onOpenChange, target }) =>
 
   const content = effectiveTarget ? (
     <ReportDialogShell maxSheetHeight={maxSheetHeight} onDismiss={onRequestClose}>
-      <ReportDialogHeader heading={heading} onClose={onRequestClose} />
+      <ReportDialogHeader
+        heading={REPORT_DIALOG_HEADINGS[effectiveTarget.kind]}
+        onClose={onRequestClose}
+      />
       <ScrollView
         className="px-5"
         keyboardShouldPersistTaps="handled"

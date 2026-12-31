@@ -23,7 +23,7 @@ export function apiPinTypeToMapPinType(
   pinType: MapPinRow['pin_type'],
   row: Pick<MapPinRow, 'is_saved'>,
 ): MapPinType {
-  if (pinType != null) return API_TO_MAP_PIN_TYPE[pinType];
+  if (pinType != null) return API_TO_MAP_PIN_TYPE[pinType] ?? MAP_PIN_TYPE.rex;
   if (row.is_saved) return MAP_PIN_TYPE.saved;
   return MAP_PIN_TYPE.rex;
 }
@@ -48,12 +48,16 @@ export function mapPinTypeForRecommendation(
   return pinTypeByRecId.get(rec.id) ?? deriveMapPinType(rec, currentUserId);
 }
 
+const PIN_LAYER_VISIBLE: Record<MapPinType, (layers: PinVisibility) => boolean> = {
+  [MAP_PIN_TYPE.overlap]: (layers) => layers.network && layers.saved,
+  [MAP_PIN_TYPE.network]: (layers) => layers.network,
+  [MAP_PIN_TYPE.rex]: (layers) => layers.rex,
+  [MAP_PIN_TYPE.saved]: (layers) => layers.saved,
+  [MAP_PIN_TYPE.beenHere]: (layers) => layers.beenHere,
+};
+
 function pinTypeVisible(pinType: MapPinType, layers: PinVisibility): boolean {
-  if (pinType === MAP_PIN_TYPE.overlap) return layers.network && layers.saved;
-  if (pinType === MAP_PIN_TYPE.network) return layers.network;
-  if (pinType === MAP_PIN_TYPE.rex) return layers.rex;
-  if (pinType === MAP_PIN_TYPE.saved) return layers.saved;
-  return layers.beenHere;
+  return PIN_LAYER_VISIBLE[pinType](layers);
 }
 
 export function pinRowPassesLayerVisibility(row: MapPinRow, layers: PinVisibility): boolean {

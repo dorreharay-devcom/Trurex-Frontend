@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { Check, Diamond, Star, User, Users } from 'lucide-react-native';
 import { Marker } from 'react-native-maps';
 import { Text, View } from 'react-native';
@@ -19,20 +19,14 @@ const MARKER_TRACK_HOLD_MS = isAndroid ? 450 : 1200;
 
 const markerAnchor = isAndroid ? { x: 0.5, y: 0.5 } : { x: 0.5, y: 0.91 };
 
-const AndroidMarkerGlyph = ({ pinType, color }: { pinType: MapPinType; color: string }) => {
-  switch (pinType) {
-    case MAP_PIN_TYPE.saved:
-      return <Star size={17} color={color} fill={color} strokeWidth={2.4} />;
-    case MAP_PIN_TYPE.beenHere:
-      return <Check size={18} color={color} strokeWidth={3} />;
-    case MAP_PIN_TYPE.overlap:
-      return <Diamond size={15} color={color} fill={color} strokeWidth={2.4} />;
-    case MAP_PIN_TYPE.rex:
-      return <User size={17} color={color} strokeWidth={2.6} />;
-    case MAP_PIN_TYPE.network:
-    default:
-      return <Users size={18} color={color} strokeWidth={2.6} />;
-  }
+const ANDROID_MARKER_GLYPHS: Record<MapPinType, (color: string) => ReactElement> = {
+  [MAP_PIN_TYPE.saved]: (color) => <Star size={17} color={color} fill={color} strokeWidth={2.4} />,
+  [MAP_PIN_TYPE.beenHere]: (color) => <Check size={18} color={color} strokeWidth={3} />,
+  [MAP_PIN_TYPE.overlap]: (color) => (
+    <Diamond size={15} color={color} fill={color} strokeWidth={2.4} />
+  ),
+  [MAP_PIN_TYPE.rex]: (color) => <User size={17} color={color} strokeWidth={2.6} />,
+  [MAP_PIN_TYPE.network]: (color) => <Users size={18} color={color} strokeWidth={2.6} />,
 };
 
 type MarkerContentProps = {
@@ -66,7 +60,7 @@ const MarkerContent = React.memo(
           ]}
         >
           {isAndroid ? (
-            <AndroidMarkerGlyph pinType={m.pinType} color={glyphColor} />
+            ANDROID_MARKER_GLYPHS[m.pinType](glyphColor)
           ) : (
             <Text style={[styles.glyph, { color: glyphColor }]} numberOfLines={1}>
               {m.glyph}

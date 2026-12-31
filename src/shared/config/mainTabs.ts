@@ -10,7 +10,9 @@ export const TAB = {
 
 export type Tab = (typeof TAB)[keyof typeof TAB];
 
-const TAB_VALUES = new Set<string>(Object.values(TAB));
+const TABS = Object.values(TAB);
+
+const TAB_VALUES = new Set<string>(TABS);
 
 export function isTab(value: unknown): value is Tab {
   return typeof value === 'string' && TAB_VALUES.has(value);
@@ -24,13 +26,11 @@ export const MAIN_TAB_HREF = {
   [TAB.profile]: '/profile',
 } as const satisfies Record<Tab, Href>;
 
+function isWithinPath(path: string, root: string): boolean {
+  return path === root || path.startsWith(`${root}/`);
+}
+
 export function tabFromPathname(pathname: string | null | undefined): Tab {
-  if (!pathname) return TAB.discover;
-  const path = pathname.split('?')[0] ?? pathname;
-  if (path === '/discover' || path.startsWith('/discover/')) return TAB.discover;
-  if (path === '/gems' || path.startsWith('/gems/')) return TAB.faves;
-  if (path === '/circles' || path.startsWith('/circles/')) return TAB.circles;
-  if (path === '/map' || path.startsWith('/map/')) return TAB.map;
-  if (path === '/profile' || path.startsWith('/profile/')) return TAB.profile;
-  return TAB.discover;
+  const path = pathname?.split('?')[0] ?? '';
+  return TABS.find((tab) => isWithinPath(path, MAIN_TAB_HREF[tab])) ?? TAB.discover;
 }

@@ -1,11 +1,18 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Star, Users } from 'lucide-react-native';
+import { Star, Users, type LucideIcon } from 'lucide-react-native';
 import { Theme } from '~/shared/theme/Theme';
 import { cn } from '~/shared/lib/ui/styles';
 
+type ScoreIcon = 'score' | 'network';
+
+const SCORE_ICONS: Record<ScoreIcon, { Icon: LucideIcon; color: string; fill: string }> = {
+  score: { Icon: Star, color: Theme.colors.ratingStar, fill: Theme.colors.ratingStar },
+  network: { Icon: Users, color: Theme.colors.secondaryText, fill: 'transparent' },
+};
+
 type Props = {
-  icon: 'score' | 'network';
+  icon: ScoreIcon;
   score: number;
   label: string;
   caption: string;
@@ -13,18 +20,14 @@ type Props = {
 };
 
 function ScoreCard({ icon, score, label, caption, stretch }: Props) {
-  const Icon = icon === 'network' ? Users : Star;
+  const { Icon, color, fill } = SCORE_ICONS[icon];
 
   return (
     <View
       className={cn('gap-1 rounded-xl border border-border bg-card px-5 py-3', stretch && 'flex-1')}
     >
       <View className="flex-row items-center gap-1.5">
-        <Icon
-          size={16}
-          color={icon === 'network' ? Theme.colors.secondaryText : Theme.colors.ratingStar}
-          fill={icon === 'network' ? 'transparent' : Theme.colors.ratingStar}
-        />
+        <Icon size={16} color={color} fill={fill} />
         <Text className="text-lg font-bold text-foreground">{score.toFixed(1)} / 5</Text>
       </View>
       <Text className="text-sm font-medium text-foreground">{label}</Text>

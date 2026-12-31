@@ -80,6 +80,19 @@ describe('pinTypes', () => {
     expect(filtered.map((r) => r.id)).toEqual(['a']);
   });
 
+  it('shows an overlap pin only while both the network and saved layers are on', () => {
+    const overlap: MapPinRow['pin_type'] = API_PIN_TYPE.overlap;
+    const row = { is_saved: true, pin_type: overlap } as MapPinRow;
+    expect(pinRowPassesLayerVisibility(row, layersAll)).toBe(true);
+    expect(pinRowPassesLayerVisibility(row, { ...layersAll, network: false })).toBe(false);
+    expect(pinRowPassesLayerVisibility(row, { ...layersAll, saved: false })).toBe(false);
+  });
+
+  it('treats a pin type the app does not know yet as a plain rex pin', () => {
+    const unknown = 'sponsored' as MapPinRow['pin_type'];
+    expect(apiPinTypeToMapPinType(unknown, { is_saved: false })).toBe(MAP_PIN_TYPE.rex);
+  });
+
   it('author recommended labels', () => {
     expect(mapAuthorRecommendedLabel({ name: 'Ann' })).toBe('Ann recommended it');
     expect(mapAuthorRecommendedLabel({ handle: 'bob' })).toBe('@bob recommended it');

@@ -13,14 +13,15 @@ import { CIRCLES_QUERY_KEYS } from '~/features/circles/config/queryKeys';
 
 export const blockedUsersQueryKey = (viewerId: string) => ['blocked-users', viewerId] as const;
 
+const BLOCK_ERROR_MESSAGES = new Map([
+  ['22023', 'You cannot block yourself'],
+  ['P0002', 'User not found'],
+  ['42501', 'Sign in to block users'],
+]);
+
 function blockErrorMessage(error: unknown): string {
-  if (isPlainObject(error)) {
-    const code = typeof error.code === 'string' ? error.code : undefined;
-    if (code === '22023') return 'You cannot block yourself';
-    if (code === 'P0002') return 'User not found';
-    if (code === '42501') return 'Sign in to block users';
-  }
-  return unknownErrorMessage(error, 'Something went wrong');
+  const code = isPlainObject(error) && typeof error.code === 'string' ? error.code : '';
+  return BLOCK_ERROR_MESSAGES.get(code) ?? unknownErrorMessage(error, 'Something went wrong');
 }
 
 export function invalidateAfterBlockChange(queryClient: QueryClient, viewerId: string | undefined) {
