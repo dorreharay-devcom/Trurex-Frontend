@@ -20,7 +20,13 @@ body {
 
 @layer base {
   :focus-visible {
-    outline: 2px solid theme('colors.primary / 40%');
+    outline: 2px solid theme('colors.accent-foreground');
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline-color: theme('colors.primary / 40%');
     outline-offset: 0;
   }
 
