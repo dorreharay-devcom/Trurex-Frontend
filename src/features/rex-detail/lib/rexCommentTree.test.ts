@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   insertOptimisticComment,
+  optimisticRexComment,
   removeCommentFromTree,
   resolveTopLevelReplyParentId,
   totalRexCommentCount,
   updateCommentInTree,
+  withCommentLike,
 } from '~/features/rex-detail/lib/rexCommentTree';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
 
@@ -70,5 +72,39 @@ describe('comment optimistic tree', () => {
     const tree = [comment({ id: 'c1' }), comment({ id: 'c2' })];
     const after = removeCommentFromTree(tree, 'c1');
     expect(after.map((c) => c.id)).toEqual(['c2']);
+  });
+});
+
+describe('optimisticRexComment', () => {
+  it('builds a temporary comment shown as the posting profile', () => {
+    const optimistic = optimisticRexComment({
+      rexId: 'rex-1',
+      body: 'Nice spot',
+      parentCommentId: 'c1',
+      author: { id: 'me', displayName: 'Me', handle: 'me', avatarUrl: null, verified: true },
+      mentions: [],
+    });
+    expect(optimistic.id).toMatch(/^temp-\d+$/);
+    expect(optimistic).toMatchObject({
+      rex_id: 'rex-1',
+      parent_comment_id: 'c1',
+      author_id: 'me',
+      body: 'Nice spot',
+      like_count: 0,
+      liked_by_me: false,
+      replies: [],
+      profile: { display_name: 'Me', username: 'me', avatar_url: null, verified: true },
+    });
+  });
+});
+
+describe('withCommentLike', () => {
+  it('likes and unlikes a reply without going below zero', () => {
+    const tree = [comment({ id: 'c1', replies: [comment({ id: 'r1', parent_comment_id: 'c1' })] })];
+    const liked = withCommentLike(tree, 'r1', true);
+    expect(liked[0]?.replies[0]).toMatchObject({ liked_by_me: true, like_count: 1 });
+    const unliked = withCommentLike(liked, 'r1', false);
+    expect(unliked[0]?.replies[0]).toMatchObject({ liked_by_me: false, like_count: 0 });
+    expect(withCommentLike(tree, 'r1', false)[0]?.replies[0]?.like_count).toBe(0);
   });
 });

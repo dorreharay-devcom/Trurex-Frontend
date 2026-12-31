@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useCallback, useEffect, useRef } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Backend } from '~/shared/api/client';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import {
@@ -9,111 +9,54 @@ import {
   likeRexComment,
   unlikeRexComment,
 } from '~/features/rex-detail/api/rexCommentsApi';
+import { REX_COMMENTS_QUERY_KEY } from '~/features/rex-detail/config/queryKeys';
 import {
   insertOptimisticComment,
+  optimisticRexComment,
   removeCommentFromTree,
   totalRexCommentCount,
-  updateCommentInTree,
+  withCommentLike,
 } from '~/features/rex-detail/lib/rexCommentTree';
 import { patchFeedCommentCount } from '~/features/rex-detail/lib/patchRecommendationCaches';
 import type { MentionRef } from '~/features/mentions/types/mention';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
-import type { MyProfile } from '~/features/business-account/types/myProfile';
-import { unknownErrorMessage } from '~/shared/lib/data/guards';
 import { assertOnlineForMutation } from '~/shared/lib/network/assertOnline';
 import { subscribeRealtimeWithResume } from '~/shared/lib/realtime/subscribeWithResume';
 
 const REALTIME_SELF_ECHO_MS = 1_500;
+const NO_COMMENTS: RexComment[] = [];
 
-function optimisticComment(params: {
-  tempId: string;
-  rexId: string;
-  body: string;
-  parentCommentId: string | null;
-  author: MyProfile;
-  mentions: MentionRef[];
-}): RexComment {
-  const now = new Date().toISOString();
-  return {
-    id: params.tempId,
-    rex_id: params.rexId,
-    parent_comment_id: params.parentCommentId,
-    author_id: params.author.id,
-    body: params.body,
-    created_at: now,
-    updated_at: now,
-    like_count: 0,
-    liked_by_me: false,
-    reply_count: 0,
-    profile: {
-      display_name: params.author.displayName,
-      avatar_url: params.author.avatarUrl,
-      username: params.author.handle,
-      relationship_status: null,
-      verified: params.author.verified,
-    },
-    replies: [],
-    mentions: params.mentions,
-  };
-}
+type NewComment = { body: string; parentCommentId: string | null; optimistic: RexComment };
 
-export function useRexComments(rexId: string | undefined) {
+type CommentLike = { commentId: string; liked: boolean };
+
+export function useRexComments(rexId: string) {
   const queryClient = useQueryClient();
   const { activeProfile } = useAccountMode();
-  const [comments, setComments] = useState<RexComment[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState(false);
-  const commentLikeInFlight = useRef(new Set<string>());
+  const likesInFlight = useRef(new Set<string>());
   const suppressRealtimeUntil = useRef(0);
+  const queryKey = REX_COMMENTS_QUERY_KEY(rexId);
 
-  const syncFeedCommentCount = useCallback(
-    (nextComments: RexComment[]) => {
-      if (!rexId) return;
-      patchFeedCommentCount(queryClient, rexId, totalRexCommentCount(nextComments));
-    },
-    [queryClient, rexId],
-  );
-
-  const loadComments = useCallback(
-    async (opts?: { showLoading?: boolean }) => {
-      if (!rexId) {
-        setComments([]);
-        setLoadError(false);
-        setLoading(false);
-        return;
-      }
-      const showLoading = opts?.showLoading === true;
-      if (showLoading) setLoading(true);
-      try {
-        const next = await getRexComments(rexId);
-        setComments(next);
-        setLoadError(false);
-        syncFeedCommentCount(next);
-      } catch (e) {
-        console.warn('[useRexComments]', e);
-        if (showLoading) {
-          setComments([]);
-          setLoadError(true);
-        }
-      } finally {
-        if (showLoading) setLoading(false);
-      }
-    },
-    [rexId, syncFeedCommentCount],
-  );
+  const { data, isPending, isLoadingError, refetch } = useQuery({
+    queryKey,
+    queryFn: () => getRexComments(rexId),
+    staleTime: 0,
+  });
 
   useEffect(() => {
-    void loadComments({ showLoading: true });
-  }, [loadComments]);
+    if (data) patchFeedCommentCount(queryClient, rexId, totalRexCommentCount(data));
+  }, [data, queryClient, rexId]);
 
   useEffect(() => {
-    if (!rexId) return;
-
+    const topic = `rex-comments-${rexId}`;
+    const refresh = () => {
+      void queryClient.invalidateQueries({ queryKey: REX_COMMENTS_QUERY_KEY(rexId) });
+    };
     return subscribeRealtimeWithResume({
       enabled: true,
-      topic: `rex-comments-${rexId}`,
+      topic,
       createChannel: () =>
-        Backend.channel(`rex-comments-${rexId}`).on(
+        Backend.channel(topic).on(
           'postgres_changes',
           {
             event: '*',
@@ -123,126 +66,114 @@ export function useRexComments(rexId: string | undefined) {
           },
           () => {
             if (Date.now() < suppressRealtimeUntil.current) return;
-            void loadComments({ showLoading: false });
+            refresh();
           },
         ),
-      onSoftRefresh: () => {
-        void loadComments({ showLoading: false });
-      },
+      onSoftRefresh: refresh,
     });
-  }, [rexId, loadComments]);
+  }, [queryClient, rexId]);
 
-  const afterLocalWrite = useCallback(async () => {
+  const changeComments = (change: (comments: RexComment[]) => RexComment[]) => {
+    queryClient.setQueryData<RexComment[]>(queryKey, (comments) => change(comments ?? NO_COMMENTS));
+  };
+
+  const holdRealtimeEcho = () => {
     suppressRealtimeUntil.current = Date.now() + REALTIME_SELF_ECHO_MS;
-    await loadComments({ showLoading: false });
-  }, [loadComments]);
+  };
 
-  const addComment = useCallback(
-    async (body: string, parentCommentId?: string | null, taggedUsers: MentionRef[] = []) => {
-      if (!rexId || !activeProfile) return;
-      if (!assertOnlineForMutation('Comments')) return;
-      const parentId = parentCommentId ?? null;
-      const tempId = `temp-${Date.now()}`;
-      const optimistic = optimisticComment({
-        tempId,
-        rexId,
-        body,
-        parentCommentId: parentId,
-        author: activeProfile,
-        mentions: taggedUsers,
-      });
+  const refreshAfterWrite = () => {
+    holdRealtimeEcho();
+    return queryClient.invalidateQueries({ queryKey });
+  };
 
-      setComments((prev) => {
-        const next = insertOptimisticComment(prev, optimistic);
-        syncFeedCommentCount(next);
-        return next;
-      });
-      suppressRealtimeUntil.current = Date.now() + REALTIME_SELF_ECHO_MS;
+  const { mutateAsync: postComment } = useMutation({
+    mutationFn: ({ body, parentCommentId }: NewComment) =>
+      addRexComment(
+        { rexId, body, parentCommentId },
+        queryClient.getQueryData<RexComment[]>(queryKey),
+      ),
+    onMutate: async ({ optimistic }) => {
+      await queryClient.cancelQueries({ queryKey });
+      changeComments((comments) => insertOptimisticComment(comments, optimistic));
+      holdRealtimeEcho();
+    },
+    onError: (_error, { optimistic }) => {
+      changeComments((comments) => removeCommentFromTree(comments, optimistic.id));
+    },
+    onSuccess: refreshAfterWrite,
+  });
 
-      try {
-        await addRexComment({ rexId, body, parentCommentId: parentId }, comments);
-        await afterLocalWrite();
-      } catch (e: unknown) {
-        setComments((prev) => {
-          const next = removeCommentFromTree(prev, tempId);
-          syncFeedCommentCount(next);
-          return next;
-        });
-        throw new Error(unknownErrorMessage(e, 'Could not post comment'));
+  const { mutateAsync: removeComment } = useMutation({
+    mutationFn: async (commentId: string) => {
+      if (!(await deleteRexComment(commentId))) {
+        throw new Error('You can only delete your own comments');
       }
     },
-    [rexId, activeProfile, comments, afterLocalWrite, syncFeedCommentCount],
+    onMutate: async (commentId) => {
+      await queryClient.cancelQueries({ queryKey });
+      const previous = queryClient.getQueryData<RexComment[]>(queryKey);
+      changeComments((comments) => removeCommentFromTree(comments, commentId));
+      holdRealtimeEcho();
+      return { previous };
+    },
+    onError: (_error, _commentId, context) => {
+      queryClient.setQueryData(queryKey, context?.previous);
+    },
+    onSuccess: refreshAfterWrite,
+  });
+
+  const { mutateAsync: setCommentLike } = useMutation({
+    mutationFn: async ({ commentId, liked }: CommentLike) => {
+      await (liked ? likeRexComment(commentId) : unlikeRexComment(commentId));
+    },
+    onMutate: ({ commentId, liked }) => {
+      changeComments((comments) => withCommentLike(comments, commentId, liked));
+    },
+    onError: (_error, { commentId, liked }) => {
+      changeComments((comments) => withCommentLike(comments, commentId, !liked));
+    },
+    onSettled: (_data, _error, { commentId }) => {
+      likesInFlight.current.delete(commentId);
+    },
+  });
+
+  const addComment = useCallback(
+    async (body: string, parentCommentId: string | null = null, mentions: MentionRef[] = []) => {
+      if (!activeProfile || !assertOnlineForMutation('Comments')) return;
+      const optimistic = optimisticRexComment({
+        rexId,
+        body,
+        parentCommentId,
+        author: activeProfile,
+        mentions,
+      });
+      await postComment({ body, parentCommentId, optimistic });
+    },
+    [activeProfile, postComment, rexId],
   );
 
   const deleteComment = useCallback(
     async (commentId: string) => {
       if (!assertOnlineForMutation('Comments')) return;
-      const snapshot = comments;
-      setComments((prev) => {
-        const next = removeCommentFromTree(prev, commentId);
-        syncFeedCommentCount(next);
-        return next;
-      });
-      suppressRealtimeUntil.current = Date.now() + REALTIME_SELF_ECHO_MS;
-
-      try {
-        const deleted = await deleteRexComment(commentId);
-        if (!deleted) {
-          throw new Error('You can only delete your own comments');
-        }
-        await afterLocalWrite();
-      } catch (e: unknown) {
-        setComments(snapshot);
-        syncFeedCommentCount(snapshot);
-        throw new Error(unknownErrorMessage(e, 'Could not delete'));
-      }
+      await removeComment(commentId);
     },
-    [comments, afterLocalWrite, syncFeedCommentCount],
+    [removeComment],
   );
 
-  const toggleCommentLike = useCallback(async (commentId: string, currentlyLiked: boolean) => {
-    if (!assertOnlineForMutation('Comments')) return;
-    if (commentLikeInFlight.current.has(commentId)) {
-      return;
-    }
-    commentLikeInFlight.current.add(commentId);
-
-    const nextLiked = !currentlyLiked;
-    const delta = nextLiked ? 1 : -1;
-
-    setComments((prev) =>
-      updateCommentInTree(prev, commentId, (comment) => ({
-        ...comment,
-        liked_by_me: nextLiked,
-        like_count: Math.max(0, (comment.like_count ?? 0) + delta),
-      })),
-    );
-
-    try {
-      if (nextLiked) {
-        await likeRexComment(commentId);
-      } else {
-        await unlikeRexComment(commentId);
-      }
-    } catch (e) {
-      setComments((prev) =>
-        updateCommentInTree(prev, commentId, (comment) => ({
-          ...comment,
-          liked_by_me: currentlyLiked,
-          like_count: Math.max(0, (comment.like_count ?? 0) - delta),
-        })),
-      );
-      throw e;
-    } finally {
-      commentLikeInFlight.current.delete(commentId);
-    }
-  }, []);
+  const toggleCommentLike = useCallback(
+    async (commentId: string, currentlyLiked: boolean) => {
+      if (!assertOnlineForMutation('Comments') || likesInFlight.current.has(commentId)) return;
+      likesInFlight.current.add(commentId);
+      await setCommentLike({ commentId, liked: !currentlyLiked });
+    },
+    [setCommentLike],
+  );
 
   return {
-    comments,
-    loading,
-    loadError,
-    refetch: () => loadComments({ showLoading: true }),
+    comments: data ?? NO_COMMENTS,
+    loading: isPending,
+    loadError: isLoadingError,
+    refetch,
     addComment,
     deleteComment,
     toggleCommentLike,

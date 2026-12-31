@@ -1,4 +1,14 @@
+import type { MyProfile } from '~/features/business-account/types/myProfile';
+import type { MentionRef } from '~/features/mentions/types/mention';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
+
+type OptimisticCommentInput = {
+  rexId: string;
+  body: string;
+  parentCommentId: string | null;
+  author: Pick<MyProfile, 'id' | 'displayName' | 'handle' | 'avatarUrl' | 'verified'>;
+  mentions: MentionRef[];
+};
 
 export function updateCommentInTree(
   items: RexComment[],
@@ -17,6 +27,18 @@ export function updateCommentInTree(
     }
     return comment;
   });
+}
+
+export function withCommentLike(
+  items: RexComment[],
+  commentId: string,
+  liked: boolean,
+): RexComment[] {
+  return updateCommentInTree(items, commentId, (comment) => ({
+    ...comment,
+    liked_by_me: liked,
+    like_count: Math.max(0, (comment.like_count ?? 0) + (liked ? 1 : -1)),
+  }));
 }
 
 export function removeCommentFromTree(items: RexComment[], commentId: string): RexComment[] {
@@ -39,6 +61,38 @@ export function removeCommentFromTree(items: RexComment[], commentId: string): R
     });
   }
   return next;
+}
+
+export function optimisticRexComment({
+  rexId,
+  body,
+  parentCommentId,
+  author,
+  mentions,
+}: OptimisticCommentInput): RexComment {
+  const now = new Date();
+  const timestamp = now.toISOString();
+  return {
+    id: `temp-${now.getTime()}`,
+    rex_id: rexId,
+    parent_comment_id: parentCommentId,
+    author_id: author.id,
+    body,
+    created_at: timestamp,
+    updated_at: timestamp,
+    like_count: 0,
+    liked_by_me: false,
+    reply_count: 0,
+    profile: {
+      display_name: author.displayName,
+      avatar_url: author.avatarUrl,
+      username: author.handle,
+      relationship_status: null,
+      verified: author.verified,
+    },
+    replies: [],
+    mentions,
+  };
 }
 
 export function insertOptimisticComment(tree: RexComment[], comment: RexComment): RexComment[] {
