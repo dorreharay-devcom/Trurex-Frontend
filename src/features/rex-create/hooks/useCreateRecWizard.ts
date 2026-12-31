@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
+import {
+  pendingSubcategoryPrefillFrom,
+  type AddYourOwnRecSource,
+} from '~/features/rex-create/lib/addYourOwn';
 import { canProceedForStep, suggestedCategoryFromSearch } from '~/features/rex-create/lib/steps';
 import { useCategorySelection } from '~/features/rex-create/hooks/wizard/useCategorySelection';
 import { usePlaceSearch } from '~/features/rex-create/hooks/wizard/usePlaceSearch';
@@ -16,24 +19,19 @@ import { useMediaUploadQueue } from '~/features/rex-create/hooks/useMediaUploadQ
 
 export type CreateRecFlow = ReturnType<typeof useCreateRecWizard>;
 
-type PendingSubcategoryPrefill = {
-  subcategoryCode: string | null;
-  questionAnswers: Record<string, string>;
-};
-
-export function useCreateRecWizard() {
-  const categoryCodePrefillRef = useRef<string | null>(null);
-  const pendingSubcategoryPrefillRef = useRef<PendingSubcategoryPrefill | null>(null);
+export function useCreateRecWizard(prefill: AddYourOwnRecSource | null) {
+  const categoryCodePrefillRef = useRef(prefill?.categoryCode ?? null);
+  const pendingSubcategoryPrefillRef = useRef(pendingSubcategoryPrefillFrom(prefill));
   const [editPrefillRow, setEditPrefillRow] = useState<RexForEditRow | null>(null);
   const editSessionRef = useRef(false);
 
-  const place = usePlaceSearch();
+  const place = usePlaceSearch(prefill);
   const category = useCategorySelection();
   const scorecard = useScorecard();
-  const productBrand = useProductBrand();
+  const productBrand = useProductBrand(prefill);
   const circles = useShareCircles();
   const nav = useStepNavigation(category.activeSteps);
-  const [photoStoragePaths, setPhotoStoragePaths] = useState<string[]>([]);
+  const [photoStoragePaths, setPhotoStoragePaths] = useState(prefill?.photoPaths ?? []);
   const [videos, setVideos] = useState<RexVideo[]>([]);
   const mediaUploads = useMediaUploadQueue({
     bucket: REX_IMAGES_BUCKET,
@@ -60,7 +58,6 @@ export function useCreateRecWizard() {
     manualGeotag,
     onlineName,
     reset: resetPlace,
-    prefillFromAddYourOwn,
     prefillFromEditRow: prefillPlaceFromEditRow,
   } = place;
   const { clear: clearScorecard, syncToConfig, setScoreQuickTip, setScoreReview } = scorecard;
@@ -186,27 +183,6 @@ export function useCreateRecWizard() {
     resetNav();
   }, [resetForms, resetNav]);
 
-  const applyAddYourOwnPrefill = useCallback(
-    (source: AddYourOwnRecSource) => {
-      resetForms();
-      prefillFromAddYourOwn(source);
-      prefillProductBrandFrom({
-        brand_name: source.brandName ?? null,
-        product_name: source.productName ?? null,
-      });
-      setPhotoStoragePaths(source.photoPaths ?? []);
-      categoryCodePrefillRef.current = source.categoryCode;
-      pendingSubcategoryPrefillRef.current =
-        source.subcategoryCode || source.questionAnswers
-          ? {
-              subcategoryCode: source.subcategoryCode ?? null,
-              questionAnswers: source.questionAnswers ?? {},
-            }
-          : null;
-    },
-    [resetForms, prefillFromAddYourOwn, prefillProductBrandFrom],
-  );
-
   const takePendingSubcategoryPrefill = useCallback(() => {
     const pending = pendingSubcategoryPrefillRef.current;
     pendingSubcategoryPrefillRef.current = null;
@@ -262,8 +238,6 @@ export function useCreateRecWizard() {
     mediaUploads,
     syncFormToConfig,
     reset,
-    resetForms,
-    applyAddYourOwnPrefill,
     applyEditPrefill,
     takePendingSubcategoryPrefill,
   };

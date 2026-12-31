@@ -1,8 +1,13 @@
 import { useCallback, useState } from 'react';
 
-export function useProductBrand() {
-  const [brandName, setBrandName] = useState('');
-  const [productName, setProductName] = useState('');
+type ProductBrandPrefill = {
+  brandName?: string | null;
+  productName?: string | null;
+};
+
+export function useProductBrand(prefill: ProductBrandPrefill | null) {
+  const [brandName, setBrandName] = useState(prefill?.brandName ?? '');
+  const [productName, setProductName] = useState(prefill?.productName ?? '');
 
   const reset = useCallback(() => {
     setBrandName('');

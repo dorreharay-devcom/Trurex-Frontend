@@ -13,11 +13,6 @@ const CONFIGS_STALE_MS = 5 * 60 * 1000;
 
 export type CreateConfigState = ReturnType<typeof useCategoryCreateConfig>;
 
-type UseCategoryCreateConfigArgs = {
-  visible: boolean;
-  flow: CreateRecFlow;
-};
-
 type ConfigsByCode = Record<string, CategoryCreateConfig>;
 
 function lookupConfig(
@@ -38,7 +33,7 @@ function hasConfig(
   return Object.prototype.hasOwnProperty.call(data, code);
 }
 
-export function useCategoryCreateConfig({ visible, flow }: UseCategoryCreateConfigArgs) {
+export function useCategoryCreateConfig(flow: CreateRecFlow) {
   const { selectedCategoryId, selectedSubcategoryCode, syncCategoryCreateShape } = flow.category;
   const { syncFormToConfig } = flow;
   const categoryApiCode = getRexCategoryApiCode(selectedCategoryId);
@@ -49,12 +44,11 @@ export function useCategoryCreateConfig({ visible, flow }: UseCategoryCreateConf
       const list = await fetchAllCategoryCreateConfigs();
       return Object.fromEntries(list.map((c) => [c.code, c]));
     },
-    enabled: visible,
     staleTime: CONFIGS_STALE_MS,
   });
 
   const needsSingleConfig = Boolean(
-    visible && categoryApiCode && configsByCode && !hasConfig(configsByCode, categoryApiCode),
+    categoryApiCode && configsByCode && !hasConfig(configsByCode, categoryApiCode),
   );
 
   const { data: fetchedSingleConfig, isLoading: singleConfigLoading } = useQuery({
@@ -113,8 +107,7 @@ export function useCategoryCreateConfig({ visible, flow }: UseCategoryCreateConf
   }, [activeCreateConfig, syncCategoryCreateShape]);
 
   const configLoading =
-    Boolean(visible && selectedCategoryId && categoryApiCode) &&
-    (configsLoading || singleConfigLoading);
+    Boolean(selectedCategoryId && categoryApiCode) && (configsLoading || singleConfigLoading);
   const configLoadError = Boolean(
     selectedCategoryId && categoryApiCode && !configLoading && !activeCreateConfig,
   );

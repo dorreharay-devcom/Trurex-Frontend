@@ -1,13 +1,4 @@
 import type { WishListWizardPrefill } from '~/features/wish-list/types/wizardPrefill';
+import { createHandoff } from '~/shared/lib/navigation/handoff';
 
-let pendingPrefill: WishListWizardPrefill | null = null;
-
-export function setWishListPrefill(prefill: WishListWizardPrefill): void {
-  pendingPrefill = prefill;
-}
-
-export function takeWishListPrefill(): WishListWizardPrefill | null {
-  const next = pendingPrefill;
-  pendingPrefill = null;
-  return next;
-}
+export const wishListPrefillHandoff = createHandoff<WishListWizardPrefill>();

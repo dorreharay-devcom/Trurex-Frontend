@@ -63,7 +63,6 @@ const STEP_CONTENT: Record<CreateRecStepId, (context: StepContext) => ReactNode>
 };
 
 type Props = {
-  visible: boolean;
   flow: CreateRecFlow;
   config: CreateConfigState;
   stepOpacity: RNAnimated.Value;
@@ -75,7 +74,6 @@ type Props = {
 };
 
 const CreateModalBody = ({
-  visible,
   flow,
   config,
   stepOpacity,
@@ -86,7 +84,7 @@ const CreateModalBody = ({
   onRetryLoad,
 }: Props) => {
   const circles = useDisplayCircles({
-    visible: visible && !loadError,
+    visible: !loadError,
     onLoaded: flow.circles.ensureDefaultCircleSelectionFromApiOrder,
   });
   const { stepId } = flow.nav;

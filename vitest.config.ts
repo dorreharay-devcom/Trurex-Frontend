@@ -11,6 +11,7 @@ const pureInclude = [
   'src/features/rex-requests/lib/needByWindow.ts',
   'src/shared/lib/errors/network.ts',
   'src/shared/lib/navigation/routeIds.ts',
+  'src/shared/lib/navigation/handoff.ts',
   'src/shared/lib/a11y.ts',
   'src/shared/lib/analytics/track.ts',
   'src/shared/lib/ui/color.ts',

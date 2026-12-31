@@ -3,8 +3,7 @@ import {
   buildSelectedSearchPlaceFromAddYourOwn,
   type AddYourOwnRecSource,
 } from '~/features/rex-create/lib/addYourOwn';
-import { persistPlace } from '~/features/rex-create/lib/place';
-import { buildSelectedSearchPlaceFromEditRow } from '~/features/rex-create/lib/place';
+import { buildSelectedSearchPlaceFromEditRow, persistPlace } from '~/features/rex-create/lib/place';
 import {
   SEARCH_MODE,
   type CreateRecSearchPlace,
@@ -15,16 +14,48 @@ import {
 } from '~/features/rex-create/types/create';
 import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
 
+type PlaceSearchFields = {
+  searchMode: SearchEntryMode;
+  searchQuery: string;
+  selectedSearchPlace: CreateRecSearchPlace | null;
+  manual: ManualPlaceDraft;
+  online: OnlinePlaceDraft;
+};
+
 const EMPTY_MANUAL: ManualPlaceDraft = { name: '', address: '', geotag: null };
 const EMPTY_ONLINE: OnlinePlaceDraft = { name: '', websiteUrl: '', locationText: '', geotag: null };
+const EMPTY_PLACE_SEARCH: PlaceSearchFields = {
+  searchMode: SEARCH_MODE.select,
+  searchQuery: '',
+  selectedSearchPlace: null,
+  manual: EMPTY_MANUAL,
+  online: EMPTY_ONLINE,
+};
 
-export function usePlaceSearch() {
-  const [searchMode, setSearchMode] = useState<SearchEntryMode>(SEARCH_MODE.select);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSearchPlace, setSelectedSearchPlace] = useState<CreateRecSearchPlace | null>(null);
+function placeSearchFrom(source: AddYourOwnRecSource | null): PlaceSearchFields {
+  if (!source) return EMPTY_PLACE_SEARCH;
+  if (source.isOnlinePlace) {
+    return {
+      ...EMPTY_PLACE_SEARCH,
+      searchMode: SEARCH_MODE.online,
+      online: { ...EMPTY_ONLINE, name: source.placeName, websiteUrl: source.placeWebsiteUrl ?? '' },
+    };
+  }
+  return {
+    ...EMPTY_PLACE_SEARCH,
+    searchQuery: source.placeName,
+    selectedSearchPlace: buildSelectedSearchPlaceFromAddYourOwn(source),
+  };
+}
+
+export function usePlaceSearch(prefill: AddYourOwnRecSource | null) {
+  const [initial] = useState(() => placeSearchFrom(prefill));
+  const [searchMode, setSearchMode] = useState(initial.searchMode);
+  const [searchQuery, setSearchQuery] = useState(initial.searchQuery);
+  const [selectedSearchPlace, setSelectedSearchPlace] = useState(initial.selectedSearchPlace);
   const [linkedPlaceId, setLinkedPlaceId] = useState<string | null>(null);
-  const [manual, setManual] = useState<ManualPlaceDraft>(EMPTY_MANUAL);
-  const [online, setOnline] = useState<OnlinePlaceDraft>(EMPTY_ONLINE);
+  const [manual, setManual] = useState(initial.manual);
+  const [online, setOnline] = useState(initial.online);
 
   const selectSearchPlace = useCallback((place: CreateRecSearchPlace) => {
     setSelectedSearchPlace(place);
@@ -105,20 +136,6 @@ export function usePlaceSearch() {
     [linkedPlaceId, searchMode, manual, selectedSearchPlace],
   );
 
-  const prefillFromAddYourOwn = useCallback((source: AddYourOwnRecSource) => {
-    if (source.isOnlinePlace) {
-      setSearchMode(SEARCH_MODE.online);
-      setOnline({
-        ...EMPTY_ONLINE,
-        name: source.placeName,
-        websiteUrl: source.placeWebsiteUrl ?? '',
-      });
-      return;
-    }
-    setSearchQuery(source.placeName);
-    setSelectedSearchPlace(buildSelectedSearchPlaceFromAddYourOwn(source));
-  }, []);
-
   const prefillFromEditRow = useCallback((row: RexForEditRow) => {
     if (row.is_online_place) {
       setSearchMode(SEARCH_MODE.online);
@@ -136,32 +153,16 @@ export function usePlaceSearch() {
     setLinkedPlaceId(row.place_id);
   }, []);
 
-  const reset = useCallback(() => {
-    setSearchMode(SEARCH_MODE.select);
-    setSearchQuery('');
-    setSelectedSearchPlace(null);
+  const hydrateFromDraft = useCallback((draft: PlaceSearchFields) => {
+    setSearchMode(draft.searchMode);
+    setSearchQuery(draft.searchQuery);
+    setSelectedSearchPlace(draft.selectedSearchPlace);
     setLinkedPlaceId(null);
-    setManual(EMPTY_MANUAL);
-    setOnline(EMPTY_ONLINE);
+    setManual(draft.manual);
+    setOnline(draft.online);
   }, []);
 
-  const hydrateFromDraft = useCallback(
-    (draft: {
-      searchMode: SearchEntryMode;
-      searchQuery: string;
-      selectedSearchPlace: CreateRecSearchPlace | null;
-      manual: ManualPlaceDraft;
-      online: OnlinePlaceDraft;
-    }) => {
-      setSearchMode(draft.searchMode);
-      setSearchQuery(draft.searchQuery);
-      setSelectedSearchPlace(draft.selectedSearchPlace);
-      setLinkedPlaceId(null);
-      setManual(draft.manual);
-      setOnline(draft.online);
-    },
-    [],
-  );
+  const reset = useCallback(() => hydrateFromDraft(EMPTY_PLACE_SEARCH), [hydrateFromDraft]);
 
   return {
     searchMode,
@@ -190,7 +191,6 @@ export function usePlaceSearch() {
     setOnlinePlaceSelected,
     backToSearchSelect,
     persistPlaceForCategory,
-    prefillFromAddYourOwn,
     prefillFromEditRow,
     hydrateFromDraft,
     reset,

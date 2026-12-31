@@ -6,24 +6,19 @@ import { useOverlaySheetPresentation } from '~/shared/hooks/useOverlaySheetPrese
 const { timing } = modalConfig;
 
 type Params = {
-  visible: boolean;
   windowHeight: number;
   stepIndex: number;
   onClose: () => void;
 };
 
-export function useModalPresentation({ visible, windowHeight, stepIndex, onClose }: Params) {
+export function useModalPresentation({ windowHeight, stepIndex, onClose }: Params) {
   const prevStepIndex = useRef(-1);
   const { sheetTranslateY, handleClose } = useOverlaySheetPresentation({
-    visible,
+    visible: true,
     windowHeight,
     onClose,
   });
   const stepOpacity = useRef(new RNAnimated.Value(1)).current;
-
-  useLayoutEffect(() => {
-    if (visible) prevStepIndex.current = -1;
-  }, [visible]);
 
   useLayoutEffect(() => {
     if (stepIndex !== prevStepIndex.current && prevStepIndex.current !== -1) {

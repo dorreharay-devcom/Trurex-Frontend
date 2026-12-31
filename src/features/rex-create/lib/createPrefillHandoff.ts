@@ -1,13 +1,4 @@
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
+import { createHandoff } from '~/shared/lib/navigation/handoff';
 
-let pendingPrefill: AddYourOwnRecSource | null = null;
-
-export function setCreatePrefill(source: AddYourOwnRecSource): void {
-  pendingPrefill = source;
-}
-
-export function takeCreatePrefill(): AddYourOwnRecSource | null {
-  const next = pendingPrefill;
-  pendingPrefill = null;
-  return next;
-}
+export const createPrefillHandoff = createHandoff<AddYourOwnRecSource>();

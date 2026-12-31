@@ -20,6 +20,11 @@ export type AddYourOwnRecSource = {
   longitude: number | null;
 };
 
+export type PendingSubcategoryPrefill = {
+  subcategoryCode: string | null;
+  questionAnswers: Record<string, string>;
+};
+
 const INVALID_LIST_CATEGORY = new Set(['all', '']);
 
 function normalizeCategoryCode(
@@ -59,6 +64,16 @@ export function buildAddYourOwnRecSource(
     locationLine: rec.location ? rec.location.trim() : null,
     latitude: rec.latitude != null && !Number.isNaN(rec.latitude) ? rec.latitude : null,
     longitude: rec.longitude != null && !Number.isNaN(rec.longitude) ? rec.longitude : null,
+  };
+}
+
+export function pendingSubcategoryPrefillFrom(
+  source: AddYourOwnRecSource | null,
+): PendingSubcategoryPrefill | null {
+  if (!source || (!source.subcategoryCode && !source.questionAnswers)) return null;
+  return {
+    subcategoryCode: source.subcategoryCode ?? null,
+    questionAnswers: source.questionAnswers ?? {},
   };
 }
 

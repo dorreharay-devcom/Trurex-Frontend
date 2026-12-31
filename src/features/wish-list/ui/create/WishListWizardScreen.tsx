@@ -19,7 +19,6 @@ const WishListWizardScreen = ({ onClose, prefill }: Props) => {
   const flow = useWishListItemWizard(prefill);
 
   const { sheetTranslateY, stepOpacity, handleClose } = useModalPresentation({
-    visible: true,
     windowHeight,
     stepIndex: flow.stepIndex,
     onClose,

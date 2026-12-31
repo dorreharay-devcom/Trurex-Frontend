@@ -12,18 +12,12 @@ import { STEP_ID } from '~/features/rex-create/types/create';
 const SAVE_DEBOUNCE_MS = 700;
 
 type Args = {
-  visible: boolean;
   isEditMode: boolean;
   hasExternalPrefill: boolean;
   flow: CreateRecFlow;
 };
 
-export function useCreateWizardDraftPersistence({
-  visible,
-  isEditMode,
-  hasExternalPrefill,
-  flow,
-}: Args) {
+export function useCreateWizardDraftPersistence({ isEditMode, hasExternalPrefill, flow }: Args) {
   const [restoreReady, setRestoreReady] = useState(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flowRef = useRef(flow);
@@ -37,12 +31,6 @@ export function useCreateWizardDraftPersistence({
   };
 
   useEffect(() => {
-    if (!visible) {
-      setRestoreReady(false);
-      cancelPendingSave();
-      return;
-    }
-
     if (isEditMode || hasExternalPrefill) {
       void clearCreateWizardDraft();
       setRestoreReady(true);
@@ -97,10 +85,10 @@ export function useCreateWizardDraftPersistence({
     return () => {
       cancelled = true;
     };
-  }, [visible, isEditMode, hasExternalPrefill]);
+  }, [isEditMode, hasExternalPrefill]);
 
   useEffect(() => {
-    if (!visible || isEditMode || hasExternalPrefill || !restoreReady) return;
+    if (isEditMode || hasExternalPrefill || !restoreReady) return;
 
     cancelPendingSave();
     saveTimer.current = setTimeout(() => {
@@ -140,7 +128,6 @@ export function useCreateWizardDraftPersistence({
       cancelPendingSave();
     };
   }, [
-    visible,
     isEditMode,
     hasExternalPrefill,
     restoreReady,

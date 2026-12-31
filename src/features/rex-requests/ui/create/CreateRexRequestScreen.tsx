@@ -21,7 +21,6 @@ const CreateRexRequestScreen = ({ onClose, editRequestId = null }: Props) => {
   const queryClient = useQueryClient();
 
   const { sheetTranslateY, stepOpacity, handleClose } = useModalPresentation({
-    visible: true,
     windowHeight,
     stepIndex: flow.stepIndex,
     onClose,

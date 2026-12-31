@@ -1,6 +1,6 @@
 import type { Href } from 'expo-router';
 import type { AddYourOwnRecSource } from '~/features/rex-create/lib/addYourOwn';
-import { setCreatePrefill } from '~/features/rex-create/lib/createPrefillHandoff';
+import { createPrefillHandoff } from '~/features/rex-create/lib/createPrefillHandoff';
 import type { Recommendation, RecommendationOpenOptions } from '~/shared/types/recommendation';
 import type { Tab } from '~/shared/config/mainTabs';
 import { toCreateRoute, toRexRoute } from '~/shared/config/routes';
@@ -15,7 +15,7 @@ export function openCreateRex(
   router: Router,
   options?: { editRexId?: string; prefill?: AddYourOwnRecSource },
 ): void {
-  if (options?.prefill) setCreatePrefill(options.prefill);
+  if (options?.prefill) createPrefillHandoff.set(options.prefill);
   router.push(toCreateRoute({ editRexId: options?.editRexId }));
 }
 
