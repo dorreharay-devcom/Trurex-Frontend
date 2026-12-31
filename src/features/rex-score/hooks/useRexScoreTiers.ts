@@ -1,17 +1,17 @@
 import { useCallback, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { queryOptions, useQuery } from '@tanstack/react-query';
 import { fetchRexScoreTiers } from '~/features/rex-score/api/rexScoreTiersApi';
 import { REX_SCORE_TIERS_QUERY_KEY } from '~/shared/config/queryKeys';
 import type { RexScoreTier } from '~/features/rex-score/types/rexScoreTier';
 
-const STALE_TIME = 24 * 60 * 60_000;
+export const rexScoreTiersQuery = queryOptions({
+  queryKey: REX_SCORE_TIERS_QUERY_KEY,
+  queryFn: fetchRexScoreTiers,
+  staleTime: 24 * 60 * 60_000,
+});
 
 export function useRexScoreTiers() {
-  const { data, isLoading } = useQuery({
-    queryKey: REX_SCORE_TIERS_QUERY_KEY,
-    queryFn: fetchRexScoreTiers,
-    staleTime: STALE_TIME,
-  });
+  const { data, isLoading } = useQuery(rexScoreTiersQuery);
 
   const tiers = useMemo(
     () => [...(data ?? [])].sort((a, b) => a.sort_order - b.sort_order),
