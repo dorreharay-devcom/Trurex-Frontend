@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { CREATE_REC_STEP_INNER } from '~/features/rex-create/config/layout';
-import { REX_HERO_ASPECT } from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
+import { REX_HERO_ASPECT } from '~/features/rex-detail/config/carousel';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { cn } from '~/shared/lib/ui/styles';
 

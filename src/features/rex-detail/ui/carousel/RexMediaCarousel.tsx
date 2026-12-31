@@ -1,129 +1,21 @@
 import React, { useMemo, useState, type ReactNode } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-  useWindowDimensions,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
-import { VideoView } from 'expo-video';
-import SignedStorageImage from '~/shared/ui/media/SignedStorageImage';
-import { VideoBadge } from '~/shared/ui/media/VideoBadge';
+import { FlatList, View, useWindowDimensions } from 'react-native';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { CREATE_REC_MODAL_MAX_W } from '~/features/rex-create/config/layout';
-import { REX_IMAGES_BUCKET } from '~/shared/config/app';
 import { useInfiniteHorizontalCarousel } from '~/features/rex-detail/hooks/useInfiniteHorizontalCarousel';
-import { useCarouselVideo, type CarouselVideo } from '~/features/rex-detail/hooks/useCarouselVideo';
-import { Theme } from '~/shared/theme/Theme';
-import { rexMediaItemsKey, rexMediaPreviewPath } from '~/shared/lib/media/rexMedia';
+import { useCarouselVideo } from '~/features/rex-detail/hooks/useCarouselVideo';
+import { rexMediaItemsKey } from '~/shared/lib/media/rexMedia';
 import { cn } from '~/shared/lib/ui/styles';
 import type { RexMediaItem } from '~/shared/types/rexMedia';
 import CarouselArrows from './common/CarouselArrows';
 import CarouselDots from './common/CarouselDots';
-import PhotoTapTarget from './common/PhotoTapTarget';
 import CarouselVideoControls from './common/CarouselVideoControls';
+import MediaSlide from './common/MediaSlide';
 
 const DEFAULT_ASPECT = 16 / 9;
-export const REX_HERO_ASPECT = 4 / 3;
 const HERO_H_PAD = 40;
-const VIDEO_BADGE_PX = 52;
 
-type VideoStatusProps = {
-  video: CarouselVideo | null;
-};
-
-function VideoStatus({ video }: VideoStatusProps) {
-  if (video?.failed) {
-    return (
-      <View className="absolute inset-0 items-center justify-center bg-black/50">
-        <Text className="px-6 text-center text-sm text-white">
-          This video couldn&apos;t be loaded. Try again later.
-        </Text>
-      </View>
-    );
-  }
-  if (video) {
-    return (
-      <View className="absolute inset-0 items-center justify-center bg-black/30">
-        <ActivityIndicator color={Theme.colors.white} />
-      </View>
-    );
-  }
-  return <VideoBadge size={VIDEO_BADGE_PX} />;
-}
-
-type SlideProps = {
-  item: RexMediaItem;
-  index: number;
-  label: string;
-  video: CarouselVideo | null;
-  onPhotoPress?: (index: number) => void;
-  onPlay: (index: number) => void;
-  photoFallback?: ReactNode;
-  className?: string;
-  style?: StyleProp<ViewStyle>;
-};
-
-function MediaSlide({
-  item,
-  index,
-  label,
-  video,
-  onPhotoPress,
-  onPlay,
-  photoFallback,
-  className,
-  style,
-}: SlideProps) {
-  const isVideo = item.kind === 'video';
-  if (isVideo && video?.ready) {
-    return (
-      <Pressable
-        onPress={video.togglePlayback}
-        className={cn('bg-black', className)}
-        style={style}
-        accessibilityRole="button"
-        accessibilityLabel={video.isPlaying ? `Pause ${label}` : `Play ${label}`}
-      >
-        <VideoView
-          ref={video.viewRef}
-          player={video.player}
-          style={styles.fill}
-          contentFit="contain"
-          nativeControls={video.fullscreen}
-          allowsFullscreen
-          onFullscreenEnter={video.onFullscreenEnter}
-          onFullscreenExit={video.onFullscreenExit}
-        />
-      </Pressable>
-    );
-  }
-  return (
-    <PhotoTapTarget
-      index={index}
-      onPress={isVideo ? onPlay : onPhotoPress}
-      accessibilityLabel={isVideo ? `${label}, video` : label}
-      accessibilityHint={isVideo ? 'Plays the video' : undefined}
-      className={className}
-      style={style}
-    >
-      <SignedStorageImage
-        bucket={REX_IMAGES_BUCKET}
-        storagePath={rexMediaPreviewPath(item)}
-        className="h-full w-full"
-        contentFit="cover"
-        skeletonUntilLoaded
-        accessibilityLabel={label}
-        fallback={photoFallback}
-      />
-      {isVideo ? <VideoStatus video={video} /> : null}
-    </PhotoTapTarget>
-  );
-}
+const keyExtractor = (_: RexMediaItem, index: number) => `img-${index}`;
 
 type Props = {
   items: RexMediaItem[];
@@ -214,7 +106,7 @@ function RexMediaCarousel({
         <FlatList
           ref={listRef}
           data={listData}
-          keyExtractor={(_, i) => `img-${i}`}
+          keyExtractor={keyExtractor}
           style={{ width: '100%', height: itemH }}
           horizontal
           nestedScrollEnabled
@@ -256,9 +148,5 @@ function RexMediaCarousel({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  fill: { width: '100%', height: '100%' },
-});
 
 export default RexMediaCarousel;

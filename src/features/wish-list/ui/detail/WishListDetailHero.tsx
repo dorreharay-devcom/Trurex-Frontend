@@ -6,9 +6,8 @@ import { PRODUCT_BRAND_CATEGORY_CODE } from '~/features/wish-list/config/rexBrid
 import type { RexVideo } from '~/shared/types/rexMedia';
 import { viewerPhotosFromPaths } from '~/features/rex-detail/lib/photoViewer';
 import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
-import RexMediaCarousel, {
-  REX_HERO_ASPECT,
-} from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
+import { REX_HERO_ASPECT } from '~/features/rex-detail/config/carousel';
+import RexMediaCarousel from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
 
 type Props = {
   photoPaths: string[];

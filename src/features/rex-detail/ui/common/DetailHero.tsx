@@ -8,7 +8,8 @@ import { CATEGORY_ICON_FALLBACK } from '~/shared/api/categories';
 import { categoryDisplayLabel } from '~/shared/lib/recommendation';
 import type { RexDetailView } from '~/features/rex-detail/hooks/useRexDetail';
 import type { Recommendation } from '~/shared/types/recommendation';
-import RexMediaCarousel, { REX_HERO_ASPECT as HERO_ASPECT } from '../carousel/RexMediaCarousel';
+import { REX_HERO_ASPECT } from '~/features/rex-detail/config/carousel';
+import RexMediaCarousel from '../carousel/RexMediaCarousel';
 import PhotoTapTarget from '../carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '../viewer/RexPhotoViewer';
 
@@ -28,7 +29,7 @@ function HeroMedia({ recommendation, detail, onItemPress }: HeroMediaProps) {
     return (
       <View
         className="w-full"
-        style={{ aspectRatio: HERO_ASPECT }}
+        style={{ aspectRatio: REX_HERO_ASPECT }}
         accessibilityLabel="Loading photos"
       >
         <Skeleton className="h-full w-full rounded-none bg-muted/40" />
@@ -40,7 +41,7 @@ function HeroMedia({ recommendation, detail, onItemPress }: HeroMediaProps) {
     return (
       <RexMediaCarousel
         items={galleryItems}
-        aspect={HERO_ASPECT}
+        aspect={REX_HERO_ASPECT}
         accessibilityLabelBase={recommendation.title}
         onItemPress={onItemPress}
       />
@@ -54,7 +55,7 @@ function HeroMedia({ recommendation, detail, onItemPress }: HeroMediaProps) {
         onPress={onItemPress}
         accessibilityLabel={recommendation.title}
         className="w-full overflow-hidden"
-        style={{ aspectRatio: HERO_ASPECT }}
+        style={{ aspectRatio: REX_HERO_ASPECT }}
       >
         <SignedStorageImage
           bucket={REX_IMAGES_BUCKET}
@@ -74,7 +75,7 @@ function HeroMedia({ recommendation, detail, onItemPress }: HeroMediaProps) {
       categoryIcon={recommendation.categoryIcon}
       colors={recommendation.placeholderColors}
       className="w-full"
-      style={{ aspectRatio: HERO_ASPECT }}
+      style={{ aspectRatio: REX_HERO_ASPECT }}
       emojiSize={54}
       accessibilityLabel={recommendation.title}
     />
