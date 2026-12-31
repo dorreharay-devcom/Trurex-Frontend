@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import {
   REX_REQUEST_STEP_ORDER,
   type RexRequestStepId,
-} from '~/features/rex-requests/hooks/create/useCreateRexRequestWizard';
+} from '~/features/rex-requests/config/steps';
 import { cn } from '~/shared/lib/ui/styles';
 
 const LABELS: Record<RexRequestStepId, string> = {

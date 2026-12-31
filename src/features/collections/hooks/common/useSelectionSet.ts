@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 
-export function useSelectionSet() {
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+export function useSelectionSet(initial: Iterable<string> = []) {
+  const [selected, setSelected] = useState<Set<string>>(() => new Set(initial));
 
   const toggle = useCallback((id: string) => {
     setSelected((prev) => {

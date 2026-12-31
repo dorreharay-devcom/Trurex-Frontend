@@ -1,9 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import {
-  WISH_LIST_STEP_ORDER,
-  type WishListStepId,
-} from '~/features/wish-list/hooks/create/useWishListItemWizard';
+import { WISH_LIST_STEP_ORDER, type WishListStepId } from '~/features/wish-list/config/steps';
 import { cn } from '~/shared/lib/ui/styles';
 
 const LABELS: Record<WishListStepId, string> = {

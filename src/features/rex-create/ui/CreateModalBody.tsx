@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { View, Animated as RNAnimated } from 'react-native';
-import { STEP_ID } from '~/features/rex-create/types/create';
+import { STEP_ID, type CreateRecStepId } from '~/features/rex-create/types/create';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import type { CreateConfigState } from '~/features/rex-create/hooks/useCategoryCreateConfig';
-import { useDisplayCircles } from '~/features/circles/hooks/useDisplayCircles';
+import {
+  useDisplayCircles,
+  type DisplayCirclesState,
+} from '~/features/circles/hooks/useDisplayCircles';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
 import StepSkeleton from './StepSkeleton';
 import {
@@ -16,6 +19,48 @@ import {
   CirclesStep,
   ConfirmStep,
 } from './steps';
+
+type StepContext = {
+  flow: CreateRecFlow;
+  config: CreateConfigState;
+  circles: DisplayCirclesState;
+  onTagLocation: () => void;
+  tagLocationLoading: boolean;
+};
+
+const STEP_CONTENT: Record<CreateRecStepId, (context: StepContext) => ReactNode> = {
+  [STEP_ID.search]: ({ flow, onTagLocation, tagLocationLoading }) => (
+    <SearchStep flow={flow} onTagLocation={onTagLocation} tagLocationLoading={tagLocationLoading} />
+  ),
+  [STEP_ID.category]: ({ flow }) => (
+    <Category
+      selectedCategoryId={flow.category.selectedCategoryId}
+      onSelectCategory={flow.category.setSelectedCategoryId}
+      autoSuggestedCategoryId={flow.category.autoSuggestedCategoryId}
+    />
+  ),
+  [STEP_ID.type]: ({ flow, config }) => (
+    <SubCategory
+      subCategories={config.subcategoryOptions}
+      selected={flow.category.selectedSubcategoryCode}
+      onSelect={flow.category.setSelectedSubcategoryCode}
+    />
+  ),
+  [STEP_ID.brandProduct]: ({ flow }) => (
+    <BrandProduct
+      brandName={flow.productBrand.brandName}
+      onChangeBrandName={flow.productBrand.setBrandName}
+      productName={flow.productBrand.productName}
+      onChangeProductName={flow.productBrand.setProductName}
+    />
+  ),
+  [STEP_ID.scorecard]: ({ flow, config }) => <ScorecardStep flow={flow} config={config} />,
+  [STEP_ID.media]: ({ flow }) => <MediaStep flow={flow} />,
+  [STEP_ID.circles]: ({ flow, circles }) => <CirclesStep flow={flow} circles={circles} />,
+  [STEP_ID.confirm]: ({ flow, config, circles }) => (
+    <ConfirmStep flow={flow} config={config} circleTitleLookup={circles.circleTitleLookup} />
+  ),
+};
 
 type Props = {
   visible: boolean;
@@ -58,47 +103,7 @@ const CreateModalBody = ({
         ) : initialLoading ? (
           <StepSkeleton />
         ) : (
-          <>
-            {stepId === STEP_ID.search && (
-              <SearchStep
-                flow={flow}
-                onTagLocation={onTagLocation}
-                tagLocationLoading={tagLocationLoading}
-              />
-            )}
-            {stepId === STEP_ID.category && (
-              <Category
-                selectedCategoryId={flow.category.selectedCategoryId}
-                onSelectCategory={flow.category.setSelectedCategoryId}
-                autoSuggestedCategoryId={flow.category.autoSuggestedCategoryId}
-              />
-            )}
-            {stepId === STEP_ID.type && (
-              <SubCategory
-                subCategories={config.subcategoryOptions}
-                selected={flow.category.selectedSubcategoryCode}
-                onSelect={flow.category.setSelectedSubcategoryCode}
-              />
-            )}
-            {stepId === STEP_ID.brandProduct && (
-              <BrandProduct
-                brandName={flow.productBrand.brandName}
-                onChangeBrandName={flow.productBrand.setBrandName}
-                productName={flow.productBrand.productName}
-                onChangeProductName={flow.productBrand.setProductName}
-              />
-            )}
-            {stepId === STEP_ID.scorecard && <ScorecardStep flow={flow} config={config} />}
-            {stepId === STEP_ID.media && <MediaStep flow={flow} />}
-            {stepId === STEP_ID.circles && <CirclesStep flow={flow} circles={circles} />}
-            {stepId === STEP_ID.confirm && (
-              <ConfirmStep
-                flow={flow}
-                config={config}
-                circleTitleLookup={circles.circleTitleLookup}
-              />
-            )}
-          </>
+          STEP_CONTENT[stepId]({ flow, config, circles, onTagLocation, tagLocationLoading })
         )}
       </RNAnimated.View>
     </View>

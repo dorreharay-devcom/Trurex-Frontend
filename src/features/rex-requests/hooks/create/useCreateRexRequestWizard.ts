@@ -8,22 +8,16 @@ import {
   getRexRequestDetail,
 } from '~/features/rex-requests/api/rexRequestsApi';
 import type { NeedBy } from '~/features/rex-requests/config/needBy';
+import { REX_REQUEST_STEP_ORDER } from '~/features/rex-requests/config/steps';
+import { canProceedRexRequestStep } from '~/features/rex-requests/lib/steps';
 import type { CreateRecSearchPlace } from '~/features/rex-create/types/create';
 import type { ManualPlaceGeotagResult } from '~/features/rex-create/hooks/useManualPlaceGeotag';
 import { toastError } from '~/shared/lib/appToast';
 import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
+import { toggleValue } from '~/shared/lib/data/toggleValue';
 import { assertOnlineForMutation } from '~/shared/lib/network/assertOnline';
 import { track, AnalyticsEvent } from '~/shared/lib/analytics/track';
-
-export const REX_REQUEST_STEP_ORDER = [
-  'details',
-  'category',
-  'needBy',
-  'circles',
-  'confirm',
-] as const;
-export type RexRequestStepId = (typeof REX_REQUEST_STEP_ORDER)[number];
 
 function locationTextFromPlace(place: CreateRecSearchPlace): string {
   return [place.title, place.subtitle].filter((part) => part.trim().length > 0).join(', ');
@@ -43,9 +37,7 @@ export function useCreateRexRequestWizard(editRequestId?: string | null) {
   const { data: categoryRows } = useActiveCategories(true);
   const [selectedCategoryCodes, setSelectedCategoryCodes] = useState<string[]>([]);
   const toggleCategoryCode = (code: string) => {
-    setSelectedCategoryCodes((prev) =>
-      prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code],
-    );
+    setSelectedCategoryCodes((prev) => toggleValue(prev, code));
   };
   const selectedCategoryRows = useMemo(
     () => categoryRows?.filter((row) => selectedCategoryCodes.includes(row.code)) ?? [],
@@ -97,20 +89,12 @@ export function useCreateRexRequestWizard(editRequestId?: string | null) {
     };
   }, [editRequestId, prefillFromSharing]);
 
-  const canProceed = useMemo(() => {
-    switch (stepId) {
-      case 'details':
-        return lookingForText.trim().length > 0;
-      case 'category':
-        return selectedCategoryRows.length > 0;
-      case 'needBy':
-        return needBy != null;
-      case 'circles':
-        return ringSelection.selectedCircleIds.size > 0;
-      case 'confirm':
-        return true;
-    }
-  }, [stepId, lookingForText, selectedCategoryRows, needBy, ringSelection.selectedCircleIds]);
+  const canProceed = canProceedRexRequestStep(stepId, {
+    lookingForText,
+    selectedCategoryCount: selectedCategoryRows.length,
+    needBy,
+    selectedCircleCount: ringSelection.selectedCircleIds.size,
+  });
 
   const isFirstStep = stepIndex === 0;
   const isLastStep = stepIndex === REX_REQUEST_STEP_ORDER.length - 1;

@@ -70,14 +70,14 @@ function hasCompleteManualPlace(d: CanProceedDeps): boolean {
   );
 }
 
-function hasCompleteSearchPlace(d: CanProceedDeps): boolean {
-  if (d.searchMode === SEARCH_MODE.online) return d.onlineName.trim().length > 0;
-  if (d.searchMode === SEARCH_MODE.manual) return hasCompleteManualPlace(d);
-  return d.selectedSearchPlace !== null;
-}
+const SEARCH_PLACE_GUARDS: Record<SearchEntryMode, (d: CanProceedDeps) => boolean> = {
+  [SEARCH_MODE.select]: (d) => d.selectedSearchPlace !== null,
+  [SEARCH_MODE.online]: (d) => d.onlineName.trim().length > 0,
+  [SEARCH_MODE.manual]: hasCompleteManualPlace,
+};
 
 const STEP_GUARDS: Record<CreateRecStepId, (d: CanProceedDeps) => boolean> = {
-  search: hasCompleteSearchPlace,
+  search: (d) => SEARCH_PLACE_GUARDS[d.searchMode](d),
   category: (d) => d.selectedCategoryId !== null,
   type: (d) => d.selectedSubcategoryCode !== null,
   brandProduct: (d) => d.brandName.trim().length > 0,
