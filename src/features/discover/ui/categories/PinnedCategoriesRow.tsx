@@ -43,8 +43,8 @@ const PinnedCategoriesRow = ({
       >
         Your Categories
       </FilterSectionLabel>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View className="flex-row flex-nowrap gap-2 pb-1">
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-1 -mt-1">
+        <View className="flex-row flex-nowrap gap-2 p-1">
           {cats.map((cat) => (
             <PinnedCategoryPill
               key={cat.id}
