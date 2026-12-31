@@ -16,8 +16,12 @@ function DiscoverFallback({ message, onGoToDiscover }: FallbackProps) {
   return (
     <View className="flex-1 justify-center items-center px-6">
       <Text className="text-center text-foreground mb-4">{message}</Text>
-      <Pressable onPress={onGoToDiscover} className="py-2 px-4 bg-primary rounded-lg">
-        <Text className="text-white font-semibold">Go to Discover</Text>
+      <Pressable
+        onPress={onGoToDiscover}
+        accessibilityRole="button"
+        className="py-2 px-4 bg-primary rounded-lg"
+      >
+        <Text className="text-primary-foreground font-semibold">Go to Discover</Text>
       </Pressable>
     </View>
   );

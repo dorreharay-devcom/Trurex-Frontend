@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { PlusCircle } from 'lucide-react-native';
+import { Theme } from '~/shared/theme/Theme';
 
 type EmptyStateProps = {
   loading: boolean;
@@ -23,8 +24,8 @@ const EmptyState = ({ loading, onCreateRex }: EmptyStateProps) => {
           activeOpacity={0.8}
           className="flex-row items-center gap-2 px-5 py-2.5 rounded-xl bg-primary"
         >
-          <PlusCircle size={16} color="white" />
-          <Text className="text-sm font-semibold text-white">Add Recommendation</Text>
+          <PlusCircle size={16} color={Theme.colors.primaryForeground} />
+          <Text className="text-sm font-semibold text-primary-foreground">Add Recommendation</Text>
         </TouchableOpacity>
       )}
     </View>

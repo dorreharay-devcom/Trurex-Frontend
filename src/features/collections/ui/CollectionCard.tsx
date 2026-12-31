@@ -64,7 +64,9 @@ const CollectionCard: React.FC<CollectionCardProps> = ({
         <View
           className={`rounded-full px-2 py-0.5 ${collection.is_my_collection ? 'bg-primary' : 'bg-black/50'}`}
         >
-          <Text className="text-[10px] font-semibold text-white">
+          <Text
+            className={`text-[10px] font-semibold ${collection.is_my_collection ? 'text-primary-foreground' : 'text-white'}`}
+          >
             {collection.is_my_collection ? 'Mine' : 'Saved'}
           </Text>
         </View>
