@@ -20,7 +20,7 @@ import {
 import { patchFeedCommentCount } from '~/features/rex-detail/lib/patchRecommendationCaches';
 import type { MentionRef } from '~/features/mentions/types/mention';
 import type { RexComment } from '~/features/rex-detail/types/rexComment';
-import { assertOnlineForMutation } from '~/shared/lib/network/assertOnline';
+import { requireOnlineForMutation } from '~/shared/lib/network/assertOnline';
 import { subscribeRealtimeWithResume } from '~/shared/lib/realtime/subscribeWithResume';
 
 const REALTIME_SELF_ECHO_MS = 1_500;
@@ -139,7 +139,8 @@ export function useRexComments(rexId: string) {
 
   const addComment = useCallback(
     async (body: string, parentCommentId: string | null = null, mentions: MentionRef[] = []) => {
-      if (!activeProfile || !assertOnlineForMutation('Comments')) return;
+      if (!activeProfile) return;
+      requireOnlineForMutation('Comments');
       const optimistic = optimisticRexComment({
         rexId,
         body,
@@ -154,7 +155,7 @@ export function useRexComments(rexId: string) {
 
   const deleteComment = useCallback(
     async (commentId: string) => {
-      if (!assertOnlineForMutation('Comments')) return;
+      requireOnlineForMutation('Comments');
       await removeComment(commentId);
     },
     [removeComment],
@@ -162,7 +163,8 @@ export function useRexComments(rexId: string) {
 
   const toggleCommentLike = useCallback(
     async (commentId: string, currentlyLiked: boolean) => {
-      if (!assertOnlineForMutation('Comments') || likesInFlight.current.has(commentId)) return;
+      requireOnlineForMutation('Comments');
+      if (likesInFlight.current.has(commentId)) return;
       likesInFlight.current.add(commentId);
       await setCommentLike({ commentId, liked: !currentlyLiked });
     },

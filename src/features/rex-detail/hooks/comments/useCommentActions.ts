@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { toastError } from '~/shared/lib/appToast';
 import { didAccountFrozenMutationToast } from '~/shared/lib/errors/restriction';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
+import { isOfflineMutationBlocked } from '~/shared/lib/network/assertOnline';
 
 export async function runCommentMutation(
   failTitle: string,
@@ -11,7 +12,7 @@ export async function runCommentMutation(
     await action();
     return true;
   } catch (e) {
-    if (!didAccountFrozenMutationToast(e)) {
+    if (!didAccountFrozenMutationToast(e) && !isOfflineMutationBlocked(e)) {
       toastError(failTitle, unknownErrorMessage(e, 'Try again.'));
     }
     return false;

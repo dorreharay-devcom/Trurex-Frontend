@@ -7,7 +7,7 @@ import {
 } from '~/features/rex-requests/api/rexRequestsApi';
 import type { RexRequestCommentRow } from '~/features/rex-requests/api/types';
 import { REX_REQUEST_QUERY_KEYS } from '~/features/rex-requests/config/queryKeys';
-import { assertOnlineForMutation } from '~/shared/lib/network/assertOnline';
+import { requireOnlineForMutation } from '~/shared/lib/network/assertOnline';
 
 const NO_COMMENTS: RexRequestCommentRow[] = [];
 
@@ -37,7 +37,7 @@ export function useRexRequestComments(requestId: string) {
 
   const addComment = useCallback(
     async (body: string) => {
-      if (!assertOnlineForMutation('Commenting')) return;
+      requireOnlineForMutation('Commenting');
       await postComment(body);
     },
     [postComment],
@@ -45,7 +45,7 @@ export function useRexRequestComments(requestId: string) {
 
   const deleteComment = useCallback(
     async (commentId: string) => {
-      if (!assertOnlineForMutation('Deleting')) return;
+      requireOnlineForMutation('Deleting');
       await removeComment(commentId);
     },
     [removeComment],
