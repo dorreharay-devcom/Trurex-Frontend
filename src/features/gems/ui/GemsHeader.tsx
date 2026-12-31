@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import TabSearchRow from '~/shared/ui/primitives/TabSearchRow';
 import NewItemButton from '~/shared/ui/primitives/NewItemButton';
 import SegmentedControl from '~/shared/ui/primitives/SegmentedControl';
+import { TabTopChrome } from '~/shared/ui/layout/TabTopChrome';
 import {
   GEMS_TAB,
   GEMS_TAB_ORDER,
@@ -28,7 +29,7 @@ function GemsHeader({
   onCreate,
 }: Props) {
   return (
-    <View className="gap-4 px-4 pb-4 pt-5">
+    <TabTopChrome className="px-4">
       <SegmentedControl
         options={GEMS_TAB_ORDER.map((id) => ({
           id,
@@ -71,7 +72,7 @@ function GemsHeader({
           collections.
         </Text>
       ) : null}
-    </View>
+    </TabTopChrome>
   );
 }
 

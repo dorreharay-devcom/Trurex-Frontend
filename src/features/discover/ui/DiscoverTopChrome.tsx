@@ -1,6 +1,7 @@
 import React, { type ReactNode } from 'react';
 import { View } from 'react-native';
 import DiscoverTabs from '~/features/discover/ui/DiscoverTabs';
+import { TabTopChrome } from '~/shared/ui/layout/TabTopChrome';
 import type { DiscoverTab } from '~/features/discover/config/tabs';
 
 type Props = {
@@ -11,12 +12,12 @@ type Props = {
 
 function DiscoverTopChrome({ activeTab, onChangeTab, children }: Props) {
   return (
-    <View className="gap-3 pb-4 pt-3">
+    <TabTopChrome>
       <View className="px-4">
         <DiscoverTabs activeTab={activeTab} onChange={onChangeTab} />
       </View>
       {children}
-    </View>
+    </TabTopChrome>
   );
 }
 
