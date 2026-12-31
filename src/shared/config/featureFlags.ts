@@ -1,1 +1,0 @@
-export const TEMPORARY_ENABLE_BUSINESS_PROFILE_CLAIM = true;

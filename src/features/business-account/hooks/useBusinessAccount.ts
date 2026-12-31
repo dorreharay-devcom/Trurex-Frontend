@@ -6,7 +6,6 @@ import { useMyProfiles } from '~/features/business-account/hooks/useMyProfiles';
 import { resolveAccountKind } from '~/features/business-account/lib/accountKind';
 import { canStartBusinessClaim } from '~/features/business-account/lib/claimEligibility';
 import type { MyProfile } from '~/features/business-account/types/myProfile';
-import { TEMPORARY_ENABLE_BUSINESS_PROFILE_CLAIM } from '~/shared/config/featureFlags';
 
 const NO_PROFILES: readonly MyProfile[] = [];
 
@@ -16,9 +15,7 @@ export function useBusinessAccount() {
   const myProfiles = useMyProfiles();
   const profiles = myProfiles.data ?? NO_PROFILES;
 
-  const claimStatus = TEMPORARY_ENABLE_BUSINESS_PROFILE_CLAIM
-    ? parseBusinessClaimStatus(userConfig?.business_claim_status)
-    : null;
+  const claimStatus = parseBusinessClaimStatus(userConfig?.business_claim_status);
   const kind = resolveAccountKind(profiles);
 
   return {
@@ -28,8 +25,7 @@ export function useBusinessAccount() {
     claimStatus,
     isBusinessAccount: kind !== ACCOUNT_KIND.regular,
     isReadOnly,
-    canStartClaim:
-      TEMPORARY_ENABLE_BUSINESS_PROFILE_CLAIM && canStartBusinessClaim({ claimStatus, isReadOnly }),
+    canStartClaim: canStartBusinessClaim({ claimStatus, isReadOnly }),
     isLoading: configLoading || myProfiles.isLoading,
   };
 }

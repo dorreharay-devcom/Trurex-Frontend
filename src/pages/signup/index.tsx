@@ -14,7 +14,6 @@ import {
   OAuthSocialButtons,
   useSignupByEmail,
 } from '~/features/auth';
-import { TEMPORARY_ENABLE_BUSINESS_PROFILE_CLAIM } from '~/shared/config/featureFlags';
 
 const SignupPage = () => {
   const signup = useSignupByEmail();
@@ -24,16 +23,12 @@ const SignupPage = () => {
       <AuthBrandHeader subtitle="Create your TruRex account" />
 
       <View className="gap-4">
-        {TEMPORARY_ENABLE_BUSINESS_PROFILE_CLAIM && (
-          <>
-            <SignupAccountTypeTabs
-              value={signup.accountType}
-              onChange={signup.selectAccountType}
-              disabled={signup.busy}
-            />
-            <View className="h-px bg-border" />
-          </>
-        )}
+        <SignupAccountTypeTabs
+          value={signup.accountType}
+          onChange={signup.selectAccountType}
+          disabled={signup.busy}
+        />
+        <View className="h-px bg-border" />
         <OAuthSocialButtons
           disabled={signup.busy}
           onGooglePress={() => signup.handleOAuthSignup('google')}
