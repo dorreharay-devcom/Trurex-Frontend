@@ -14,9 +14,6 @@ import {
 } from '~/shared/lib/data/guards';
 import { throwRpcIfFailed } from '~/shared/lib/errors/restriction';
 
-const CIRCLE_TABLE_COLUMNS =
-  'id, owner_id, name, description, icon_url, color, system_kind, is_active, created_at, updated_at' as const;
-
 function asCircleRow(data: unknown): CircleApiRow {
   if (!isPlainObject(data)) {
     throw new Error('Invalid circle response');
@@ -24,25 +21,15 @@ function asCircleRow(data: unknown): CircleApiRow {
   return data as CircleApiRow;
 }
 
-async function fetchMyCirclesViaPostgrest(): Promise<CircleApiRow[]> {
-  const { data, error } = await Backend.from('circles')
-    .select(CIRCLE_TABLE_COLUMNS)
-    .order('created_at', { ascending: false });
-  throwRpcIfFailed({ data, error });
-  return unknownAsArray<CircleApiRow>(data).map((row) => ({
-    ...row,
-    invitation_code: row.invitation_code ?? null,
-  }));
-}
-
 export async function fetchMyCircles(): Promise<CircleApiRow[]> {
-  const { data, error } = await Backend.functions.invoke<{ circles: CircleApiRow[] }>('circles', {
+  const response = await Backend.functions.invoke<{ circles: CircleApiRow[] }>('circles', {
     method: 'GET',
   });
-  if (!error && Array.isArray(data?.circles)) {
-    return data.circles;
+  throwRpcIfFailed(response);
+  if (!Array.isArray(response.data.circles)) {
+    throw new Error('Invalid circles response');
   }
-  return fetchMyCirclesViaPostgrest();
+  return response.data.circles;
 }
 
 export async function addCircleMember(circleId: string, userId: string): Promise<void> {
