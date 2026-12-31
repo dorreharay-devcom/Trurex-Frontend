@@ -1,15 +1,23 @@
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View, type ViewStyle } from 'react-native';
+import type { ListRenderItem } from '@shopify/flash-list';
 import SheetHeader from '~/shared/ui/overlay/SheetHeader';
 import SelectableSheetRow from '~/features/collections/ui/common/SelectableSheetRow';
 import SelectableSheetRowSkeleton from '~/features/collections/ui/common/SelectableSheetRowSkeleton';
 import SearchQueryField from '~/shared/ui/primitives/SearchQueryField';
 import { CLAIM_SEARCH_MIN_LENGTH } from '~/features/business-account/config/claim';
 import { useBusinessClaimSearch } from '~/features/business-account/hooks/useBusinessClaimSearch';
-import { withWebContainer } from '~/shared/lib/ui/styles';
+import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { FeedList } from '~/shared/ui/layout/FeedList';
 import { RexCoverThumbnail } from '~/shared/ui/media/RexCoverThumbnail';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
+
+const RESULTS_CONTENT_STYLE: ViewStyle = {
+  ...webContainerStyle,
+  paddingHorizontal: 12,
+  paddingBottom: 12,
+};
 
 type Props = {
   onPick: (rexId: string, title: string) => void;
@@ -17,8 +25,23 @@ type Props = {
 };
 
 type Search = ReturnType<typeof useBusinessClaimSearch>;
+type SearchRow = Search['rows'][number];
 
-function SearchResults({ search, onPick }: { search: Search; onPick: Props['onPick'] }) {
+const NO_RESULTS: SearchRow[] = [];
+
+function resultKey(rec: SearchRow): string {
+  return rec.id;
+}
+
+function ResultGap() {
+  return <View className="h-0.5" />;
+}
+
+function hasResults(search: Search): boolean {
+  return !search.isIdle && !search.isSearching && !search.isError;
+}
+
+function SearchStatus({ search }: { search: Search }) {
   if (search.isIdle) {
     return (
       <Text className="py-6 text-center text-sm text-muted-foreground">
@@ -32,36 +55,26 @@ function SearchResults({ search, onPick }: { search: Search; onPick: Props['onPi
   if (search.isError) {
     return <QueryErrorState title="Couldn't search" compact onRetry={search.retry} />;
   }
-  if (search.rows.length === 0) {
-    return (
-      <Text className="py-6 text-center text-sm text-muted-foreground">
-        No Rex mention this business yet.
-      </Text>
-    );
-  }
   return (
-    <>
-      {search.rows.map((rec) => (
-        <SelectableSheetRow
-          key={rec.id}
-          thumbnail={<RexCoverThumbnail rec={rec} className="h-10 w-10 rounded-lg" />}
-          title={rec.title}
-          subtitle={rec.locationText ?? rec.location ?? rec.category}
-          selected={false}
-          onPress={() => onPick(rec.id, rec.title)}
-        />
-      ))}
-      <LoadMoreButton
-        visible={search.hasNextPage}
-        loading={search.isFetchingNextPage}
-        onPress={search.fetchNextPage}
-      />
-    </>
+    <Text className="py-6 text-center text-sm text-muted-foreground">
+      No Rex mention this business yet.
+    </Text>
   );
 }
 
 function BusinessClaimFindStep({ onPick, onCancel }: Props) {
   const search = useBusinessClaimSearch();
+  const rows = hasResults(search) ? search.rows : NO_RESULTS;
+
+  const renderResult: ListRenderItem<SearchRow> = ({ item: rec }) => (
+    <SelectableSheetRow
+      thumbnail={<RexCoverThumbnail rec={rec} className="h-10 w-10 rounded-lg" />}
+      title={rec.title}
+      subtitle={rec.locationText ?? rec.location ?? rec.category}
+      selected={false}
+      onPress={() => onPick(rec.id, rec.title)}
+    />
+  );
 
   return (
     <>
@@ -79,18 +92,26 @@ function BusinessClaimFindStep({ onPick, onCancel }: Props) {
           placeholder="Search by business name"
         />
       </View>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={withWebContainer({
-          paddingHorizontal: 12,
-          paddingBottom: 12,
-          gap: 2,
-        })}
-        style={{ flex: 1 }}
-      >
-        <SearchResults search={search} onPick={onPick} />
-      </ScrollView>
+      <View className="min-h-0 flex-1">
+        <FeedList
+          data={rows}
+          keyExtractor={resultKey}
+          renderItem={renderResult}
+          ItemSeparatorComponent={ResultGap}
+          ListEmptyComponent={<SearchStatus search={search} />}
+          ListFooterComponent={
+            rows.length > 0 ? (
+              <LoadMoreButton
+                visible={search.hasNextPage}
+                loading={search.isFetchingNextPage}
+                onPress={search.fetchNextPage}
+              />
+            ) : null
+          }
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={RESULTS_CONTENT_STYLE}
+        />
+      </View>
     </>
   );
 }

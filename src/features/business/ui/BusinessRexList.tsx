@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { FlashList, type ListRenderItem } from '@shopify/flash-list';
 import BusinessRexCard, {
   BUSINESS_REX_CARD_HEIGHT,
   BUSINESS_REX_CARD_WIDTH,
@@ -8,9 +9,14 @@ import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
 import type { PlaceRexRow } from '~/features/business/types/placeRex';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
-const ROW_CONTENT_STYLE = { alignItems: 'flex-start' as const };
+const ROW_CONTENT_STYLE = { paddingBottom: 4 };
+const CARD_GAP_STYLE = { marginLeft: 12 };
 const EMPTY_CARD_HEIGHT = 280;
 const SKELETON_COUNT = 3;
+
+function rowKey(row: PlaceRexRow): string {
+  return row.id;
+}
 
 function BusinessRexEmptyCard() {
   return (
@@ -68,23 +74,22 @@ function BusinessRexList({
     return <BusinessRexEmptyCard />;
   }
 
+  const renderCard: ListRenderItem<PlaceRexRow> = ({ item, index }) => (
+    <View style={index > 0 ? CARD_GAP_STYLE : undefined}>
+      <BusinessRexCard row={item} categoryIcon={categoryIcon} onPress={() => onOpenRex(item.id)} />
+    </View>
+  );
+
   return (
     <View>
-      <ScrollView
+      <FlashList
         horizontal
+        data={rows}
+        keyExtractor={rowKey}
+        renderItem={renderCard}
         showsHorizontalScrollIndicator={false}
-        contentContainerClassName="gap-3 pb-1"
         contentContainerStyle={ROW_CONTENT_STYLE}
-      >
-        {rows.map((row) => (
-          <BusinessRexCard
-            key={row.id}
-            row={row}
-            categoryIcon={categoryIcon}
-            onPress={() => onOpenRex(row.id)}
-          />
-        ))}
-      </ScrollView>
+      />
       <LoadMoreButton visible={hasNextPage} loading={isFetchingNextPage} onPress={onLoadMore} />
     </View>
   );
