@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useAuth } from '~/features/auth/providers';
 import { useEnterApp } from '~/features/auth/hooks/useEnterApp';
 import { canAddAccount } from '~/features/auth/lib/savedAccounts';
-import { ACCOUNT_MODE, type AccountMode } from '~/features/business-account/config/accountMode';
+import type { AccountMode } from '~/features/business-account/config/accountMode';
 import { useAccountMode } from '~/features/business-account/hooks/useAccountMode';
 import { Routes } from '~/shared/config/routes';
 import { toastError } from '~/shared/lib/appToast';
@@ -29,7 +29,7 @@ export function useAccountMenu() {
       }),
     [visibleTab, mode, user?.id, savedAccounts, profiles],
   );
-  const canAdd = canAddAccount(savedAccounts) && visibleTab !== ACCOUNT_MODE.business;
+  const canAdd = canAddAccount(savedAccounts);
   const hasOtherAccount = savedAccounts.some((account) => account.userId !== user?.id);
 
   const show = useCallback(() => {
