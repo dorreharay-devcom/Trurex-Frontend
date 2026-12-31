@@ -23,7 +23,7 @@ function authorLabel(item: ProductBrandRexRowData): string {
 }
 
 function ProductBrandRexRow({ item, divider, onPress, onAddToWishList }: Props) {
-  const photoPath = item.photo_paths[0] ?? null;
+  const [photoPath = null] = item.photo_paths;
   const categoryIcon = useCategoryIcon(PRODUCT_BRAND_CATEGORY_CODE);
   const placeholder = (
     <RexPhotoPlaceholder

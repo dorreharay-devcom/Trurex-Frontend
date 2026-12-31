@@ -7,6 +7,7 @@ const pureInclude = [
   'src/shared/lib/data/date.ts',
   'src/shared/lib/data/chunk.ts',
   'src/shared/lib/data/compactCount.ts',
+  'src/shared/lib/data/soleItem.ts',
   'src/features/rex-requests/lib/location.ts',
   'src/features/rex-requests/lib/needByWindow.ts',
   'src/shared/lib/errors/network.ts',

@@ -62,11 +62,11 @@ export function prependRecommendationPage(
   if (!data?.pages?.length) {
     return { pages: [[rec]], pageParams: data?.pageParams ?? [0] };
   }
-  const first = data.pages[0] ?? [];
-  if (first.some((r) => r.id === rec.id)) return data;
+  const [firstPage = [], ...laterPages] = data.pages;
+  if (firstPage.some((r) => r.id === rec.id)) return data;
   return {
     ...data,
-    pages: [[rec, ...first], ...data.pages.slice(1)],
+    pages: [[rec, ...firstPage], ...laterPages],
   };
 }
 

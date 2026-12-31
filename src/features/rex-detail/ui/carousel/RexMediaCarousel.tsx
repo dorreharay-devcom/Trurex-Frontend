@@ -4,6 +4,7 @@ import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 import { CREATE_REC_MODAL_MAX_W } from '~/features/rex-create/config/layout';
 import { useInfiniteHorizontalCarousel } from '~/features/rex-detail/hooks/useInfiniteHorizontalCarousel';
 import { useCarouselVideo } from '~/features/rex-detail/hooks/useCarouselVideo';
+import { soleItem } from '~/shared/lib/data/soleItem';
 import { rexMediaItemsKey } from '~/shared/lib/media/rexMedia';
 import { cn } from '~/shared/lib/ui/styles';
 import type { RexMediaItem } from '~/shared/types/rexMedia';
@@ -73,11 +74,12 @@ function RexMediaCarousel({
     );
   }
 
-  if (items.length === 1) {
+  const onlyItem = soleItem(items);
+  if (onlyItem) {
     return (
       <View className={cn('relative w-full overflow-hidden rounded-xl', className)}>
         <MediaSlide
-          item={items[0]!}
+          item={onlyItem}
           index={0}
           label={accessibilityLabelBase}
           video={video.path ? video : null}

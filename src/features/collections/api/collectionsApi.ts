@@ -88,12 +88,12 @@ export const CollectionsApi = {
   },
 
   collectionDetail: async (collectionId: string): Promise<CollectionDetailRow> => {
-    const rows = unwrap(
+    const [detail] = unwrap(
       await Backend.rpc('collection_detail', {
         input_collection_id: collectionId,
       }),
     ) as CollectionDetailRow[];
-    return rows[0];
+    return detail;
   },
 
   deleteCollection: async (collectionId: string): Promise<void> => {

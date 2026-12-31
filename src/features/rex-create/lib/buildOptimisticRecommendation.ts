@@ -2,6 +2,7 @@ import type { CreateConfigState } from '~/features/rex-create/hooks/useCategoryC
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import { getPlaceNameForRex } from '~/features/rex-create/lib/place';
 import { SEARCH_MODE } from '~/features/rex-create/types/create';
+import { rexMediaCoverPath } from '~/shared/lib/media/rexMedia';
 import type { Recommendation, RecommendationAuthor } from '~/shared/types/recommendation';
 
 export function resolveCreatePlaceCoords(flow: CreateRecFlow): {
@@ -66,7 +67,7 @@ export function buildOptimisticRecommendationFromCreate(params: {
     rating: null,
     scoreValueForMoney: flow.scorecard.scoreValueForMoney,
     tags: flow.scorecard.selectedTagSlugs,
-    photoPath: flow.photos.paths[0] ?? flow.videos.items[0]?.thumbnail_path ?? null,
+    photoPath: rexMediaCoverPath(flow.photos.paths, flow.videos.items),
     photoPaths: flow.photos.paths,
     createdAt: new Date().toISOString(),
     user: author,

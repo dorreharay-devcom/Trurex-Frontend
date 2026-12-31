@@ -20,7 +20,8 @@ type Props = {
 function BusinessPageContent({ summary, page, onOpenRex, headerAction, footer }: Props) {
   const showScoreSection = summary.scored_rex_count > 0 && summary.global_score != null;
   const showScorecardSection = page.scorecardRows.length > 0;
-  const firstCategoryIcon = summary.categories[0]?.icon ?? null;
+  const [leadCategory] = summary.categories;
+  const firstCategoryIcon = leadCategory?.icon ?? null;
 
   return (
     <View className="w-full max-w-xl gap-6 self-center">

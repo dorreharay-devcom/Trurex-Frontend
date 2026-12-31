@@ -15,10 +15,9 @@ type Props = {
 const FALLBACK_COLORS = ['#263238', '#111827'] as const;
 
 function normalizeGradientColors(colors?: string[] | null): [string, string, ...string[]] {
-  const cleaned = colors?.map((c) => c.trim()).filter(Boolean) ?? [];
-  if (cleaned.length >= 2) return cleaned as [string, string, ...string[]];
-  if (cleaned.length === 1) return [cleaned[0], cleaned[0]];
-  return [...FALLBACK_COLORS];
+  const [first, second, ...rest] = colors?.map((c) => c.trim()).filter(Boolean) ?? [];
+  if (!first) return [...FALLBACK_COLORS];
+  return [first, second ?? first, ...rest];
 }
 
 export function RexPhotoPlaceholder({

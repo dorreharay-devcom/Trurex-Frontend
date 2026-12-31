@@ -54,8 +54,8 @@ export function useMapLocation() {
   }, []);
 
   const fitCoords = useCallback((coords: { latitude: number; longitude: number }[]) => {
-    if (coords.length === 0) return;
-    const first = coords[0]!;
+    const [first] = coords;
+    if (!first) return;
     setRecenterTo({
       latitude: first.latitude,
       longitude: first.longitude,

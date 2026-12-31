@@ -38,7 +38,7 @@ export const CIRCLE_COLOR_NAMES: Record<CirclePresetColor, string> = {
   '#ca8a04': 'Gold',
 };
 
-export const CIRCLE_PRESET_DEFAULT: CirclePresetColor = CIRCLE_COLOR_PRESETS[0];
+export const [CIRCLE_PRESET_DEFAULT]: readonly CirclePresetColor[] = CIRCLE_COLOR_PRESETS;
 
 export const USER_CIRCLE_PALETTE: { accent: string; iconBg: string }[] = [
   { accent: '#9333ea', iconBg: '#f3e8ff' },

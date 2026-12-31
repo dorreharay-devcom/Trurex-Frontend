@@ -10,6 +10,7 @@ import { useProfileData } from '~/features/profile/hooks/data/useProfileData';
 import { useProfileAvatarUpload } from '~/features/profile/hooks/useProfileAvatarUpload';
 import { useProfileBusinessView } from '~/features/profile/hooks/useProfileBusinessView';
 import { useProfileSocial } from '~/features/profile/hooks/useProfileSocial';
+import { rowsTotalCount } from '~/shared/lib/data/guards';
 import type { Recommendation } from '~/shared/types/recommendation';
 
 type Params = {
@@ -165,7 +166,7 @@ export function useProfileScreen({
       rexRequestsError: rexRequests.isError,
       retryRexRequests: rexRequests.refetch,
       rexCount: rexesData?.length ?? 0,
-      collectionsCount: collectionsList[0]?.total_count ?? collectionsList.length,
+      collectionsCount: rowsTotalCount(collectionsList) ?? collectionsList.length,
       rexRequestsCount: rexRequestsData.length,
     },
     social,

@@ -6,11 +6,12 @@ import {
 } from '~/features/collections/api/collectionsApi';
 import type { CollectionDetailRow, UserCollection } from '~/features/collections/types/collection';
 import { COLLECTIONS_QUERY_KEYS } from '~/features/collections/config/queryKeys';
+import { rowsTotalCount } from '~/shared/lib/data/guards';
 
 const USER_COLLECTIONS_PAGE_LIMIT = 50;
 
 function hasMoreCollections(lastPage: UserCollection[], nextOffset: number, pageSize: number) {
-  const totalCount = lastPage[0]?.total_count;
+  const totalCount = rowsTotalCount(lastPage);
   if (totalCount != null) return nextOffset < totalCount;
   return lastPage.length === pageSize;
 }
@@ -50,7 +51,7 @@ function useCollectionPages({
   return {
     ...query,
     data: rows,
-    total: rows[0]?.total_count ?? rows.length,
+    total: rowsTotalCount(rows) ?? rows.length,
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,

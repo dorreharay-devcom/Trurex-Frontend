@@ -33,6 +33,14 @@ export function rexMediaPreviewPath(item: RexMediaItem): string {
   return item.kind === 'video' ? item.thumbnailPath : item.path;
 }
 
+export function rexMediaCoverPath(
+  photoPaths: readonly string[],
+  videos: readonly RexVideo[],
+): string | null {
+  const [cover] = rexMediaItems(photoPaths, videos);
+  return cover ? rexMediaPreviewPath(cover) : null;
+}
+
 export function rexMediaItemsKey(items: readonly RexMediaItem[]): string {
   return items.map((item) => item.path).join('\u0000');
 }

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { CreateRecFlow } from '~/features/rex-create/hooks/useCreateRecWizard';
 import type { CreateConfigState } from '~/features/rex-create/hooks/useCategoryCreateConfig';
-import { rexMediaItems, rexMediaPreviewPath } from '~/shared/lib/media/rexMedia';
+import { rexMediaCoverPath } from '~/shared/lib/media/rexMedia';
 import Confirm from './Confirm';
 
 type Props = {
@@ -12,7 +12,6 @@ type Props = {
 
 function ConfirmStep({ flow, config, circleTitleLookup }: Props) {
   const { place, scorecard, circles } = flow;
-  const cover = rexMediaItems(flow.photos.paths, flow.videos.items)[0];
   return (
     <Confirm
       searchMode={place.searchMode}
@@ -32,7 +31,7 @@ function ConfirmStep({ flow, config, circleTitleLookup }: Props) {
       privateRex={circles.privateRex}
       circleTitleLookup={circleTitleLookup}
       subcategoryLabel={config.subcategoryLabel}
-      coverPath={cover ? rexMediaPreviewPath(cover) : null}
+      coverPath={rexMediaCoverPath(flow.photos.paths, flow.videos.items)}
       selectedTagSlugs={scorecard.selectedTagSlugs}
       tagOptions={config.mergedTagOptions}
     />

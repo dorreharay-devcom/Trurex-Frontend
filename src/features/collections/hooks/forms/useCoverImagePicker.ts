@@ -33,7 +33,7 @@ export function useCoverImagePicker() {
     });
     if (result.canceled || !result.assets?.length) return;
 
-    const asset = result.assets[0];
+    const [asset] = result.assets;
     setPreview(asset.uri);
     setUploading(true);
     try {

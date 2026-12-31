@@ -61,6 +61,7 @@ function PreviewMedia({
   place: ConfirmPreviewPlace;
   rating: number | null;
 }) {
+  const [primaryAddressLine] = place.addressLines;
   return (
     <View
       className="relative mx-4 overflow-hidden rounded-xl bg-muted"
@@ -82,7 +83,7 @@ function PreviewMedia({
           accessibilityLabel={place.title}
         />
       )}
-      <RexInfoBand title={place.title} location={place.addressLines[0]} rating={rating} />
+      <RexInfoBand title={place.title} location={primaryAddressLine} rating={rating} />
     </View>
   );
 }

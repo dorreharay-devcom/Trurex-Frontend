@@ -9,6 +9,7 @@ import { fillsHeaderPhotoGrid, headerPhotoGridRows } from '~/features/business/l
 import { viewerPhotosFromPaths } from '~/features/rex-detail/lib/photoViewer';
 import { REX_HERO_ASPECT } from '~/features/rex-detail/config/carousel';
 import RexMediaCarousel from '~/features/rex-detail/ui/carousel/RexMediaCarousel';
+import { soleItem } from '~/shared/lib/data/soleItem';
 import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 import PhotoTapTarget from '~/features/rex-detail/ui/carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '~/features/rex-detail/ui/viewer/RexPhotoViewer';
@@ -39,7 +40,8 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
     );
   }
 
-  if (photoPaths.length === 1) {
+  const onlyPath = soleItem(photoPaths);
+  if (onlyPath !== undefined) {
     return (
       <PhotoTapTarget
         index={0}
@@ -49,7 +51,7 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
       >
         <SignedStorageImage
           bucket={REX_IMAGES_BUCKET}
-          storagePath={photoPaths[0]}
+          storagePath={onlyPath}
           className="h-full w-full"
           contentFit="cover"
         />

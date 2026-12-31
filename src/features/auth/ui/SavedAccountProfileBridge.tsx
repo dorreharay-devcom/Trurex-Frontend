@@ -7,8 +7,9 @@ import { useMyProfiles } from '~/features/business-account/hooks/useMyProfiles';
 function SavedAccountProfileBridge() {
   const { user } = useAuth();
   const { data: profiles } = useMyProfiles();
+  const [firstProfile] = profiles ?? [];
   const profile =
-    profiles?.find((candidate) => candidate.kind === ACCOUNT_MODE.personal) ?? profiles?.[0];
+    profiles?.find((candidate) => candidate.kind === ACCOUNT_MODE.personal) ?? firstProfile;
   const userId = user?.id;
   const displayName = profile?.displayName;
   const handle = profile?.handle ?? null;

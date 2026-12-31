@@ -12,7 +12,8 @@ import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';
 
 const WORDMARK = require('@assets/truRexWordmarkWhite.png');
 const AVATAR_SIZE = 136;
-const CARD_GRADIENT = ['#2B2B2B', '#0D0D0D'] as const;
+const CARD_GRADIENT_END = '#0D0D0D';
+const CARD_GRADIENT = ['#2B2B2B', CARD_GRADIENT_END] as const;
 const NEUTRAL_RING_COLOR = 'rgba(255, 255, 255, 0.28)';
 const NAME_BADGE_GAP = ' ';
 
@@ -116,7 +117,7 @@ const styles = StyleSheet.create({
   card: {
     width: SHARE_CARD_SIZE.width,
     height: SHARE_CARD_SIZE.height,
-    backgroundColor: CARD_GRADIENT[1],
+    backgroundColor: CARD_GRADIENT_END,
   },
   wordmark: {
     width: 116,

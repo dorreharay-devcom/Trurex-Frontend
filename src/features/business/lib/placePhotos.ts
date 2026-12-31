@@ -8,7 +8,7 @@ export type HeaderGridPhoto = { path: string; index: number };
 export function pickBusinessHeaderPhotos(rows: readonly PlaceRexRow[]): string[] {
   return rows
     .slice(0, MAX_HEADER_PHOTOS)
-    .map((row) => row.photo_paths[0])
+    .map(({ photo_paths: [coverPath] }) => coverPath)
     .filter((path): path is string => Boolean(path?.trim()));
 }
 

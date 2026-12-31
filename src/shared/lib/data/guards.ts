@@ -166,6 +166,13 @@ export function firstRecord(value: unknown): Record<string, unknown> | null {
   return isPlainObject(candidate) ? candidate : null;
 }
 
+export function rowsTotalCount(
+  rows: readonly { total_count?: number | null }[],
+): number | undefined {
+  const [first] = rows;
+  return first?.total_count ?? undefined;
+}
+
 export function nextPageOffset(
   lastPage: readonly unknown[],
   allPages: readonly unknown[][],

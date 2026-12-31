@@ -3,6 +3,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { DiscoveryApi } from '~/features/discover/api/DiscoveryApi';
 import type { DiscoverCollectionRow } from '~/features/discover/api/types';
 import { REX_QUERY_KEYS } from '~/shared/config/queryKeys';
+import { rowsTotalCount } from '~/shared/lib/data/guards';
 
 const COLLECTIONS_FEED_PAGE_SIZE = 20;
 
@@ -11,7 +12,7 @@ function nextCollectionsFeedOffset(
   allPages: DiscoverCollectionRow[][],
 ): number | undefined {
   const nextOffset = allPages.length * COLLECTIONS_FEED_PAGE_SIZE;
-  const totalCount = lastPage[0]?.total_count;
+  const totalCount = rowsTotalCount(lastPage);
   if (totalCount != null) return nextOffset < totalCount ? nextOffset : undefined;
   return lastPage.length === COLLECTIONS_FEED_PAGE_SIZE ? nextOffset : undefined;
 }

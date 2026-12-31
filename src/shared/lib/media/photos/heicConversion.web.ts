@@ -56,7 +56,7 @@ export async function convertHeicIfNeeded(image: MaybeHeicImage): Promise<HeicCo
     toType: 'image/jpeg',
     quality: 0.82,
   });
-  const blob = Array.isArray(converted) ? converted[0] : converted;
+  const [blob] = [converted].flat();
 
   if (!blob) throw new Error('Could not convert HEIC image.');
 

@@ -7,7 +7,7 @@ import type {
 } from '~/features/rex-create/types/categoryCreateConfig';
 import type { RexForEditRow } from '~/features/rex-detail/types/rexDetail';
 import type { DiscardDraftRexDataResult } from '~/features/rex-create/types/rexApi';
-import { isFiniteNumber, isPlainObject } from '~/shared/lib/data/guards';
+import { firstRecord, isFiniteNumber, isPlainObject } from '~/shared/lib/data/guards';
 import { coerceRexVideos } from '~/shared/lib/media/rexMedia';
 
 export async function fetchAllCategoryCreateConfigs(): Promise<CategoryCreateConfig[]> {
@@ -38,9 +38,8 @@ function stringListFromUnknown(raw: unknown): string[] {
 }
 
 function normalizeRexForEditPayload(data: unknown): RexForEditRow | null {
-  if (data == null) return null;
-  const row = Array.isArray(data) ? data[0] : data;
-  if (!isPlainObject(row)) return null;
+  const row = firstRecord(data);
+  if (row == null) return null;
   return {
     ...(row as RexForEditRow),
     circle_ids: stringListFromUnknown(row.circle_ids),

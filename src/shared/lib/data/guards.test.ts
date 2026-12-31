@@ -26,6 +26,7 @@ import {
   optStr,
   optStrUndef,
   parseRelationshipStatus,
+  rowsTotalCount,
   trimmedString,
   unknownAsArray,
   unknownErrorCode,
@@ -173,5 +174,8 @@ describe('guards core coercion', () => {
     expect(firstRecord([{ a: 1 }])).toEqual({ a: 1 });
     expect(firstRecord({ a: 1 })).toEqual({ a: 1 });
     expect(firstRecord([1])).toBeNull();
+    expect(rowsTotalCount([])).toBeUndefined();
+    expect(rowsTotalCount([{ total_count: null }])).toBeUndefined();
+    expect(rowsTotalCount([{ total_count: 12 }, { total_count: 12 }])).toBe(12);
   });
 });

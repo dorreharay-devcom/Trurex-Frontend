@@ -20,6 +20,7 @@ type Props = {
 function BusinessRexCard({ row, categoryIcon, onPress }: Props) {
   const score = averagePlaceRexScore(row.category_ratings);
   const hasContent = Boolean(row.review) || row.tag_slugs.length > 0;
+  const [coverPath = null] = row.photo_paths;
 
   return (
     <Pressable
@@ -27,7 +28,7 @@ function BusinessRexCard({ row, categoryIcon, onPress }: Props) {
       style={{ width: BUSINESS_REX_CARD_WIDTH, height: BUSINESS_REX_CARD_HEIGHT, flexShrink: 0 }}
       className="overflow-hidden rounded-2xl border border-border bg-card shadow-card active:opacity-90"
     >
-      <BusinessRexCardMedia photoPath={row.photo_paths[0] ?? null} categoryIcon={categoryIcon} />
+      <BusinessRexCardMedia photoPath={coverPath} categoryIcon={categoryIcon} />
       <View className="flex-1 gap-2 p-3">
         <View className="flex-row items-center gap-2">
           <SignedUserAvatar

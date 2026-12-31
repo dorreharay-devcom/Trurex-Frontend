@@ -1,5 +1,6 @@
 import { getRexCategoryApiCode } from '~/features/rex-create/lib/categories';
 import { ALL_CATEGORIES } from '~/features/discover/types';
+import { soleItem } from '~/shared/lib/data/soleItem';
 
 export const ALL_TIME_DAYS = 9999;
 
@@ -50,8 +51,9 @@ export function effectiveCategoryFilter(
   categoryId: string,
   searchCategoryFilter: string[],
 ): string | null {
-  if (searchCategoryFilter.length === 1) {
-    return getRexCategoryApiCode(searchCategoryFilter[0]!);
+  const onlyFilter = soleItem(searchCategoryFilter);
+  if (onlyFilter !== undefined) {
+    return getRexCategoryApiCode(onlyFilter);
   }
   if (searchCategoryFilter.length > 1) {
     return null;

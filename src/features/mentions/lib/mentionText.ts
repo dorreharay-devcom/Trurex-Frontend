@@ -14,7 +14,9 @@ const ANY_HANDLE_PATTERN = /(^|\s)(@[a-zA-Z0-9_]{1,30})(?=$|[\s.,!?;:])/g;
 
 export function extractActiveMentionQuery(text: string): ActiveMentionQuery | null {
   const match = ACTIVE_MENTION_PATTERN.exec(text);
-  return match ? { query: match[2], triggerIndex: match.index + match[1].length } : null;
+  if (!match) return null;
+  const [, leading, query] = match;
+  return { query, triggerIndex: match.index + leading.length };
 }
 
 export function insertMentionIntoText(text: string, triggerIndex: number, handle: string): string {
@@ -39,8 +41,9 @@ export function uniqueTaggedUserIds(refs: readonly MentionRef[]): string[] {
 
 function matchesOf(pattern: RegExp, body: string, ref: MentionRef | null): MentionMatch[] {
   return Array.from(body.matchAll(pattern), (match) => {
-    const start = match.index + match[1].length;
-    return { start, end: start + match[2].length, ref };
+    const [, leading, handle] = match;
+    const start = match.index + leading.length;
+    return { start, end: start + handle.length, ref };
   });
 }
 

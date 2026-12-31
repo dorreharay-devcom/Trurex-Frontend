@@ -8,6 +8,7 @@ import type { SearchFiltersState } from '~/features/discover/hooks/useSearchFilt
 import { buildDiscoverFeedItems } from '~/features/discover/lib/buildDiscoverFeedItems';
 import { ALL_CATEGORIES } from '~/features/discover/types';
 import { DEFAULT_SEARCH_DEBOUNCE_MS, useDebouncedValue } from '~/shared/hooks/useDebouncedValue';
+import { soleItem } from '~/shared/lib/data/soleItem';
 
 type UseLatestRexFeedArgs = {
   filters: BrowseFilters;
@@ -21,7 +22,7 @@ export function useLatestRexFeed({ filters, searchFilters }: UseLatestRexFeedArg
 
   const search = useSearch({
     searchQuery: debouncedSearchQuery,
-    activeCategory: categoryFilter.length === 1 ? categoryFilter[0] : ALL_CATEGORIES,
+    activeCategory: soleItem(categoryFilter) ?? ALL_CATEGORIES,
     filters: searchFilters,
   });
   const isSearching = search.hasSearch;

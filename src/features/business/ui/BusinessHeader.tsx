@@ -36,14 +36,11 @@ function BusinessTitle({ name, verified }: { name: string; verified: boolean }) 
 
 function BusinessHeader({ summary, photoPaths, action }: Props) {
   const name = summary.business_name ?? summary.place_name ?? 'Business';
+  const [leadCategory] = summary.categories;
 
   return (
     <View className="gap-4">
-      <BusinessPhotoGrid
-        photoPaths={photoPaths}
-        name={name}
-        categoryIcon={summary.categories[0]?.icon}
-      />
+      <BusinessPhotoGrid photoPaths={photoPaths} name={name} categoryIcon={leadCategory?.icon} />
       <View>
         <BusinessTitle name={name} verified={summary.is_verified_business === true} />
         {summary.normalized_address ? (

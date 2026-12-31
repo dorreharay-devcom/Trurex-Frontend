@@ -1,5 +1,6 @@
 import { TIME_FILTER_OPTIONS } from '~/features/discover/lib/filterOptions';
 import { VALUE_FOR_MONEY_LABELS } from '~/shared/lib/recommendation';
+import { soleItem } from '~/shared/lib/data/soleItem';
 import type { RecencyDayToken } from '~/features/discover/lib/searchParams';
 import type { Category } from '~/features/discover/types';
 
@@ -13,10 +14,18 @@ export type FilterChip = {
   active: boolean;
 };
 
+function countedChipLabel<T>(
+  base: string,
+  picked: readonly T[],
+  labelOfOne: (item: T) => string | undefined,
+): string {
+  if (picked.length === 0) return base;
+  const only = soleItem(picked);
+  return only === undefined ? `${base} (${picked.length})` : (labelOfOne(only) ?? base);
+}
+
 function budgetChipLabel(vfmFilter: number[]): string {
-  if (vfmFilter.length === 0) return 'Budget';
-  if (vfmFilter.length === 1) return VALUE_FOR_MONEY_LABELS[vfmFilter[0]! - 1] ?? 'Budget';
-  return `Budget (${vfmFilter.length})`;
+  return countedChipLabel('Budget', vfmFilter, (level) => VALUE_FOR_MONEY_LABELS[level - 1]);
 }
 
 function qualityChipLabel(qualityFilter: number | null): string {
@@ -25,17 +34,15 @@ function qualityChipLabel(qualityFilter: number | null): string {
 }
 
 function categoryChipLabel(codes: string[], allCats: readonly CategoryOption[]): string {
-  if (codes.length === 0) return 'Category';
-  if (codes.length === 1) return allCats.find((c) => c.code === codes[0])?.label ?? 'Category';
-  return `Category (${codes.length})`;
+  return countedChipLabel('Category', codes, (code) => allCats.find((c) => c.code === code)?.label);
 }
 
 function timeChipLabel(days: RecencyDayToken[]): string {
-  if (days.length === 0) return 'Time';
-  if (days.length === 1) {
-    return TIME_FILTER_OPTIONS.find((o) => o.days === days[0])?.label ?? 'Time';
-  }
-  return `Time (${days.length})`;
+  return countedChipLabel(
+    'Time',
+    days,
+    (token) => TIME_FILTER_OPTIONS.find((o) => o.days === token)?.label,
+  );
 }
 
 type BuildFilterChipsArgs = {
