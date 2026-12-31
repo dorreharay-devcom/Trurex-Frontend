@@ -3,12 +3,11 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { Plus } from 'lucide-react-native';
 import { RexCoverThumbnail } from '~/shared/ui/media/RexCoverThumbnail';
 import RemoveIconButton from '~/features/collections/ui/common/RemoveIconButton';
+import type { GroupedRowPosition } from '~/features/gems/lib/uncollectedRows';
 import RowActionPill from '~/shared/ui/primitives/RowActionPill';
 import { categoryDisplayLabel } from '~/shared/lib/recommendation';
 import { cn } from '~/shared/lib/ui/styles';
 import type { Recommendation } from '~/shared/types/recommendation';
-
-export type GroupedRowPosition = { first: boolean; last: boolean };
 
 type Props = {
   item: Recommendation;

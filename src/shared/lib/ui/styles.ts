@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from 'clsx';
 import type { TextStyle, StyleProp, ViewStyle } from 'react-native';
 import { twMerge } from 'tailwind-merge';
+import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
 import { isAndroid, isWeb } from '~/shared/lib/ui/platform';
 
 export type { ClassValue };
@@ -33,6 +34,11 @@ const WEB_CONTENT_COLUMN: ViewStyle = {
 };
 
 export const webContainerStyle: ViewStyle | undefined = isWeb ? WEB_CONTENT_COLUMN : undefined;
+
+export const tabScrollContentStyle: StyleProp<ViewStyle> = [
+  webContainerStyle,
+  { paddingBottom: FAB_SCROLL_CLEARANCE },
+];
 
 export const webCardStyle: ViewStyle | undefined = isWeb
   ? { maxWidth: 680, width: '100%', alignSelf: 'center' }

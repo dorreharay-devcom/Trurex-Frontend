@@ -3,12 +3,9 @@ import { View } from 'react-native';
 import type { FlashListProps } from '@shopify/flash-list';
 import { useScrollTop } from '~/features/discover/hooks/useScrollTop';
 import ScrollTopButton from '~/features/discover/ui/feed/ScrollTopButton';
-import { FAB_SCROLL_CLEARANCE } from '~/shared/config/layout';
 import { usePullToRefresh } from '~/shared/hooks/usePullToRefresh';
-import { webContainerStyle } from '~/shared/lib/ui/styles';
+import { tabScrollContentStyle } from '~/shared/lib/ui/styles';
 import { FeedList } from '~/shared/ui/layout/FeedList';
-
-const CONTENT_CONTAINER_STYLE = [webContainerStyle, { paddingBottom: FAB_SCROLL_CLEARANCE }];
 
 type Props<T> = Pick<
   FlashListProps<T>,
@@ -38,7 +35,7 @@ function DiscoverFeedList<T>({ refresh, ...listProps }: Props<T>) {
         refreshing={pull.refreshing}
         onRefresh={pull.onRefresh}
         onEndReachedThreshold={0.6}
-        contentContainerStyle={CONTENT_CONTAINER_STYLE}
+        contentContainerStyle={tabScrollContentStyle}
         drawDistance={500}
       />
 

@@ -7,7 +7,7 @@ import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
 import QueryListFooter from '~/shared/ui/query/QueryListFooter';
 import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
 import { useUserWishList } from '~/features/wish-list/hooks/useUserWishList';
-import { useWishListPageState } from '~/features/wish-list/hooks/gems/useWishListPageState';
+import { useTriedThisDialog } from '~/features/wish-list/hooks/detail/useTriedThisDialog';
 import WishListItemRow from '~/features/wish-list/ui/card/WishListItemRow';
 import WishListEmpty from '~/features/wish-list/ui/gems-section/WishListEmpty';
 import WishListPrivateNotice from '~/features/wish-list/ui/full-list/WishListPrivateNotice';
@@ -32,7 +32,7 @@ function UserWishListScreen({
   onOpenWishListItem,
 }: Props) {
   const list = useUserWishList({ userId, isOwnProfile });
-  const page = useWishListPageState({ onNavigateToCreateRex, onOpenWishListWizard: () => {} });
+  const triedThis = useTriedThisDialog(onNavigateToCreateRex);
 
   return (
     <ScrollView
@@ -84,14 +84,7 @@ function UserWishListScreen({
                 key={item.id}
                 item={item}
                 onPress={() => onOpenWishListItem(item, isOwnProfile)}
-                onTriedThis={
-                  isOwnProfile
-                    ? () => {
-                        page.openTriedThis(item);
-                        page.triedThis.open();
-                      }
-                    : undefined
-                }
+                onTriedThis={isOwnProfile ? () => triedThis.start(item) : undefined}
               />
             ))}
           </View>
@@ -109,11 +102,11 @@ function UserWishListScreen({
 
       {isOwnProfile ? (
         <TriedThisConfirmDialog
-          visible={page.triedThis.confirmOpen}
-          onYes={page.triedThis.confirmYes}
-          onNo={page.triedThis.confirmNo}
-          onClose={page.triedThis.close}
-          pending={page.triedThis.pending}
+          visible={triedThis.confirmOpen}
+          onYes={triedThis.confirmYes}
+          onNo={triedThis.confirmNo}
+          onClose={triedThis.close}
+          pending={triedThis.pending}
         />
       ) : null}
     </ScrollView>

@@ -1,7 +1,7 @@
 import React from 'react';
 import CollectionCard from '~/features/collections/ui/CollectionCard';
 import EmptyCollectionsCard from '~/features/gems/ui/EmptyCollectionsCard';
-import type { GemsCollectionsState } from '~/features/gems/hooks/useGemsData';
+import type { GemsCollectionsState } from '~/features/gems/hooks/useGemsCollections';
 import ResponsiveGrid from '~/shared/ui/layout/ResponsiveGrid';
 import { LoadMoreButton } from '~/shared/ui/primitives/LoadMoreButton';
 import QueryErrorState from '~/shared/ui/query/QueryErrorState';
@@ -12,7 +12,7 @@ const SKELETON_KEYS = ['a', 'b', 'c', 'd'];
 
 type Props = {
   collections: GemsCollectionsState;
-  onOpenCollection: (id: string) => void;
+  onOpenCollection?: (id: string) => void;
   onCreateCollection: () => void;
 };
 
@@ -44,7 +44,7 @@ function CollectionsGrid({ collections, onOpenCollection, onCreateCollection }: 
           <CollectionCard
             collection={collection}
             fill
-            onPress={() => onOpenCollection(collection.id)}
+            onPress={() => onOpenCollection?.(collection.id)}
           />
         )}
       />
