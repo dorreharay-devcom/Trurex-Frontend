@@ -134,3 +134,7 @@ export const savedAccountsStore = {
     await AuthStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   },
 };
+
+export function forgetSavedAccount(userId: string | undefined): Promise<void> {
+  return savedAccountsStore.update((accounts) => withoutAccount(accounts, userId));
+}

@@ -1,5 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { readStoredMfaPending, writeStoredMfaPending } from '~/features/auth/lib/mfa';
+
+const MFA_CHECK_TIMEOUT_MS = 10_000;
 
 export function useMfaSessionGate() {
   const [mfaPending, setMfaPendingState] = useState(false);
@@ -24,6 +26,12 @@ export function useMfaSessionGate() {
       writeStoredMfaPending(false).catch(() => {});
     }
   }, []);
+
+  useEffect(() => {
+    if (!mfaChecking) return;
+    const timeout = setTimeout(() => setMfaChecking(false), MFA_CHECK_TIMEOUT_MS);
+    return () => clearTimeout(timeout);
+  }, [mfaChecking]);
 
   return {
     mfaPending,

@@ -9,8 +9,16 @@ vi.mock('~/shared/lib/storage/authStorage', () => ({
   },
 }));
 
-const { canAddAccount, parseSavedAccounts, withAccountProfile, withSessionTokens, withoutAccount } =
-  await import('./savedAccounts');
+const {
+  canAddAccount,
+  forgetSavedAccount,
+  parseSavedAccounts,
+  savedAccountsStore,
+  withAccountProfile,
+  withSessionTokens,
+  withoutAccount,
+} = await import('./savedAccounts');
+const { AuthStorage } = await import('~/shared/lib/storage/authStorage');
 
 function session(userId: string, accessToken: string, refreshToken = `r-${accessToken}`): Session {
   return {
@@ -73,6 +81,22 @@ describe('withoutAccount', () => {
   it('drops only the given account', () => {
     const bob = { ...ALICE, userId: 'bob' };
     expect(withoutAccount([ALICE, bob], 'alice')).toEqual([bob]);
+  });
+});
+
+describe('forgetSavedAccount', () => {
+  it('drops the account from the store, tells subscribers and saves the rest', async () => {
+    const bob = { ...ALICE, userId: 'bob' };
+    await savedAccountsStore.update(() => [ALICE, bob]);
+    const listener = vi.fn();
+    const unsubscribe = savedAccountsStore.subscribe(listener);
+
+    await forgetSavedAccount('alice');
+    unsubscribe();
+
+    expect(savedAccountsStore.getSnapshot()).toEqual([bob]);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(AuthStorage.setItem).toHaveBeenLastCalledWith(expect.any(String), JSON.stringify([bob]));
   });
 });
 
