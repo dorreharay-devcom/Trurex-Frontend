@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   registerCurrentDevicePushToken,
   releaseCurrentDevicePushToken,
@@ -6,17 +6,20 @@ import {
 
 export function useAddAccountFlow() {
   const [addingAccount, setAddingAccount] = useState(false);
+  const active = useRef(false);
 
   const startAddAccount = useCallback(async () => {
     await releaseCurrentDevicePushToken();
+    active.current = true;
     setAddingAccount(true);
   }, []);
 
   const endAddAccount = useCallback(() => {
-    if (!addingAccount) return;
+    if (!active.current) return;
+    active.current = false;
     setAddingAccount(false);
     void registerCurrentDevicePushToken();
-  }, [addingAccount]);
+  }, []);
 
   return { addingAccount, startAddAccount, endAddAccount };
 }

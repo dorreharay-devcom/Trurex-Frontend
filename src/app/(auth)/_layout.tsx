@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Redirect, Stack, usePathname } from 'expo-router';
 import { useAuth } from '~/features/auth/providers';
 import { Routes } from '~/shared/config/routes';
@@ -10,8 +11,10 @@ const SIGNED_IN_ALLOWED_AUTH_ROUTES: readonly string[] = [
 ];
 
 export default function AuthLayout() {
-  const { session, booting, mfaPending, addingAccount } = useAuth();
+  const { session, booting, mfaPending, addingAccount, endAddAccount } = useAuth();
   const pathname = usePathname();
+
+  useEffect(() => () => endAddAccount(), [endAddAccount]);
 
   if (booting) return null;
 
