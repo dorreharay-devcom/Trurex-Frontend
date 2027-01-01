@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { thankRex } from '~/features/rex-detail/api/thankRexApi';
+import { useRefreshThankCopyOptions } from '~/features/rex-detail/hooks/useThankCopyOptions';
 import { useAuth } from '~/features/auth/providers';
 import { unknownErrorMessage } from '~/shared/lib/data/guards';
 import { toastError } from '~/shared/lib/appToast';
@@ -11,6 +12,7 @@ type ThankGate = { id: string; busy: boolean };
 
 export function useThankRex(rexId: string, initialThanked: boolean) {
   const { user } = useAuth();
+  const refreshThankCopyOptions = useRefreshThankCopyOptions();
   const [thanked, setThanked] = useState(initialThanked);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sentMessage, setSentMessage] = useState<string | null>(null);
@@ -49,6 +51,7 @@ export function useThankRex(rexId: string, initialThanked: boolean) {
     try {
       await thankRex(requestRexId, message);
       track(AnalyticsEvent.RexThanked);
+      void refreshThankCopyOptions();
     } catch (e) {
       if (gate.current.id !== requestRexId) return;
       setThanked(previousThanked);
