@@ -12,6 +12,7 @@ import {
 
 type MyBusinessPageInput = {
   claimStatus: BusinessClaimStatus | null;
+  profilePending: boolean;
   placeId: string | null;
   summary: {
     isPending: boolean;
@@ -34,11 +35,13 @@ type BusinessDisplayNameInput = {
 
 export function resolveMyBusinessPageState({
   claimStatus,
+  profilePending,
   placeId,
   summary,
 }: MyBusinessPageInput): MyBusinessPageState {
   if (claimStatus === BUSINESS_CLAIM_STATUS.pending) return MY_BUSINESS_PAGE_STATE.pending;
   if (claimStatus !== BUSINESS_CLAIM_STATUS.approved) return MY_BUSINESS_PAGE_STATE.notClaimed;
+  if (profilePending) return MY_BUSINESS_PAGE_STATE.loading;
   if (!placeId) return MY_BUSINESS_PAGE_STATE.noPlace;
   if (summary.isError) return MY_BUSINESS_PAGE_STATE.error;
   if (summary.isPending) return MY_BUSINESS_PAGE_STATE.loading;

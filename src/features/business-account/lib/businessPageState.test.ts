@@ -12,13 +12,14 @@ import {
 } from '~/features/business-account/lib/businessPageState';
 
 const readySummary = { isPending: false, isError: false };
+const loadedProfile = { profilePending: false, placeId: 'place-1' };
 
 describe('resolveMyBusinessPageState', () => {
   it('shows the pending notice while a claim is under review', () => {
     expect(
       resolveMyBusinessPageState({
         claimStatus: BUSINESS_CLAIM_STATUS.pending,
-        placeId: 'place-1',
+        ...loadedProfile,
         summary: readySummary,
       }),
     ).toBe(MY_BUSINESS_PAGE_STATE.pending);
@@ -27,15 +28,27 @@ describe('resolveMyBusinessPageState', () => {
   it('treats missing and rejected claims as not claimed', () => {
     for (const claimStatus of [null, BUSINESS_CLAIM_STATUS.rejected]) {
       expect(
-        resolveMyBusinessPageState({ claimStatus, placeId: 'place-1', summary: readySummary }),
+        resolveMyBusinessPageState({ claimStatus, ...loadedProfile, summary: readySummary }),
       ).toBe(MY_BUSINESS_PAGE_STATE.notClaimed);
     }
+  });
+
+  it('shows the skeleton while the business profile loads', () => {
+    expect(
+      resolveMyBusinessPageState({
+        claimStatus: BUSINESS_CLAIM_STATUS.approved,
+        profilePending: true,
+        placeId: null,
+        summary: { isPending: true, isError: false },
+      }),
+    ).toBe(MY_BUSINESS_PAGE_STATE.loading);
   });
 
   it('waits for a linked place when an approved business has none yet', () => {
     expect(
       resolveMyBusinessPageState({
         claimStatus: BUSINESS_CLAIM_STATUS.approved,
+        profilePending: false,
         placeId: null,
         summary: { isPending: true, isError: false },
       }),
@@ -43,7 +56,7 @@ describe('resolveMyBusinessPageState', () => {
   });
 
   it('reflects the place summary query for approved businesses', () => {
-    const approved = { claimStatus: BUSINESS_CLAIM_STATUS.approved, placeId: 'place-1' };
+    const approved = { claimStatus: BUSINESS_CLAIM_STATUS.approved, ...loadedProfile };
     expect(
       resolveMyBusinessPageState({
         ...approved,

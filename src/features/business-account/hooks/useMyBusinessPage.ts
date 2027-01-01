@@ -19,6 +19,7 @@ export function useMyBusinessPage() {
 
   const state = resolveMyBusinessPageState({
     claimStatus,
+    profilePending: profile.isPending,
     placeId,
     summary: {
       isPending: page.summary.isPending,
