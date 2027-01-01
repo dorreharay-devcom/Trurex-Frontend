@@ -13,11 +13,13 @@ import { soleItem } from '~/shared/lib/data/soleItem';
 import { rexMediaItems } from '~/shared/lib/media/rexMedia';
 import PhotoTapTarget from '~/shared/ui/media/carousel/common/PhotoTapTarget';
 import RexPhotoViewer from '~/shared/ui/media/viewer/RexPhotoViewer';
+import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
 const PHOTO_TILE_TRANSFORM = gridCoverImageTransform(200);
 
 type Props = {
   photoPaths: string[];
+  loading: boolean;
   name: string;
   categoryIcon?: string | null;
 };
@@ -26,9 +28,23 @@ type PhotoGridMediaProps = Props & {
   onPhotoPress: (index: number) => void;
 };
 
-function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoGridMediaProps) {
+export function BusinessPhotoGridSkeleton() {
+  return <Skeleton className="aspect-[4/3] w-full rounded-xl bg-muted/40" />;
+}
+
+function PhotoGridMedia({
+  photoPaths,
+  loading,
+  name,
+  categoryIcon,
+  onPhotoPress,
+}: PhotoGridMediaProps) {
   const isNarrowWeb = useIsNarrowWeb();
   const carouselItems = useMemo(() => rexMediaItems(photoPaths, []), [photoPaths]);
+
+  if (loading) {
+    return <BusinessPhotoGridSkeleton />;
+  }
 
   if (photoPaths.length === 0) {
     return (
@@ -47,13 +63,14 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
         index={0}
         onPress={onPhotoPress}
         accessibilityLabel={name}
-        className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted"
+        className="aspect-[4/3] w-full overflow-hidden rounded-xl"
       >
         <SignedStorageImage
           bucket={REX_IMAGES_BUCKET}
           storagePath={onlyPath}
           className="h-full w-full"
           contentFit="cover"
+          skeletonUntilLoaded
         />
       </PhotoTapTarget>
     );
@@ -88,6 +105,7 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
                 className="h-full w-full"
                 contentFit="cover"
                 imageTransform={PHOTO_TILE_TRANSFORM}
+                skeletonUntilLoaded
               />
             </PhotoTapTarget>
           ))}
@@ -97,7 +115,7 @@ function PhotoGridMedia({ photoPaths, name, categoryIcon, onPhotoPress }: PhotoG
   );
 }
 
-function BusinessPhotoGrid({ photoPaths, name, categoryIcon }: Props) {
+function BusinessPhotoGrid({ photoPaths, loading, name, categoryIcon }: Props) {
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const viewerPhotos = useMemo(() => viewerPhotosFromPaths(photoPaths), [photoPaths]);
 
@@ -105,6 +123,7 @@ function BusinessPhotoGrid({ photoPaths, name, categoryIcon }: Props) {
     <>
       <PhotoGridMedia
         photoPaths={photoPaths}
+        loading={loading}
         name={name}
         categoryIcon={categoryIcon}
         onPhotoPress={setViewerIndex}

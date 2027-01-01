@@ -9,6 +9,7 @@ import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';
 type Props = {
   summary: PlaceSummaryRow;
   photoPaths: string[];
+  photosLoading: boolean;
   action?: ReactNode;
 };
 
@@ -34,13 +35,18 @@ function BusinessTitle({ name, verified }: { name: string; verified: boolean }) 
   );
 }
 
-function BusinessHeader({ summary, photoPaths, action }: Props) {
+function BusinessHeader({ summary, photoPaths, photosLoading, action }: Props) {
   const name = summary.business_name ?? summary.place_name ?? 'Business';
   const [leadCategory] = summary.categories;
 
   return (
     <View className="gap-4">
-      <BusinessPhotoGrid photoPaths={photoPaths} name={name} categoryIcon={leadCategory?.icon} />
+      <BusinessPhotoGrid
+        photoPaths={photoPaths}
+        loading={photosLoading}
+        name={name}
+        categoryIcon={leadCategory?.icon}
+      />
       <View>
         <BusinessTitle name={name} verified={summary.is_verified_business === true} />
         {summary.normalized_address ? (

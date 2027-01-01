@@ -25,7 +25,12 @@ function BusinessPageContent({ summary, page, onOpenRex, headerAction, footer }:
 
   return (
     <View className="w-full max-w-xl gap-6 self-center">
-      <BusinessHeader summary={summary} photoPaths={page.headerPhotos} action={headerAction} />
+      <BusinessHeader
+        summary={summary}
+        photoPaths={page.headerPhotos}
+        photosLoading={page.headerPhotosLoading}
+        action={headerAction}
+      />
       {showScoreSection ? <BusinessScoreCards summary={summary} /> : null}
       {showScorecardSection ? <BusinessScorecardBars rows={page.scorecardRows} /> : null}
       <BusinessTopTags tags={summary.top_tags} />

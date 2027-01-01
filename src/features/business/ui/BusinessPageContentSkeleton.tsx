@@ -1,5 +1,6 @@
 import React, { type ReactNode } from 'react';
 import { View } from 'react-native';
+import { BusinessPhotoGridSkeleton } from '~/features/business/ui/BusinessPhotoGrid';
 import { BusinessRexListSkeleton } from '~/features/business/ui/BusinessRexList';
 import { Skeleton } from '~/shared/ui/primitives/Skeleton';
 
@@ -21,7 +22,7 @@ function BusinessPageContentSkeleton({ headerAction }: Props) {
   return (
     <View className="w-full max-w-xl gap-6 self-center">
       <View className="gap-4">
-        <Skeleton className="aspect-[4/3] w-full rounded-xl bg-border/40" />
+        <BusinessPhotoGridSkeleton />
         <View className="gap-2">
           <Skeleton className="h-7 w-56 rounded-md bg-border/40" />
           <Skeleton className="h-3.5 w-40 rounded-md bg-border/40" />

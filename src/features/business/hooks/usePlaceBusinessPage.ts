@@ -27,7 +27,16 @@ export function usePlaceBusinessPage(ref: PlaceRef | null, { ownerView = false }
     [allRexesForPhotos.rows],
   );
 
-  return { ref, summary, scorecardRows, headerPhotos, networkOnly, setNetworkOnly, activeList };
+  return {
+    ref,
+    summary,
+    scorecardRows,
+    headerPhotos,
+    headerPhotosLoading: allRexesForPhotos.isInitialLoading,
+    networkOnly,
+    setNetworkOnly,
+    activeList,
+  };
 }
 
 export type PlaceBusinessPageState = ReturnType<typeof usePlaceBusinessPage>;
