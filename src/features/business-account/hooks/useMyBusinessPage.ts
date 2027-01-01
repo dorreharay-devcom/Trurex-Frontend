@@ -20,6 +20,7 @@ export function useMyBusinessPage() {
   const state = resolveMyBusinessPageState({
     claimStatus,
     profilePending: profile.isPending,
+    profileError: profile.isLoadingError,
     placeId,
     summary: {
       isPending: page.summary.isPending,
@@ -38,10 +39,11 @@ export function useMyBusinessPage() {
     [router],
   );
 
+  const { isLoadingError: profileFailed, refetch: refetchProfile } = profile;
   const { refetch: refetchSummary } = page.summary;
   const retry = useCallback(() => {
-    void refetchSummary();
-  }, [refetchSummary]);
+    void (profileFailed ? refetchProfile() : refetchSummary());
+  }, [profileFailed, refetchProfile, refetchSummary]);
 
   return { state, profile: profile.data ?? null, page, claim, openEdit, openRex, retry };
 }

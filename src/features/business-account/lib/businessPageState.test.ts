@@ -12,7 +12,7 @@ import {
 } from '~/features/business-account/lib/businessPageState';
 
 const readySummary = { isPending: false, isError: false };
-const loadedProfile = { profilePending: false, placeId: 'place-1' };
+const loadedProfile = { profilePending: false, profileError: false, placeId: 'place-1' };
 
 describe('resolveMyBusinessPageState', () => {
   it('shows the pending notice while a claim is under review', () => {
@@ -38,10 +38,23 @@ describe('resolveMyBusinessPageState', () => {
       resolveMyBusinessPageState({
         claimStatus: BUSINESS_CLAIM_STATUS.approved,
         profilePending: true,
+        profileError: false,
         placeId: null,
         summary: { isPending: true, isError: false },
       }),
     ).toBe(MY_BUSINESS_PAGE_STATE.loading);
+  });
+
+  it('shows the error state when the business profile fails to load', () => {
+    expect(
+      resolveMyBusinessPageState({
+        claimStatus: BUSINESS_CLAIM_STATUS.approved,
+        profilePending: false,
+        profileError: true,
+        placeId: null,
+        summary: { isPending: true, isError: false },
+      }),
+    ).toBe(MY_BUSINESS_PAGE_STATE.error);
   });
 
   it('waits for a linked place when an approved business has none yet', () => {
@@ -49,6 +62,7 @@ describe('resolveMyBusinessPageState', () => {
       resolveMyBusinessPageState({
         claimStatus: BUSINESS_CLAIM_STATUS.approved,
         profilePending: false,
+        profileError: false,
         placeId: null,
         summary: { isPending: true, isError: false },
       }),
