@@ -7,24 +7,25 @@ import { connectionListPhase } from '~/features/circles/lib/connectionPhase';
 import type { ConnectionScopeTab } from '~/features/circles/types/connections';
 import { firstRouteParam } from '~/shared/lib/navigation/routeIds';
 
-const SCOPE_VALUES = new Set<string>(Object.values(CONNECTION_TAB));
-
-function parseScopeParam(value: string | undefined): ConnectionScopeTab {
-  if (value && SCOPE_VALUES.has(value)) return value as ConnectionScopeTab;
-  return CONNECTION_TAB.trusted;
+function parseScopeParam(
+  value: string | undefined,
+  tabs: readonly ConnectionScopeTab[],
+): ConnectionScopeTab {
+  return tabs.find((tab) => tab === value) ?? tabs[0] ?? CONNECTION_TAB.trusted;
 }
 
 type Args = {
   userId: string | undefined;
   enabled: boolean;
+  tabs: readonly ConnectionScopeTab[];
 };
 
 export type ScopedConnections = ReturnType<typeof useScopedConnections>;
 
-export function useScopedConnections({ userId, enabled }: Args) {
+export function useScopedConnections({ userId, enabled, tabs }: Args) {
   const router = useRouter();
   const raw = useLocalSearchParams<{ scope?: string | string[] }>();
-  const tab = useMemo(() => parseScopeParam(firstRouteParam(raw.scope)), [raw.scope]);
+  const tab = useMemo(() => parseScopeParam(firstRouteParam(raw.scope), tabs), [raw.scope, tabs]);
 
   const setTab = useCallback(
     (next: ConnectionScopeTab) => {
@@ -33,7 +34,7 @@ export function useScopedConnections({ userId, enabled }: Args) {
     [router],
   );
 
-  const byTab = useConnectionsByTab(userId, enabled);
+  const byTab = useConnectionsByTab(userId, enabled, tabs);
   const search = useConnectionSearch(tab, userId, enabled);
 
   const fallback = byTab[tab];
@@ -49,6 +50,7 @@ export function useScopedConnections({ userId, enabled }: Args) {
   });
 
   return {
+    tabs,
     tab,
     setTab,
     byTab,

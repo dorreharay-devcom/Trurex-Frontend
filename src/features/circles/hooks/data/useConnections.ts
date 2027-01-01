@@ -67,10 +67,24 @@ export function useConnectionUsers(
 export function useConnectionsByTab(
   subjectUserId: string | undefined,
   enabled: boolean,
+  tabs: readonly ConnectionScopeTab[],
 ): ConnectionsByTab {
+  const shown = (tab: ConnectionScopeTab) => enabled && tabs.includes(tab);
   return {
-    trusted: useConnectionUsers(CONNECTION_TAB.trusted, subjectUserId, enabled),
-    followers: useConnectionUsers(CONNECTION_TAB.followers, subjectUserId, enabled),
-    following: useConnectionUsers(CONNECTION_TAB.following, subjectUserId, enabled),
+    trusted: useConnectionUsers(
+      CONNECTION_TAB.trusted,
+      subjectUserId,
+      shown(CONNECTION_TAB.trusted),
+    ),
+    followers: useConnectionUsers(
+      CONNECTION_TAB.followers,
+      subjectUserId,
+      shown(CONNECTION_TAB.followers),
+    ),
+    following: useConnectionUsers(
+      CONNECTION_TAB.following,
+      subjectUserId,
+      shown(CONNECTION_TAB.following),
+    ),
   };
 }

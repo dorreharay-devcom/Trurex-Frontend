@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
-import { CONNECTION_PHASE, CONNECTION_TAB } from '~/features/circles/config/connections';
+import {
+  CIRCLE_ADDABLE_TABS,
+  CONNECTION_PHASE,
+  CONNECTION_TAB,
+} from '~/features/circles/config/connections';
 import { useScopedConnections } from '~/features/circles/hooks/useScopedConnections';
 import type { ConnectionScopeTab } from '~/features/circles/types/connections';
 import RowSkeletonList from '~/shared/ui/primitives/RowSkeletonList';
@@ -29,8 +33,8 @@ type Props = {
 };
 
 const ConnectionsSection = ({ userId, onUserPress, onAddToCircle }: Props) => {
-  const scoped = useScopedConnections({ userId, enabled: true });
-  const allowAddToCircle = scoped.tab !== CONNECTION_TAB.following;
+  const scoped = useScopedConnections({ userId, enabled: true, tabs: TAB_ORDER });
+  const allowAddToCircle = CIRCLE_ADDABLE_TABS.includes(scoped.tab);
   const [limit, setLimit] = useState(PAGE_STEP);
   const canShowMore = scoped.rows.length > limit || scoped.hasNextPage;
 

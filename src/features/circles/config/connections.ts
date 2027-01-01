@@ -17,6 +17,11 @@ export const CONNECTION_PHASE = {
   followingEmpty: 'following_empty',
 } as const satisfies Record<string, ConnectionListPhase>;
 
+export const CIRCLE_ADDABLE_TABS: readonly ConnectionScopeTab[] = [
+  CONNECTION_TAB.trusted,
+  CONNECTION_TAB.followers,
+];
+
 export const CONNECTION_TAB_LABEL: Record<ConnectionScopeTab, string> = {
   trusted: 'Trusted',
   followers: 'Followers',
