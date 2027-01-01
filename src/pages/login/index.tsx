@@ -20,8 +20,18 @@ const LoginPage = () => {
   const { inputRef: inviteInputRef, ...inviteField } = invite;
 
   return (
-    <AuthLayout>
-      <AuthBrandHeader subtitle="Sign in to your account" />
+    <AuthLayout
+      back={
+        login.addingAccount
+          ? { onPress: login.cancelAddAccount, accessibilityLabel: 'Back to your account' }
+          : undefined
+      }
+    >
+      <AuthBrandHeader
+        subtitle={
+          login.addingAccount ? 'Sign in to add another account' : 'Sign in to your account'
+        }
+      />
 
       <OAuthSocialButtons
         disabled={login.busy}
@@ -78,15 +88,6 @@ const LoginPage = () => {
         onPress={login.goToSignup}
         accessibilityLabel="Sign up"
       />
-
-      {login.addingAccount ? (
-        <AuthSwitchLink
-          prompt="Changed your mind?"
-          actionLabel="Go back"
-          onPress={login.cancelAddAccount}
-          accessibilityLabel="Go back to your account"
-        />
-      ) : null}
     </AuthLayout>
   );
 };
