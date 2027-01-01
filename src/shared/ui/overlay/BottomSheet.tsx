@@ -20,7 +20,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { KEYBOARD_BEHAVIOR_NATIVE_PADDING } from '~/shared/config/keyboard';
 import { modalConfig, OVERLAY_MODAL_PLATFORM_PROPS } from '~/shared/config/overlaySheet';
-import { isWeb } from '~/shared/lib/ui/platform';
+import { isIos, isWeb } from '~/shared/lib/ui/platform';
 import { cn } from '~/shared/lib/ui/styles';
 import SheetHandle from '~/shared/ui/overlay/SheetHandle';
 import { ModalToastLayer } from '~/shared/ui/toast/ModalToastLayer';
@@ -56,12 +56,13 @@ const BottomSheet = ({
   const translateY = useSharedValue(height);
   const dragY = useSharedValue(0);
   const backdrop = useSharedValue(0);
+  const closesOnNativeDismiss = isIos && !embedded;
 
   const hideModal = useCallback(() => {
     setVisible(false);
     dragY.value = 0;
-    onClosed?.();
-  }, [dragY, onClosed]);
+    if (!closesOnNativeDismiss) onClosed?.();
+  }, [dragY, onClosed, closesOnNativeDismiss]);
 
   useEffect(() => {
     if (open) {
@@ -176,6 +177,7 @@ const BottomSheet = ({
       animationType="none"
       {...OVERLAY_MODAL_PLATFORM_PROPS}
       onRequestClose={requestClose}
+      onDismiss={closesOnNativeDismiss ? onClosed : undefined}
     >
       {body}
     </Modal>
