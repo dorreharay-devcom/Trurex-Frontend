@@ -7,7 +7,7 @@ export type WishListStepState = {
 
 const STEP_GUARDS: Record<WishListStepId, (state: WishListStepState) => boolean> = {
   details: (state) => state.brandName.trim().length > 0,
-  photo: (state) => !state.mediaUploading,
+  media: (state) => !state.mediaUploading,
   confirm: (state) => !state.mediaUploading,
 };
 

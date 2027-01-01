@@ -11,10 +11,10 @@ describe('canProceedWishListStep', () => {
     );
   });
 
-  it('waits for uploads to finish on the photo and confirm steps', () => {
-    expect(canProceedWishListStep('photo', { brandName: '', mediaUploading: true })).toBe(false);
+  it('waits for uploads to finish on the media and confirm steps', () => {
+    expect(canProceedWishListStep('media', { brandName: '', mediaUploading: true })).toBe(false);
     expect(canProceedWishListStep('confirm', { brandName: '', mediaUploading: true })).toBe(false);
-    expect(canProceedWishListStep('photo', { brandName: '', mediaUploading: false })).toBe(true);
+    expect(canProceedWishListStep('media', { brandName: '', mediaUploading: false })).toBe(true);
     expect(canProceedWishListStep('confirm', { brandName: '', mediaUploading: false })).toBe(true);
   });
 });

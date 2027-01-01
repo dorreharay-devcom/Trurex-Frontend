@@ -11,7 +11,7 @@ type Props = {
   flow: WishListWizardFlow;
 };
 
-function PhotoStep({ flow }: Props) {
+function MediaStep({ flow }: Props) {
   return (
     <ScrollView
       className="flex-1"
@@ -21,7 +21,7 @@ function PhotoStep({ flow }: Props) {
     >
       <View className={`${MODAL_BODY_CLASS} gap-6`}>
         <View className="items-center gap-2">
-          <StepTitle>Add photos or videos</StepTitle>
+          <StepTitle>Add media</StepTitle>
           <Text className="text-center text-sm text-muted-foreground">
             Optional, up to {WISH_LIST_MAX_MEDIA}. They help you remember exactly what you want.
           </Text>
@@ -40,4 +40,4 @@ function PhotoStep({ flow }: Props) {
   );
 }
 
-export default PhotoStep;
+export default MediaStep;

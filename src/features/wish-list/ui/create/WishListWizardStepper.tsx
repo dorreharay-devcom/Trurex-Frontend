@@ -5,7 +5,7 @@ import { cn } from '~/shared/lib/ui/styles';
 
 const LABELS: Record<WishListStepId, string> = {
   details: 'Details',
-  photo: 'Photo',
+  media: 'Media',
   confirm: 'Confirm',
 };
 

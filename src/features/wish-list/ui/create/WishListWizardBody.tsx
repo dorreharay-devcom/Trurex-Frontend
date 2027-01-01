@@ -4,11 +4,11 @@ import type { WishListStepId } from '~/features/wish-list/config/steps';
 import type { WishListWizardFlow } from '~/features/wish-list/hooks/create/useWishListItemWizard';
 import ConfirmStep from '~/features/wish-list/ui/create/steps/ConfirmStep';
 import DetailsStep from '~/features/wish-list/ui/create/steps/DetailsStep';
-import PhotoStep from '~/features/wish-list/ui/create/steps/PhotoStep';
+import MediaStep from '~/features/wish-list/ui/create/steps/MediaStep';
 
 const STEP_COMPONENTS: Record<WishListStepId, ComponentType<{ flow: WishListWizardFlow }>> = {
   details: DetailsStep,
-  photo: PhotoStep,
+  media: MediaStep,
   confirm: ConfirmStep,
 };
 
