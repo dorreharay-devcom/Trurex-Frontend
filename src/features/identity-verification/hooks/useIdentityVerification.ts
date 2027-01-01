@@ -7,6 +7,10 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import { useAuth } from '~/features/auth/providers';
+import { ACCOUNT_MODE } from '~/features/business-account/config/accountMode';
+import { useMyProfiles } from '~/features/business-account/hooks/useMyProfiles';
+import { findProfile } from '~/features/business-account/lib/accountKind';
+import type { MyProfile } from '~/features/business-account/types/myProfile';
 import { IdentityVerificationApi } from '~/features/identity-verification/api/identityVerificationApi';
 import { VERIFICATION_START_FAILED_TITLE } from '~/features/identity-verification/config/copy';
 import { IDENTITY_VERIFICATION_QUERY_KEYS } from '~/features/identity-verification/config/queryKeys';
@@ -30,6 +34,8 @@ const TOAST_BY_TONE = {
   error: toastError,
 } as const;
 
+const NO_PROFILES: readonly MyProfile[] = [];
+
 function showFeedback({ tone, title, message }: VerificationFeedback) {
   TOAST_BY_TONE[tone](title, message);
 }
@@ -47,6 +53,8 @@ export function useIdentityVerification() {
   const userId = user?.id;
   const statusQuery = verificationStatusQuery(userId);
   const status = useQuery(statusQuery);
+  const { data: profiles = NO_PROFILES, isPending: profilesPending } = useMyProfiles();
+  const personalProfile = findProfile(profiles, ACCOUNT_MODE.personal);
 
   const mutationFn = withOnlineMutation('Verifying your identity', (verifyingUserId: string) =>
     runIdentityVerification({
@@ -82,7 +90,11 @@ export function useIdentityVerification() {
   }, [mutate, userId]);
 
   return {
-    state: resolveVerificationState({ verified: status.data, pending: isPending }),
+    state: resolveVerificationState({
+      verified: status.data ?? personalProfile?.verified,
+      pending: isPending,
+      loading: status.isPending || profilesPending,
+    }),
     start,
   };
 }

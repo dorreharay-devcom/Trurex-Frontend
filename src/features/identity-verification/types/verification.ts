@@ -22,6 +22,11 @@ export type VerificationFeedback = {
   message?: string;
 };
 
-export type IdentityVerificationState = 'unknown' | 'unverified' | 'verifying' | 'verified';
+export type IdentityVerificationState =
+  | 'loading'
+  | 'unknown'
+  | 'unverified'
+  | 'verifying'
+  | 'verified';
 
 export type DiditSessionErrorKind = 'alreadyVerified' | 'unavailable' | 'unknown';

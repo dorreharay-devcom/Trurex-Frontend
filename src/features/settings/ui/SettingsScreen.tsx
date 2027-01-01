@@ -33,7 +33,7 @@ function SettingsScreen({
   onAccountDeleted,
 }: Props) {
   const { activeProfileId } = useAccountMode();
-  const { data: blockedUsers } = useBlockedUsers(activeProfileId);
+  const blockedUsers = useBlockedUsers(activeProfileId);
   const deletion = useAccountDeletion({ onDeleted: onAccountDeleted });
 
   return (
@@ -49,7 +49,8 @@ function SettingsScreen({
           <SettingsRow
             icon={ShieldBan}
             label="Blocked users"
-            hint={blockedHint(blockedUsers?.length)}
+            hint={blockedHint(blockedUsers.data?.length)}
+            hintLoading={blockedUsers.isPending}
             divider
             onPress={onOpenBlockedUsers}
           />

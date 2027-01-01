@@ -3,7 +3,7 @@ import { IDENTITY_VERIFICATION_ROW_COPY } from '~/features/identity-verification
 import { useIdentityVerification } from '~/features/identity-verification/hooks/useIdentityVerification';
 import { BadgeCheck, ScanFace } from '~/shared/ui/icons';
 import { VerifiedBadge } from '~/shared/ui/primitives/VerifiedBadge';
-import SettingsRow from './SettingsRow';
+import SettingsRow, { SettingsRowSkeleton } from './SettingsRow';
 
 type Props = {
   divider?: boolean;
@@ -12,6 +12,7 @@ type Props = {
 function IdentityVerificationRow({ divider }: Props) {
   const { state, start } = useIdentityVerification();
 
+  if (state === 'loading') return <SettingsRowSkeleton divider={divider} />;
   if (state === 'unknown') return null;
 
   const copy = IDENTITY_VERIFICATION_ROW_COPY[state];
