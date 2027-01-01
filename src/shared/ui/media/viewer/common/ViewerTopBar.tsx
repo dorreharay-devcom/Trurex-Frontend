@@ -27,13 +27,15 @@ function ViewerTopBar({ position, count, style, onClose }: Props) {
         style={{ height: VIEWER_BAR_HEIGHT }}
       >
         <View className="h-10 w-10" />
-        <Text
-          className="text-sm font-semibold text-white"
-          accessibilityLiveRegion="polite"
-          accessibilityLabel={`Photo ${position} of ${count}`}
-        >
-          {position} / {count}
-        </Text>
+        {count > 1 ? (
+          <Text
+            className="text-sm font-semibold text-white"
+            accessibilityLiveRegion="polite"
+            accessibilityLabel={`Photo ${position} of ${count}`}
+          >
+            {position} / {count}
+          </Text>
+        ) : null}
         <Pressable
           onPress={onClose}
           hitSlop={8}

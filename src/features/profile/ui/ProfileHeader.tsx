@@ -62,9 +62,9 @@ const ProfileHeader = ({
             displayName={profile.displayName}
             avatarUrl={profile.avatarUrl}
             editable={avatarEditable}
-            disabled={!avatarEditable || avatarUploading}
+            uploading={avatarUploading}
             avatarRefreshKey={avatarRefreshKey}
-            onPress={onAvatarPress}
+            onEdit={onAvatarPress}
             tier={tier}
             isTopTier={tier ? isTopTier(tier.code) : false}
           />
