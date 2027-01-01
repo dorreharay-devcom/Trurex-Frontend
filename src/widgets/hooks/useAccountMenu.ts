@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useAuth } from '~/features/auth/providers';
 import { useEnterApp } from '~/features/auth/hooks/useEnterApp';
@@ -16,6 +16,7 @@ export function useAccountMenu() {
   const { mode, canSwitch, profiles, setMode } = useAccountMode();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<AccountMode>(mode);
+  const pendingAction = useRef<(() => void) | null>(null);
 
   const visibleTab = canSwitch ? tab : null;
   const rows = useMemo(
@@ -39,6 +40,17 @@ export function useAccountMenu() {
 
   const hide = useCallback(() => setOpen(false), []);
 
+  const closeThen = useCallback((action: () => void) => {
+    pendingAction.current = action;
+    setOpen(false);
+  }, []);
+
+  const runPendingAction = useCallback(() => {
+    const action = pendingAction.current;
+    pendingAction.current = null;
+    action?.();
+  }, []);
+
   const selectRow = useCallback(
     (row: AccountSwitcherRow) => {
       setOpen(false);
@@ -57,14 +69,12 @@ export function useAccountMenu() {
   );
 
   const addAccount = useCallback(() => {
-    setOpen(false);
-    void startAddAccount().then(() => router.push(Routes.Login));
-  }, [startAddAccount, router]);
+    closeThen(() => void startAddAccount().then(() => router.push(Routes.Login)));
+  }, [closeThen, startAddAccount, router]);
 
   const openSettings = useCallback(() => {
-    setOpen(false);
-    router.push(Routes.Settings);
-  }, [router]);
+    closeThen(() => router.push(Routes.Settings));
+  }, [closeThen, router]);
 
   const logOut = useCallback(() => {
     setOpen(false);
@@ -77,6 +87,7 @@ export function useAccountMenu() {
     open,
     show,
     hide,
+    onClosed: runPendingAction,
     showTabs: canSwitch,
     tab,
     setTab,

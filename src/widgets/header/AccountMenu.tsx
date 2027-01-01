@@ -54,7 +54,7 @@ function AccountMenu({ compact, children }: Props) {
           </View>
         )}
       </TouchableOpacity>
-      <BottomSheet open={menu.open} onClose={menu.hide}>
+      <BottomSheet open={menu.open} onClose={menu.hide} onClosed={menu.onClosed}>
         <View className={cn('gap-0.5 px-3 pb-6', isWeb && 'pt-4')}>
           {menu.showTabs ? (
             <View className="mb-2">
